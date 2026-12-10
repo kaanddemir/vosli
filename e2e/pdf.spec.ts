@@ -101,7 +101,8 @@ test('a PDF goes from selection to the dictionary, with its source and collectio
   await expect(page.getByRole('main')).toContainText(t.import.page([2]));
   await expect(page.getByRole('main')).not.toContainText('Lektion 1');
   await page.getByRole('link', { name: t.nav.collections }).first().click();
-  await expect(page.getByRole('main').locator('.list-label')).toHaveText([t.collections.kinds.pdf]);
+  // Only the PDF collection, no lesson ones; A1 Essentials sits among the learner's lists until it is added.
+  await expect(page.getByRole('main').locator('.list-label')).toHaveText([t.collections.kinds.pdf, t.collections.kinds.custom]);
 });
 
 test('counts and notices wait behind the info icon, which says when one needs reading', async ({ page, browserName }) => {

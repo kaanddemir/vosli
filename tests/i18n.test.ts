@@ -33,7 +33,7 @@ const outputs = (value: Node): string[] => {
 };
 
 /** The same in every language on purpose: names, licenses and a score. */
-const NAMES = ['appName', 'practice.firstTry', 'dictionary.pos.other', 'settings.dictionaryLicense', 'settings.pronunciationSource', 'pronunciation.source'];
+const NAMES = ['appName', 'starter.name', 'practice.firstTry', 'dictionary.pos.other', 'settings.dictionaryLicense', 'settings.pronunciationSource', 'pronunciation.source'];
 /** Words two languages share. Each pair lists its own, so a key left untranslated by mistake still stands out. */
 const SAME: Record<'en_tr' | 'de_tr' | 'de_en', Set<string>> = {
   en_tr: new Set([...NAMES, 'collections.kind.pdf', 'practice.studies.test']),

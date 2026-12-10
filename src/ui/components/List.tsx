@@ -24,13 +24,15 @@ interface RowProps {
   buttonRef?: Ref<HTMLButtonElement>;
   /** An action rather than a place to go: accent text and no chevron. */
   action?: boolean;
+  /** A button that leads on, as a link does, through a dialog first: it shows the link's chevron. */
+  chevron?: boolean;
   disabled?: boolean;
   lang?: string | undefined;
   /** A separate control after the row, such as remove. It sits beside the link, never inside it. */
   trailing?: ComponentChildren;
 }
 
-export function Row({ title, icon, detail, value, valueTestId, href, onClick, buttonRef, action, disabled, lang, trailing }: RowProps) {
+export function Row({ title, icon, detail, value, valueTestId, href, onClick, buttonRef, action, chevron, disabled, lang, trailing }: RowProps) {
   const body = (
     <>
       {icon && <Icon name={icon} />}
@@ -39,7 +41,7 @@ export function Row({ title, icon, detail, value, valueTestId, href, onClick, bu
         {detail && <span class="row-detail">{detail}</span>}
       </span>
       {value !== undefined && <span class="row-value" data-testid={valueTestId}>{value}</span>}
-      {href && <span class="row-chevron"><Icon name="forward" /></span>}
+      {(href || chevron) && <span class="row-chevron"><Icon name="forward" /></span>}
     </>
   );
   const className = `row ${action ? 'row-action' : ''}`;

@@ -5,7 +5,9 @@ import { addWordsToGroup, createCustomGroup, GROUP_NAME_MAX, GroupNameError, rem
 import { getGroupWithWords, listActiveWords, listGroupSummaries, listGroupWordIds } from '../../data/repository';
 import type { Group, GroupKind, GroupMember, Word } from '../../data/types';
 import { formatCount } from '../../i18n/format';
-import { t } from '../../i18n/strings';
+import { inEveryLocale, t } from '../../i18n/strings';
+import { isStarterCollection, STARTER_LANGUAGE, STARTER_SIZE } from '../../data/starter';
+import { StarterDialog } from '../components/StarterDialog';
 import { DeleteCollectionsDialog } from '../components/DeleteCollectionsDialog';
 import { EmptyFox } from '../components/EmptyFox';
 import { Icon } from '../components/Icon';
@@ -92,6 +94,12 @@ export function CollectionsScreen() {
   const [selected, setSelected] = useState<ReadonlySet<string> | null>(null);
   const [confirming, setConfirming] = useState(false);
   const allSelected = selected?.size === groups?.length;
+  const [offering, setOffering] = useState(false);
+  // A1 Essentials is part of the German workspace from the start: shown among the lists as any list is, and only
+  // written to the learner's words once they open it and agree. Once added, the real list stands in its place.
+  const starterNames = inEveryLocale((strings) => strings.starter.name);
+  const canAddStarter = language === STARTER_LANGUAGE && groups !== null && !groups.some(({ group }) => isStarterCollection(group, starterNames));
+  const shownCount = (groups?.length ?? 0) + (canAddStarter ? 1 : 0);
 
   const toggle = (id: string, on: boolean) => {
     const next = new Set(selected);
@@ -110,15 +118,15 @@ export function CollectionsScreen() {
   return (
     <Screen
       title={t.collections.title}
-      eyebrow={groups?.length ? t.collections.count(groups.length) : undefined}
+      eyebrow={shownCount ? t.collections.count(shownCount) : undefined}
       actions={
-        groups?.length ? (
+        shownCount ? (
           <div class="header-buttons">
-            {/* One button that changes its label, so focus stays on it. */}
-            <button type="button" class={selected ? 'btn btn-small' : 'btn btn-small btn-icon-compact'} {...(selected ? {} : { 'aria-label': t.common.select, title: t.common.select })} onClick={() => setSelected(selected ? null : new Set())}>
+            {/* One button that changes its label, so focus stays on it. Only lists already added can be chosen. */}
+            {groups!.length > 0 && <button type="button" class={selected ? 'btn btn-small' : 'btn btn-small btn-icon-compact'} {...(selected ? {} : { 'aria-label': t.common.select, title: t.common.select })} onClick={() => setSelected(selected ? null : new Set())}>
               {!selected && <span class="btn-mark"><Icon name="select" /></span>}
               <span class="btn-label">{selected ? t.common.cancel : t.common.select}</span>
-            </button>
+            </button>}
             {!selected && newList(false)}
             {!selected && (
               <a class="btn btn-small btn-icon-compact" href={hrefFor('import')} aria-label={t.nav.import} title={t.nav.import}>
@@ -132,7 +140,7 @@ export function CollectionsScreen() {
     >
       {state.status === 'loading' && <LoadingState />}
       {state.status === 'error' && <LoadError onRetry={() => void reload()} />}
-      {groups?.length === 0 && (
+      {groups?.length === 0 && !canAddStarter && (
         <EmptyState title={t.collections.emptyTitle} support={t.collections.emptySupport} art={<EmptyFox scene="box" />}>
           <div class="empty-actions">
             {newList(true)}
@@ -152,8 +160,9 @@ export function CollectionsScreen() {
       )}
       {KINDS.map((kind) => {
         const ofKind = groups?.filter(({ group }) => group.kind === kind) ?? [];
+        const starterHere = kind === 'custom' && canAddStarter && !selected;
         return (
-          ofKind.length > 0 && (
+          (ofKind.length > 0 || starterHere) && (
             <List key={kind} label={t.collections.kinds[kind]}>
               {ofKind.map(({ group, wordCount }) =>
                 selected ? (
@@ -168,10 +177,20 @@ export function CollectionsScreen() {
                   <Row key={group.id} title={group.name} value={formatCount(wordCount)} href={hrefForGroup(group.id)} />
                 ),
               )}
+              {/* Looks and reads like every list; opening it asks before anything is added. */}
+              {starterHere && <Row title={t.starter.name} value={formatCount(STARTER_SIZE)} chevron onClick={() => setOffering(true)} />}
             </List>
           )
         );
       })}
+      {offering && (
+        <StarterDialog
+          onClose={() => setOffering(false)}
+          onAdded={({ group }) => {
+            location.hash = hrefForGroup(group.id);
+          }}
+        />
+      )}
       {confirming && selected && (
         <DeleteCollectionsDialog
           title={t.collections.bulkDeleteTitle(selected.size)}

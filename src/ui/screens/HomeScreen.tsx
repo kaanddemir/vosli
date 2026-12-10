@@ -5,11 +5,13 @@ import { takeResetNotice } from '../../data/reset';
 import { loadReviewData, overviewOf, type ReviewOverview } from '../../data/smartReview';
 import { formatDay } from '../../i18n/format';
 import { t } from '../../i18n/strings';
+import { STARTER_LANGUAGE } from '../../data/starter';
+import { StarterDialog } from '../components/StarterDialog';
 import { HomeScene } from '../components/HomeScene';
 import { Icon } from '../components/Icon';
 import { Screen } from '../components/Screen';
 import { useDb } from '../dbContext';
-import { hrefFor } from '../router';
+import { hrefFor, hrefForGroup } from '../router';
 import { useLearningLanguage } from '../workspace';
 
 interface Summary extends ReviewOverview {
@@ -46,6 +48,7 @@ export function HomeScreen() {
   const [summary, setSummary] = useState<Summary | null>(null);
   const [now] = useState(() => Date.now());
   const [resetNotice] = useState(takeResetNotice);
+  const [offering, setOffering] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -112,6 +115,13 @@ export function HomeScreen() {
               </div>
             </div>
           )}
+          {/* An empty German workspace can still start with the starter set, if the welcome was left for later. */}
+          {summary.words === 0 && language === STARTER_LANGUAGE && (
+            <button type="button" class="today-reminder" onClick={() => setOffering(true)}>
+              <span>{t.starter.homeOffer}</span>
+              <Icon name="forward" />
+            </button>
+          )}
           <div class="today-status">{status && <p>{status}</p>}</div>
           {summary.backupDue && (
             <a class="today-reminder" href={hrefFor('settings')}>
@@ -127,6 +137,7 @@ export function HomeScreen() {
           <HomeScene />
         </div>
       )}
+      {offering && <StarterDialog onClose={() => setOffering(false)} onAdded={({ group }) => (location.hash = hrefForGroup(group.id))} />}
     </Screen>
   );
 }

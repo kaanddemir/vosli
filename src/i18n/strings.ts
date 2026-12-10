@@ -14,6 +14,9 @@ const STRINGS: Readonly<Record<Locale, Strings>> = { tr, en, de };
  */
 export let t: Strings = STRINGS[currentLocale()];
 
+/** One text as every interface language has it, for data named in whichever was active when it was made. */
+export const inEveryLocale = <T,>(pick: (strings: Strings) => T): T[] => Object.values(STRINGS).map(pick);
+
 function applyToDocument(locale: Locale): void {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = DOCUMENT_LANG[locale];

@@ -59,12 +59,14 @@ async function seed(page: Page) {
 const count = (page: Page, table: string) =>
   inDb<number>(page, `(db) => new Promise((ok, no) => { const r = db.transaction('${table}').objectStore('${table}').count(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); })`);
 
-/** After a reset the first-start welcome returns. Choosing German closes it, as a learner would. */
+/** After a reset the first-start welcome returns. Choosing German and starting from scratch closes it, as a learner would. */
 async function finishWelcome(page: Page) {
   const welcome = page.locator('dialog.welcome-dialog');
   await expect(welcome).toBeVisible();
   await welcome.getByRole('radio', { name: t.lang.de.name }).check();
   await welcome.getByTestId('welcome-continue').click();
+  await welcome.getByTestId('welcome-continue').click();
+  await welcome.getByRole('button', { name: new RegExp(`^${t.welcome.scratchTitle}`) }).click();
   await expect(welcome).toHaveCount(0);
 }
 

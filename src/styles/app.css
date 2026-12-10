@@ -3290,8 +3290,153 @@ dialog::backdrop {
   font-weight: var(--weight-medium);
 }
 
-.welcome-dialog .btn-primary {
-  width: 100%;
+/* Where the learner is: a quiet way back, three short bars and the step. The row keeps its height on every step. */
+.welcome-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block: calc(var(--space-2) * -1) calc(var(--space-1) * -1);
+  margin-inline-start: calc(var(--space-3) * -1);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.welcome-back {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+}
+
+.welcome-bars {
+  display: flex;
+  flex: 1;
+  gap: var(--space-1);
+}
+
+.welcome-bar {
+  flex: 1;
+  height: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--fill);
+  transition: background-color var(--press-duration) var(--ease-out);
+}
+
+.welcome-bar-done {
+  background: var(--accent);
+}
+
+.welcome-count {
+  min-width: 2.5em;
+  text-align: end;
+}
+
+/*
+ * The three steps share one place: the dialog is as tall as the tallest of them, so it keeps one size throughout,
+ * at any width and text size. Each step fills that height, its actions at the bottom.
+ */
+.welcome-steps {
+  display: grid;
+}
+
+.welcome-step {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  visibility: hidden;
+}
+
+.welcome-step-active {
+  visibility: visible;
+}
+
+.welcome-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+/* Long German labels on enlarged text: hyphenate where the language allows, break only if a word still cannot fit. */
+.welcome-actions .btn {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* Seen once, on the first start: a short fade that says the content changed, never a slide. */
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-step-active {
+    animation: welcome-step-in 200ms var(--ease-out);
+  }
+}
+
+@keyframes welcome-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+}
+
+.welcome-points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.welcome-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.welcome-points li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.welcome-points .icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+  color: var(--accent);
+}
+
+/* The third way in, as text: muted, so the accent stays with the main button. */
+.welcome-scratch {
+  align-self: center;
+  color: var(--text-muted);
+}
+
+.welcome-scratch:active {
+  color: var(--text);
+}
+
+.welcome-dialog h2:focus {
+  outline: none;
+}
+
+.welcome-text {
+  color: var(--text-muted);
+  line-height: var(--leading-normal);
+}
+
+/* The same quiet link as the backup reminder, as a button that opens a dialog. */
+button.today-reminder {
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
 @container (max-width: 18rem) {

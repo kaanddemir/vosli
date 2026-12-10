@@ -27,3 +27,24 @@ export const test = base.extend<{ existingLearner: boolean }>({
 });
 
 export { expect };
+
+/** Opens the app once, makes English the saved learning language, and leaves the page to be navigated again. */
+export const learnEnglish = async (page: import('@playwright/test').Page) => {
+  await page.goto('./');
+  await page.locator('main').waitFor();
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open('vosli');
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const tx = request.result.transaction('meta', 'readwrite');
+          tx.objectStore('meta').put({ key: 'learningLanguage', value: 'en' });
+          tx.oncomplete = () => {
+            request.result.close();
+            resolve();
+          };
+        };
+      }),
+  );
+};

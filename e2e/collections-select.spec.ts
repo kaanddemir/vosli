@@ -240,13 +240,14 @@ test('deleting a collection keeps its words, cards, history and the other collec
   expect(await db(page, 'groupMembers')).toEqual([member('second', 'shared')]);
 });
 
-test('deleting every collection leads to the empty state', async ({ page }) => {
+test('deleting every collection leaves only the A1 Essentials offer', async ({ page }) => {
   await enter(page);
   await main(page).getByRole('button', { name: t.common.selectAll }).click();
   await remove(page).click();
   await expect(dialog(page)).toContainText(t.collections.bulkDeleteTitle(3));
   await dialog(page).getByRole('button', { name: t.common.delete }).click();
-  await expect(page.getByText(t.collections.emptyTitle)).toBeVisible();
+  await expect(main(page).getByRole('button', { name: new RegExp(t.starter.name) })).toBeVisible();
+  await expect(page.getByText(t.collections.emptyTitle)).toHaveCount(0);
   expect(await db(page, 'groupMembers')).toEqual([]);
   expect(await db(page, 'words')).toHaveLength(2);
 });

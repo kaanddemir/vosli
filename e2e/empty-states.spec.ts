@@ -1,15 +1,18 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Page } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { expect, learnEnglish, test } from './fixtures';
 import { t } from '../src/i18n/strings';
 
+// A German workspace offers A1 Essentials as a list in Collections, so its empty state belongs to English learners.
 const SCREENS = [
   { hash: '#/dictionary', title: t.dictionary.emptyTitle, support: t.dictionary.emptySupport, primary: t.dictionary.addWord },
   { hash: '#/collections', title: t.collections.emptyTitle, support: t.collections.emptySupport, primary: t.collections.create },
 ];
 
 const open = async (page: Page, hash: string, title: string) => {
+  if (hash === '#/collections') await learnEnglish(page);
   await page.goto(`./${hash}`);
+  await page.reload();
   await expect(page.getByText(title)).toBeVisible();
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
 };
@@ -196,8 +199,7 @@ test.describe('no favorites yet', () => {
       const size = (await page.locator('.empty-fox').boundingBox())!.width;
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       await expect(page.getByText(t.dictionary.noFavoritesSupport)).toBeInViewport({ ratio: 1 });
-      await page.goto('./#/collections');
-      await expect(page.getByText(t.collections.emptyTitle)).toBeVisible();
+      await open(page, '#/collections', t.collections.emptyTitle);
       expect(Math.abs((await page.locator('.empty-fox').boundingBox())!.width - size)).toBeLessThanOrEqual(1);
     });
   }

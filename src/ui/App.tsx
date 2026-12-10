@@ -2,15 +2,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { player } from '../audio/pronunciation';
 import type { LearningLanguage } from '../core/learningLanguage';
 import { MigrationFailedError, NewerSchemaError, openDatabase, type AppDatabase } from '../data/db';
-import { completeOnboarding, readLearningLanguage, readOnboarding, saveLearningLanguage } from '../data/learningMeta';
+import { readLearningLanguage, readOnboarding, saveLearningLanguage } from '../data/learningMeta';
+import { completeOnboardingWith } from '../data/starter';
 import { currentLocale, onLocaleChange, saveLocale } from '../i18n/locale';
 import { t } from '../i18n/strings';
 import { reloadWhenResetElsewhere } from '../data/reset';
 import { requestPersistence } from '../storage';
 import { Shell } from './components/Shell';
 import { DbContext } from './dbContext';
+import { starterMeaningsFor } from './components/StarterDialog';
 import { WelcomeDialog, type WelcomeChoice } from './components/WelcomeDialog';
-import { hrefFor, usePlace, type Place } from './router';
+import { hrefFor, hrefForGroup, usePlace, type Place } from './router';
 import { announceWorkspaceChange, isBusy, onBusyChange, onWorkspaceChangeElsewhere, useBusy, WorkspaceContext } from './workspace';
 import { CollectionsScreen, GroupScreen } from './screens/CollectionsScreen';
 import { DictionaryScreen } from './screens/DictionaryScreen';
@@ -129,16 +131,17 @@ export function App() {
   // left behind stops too, here or switched from another tab, so it never plays on in the other workspace.
   // Counted from the workspace the app opened in, not the German it shows while the database opens, so an English
   // word's own address still opens that word.
+  // Not before the first start is settled: the welcome chooses a workspace, it does not leave one.
   const shown = useRef<LearningLanguage | null>(null);
   useEffect(() => {
-    if (!db) return;
+    if (!db || !onboarded) return;
     if (shown.current === null) shown.current = language;
     if (shown.current === language) return;
     shown.current = language;
     player().stop();
     const to = sectionAfterSwitch(place);
     if (to) location.hash = to;
-  }, [db, language, place]);
+  }, [db, onboarded, language, place]);
 
   const switchTo = useCallback(
     async (next: LearningLanguage) => {
@@ -154,10 +157,14 @@ export function App() {
 
   const finishWelcome = async (choice: WelcomeChoice) => {
     if (!db) return;
-    await completeOnboarding(db, choice.language, Date.now());
+    // The interface language was applied while it was tried, so the new list is named in it, and its meanings follow it.
+    const starter = choice.start === 'starter' ? { name: t.starter.name, meanings: starterMeaningsFor(choice.locale) } : null;
+    const added = await completeOnboardingWith(db, choice.language, starter, Date.now());
     // The interface language is saved only once the welcome is: until then it was tried, not chosen.
     saveLocale(choice.locale);
     announceWorkspaceChange();
+    // Where the chosen start begins.
+    location.hash = added ? hrefForGroup(added.group.id) : choice.start === 'import' ? hrefFor('import') : hrefFor('home');
     apply(await readWorkspace(db));
   };
 
