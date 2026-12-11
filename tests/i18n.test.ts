@@ -127,7 +127,9 @@ describe('counts', () => {
     expect(en.common.words(1284)).toBe('1,284 words');
     expect(en.review.ready(1)).toBe('1 question ready');
     expect(en.review.ready(10)).toBe('10 questions ready');
-    expect(en.home.dueStatus(1)).toBe('1 review ready');
+    expect(en.reviewPlan.session(1)).toBe('question in your next session');
+    expect(en.reviewPlan.session(20)).toBe('questions in your next session');
+    expect(en.reviewPlan.newWords(1)).toBe('New word');
     expect(en.import.commit(1)).toBe('Save 1 row');
     expect(en.import.commit(5000)).toBe('Save 5,000 rows');
     expect(en.practice.hintSpoken('Ap••', 1)).toBe('Hint: Ap••, 1 letter');
@@ -141,6 +143,7 @@ describe('counts', () => {
     expect(tr.common.words(1)).toBe('1 kelime');
     expect(tr.common.words(1284)).toBe('1.284 kelime');
     expect(tr.review.ready(2)).toBe('2 soru hazır');
+    expect(tr.reviewPlan.session(20)).toBe('Sıradaki oturumdaki soru');
     expect(tr.import.page([3, 5])).toBe('Sayfa 3, 5');
   });
 
@@ -149,8 +152,8 @@ describe('counts', () => {
     expect(de.common.words(1)).toBe('1 Wort');
     expect(de.common.words(2)).toBe('2 Wörter');
     expect(de.common.words(1284)).toBe('1.284 Wörter');
-    expect(de.home.freshStatus(1)).toBe('1 neue Frage');
-    expect(de.home.freshStatus(2)).toBe('2 neue Fragen');
+    expect(de.reviewPlan.session(1)).toBe('Frage in deiner nächsten Sitzung');
+    expect(de.reviewPlan.newWords(2)).toBe('Neue Wörter');
     expect(de.home.workspace(1)).toBe('1 Wort');
     expect(de.home.workspace(5000)).toBe('5.000 Wörter');
     // Home's word count names no learning language: the city and the bunting show the workspace.
@@ -159,7 +162,6 @@ describe('counts', () => {
       ['Henüz kelime yok', '1 kelime', '193 kelime'],
       ['Noch keine Wörter', '1 Wort', '193 Wörter'],
     ]);
-    expect(de.home.dueStatus(1)).toBe('1 Wiederholung bereit');
     expect(de.review.ready(10)).toBe('10 Fragen bereit');
     expect(de.import.commit(1)).toBe('1 Zeile speichern');
     expect(de.practice.hintSpoken('Ap••', 1)).toBe('Tipp: Ap••, 1 Buchstabe');

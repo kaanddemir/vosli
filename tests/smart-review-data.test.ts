@@ -9,7 +9,7 @@ import { openDatabase, type AppDatabase } from '../src/data/db';
 import { addDismissals } from '../src/data/dismissals';
 import { addWordsToGroup, createCustomGroup, deleteGroups, removeWordFromGroup } from '../src/data/groups';
 import { recordPracticeAttempt } from '../src/data/repository';
-import { flaggedWaiting, loadReviewData, overviewOf, planFrom, readCardState, saveReview, type ReviewAnswer } from '../src/data/smartReview';
+import { flaggedWaiting, loadReviewData, overviewOf, planPreviewOf, planFrom, readCardState, saveReview, type ReviewAnswer } from '../src/data/smartReview';
 import type { Track, Word } from '../src/data/types';
 import { addWord, deleteWord, updateWord } from '../src/data/words';
 import { realDictionary } from './support/dictionary';
@@ -314,11 +314,11 @@ describe('collections', () => {
 describe('home counts', () => {
   it('an empty library', async () => {
     await deleteWord(db, 'w-apfel');
-    expect(await readOverview(db, null, T0)).toEqual({ words: 0, due: 0, fresh: 0, studied: false, flagged: 0 });
+    expect(await readOverview(db, null, T0)).toEqual({ words: 0, due: 0, fresh: 0, studied: false, flagged: 0, plan: { session: 0, sessionReviews: 0, sessionNewWords: 0, sessionNewSkills: 0, notStarted: 0, dueNow: 0, tomorrow: 0 } });
   });
 
   it('words nobody has studied are new, not due', async () => {
-    expect(await readOverview(db, null, T0)).toEqual({ words: 1, due: 0, fresh: 1, studied: false, flagged: 0 });
+    expect(await readOverview(db, null, T0)).toEqual({ words: 1, due: 0, fresh: 1, studied: false, flagged: 0, plan: { session: 1, sessionReviews: 0, sessionNewWords: 1, sessionNewSkills: 0, notStarted: 1, dueNow: 0, tomorrow: 0 } });
   });
 
   it('a card waiting on a learning step is not due until its time, and blocks the next skill', async () => {
@@ -340,6 +340,45 @@ describe('home counts', () => {
     await graduate('tr_de');
     await graduate('article');
     expect(await readOverview(db, null, T0 + 11 * MIN)).toMatchObject({ due: 0, fresh: 0, studied: true });
+  });
+});
+
+describe('the review plan', () => {
+  const previewAt = async (now: number) => planPreviewOf(await loadReviewData(db, null, 'de'), now);
+
+  it('a large new list is one session of new words, not a workload of every word', async () => {
+    for (let index = 0; index < 194; index++) await db.words.add(makeWord(`w-${index}`, `Wort${index}`, null, `anlam${index}`));
+    const plan = await previewAt(T0);
+    expect(plan).toEqual({ session: 20, sessionReviews: 0, sessionNewWords: 20, sessionNewSkills: 0, notStarted: 195, dueNow: 0, tomorrow: 0 });
+    // The same number Smart Review starts with.
+    expect(plan.session).toBe(batchFrom(planFrom(await loadReviewData(db, null, 'de'), false, T0), () => 0).length);
+    expect(await db.cards.count()).toBe(0);
+  });
+
+  it('due cards of one word are counted as cards, but the session asks the word once', async () => {
+    await graduate('de_tr');
+    const last = await graduate('tr_de');
+    const plan = await previewAt(last + 60 * DAY);
+    expect(plan).toMatchObject({ session: 1, sessionReviews: 1, sessionNewWords: 0, sessionNewSkills: 0, notStarted: 0, dueNow: 2 });
+  });
+
+  it('the next question type of a started word is told apart from a new word', async () => {
+    const due = await graduate('de_tr');
+    await db.words.add(makeWord('w-tuer', 'Tür', 'die', 'kapı'));
+    const plan = await previewAt(due - MIN);
+    expect(plan).toMatchObject({ session: 2, sessionReviews: 0, sessionNewWords: 1, sessionNewSkills: 1, notStarted: 1, dueNow: 0 });
+  });
+
+  it('tomorrow counts what is scheduled for the next calendar day, and nothing already due', async () => {
+    const due = await graduate('de_tr');
+    expect((await previewAt(due - DAY)).tomorrow).toBe(1);
+    expect((await previewAt(due)).tomorrow).toBe(0);
+    expect((await previewAt(due - 3 * DAY)).tomorrow).toBe(0);
+  });
+
+  it('an empty library plans nothing', async () => {
+    await db.words.clear();
+    expect(await previewAt(T0)).toEqual({ session: 0, sessionReviews: 0, sessionNewWords: 0, sessionNewSkills: 0, notStarted: 0, dueNow: 0, tomorrow: 0 });
   });
 });
 

@@ -1,6 +1,6 @@
 import type { Issue } from '../core/issues';
 import { applyGrade, createFsrsState, phaseOf, SCHEDULER_VERSION, type FsrsState } from '../core/scheduling/fsrs';
-import { planReview, type ReviewPlan } from '../core/scheduling/queue';
+import { batchFrom, planReview, type ReviewPlan } from '../core/scheduling/queue';
 import { gradeFor } from '../core/scheduling/rating';
 import { doubtFrom, tracksFor } from '../core/practice/selection';
 import type { Validate } from '../core/validation';
@@ -66,6 +66,65 @@ export interface ReviewOverview {
   /** Any skill of any active word has a schedule, so learning has begun. */
   studied: boolean;
   flagged: number;
+  plan: PlanPreview;
+}
+
+/**
+ * What the next Smart Review session holds and what waits beyond it, all read from stored schedules. A session
+ * asks one card per word, so its size is never the same thing as the totals beside it.
+ */
+export interface PlanPreview {
+  /** Cards the next session starts with. Answers the scheduler sends back within the session are not counted. */
+  session: number;
+  /** Of those, cards already studied and due again. */
+  sessionReviews: number;
+  /** Of those, the first question of a word never studied. */
+  sessionNewWords: number;
+  /** Of those, the next question type of a word already started. */
+  sessionNewSkills: number;
+  /** Words with nothing studied yet. */
+  notStarted: number;
+  /** Cards due now, several per word possible. */
+  dueNow: number;
+  /** Cards whose current schedule falls on tomorrow, in the device's time zone. Answers can move them. */
+  tomorrow: number;
+}
+
+function startOfDayAfter(ms: number, days: number): number {
+  const day = new Date(ms);
+  day.setHours(0, 0, 0, 0);
+  day.setDate(day.getDate() + days);
+  return day.getTime();
+}
+
+/** Holds back what a session holds back: words with an open warning, and skills a word can no longer be asked. */
+export function planPreviewOf(data: ReviewData, now: number): PlanPreview {
+  const plan = planFrom(data, false, now);
+  const words = new Map(data.words.map((word) => [word.id, word]));
+  const startedWords = new Set<string>();
+  const from = startOfDayAfter(now, 1);
+  const to = startOfDayAfter(now, 2);
+  let tomorrow = 0;
+  for (const card of data.cards) {
+    const word = words.get(card.wordId);
+    if (!word || data.flagged.has(word.id) || phaseOf(card.fsrs) === 'new') continue;
+    if (!tracksFor(word, 'mixed', doubtFrom(data.flagged.get(word.id) ?? [])).includes(card.track)) continue;
+    startedWords.add(word.id);
+    if (card.fsrs.dueAt >= from && card.fsrs.dueAt < to) tomorrow++;
+  }
+  // Which cards make the batch can depend on chance; how many of each kind cannot.
+  const batch = batchFrom(plan, () => 0);
+  const fresh = batch.filter((candidate) => candidate.kind === 'new');
+  const sessionNewWords = fresh.filter((candidate) => !startedWords.has(candidate.wordId)).length;
+  return {
+    session: batch.length,
+    sessionReviews: batch.length - fresh.length,
+    sessionNewWords,
+    sessionNewSkills: fresh.length - sessionNewWords,
+    notStarted: plan.fresh.filter((candidate) => !startedWords.has(candidate.wordId)).length,
+    dueNow: plan.due.length,
+    tomorrow,
+  };
 }
 
 /** What Home says. Counts only what a session could really ask: active words, eligible skills, no open warnings. */
@@ -78,6 +137,7 @@ export function overviewOf(data: ReviewData, now: number): ReviewOverview {
     fresh: plan.fresh.length,
     studied: data.cards.some((card) => active.has(card.wordId) && phaseOf(card.fsrs) !== 'new'),
     flagged: flaggedWaiting(data, now).length,
+    plan: planPreviewOf(data, now),
   };
 }
 

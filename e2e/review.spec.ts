@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Page } from '@playwright/test';
 import { expect, test } from './fixtures';
+import { formatCount } from '../src/i18n/format';
 import { t } from '../src/i18n/strings';
 
 interface Seed {
@@ -79,7 +80,22 @@ const feedback = (page: Page) => page.getByTestId('practice-feedback');
 const prompt = (page: Page) => page.getByTestId('practice-question');
 const cue = (page: Page) => page.getByTestId('practice-cue');
 const waiting = (page: Page) => page.getByRole('heading', { level: 1, name: t.review.summaryWaitingTitle });
-const homeStatus = (page: Page) => page.locator('.today-status');
+const planButton = (page: Page) => page.locator('.today-status').getByRole('button', { name: t.reviewPlan.title });
+const planDialog = (page: Page) => page.getByRole('dialog', { name: t.reviewPlan.title });
+/** What the plan's lead says: the session's size and what it is, or why there is no session. */
+const sessionLead = (n: number) => `${formatCount(n)}${t.reviewPlan.session(n)}`;
+/** Home shows no numbers: they are read in the review plan, which is then closed again. */
+async function expectPlan(page: Page, lead: string) {
+  await planButton(page).click();
+  await expect(planDialog(page).getByTestId('plan-hero')).toHaveText(lead);
+  await page.keyboard.press('Escape');
+  await expect(planDialog(page)).toHaveCount(0);
+}
+/** One of the plan's totals, by its label. Leaves the plan open. */
+async function planCount(page: Page, label: string) {
+  await planButton(page).click();
+  return planDialog(page).locator('dt', { hasText: new RegExp(`^${label}$`) }).locator('xpath=following-sibling::dd[1]');
+}
 const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 const score = (page: Page) => page.getByTestId('practice-score');
 
@@ -103,14 +119,15 @@ test.describe('home', () => {
 
   test('words never studied are ready to study, not due, and nothing is scheduled by being imported', async ({ page }) => {
     await seed(page, [APFEL, TUER], [], '#/');
-    await expect(homeStatus(page)).toHaveText(t.home.freshStatus(2));
+    await expectPlan(page, sessionLead(2));
     await expect(page.getByRole('main').locator('.btn-primary')).toHaveText(t.home.smartReview);
     expect(await cards(page)).toEqual([]);
   });
 
   test('due reviews are counted and open real Smart Review, with Free Practice still beside it', { tag: '@smoke' }, async ({ page }) => {
     await seed(page, [APFEL], [reviewCard('apfel', 'de_tr', OVERDUE()), reviewCard('apfel', 'tr_de', OVERDUE())], '#/');
-    await expect(homeStatus(page)).toContainText(t.home.dueStatus(2));
+    // Two cards are due, but a session asks one card per word: Home says what the session will ask.
+    await expectPlan(page, sessionLead(1));
     await expect(page.getByRole('main').getByRole('link', { name: t.home.freePractice })).toBeVisible();
     await page.getByRole('main').locator('.btn-primary').click();
     await expect(prompt(page)).toBeVisible();
@@ -120,26 +137,51 @@ test.describe('home', () => {
 
   test('new questions and due reviews are told apart', async ({ page }) => {
     await seed(page, [APFEL, TUER], [reviewCard('apfel', 'de_tr', OVERDUE())], '#/');
-    await expect(homeStatus(page)).toContainText(t.home.dueStatus(1));
-    await expect(homeStatus(page)).toHaveText(`${t.home.dueStatus(1)} · ${t.home.freshStatus(1)}`);
+    await expectPlan(page, sessionLead(2));
+  });
+
+  test('the status opens the review plan: the session first, totals beside it, and focus comes back', async ({ page }) => {
+    await seed(page, [APFEL, TUER], [reviewCard('apfel', 'de_tr', OVERDUE()), reviewCard('apfel', 'tr_de', OVERDUE())], '#/');
+    // Home names the plan but states no number.
+    await expect(page.locator('.today-status')).toHaveText(t.reviewPlan.title);
+    const opener = planButton(page);
+    await opener.click();
+    const dialog = planDialog(page);
+    const close = dialog.getByRole('button', { name: t.common.close });
+    await expect(close).toBeFocused();
+    await expect(dialog.getByTestId('plan-hero')).toHaveText(sessionLead(2));
+    await expect(dialog.getByTestId('plan-session')).toHaveText([t.reviewPlan.newWords(1), '1', t.reviewPlan.reviews(1), '1'].join(''));
+    await expect(dialog.getByTestId('plan-beyond')).toHaveText([t.reviewPlan.notStarted, '1', t.reviewPlan.dueNow, '2', t.reviewPlan.tomorrow, '0'].join(''));
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(opener).toBeFocused();
+    // The close icon does the same.
+    await opener.click();
+    await close.click();
+    await expect(dialog).toHaveCount(0);
+    await expect(opener).toBeFocused();
+    expect(await cards(page)).toHaveLength(2);
   });
 
   test('a studied library with only new skills left says so', async ({ page }) => {
     await seed(page, [APFEL], [reviewCard('apfel', 'de_tr', LATER())], '#/');
-    await expect(homeStatus(page)).toHaveText(t.home.freshStatus(1));
+    await expectPlan(page, sessionLead(1));
   });
 
   test('all reviews done: Smart Review still opens, and honestly has nothing to ask', async ({ page }) => {
     const later = LATER();
     await seed(page, [APFEL], ['de_tr', 'tr_de', 'article'].map((track) => reviewCard('apfel', track, later)), '#/');
-    await expect(homeStatus(page)).toHaveText(t.home.doneStatus);
+    await expectPlan(page, t.home.doneStatus);
     await page.getByRole('main').getByRole('link', { name: t.home.smartReview }).click();
     await expect(page.getByText(t.review.emptyTitle)).toBeVisible();
   });
 
   test('deleted words and invalid cards are not counted', async ({ page }) => {
     await seed(page, [DANKE, APFEL], [reviewCard('danke', 'article', OVERDUE()), reviewCard('gone', 'de_tr', OVERDUE()), reviewCard('danke', 'de_tr', LATER()), reviewCard('danke', 'tr_de', LATER()), ...['de_tr', 'tr_de', 'article'].map((track) => reviewCard('apfel', track, OVERDUE()))], '#/');
-    await expect(homeStatus(page)).toContainText(t.home.dueStatus(3));
+    await expectPlan(page, sessionLead(1));
+    await expect(await planCount(page, t.reviewPlan.dueNow)).toHaveText('3');
+    await page.keyboard.press('Escape');
+    await expect(planDialog(page)).toHaveCount(0);
     await page.evaluate(() => new Promise<void>((resolve) => {
       const request = indexedDB.open('vosli');
       request.onsuccess = () => {
@@ -154,7 +196,7 @@ test.describe('home', () => {
       };
     }));
     await page.reload();
-    await expect(homeStatus(page)).toHaveText(t.home.doneStatus);
+    await expectPlan(page, t.home.doneStatus);
   });
 });
 
@@ -495,7 +537,7 @@ test.describe('safety', () => {
   test('restoring a backup brings the schedule back and a due card is asked', { tag: '@smoke' }, async ({ page }) => {
     const due = OVERDUE();
     await seed(page, [APFEL], [reviewCard('apfel', 'de_tr', due)], '#/');
-    await expect(homeStatus(page)).toContainText(t.home.dueStatus(1));
+    await expectPlan(page, sessionLead(1));
     const backup = { app: 'vosli', backupVersion: 1, schemaVersion: 1, exportedAt: 1 };
     const tables = { words: [toRecord(APFEL)], cards: [reviewCard('apfel', 'de_tr', due)], reviewLogs: [], groups: [], groupMembers: [], sources: [], importRows: [], meta: [] };
     await write(page, { cards: [{ ...reviewCard('apfel', 'de_tr', LATER()) }] });
@@ -506,7 +548,7 @@ test.describe('safety', () => {
     await expect.poll(async () => (await cards(page).catch(() => []))[0]?.due).toBe(due);
     await page.goto('./#/');
     await page.reload();
-    await expect(homeStatus(page)).toContainText(t.home.dueStatus(1));
+    await expectPlan(page, sessionLead(1));
   });
 });
 
@@ -648,10 +690,10 @@ test.describe('editing a word', () => {
 test.describe('home without waiting', () => {
   test('a stored result for the same words shows the number with no dictionary at all', async ({ page }) => {
     await seed(page, [FLAGGED, APFEL], [reviewCard('apfel', 'de_tr', OVERDUE()), reviewCard('automat', 'de_tr', OVERDUE())], '#/');
-    await expect(homeStatus(page)).toContainText(t.home.dueStatus(1));
+    await expectPlan(page, sessionLead(1));
     await page.route('**/dictionary/de/*.txt', (route) => route.abort());
     await page.reload();
-    await expect(homeStatus(page)).toContainText(t.home.dueStatus(1));
+    await expectPlan(page, sessionLead(1));
   });
 
   test('while warnings are unknown it states no number, then the right one', async ({ page }) => {
@@ -664,23 +706,23 @@ test.describe('home without waiting', () => {
     await seed(page, [FLAGGED, APFEL], [reviewCard('apfel', 'de_tr', OVERDUE()), reviewCard('automat', 'de_tr', OVERDUE())], '#/');
     await expect(page.getByRole('main').locator('.btn-primary')).toHaveText(t.home.smartReview);
     await expect(page.getByRole('main')).toContainText(t.home.workspace(2));
-    await expect(homeStatus(page)).toBeEmpty();
+    await expect(planButton(page)).toHaveCount(0);
     release();
-    await expect(homeStatus(page)).toContainText(t.home.dueStatus(1));
+    await expectPlan(page, sessionLead(1));
   });
 
   test('if the dictionary cannot load, the number matches what a session would ask', async ({ page }) => {
     await page.route('**/dictionary/de/*.txt', (route) => route.abort());
     await seed(page, [FLAGGED, APFEL], [reviewCard('apfel', 'de_tr', OVERDUE()), reviewCard('automat', 'de_tr', OVERDUE())], '#/');
-    await expect(homeStatus(page)).toContainText(t.home.dueStatus(2));
+    await expectPlan(page, sessionLead(2));
   });
 
   test('a stored result stops applying when a word changes', async ({ page }) => {
     await seed(page, [FLAGGED], [reviewCard('automat', 'de_tr', OVERDUE())], '#/');
-    await expect(homeStatus(page)).toHaveText(t.home.flaggedStatus(1));
+    await expectPlan(page, t.home.flaggedStatus(1));
     await write(page, { words: [{ ...toRecord(FLAGGED), article: 'der', identityKey: 'Geldautomat|der' }] });
     await page.reload();
-    await expect(homeStatus(page)).toContainText(t.home.dueStatus(1));
+    await expectPlan(page, sessionLead(1));
   });
 });
 
@@ -689,7 +731,7 @@ test.describe('free practice stays apart', () => {
     const later = LATER();
     const seeded = ['de_tr', 'tr_de', 'article'].map((track) => reviewCard('apfel', track, later));
     await seed(page, [APFEL], seeded, '#/');
-    await expect(homeStatus(page)).toHaveText(t.home.doneStatus);
+    await expectPlan(page, t.home.doneStatus);
     await page.getByRole('main').getByRole('link', { name: t.home.freePractice }).click();
     await page.locator('.segmented label').filter({ hasText: new RegExp(`^${t.practice.modes.de_tr}$`) }).click();
     await page.getByRole('button', { name: t.practice.start }).click();
@@ -709,7 +751,7 @@ test.describe('free practice stays apart', () => {
     await type(page, 'elma');
     await page.goto('./#/');
     await page.reload();
-    await expect(homeStatus(page)).toContainText(t.home.dueStatus(1));
+    await expectPlan(page, sessionLead(1));
     expect((await cards(page))[0]!.due).toBe(due);
   });
 });
@@ -740,7 +782,7 @@ test.describe('dictionary warnings', () => {
 
   test('home says when only warned words are left, rather than calling it done silently', async ({ page }) => {
     await seed(page, [FLAGGED], [], '#/');
-    await expect(homeStatus(page)).toHaveText(t.home.flaggedStatus(1));
+    await expectPlan(page, t.home.flaggedStatus(1));
     await page.getByRole('main').getByRole('link', { name: t.home.smartReview }).click();
     await expect(page.getByTestId('practice-flagged')).toBeVisible();
   });

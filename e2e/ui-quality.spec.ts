@@ -384,7 +384,11 @@ test.describe('home', () => {
     await open(page);
     await expect(heading(page)).toHaveText(t.home.title);
     await expect(main(page)).toContainText(t.home.workspace(1284));
-    await expect(page.locator('.today-status')).toContainText(t.home.dueStatus(1284));
+    await expect(page.locator('.today-status')).toHaveText(t.reviewPlan.title);
+    await page.locator('.today-status').getByRole('button').click();
+    await expect(page.getByTestId('plan-hero')).toHaveText(`${formatCount(20)}${t.reviewPlan.session(20)}`);
+    await expect(page.getByTestId('plan-beyond')).toContainText(formatCount(1284));
+    await page.keyboard.press('Escape');
     await expect(main(page).locator('.btn-primary')).toHaveText(t.home.smartReview);
     await expect(main(page).getByRole('link', { name: t.home.freePractice })).toBeVisible();
     await expect(main(page).getByRole('link', { name: t.nav.import })).toBeVisible();
@@ -396,7 +400,9 @@ test.describe('home', () => {
     await open(page);
     await expect(heading(page)).toHaveText(t.home.title);
     await expect(main(page)).toContainText(t.home.workspace(1));
-    await expect(page.locator('.today-status')).toHaveText(t.home.doneStatus);
+    await page.locator('.today-status').getByRole('button').click();
+    await expect(page.getByTestId('plan-hero')).toHaveText(t.home.doneStatus);
+    await page.keyboard.press('Escape');
     await expect(main(page).locator('.btn-primary')).toHaveText(t.home.smartReview);
     await expect(page.getByText(t.home.backupDue)).toHaveCount(0);
   });

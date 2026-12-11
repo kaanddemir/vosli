@@ -135,12 +135,22 @@ export const tr = {
     /** How many words the open workspace holds; the city and the bunting say which one it is. */
     workspace: (count: number) => (count === 0 ? 'Henüz kelime yok' : `${num(count)} kelime`),
     smartReview: 'Akıllı tekrar',
-    dueStatus: (count: number) => `${num(count)} tekrar hazır`,
-    freshStatus: (count: number) => `${num(count)} yeni soru`,
     flaggedStatus: (count: number) => `${num(count)} uyarılı kelime`,
     doneStatus: 'Bugünlük tamam',
     freePractice: 'Serbest pratik',
     backupDue: 'Yedek alma zamanı',
+  },
+  reviewPlan: {
+    title: 'Tekrar planı',
+    /** Turkish keeps the noun singular after a number, so the count only decides whether there is a session at all. */
+    session: (count: number): string => (count === 0 ? 'Sıradaki oturumda soru yok' : 'Sıradaki oturumdaki soru'),
+    newWords: (_count: number) => 'Yeni kelime',
+    reviews: (_count: number) => 'Tekrar',
+    newSkills: (_count: number) => 'Yeni soru türü',
+    overall: 'Genel durum',
+    notStarted: 'Başlanmamış kelime',
+    dueNow: 'Şu an bekleyen tekrar',
+    tomorrow: 'Yarın planlanan tekrar',
   },
   dictionary: {
     title: 'Sözlük',

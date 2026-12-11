@@ -7,6 +7,7 @@ import { formatDay } from '../../i18n/format';
 import { t } from '../../i18n/strings';
 import { STARTER_LANGUAGE } from '../../data/starter';
 import { StarterDialog } from '../components/StarterDialog';
+import { ReviewPlanDialog } from '../components/ReviewPlanDialog';
 import { HomeScene } from '../components/HomeScene';
 import { Icon } from '../components/Icon';
 import { Screen } from '../components/Screen';
@@ -30,16 +31,6 @@ const DICTIONARY_PRELOAD_MS = 2000;
 /** The size of the Dictionary. It counts words themselves, so schedules and collections have no say in it. */
 
 
-/** A quiet note on what Smart Review holds. Empty while the counts are unknown or there is nothing true to say. */
-function statusFor({ due, fresh, flagged, studied, checking }: Summary): string | null {
-  if (checking) return null;
-  const waiting = [...(due > 0 ? [t.home.dueStatus(due)] : []), ...(fresh > 0 ? [t.home.freshStatus(fresh)] : [])];
-  if (waiting.length > 0) return waiting.join(' · ');
-  // Words a warning holds back are named rather than called done. Smart Review is where they are dealt with.
-  if (flagged > 0) return t.home.flaggedStatus(flagged);
-  return studied ? t.home.doneStatus : null;
-}
-
 export function HomeScreen() {
   const db = useDb();
   const language = useLearningLanguage();
@@ -49,6 +40,7 @@ export function HomeScreen() {
   const [now] = useState(() => Date.now());
   const [resetNotice] = useState(takeResetNotice);
   const [offering, setOffering] = useState(false);
+  const [planOpen, setPlanOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -86,7 +78,6 @@ export function HomeScreen() {
       <Icon name="settings" />
     </a>
   );
-  const status = summary && statusFor(summary);
 
   return (
     <Screen title={null} actions={settings} width="stage">
@@ -122,7 +113,16 @@ export function HomeScreen() {
               <Icon name="forward" />
             </button>
           )}
-          <div class="today-status">{status && <p>{status}</p>}</div>
+          {/* The plan holds the numbers, so Home stays a place to start from. It waits for the counts, keeping its line meanwhile. */}
+          <div class="today-status">
+            {summary.words > 0 && !summary.checking && (
+              <button type="button" class="plan-btn" aria-haspopup="dialog" onClick={() => setPlanOpen(true)}>
+                <Icon name="calendar" />
+                <span>{t.reviewPlan.title}</span>
+                <Icon name="forward" />
+              </button>
+            )}
+          </div>
           {summary.backupDue && (
             <a class="today-reminder" href={hrefFor('settings')}>
               <span>{t.home.backupDue}</span>
@@ -137,6 +137,7 @@ export function HomeScreen() {
           <HomeScene />
         </div>
       )}
+      {planOpen && summary && <ReviewPlanDialog plan={summary.plan} flagged={summary.flagged} studied={summary.studied} onClose={() => setPlanOpen(false)} />}
       {offering && <StarterDialog onClose={() => setOffering(false)} onAdded={({ group }) => (location.hash = hrefForGroup(group.id))} />}
     </Screen>
   );
