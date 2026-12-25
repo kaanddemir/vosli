@@ -640,6 +640,7 @@ export const tr = {
     noticeFor: (language: string) => `Lisans Metni (${language})`,
     citation: 'Atıf',
     wiktionary: 'Almanca Vikisözlük',
+    wiktionaryEnglish: 'İngilizce Vikisözlük',
     wiktionaryBy: 'Vikisözlük katılımcıları, Kaikki.org aracılığıyla',
     wiktionaryUse: 'Almanca kelimeleri ve artikelleri kontrol eder.',
     esdbUse: 'İngilizce yazımı kontrol eder.',
@@ -648,6 +649,7 @@ export const tr = {
     frequencyUse: 'Kelimelerin yaygınlığını kontrol etmek ve eksikleri bulmak için kullanıldı.',
     recordingsUse: 'Her kaydın lisansı kelimenin sayfasında yazar. Dinlediğin kelime ve IP adresin Wikimedia’ya gider. İnternet gerektirir.',
     recordingListUse: 'Hangi kaydın hangi kelimeye ait olduğunu gösterir.',
+    englishRecordingListUse: 'Hangi kaydın hangi İngilizce kelimeye ait olduğunu gösterir.',
     libraryNames: 'Preact, Dexie, PDF.js, ts-fsrs, Workbox ve diğerleri',
   },
   restore: {

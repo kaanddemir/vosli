@@ -92,11 +92,59 @@ export function saveCache(path, cache, options = {}) {
 }
 
 /**
+ * Asks Commons one question at a time: waits when told to, tries a failed request again, and gives the answer whole.
+ */
+export function commonsApi({ fetchImpl = fetch, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), log = console.log, userAgent }) {
+  return async (parameters) => {
+    const body = new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', maxlag: '5', ...parameters });
+    for (let failures = 0; ; ) {
+      try {
+        const response = await fetchImpl(API, { method: 'POST', body, headers: { 'User-Agent': userAgent, 'Api-User-Agent': userAgent }, signal: AbortSignal.timeout(60_000) });
+        if (response.status === 429 || response.status >= 500) {
+          const wait = Number(response.headers.get('retry-after')) || 15;
+          log(`Commons asked to wait ${wait}s (${response.status})`);
+          await sleep(wait * 1000 + 1000);
+          continue;
+        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        if (data.error?.code === 'maxlag') {
+          await sleep((Number(response.headers.get('retry-after')) || 5) * 1000);
+          continue;
+        }
+        if (data.error) throw new Error(`${data.error.code}: ${data.error.info}`);
+        return data;
+      } catch (error) {
+        if (++failures >= 5) throw error;
+        log(`Request failed (${error.message}), trying again`);
+        await sleep(5000 * failures);
+      }
+    }
+  };
+}
+
+/**
+ * The titles of every file in a Commons category, 500 to a request. Its subcategories are not followed. onPage gets
+ * { titles, next } after each page; given back as from, the listing goes on there (next is null once it is complete).
+ */
+export async function listCategory(api, category, { sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), pauseMs = 1000, from = { titles: [], next: {} }, onPage = () => {} } = {}) {
+  const titles = [...from.titles];
+  for (let next = from.next; next; await sleep(pauseMs)) {
+    const data = await api({ list: 'categorymembers', cmtitle: `Category:${category}`, cmtype: 'file', cmlimit: '500', cmprop: 'title', ...next });
+    for (const member of data.query.categorymembers) titles.push(member.title.replace(/^File:/u, ''));
+    next = data.continue ? { cmcontinue: data.continue.cmcontinue } : null;
+    onPage({ titles, next });
+  }
+  return titles;
+}
+
+/**
  * Checks recordings with Commons until none are left, time runs out or stopping is asked for.
  * recordings maps each word to its audioEntry results, or is a function that reads them, called only once
  * the lock is held, so a second run stops at once instead of reading the dump first. weight orders the
  * words, most used first. categorize, when given, also reads each file's Commons categories and keeps what
  * it makes of them as the entry's kind; choose replaces chooseAudio for a language with rules of its own.
+ * recheck picks checks made before that are asked for again, as when the rules for reading them have changed.
  */
 export async function syncCommons({
   cachePath,
@@ -116,6 +164,7 @@ export async function syncCommons({
   now = Date.now,
   categorize = null,
   choose = chooseAudio,
+  recheck = () => false,
 }) {
   mkdirSync(dirname(cachePath), { recursive: true });
   const lock = acquireLock(`${cachePath}.lock`, { recoverStale });
@@ -126,6 +175,7 @@ export async function syncCommons({
       weight = loaded.weight ?? weight;
     }
     const cache = existsSync(cachePath) ? parseCache(readFileSync(cachePath, 'utf8')) : new Map();
+    const again = new Set([...cache].filter(([, found]) => recheck(found)).map(([name]) => name));
     let unsaved = 0;
     const checkpoint = () => {
       if (unsaved === 0) return;
@@ -133,7 +183,7 @@ export async function syncCommons({
       unsaved = 0;
     };
     try {
-      return await run(cache, () => unsaved++, checkpoint);
+      return await run(cache, again, () => unsaved++, checkpoint);
     } finally {
       // However the run ends, what Commons already answered is kept. An error still goes on to the caller.
       checkpoint();
@@ -142,7 +192,7 @@ export async function syncCommons({
     lock.release();
   }
 
-  async function run(cache, changed, checkpoint) {
+  async function run(cache, again, changed, checkpoint) {
     // Most translated first: a run that stops early has still covered the words learners meet.
     const words = [...recordings.keys()].sort((a, b) => (weight.get(b) ?? 0) - (weight.get(a) ?? 0) || (a < b ? -1 : a > b ? 1 : 0));
     log(`${words.length} words with recordings, ${cache.size} recordings checked before`);
@@ -152,9 +202,9 @@ export async function syncCommons({
     const needed = () => {
       const names = [];
       const seen = new Set();
-      const lookup = (name) => (refresh && !rechecked.has(name) && cache.get(name) !== undefined ? undefined : cache.get(name));
+      const lookup = (name) => ((refresh || again.has(name)) && !rechecked.has(name) && cache.get(name) !== undefined ? undefined : cache.get(name));
       for (const word of words) {
-        for (const name of choose(recordings.get(word), lookup).pending) {
+        for (const name of choose(recordings.get(word), lookup, word).pending) {
           if (!seen.has(name)) {
             seen.add(name);
             names.push(name);
@@ -164,42 +214,17 @@ export async function syncCommons({
       return names;
     };
 
-    const ask = async (names) => {
-      const body = new URLSearchParams({
-        action: 'query',
-        format: 'json',
-        formatversion: '2',
-        redirects: '1',
-        maxlag: '5',
-        prop: 'imageinfo',
-        iiprop: 'user|extmetadata',
-        iiextmetadatafilter: categorize ? 'LicenseShortName|Artist|Categories' : 'LicenseShortName|Artist',
-        titles: names.map((name) => `File:${name}`).join('|'),
-      });
-      for (let failures = 0; ; ) {
-        try {
-          const response = await fetchImpl(API, { method: 'POST', body, headers: { 'User-Agent': userAgent, 'Api-User-Agent': userAgent }, signal: AbortSignal.timeout(60_000) });
-          if (response.status === 429 || response.status >= 500) {
-            const wait = Number(response.headers.get('retry-after')) || 15;
-            log(`Commons asked to wait ${wait}s (${response.status})`);
-            await sleep(wait * 1000 + 1000);
-            continue;
-          }
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const data = await response.json();
-          if (data.error?.code === 'maxlag') {
-            await sleep((Number(response.headers.get('retry-after')) || 5) * 1000);
-            continue;
-          }
-          if (data.error) throw new Error(`${data.error.code}: ${data.error.info}`);
-          return data.query;
-        } catch (error) {
-          if (++failures >= 5) throw error;
-          log(`Request failed (${error.message}), trying again`);
-          await sleep(5000 * failures);
-        }
-      }
-    };
+    const api = commonsApi({ fetchImpl, sleep, log, userAgent });
+    const ask = async (names) =>
+      (
+        await api({
+          redirects: '1',
+          prop: 'imageinfo',
+          iiprop: 'user|extmetadata',
+          iiextmetadatafilter: categorize ? 'LicenseShortName|Artist|Categories' : 'LicenseShortName|Artist',
+          titles: names.map((name) => `File:${name}`).join('|'),
+        })
+      ).query;
 
     /** Maps every answer back to the name the link used, through Commons' normalizing and redirects. */
     const record = (names, query) => {

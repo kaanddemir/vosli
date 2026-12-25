@@ -1,9 +1,13 @@
 Vosli English Pronunciation Credits
 
-Source: the links to recordings on English entries of German Wiktionary (https://de.wiktionary.org/), by its
-contributors, data dump of 2026-11-01, via Kaikki.org (https://kaikki.org/dewiktionary/rawdata.html), each checked
-against Wikimedia Commons (https://commons.wikimedia.org/) for its license, author and the English variety Commons
-files it under.
+Sources: the links to recordings on the English entries of
+- English Wiktionary (https://en.wiktionary.org/), by its contributors, extracted on 2026-10-30, via Kaikki.org
+  (https://kaikki.org/dictionary/English/)
+- German Wiktionary (https://de.wiktionary.org/), by its contributors, data dump of 2026-11-01, via Kaikki.org
+  (https://kaikki.org/dewiktionary/rawdata.html)
+and, for words neither links to one, the names of the files Wikimedia Commons (https://commons.wikimedia.org/) lists
+as American, British or Lingua Libre (https://lingualibre.org/) English pronunciation. Each recording was checked against Commons for its license, author and
+the English pronunciation category Commons files it under.
 
 Changes: reduced to English words with one American or British English recording each, reformatted as sorted text.
 

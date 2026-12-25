@@ -86,16 +86,17 @@ vosli/
 
 ## Data Sources
 
-- **German dictionary and pronunciation lists:** built from the German Wiktionary dump of 1 November 2026, via [Kaikki.org](https://kaikki.org/dewiktionary/rawdata.html).
+- **German dictionary and pronunciation list:** built from the German Wiktionary dump of 1 November 2026, via [Kaikki.org](https://kaikki.org/dewiktionary/rawdata.html).
 - **English dictionary:** built from the [English Speller Database](https://github.com/en-wl/wordlist) (ESDB, formerly SCOWL), version of 3 December 2026.
 - **A1, A2 and B1 Essentials:** Vosli's own selection and meanings, for German and English. The levels are a guide, not an official CEFR list. References:
   - Levels: *The CEFR-J Wordlist Version 1.6. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from https://www.cefr-j.org/download.html on 24/12/2026.*
   - German beginner words: [TUFS Basic Vocabulary](https://malindo.aa-ken.jp/TUFSOpenLgResources.html) (CC BY 4.0), Kawaguchi 2007; Bond, Nomoto, Morgado da Costa & Bond 2020.
   - Gaps and word frequency: [google-books-ngram-frequency](https://github.com/orgtre/google-books-ngram-frequency) by orgtre (CC BY 3.0); none of its data is included.
-- **Recordings:** [Wikimedia Commons](https://commons.wikimedia.org/) files linked from German Wiktionary's German and English entries. English recordings are used only if Commons files them as American or British English.
+- **English pronunciation list:** built from the English entries of English Wiktionary (30 October 2026) and German Wiktionary (1 November 2026), via [Kaikki.org](https://kaikki.org/dictionary/English/), with Wikimedia Commons' own categories, [Lingua Libre](https://lingualibre.org/) recordings included, for words neither covers.
+- **Recordings:** [Wikimedia Commons](https://commons.wikimedia.org/) files. Each was checked there for its license and author. English recordings are used only if they are American or British English, and words said two ways, such as *lead*, get no new recording.
 - **Privacy:** recordings are not bundled or stored. Each one loads from Commons when you tap its speaker, so pronunciation needs an internet connection and Wikimedia can see which word is played.
 
-Update steps are at the top of [scripts/build-dictionary.mjs](scripts/build-dictionary.mjs), [scripts/build-english-dictionary.mjs](scripts/build-english-dictionary.mjs), [scripts/sync-commons-audio.mjs](scripts/sync-commons-audio.mjs) (`--language en` for English) and [scripts/build-english-audio.mjs](scripts/build-english-audio.mjs).
+Update steps are at the top of [scripts/build-dictionary.mjs](scripts/build-dictionary.mjs), [scripts/build-english-dictionary.mjs](scripts/build-english-dictionary.mjs), [scripts/sync-commons-audio.mjs](scripts/sync-commons-audio.mjs) (`--language en --wiktionary <file>` for English) and [scripts/build-english-audio.mjs](scripts/build-english-audio.mjs).
 
 ## License
 

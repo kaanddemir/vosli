@@ -4,36 +4,47 @@
  * in scripts/data/commons-audio-de.tsv, which build-dictionary.mjs reads offline. Nothing else runs this:
  * not the app build, not the dev server, not CI.
  *
- *   npm run audio:sync -- <raw.jsonl.gz> [--language en] [--minutes N] [--refresh] [--contact <url or email>] [--recover-stale-lock]
+ *   npm run audio:sync -- <raw.jsonl.gz> [--language en --wiktionary <english.jsonl.gz> [--listing <file>]] [--minutes N] [--refresh] [--recheck-refused] [--contact <url or email>] [--recover-stale-lock]
  *
  * --language en checks the English recordings instead (scripts/english-audio.mjs), into their own cache,
  * scripts/data/commons-audio-en.tsv, and also reads each file's categories: Commons must file it as American
- * or British English pronunciation. build-english-audio.mjs reads that cache offline.
+ * or British English pronunciation. build-english-audio.mjs reads that cache offline. It also needs English
+ * Wiktionary, the English entries as Kaikki offers them (https://kaikki.org/dictionary/English/), and lists Commons'
+ * own American, British and Lingua Libre categories, for recordings neither Wiktionary links to (about 25 minutes). Words
+ * in the app's list whose recording is confirmed are left alone, except with --refresh.
+ * --listing keeps what those categories list in a file outside the project, page by page, so a run that
+ * was cut short goes on from there.
  * Only recordings not checked yet are asked about, most used words first, 50 to a request, one request
  * at a time. Commons throttles anything faster: a full first run takes hours, later runs minutes.
  * Stopping (Ctrl+C, --minutes running out, or an error) keeps everything checked so far; run it again to go on.
+ * --recheck-refused asks again about recordings no category vouched for, after the rules for reading categories changed.
  * --refresh asks again about every recording the dictionary would use, for renamed or deleted files.
  * Only one run at a time: a second one stops at once (see commons-sync.mjs for the lock).
  */
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { createGunzip } from 'node:zlib';
-import { LockError, syncCommons } from './commons-sync.mjs';
-import { audioEntry, clean, commonsCachePath, FORM_TITLES, isClean, POS } from './dictionary-audio.mjs';
-import { chooseEnglishAudio, englishCategory, readEnglishRecordings } from './english-audio.mjs';
+import { commonsApi, listCategory, LockError, syncCommons } from './commons-sync.mjs';
+import { audioEntry, clean, commonsCachePath, FORM_TITLES, isClean, parseCache, POS } from './dictionary-audio.mjs';
+import { appWords, chooseFromSources, COMMONS_CATEGORIES, englishCategory, keptChoices, readEnglishSources } from './english-audio.mjs';
 
 const args = process.argv.slice(2);
 const option = (name) => {
   const at = args.indexOf(name);
   return at === -1 ? undefined : args[at + 1];
 };
-const source = args.find((arg, index) => !arg.startsWith('--') && !['--minutes', '--contact', '--language'].includes(args[index - 1]));
-if (!source) throw new Error('Usage: sync-commons-audio.mjs <raw.jsonl.gz> [--language en] [--minutes N] [--refresh] [--contact <url or email>] [--recover-stale-lock]');
+const source = args.find((arg, index) => !arg.startsWith('--') && !['--minutes', '--contact', '--language', '--wiktionary', '--listing'].includes(args[index - 1]));
+if (!source) throw new Error('Usage: sync-commons-audio.mjs <raw.jsonl.gz> [--language en --wiktionary <english.jsonl.gz> [--listing <file>]] [--minutes N] [--refresh] [--recheck-refused] [--contact <url or email>] [--recover-stale-lock]');
 const language = option('--language') ?? 'de';
 if (language !== 'de' && language !== 'en') throw new Error(`No recordings for --language ${language}: de or en.`);
 const english = language === 'en';
 const minutes = Number(option('--minutes') ?? Infinity);
 const contact = option('--contact');
+const wiktionary = option('--wiktionary');
+const listing = option('--listing');
+if (english && !wiktionary) throw new Error('--language en needs --wiktionary <english.jsonl.gz>, the English entries of English Wiktionary from Kaikki.');
+// Wikimedia asks automated clients to say who they are.
+const userAgent = `VosliDictionaryBuild/1.0 (pronunciation metadata check${contact ? `; ${contact}` : ''})`;
 
 /** The same records build-dictionary.mjs takes recordings from. */
 async function readRecordings() {
@@ -53,6 +64,31 @@ async function readRecordings() {
   return { recordings, weight };
 }
 
+/** English recordings from both Wiktionaries and Commons' own categories. */
+async function readEnglish() {
+  const api = commonsApi({ userAgent });
+  let titles = [];
+  const listed = listing && existsSync(listing) ? JSON.parse(readFileSync(listing, 'utf8')) : {};
+  const onPage = (category) => (state) => {
+    if (!listing) return;
+    writeFileSync(`${listing}.tmp`, JSON.stringify({ ...listed, [category]: state }));
+    renameSync(`${listing}.tmp`, listing);
+  };
+  for (const category of COMMONS_CATEGORIES) {
+    const found = await listCategory(api, category, { from: listed[category], onPage: onPage(category) });
+    listed[category] = { titles: found, next: null };
+    console.log(`${found.length} files in ${category}`);
+    titles = titles.concat(found);
+  }
+  const { sources, weight } = await readEnglishSources({ german: source, english: wiktionary, titles, words: appWords() });
+  const list = new URL('../public/pronunciation/en/recordings.txt', import.meta.url);
+  const cache = commonsCachePath('en');
+  if (!args.includes('--refresh') && existsSync(list) && existsSync(cache)) {
+    for (const word of keptChoices(readFileSync(list, 'utf8'), parseCache(readFileSync(cache, 'utf8'))).keys()) sources.delete(word);
+  }
+  return { recordings: sources, weight };
+}
+
 // Ctrl+C or a polite kill finishes the request under way, saves, releases the lock and exits.
 let stopping = false;
 for (const signal of ['SIGINT', 'SIGTERM']) {
@@ -66,14 +102,13 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
 try {
   const result = await syncCommons({
     cachePath: commonsCachePath(english ? 'en' : 'de'),
-    recordings: english ? () => readEnglishRecordings(source) : readRecordings,
-    ...(english ? { categorize: englishCategory, choose: chooseEnglishAudio } : {}),
+    recordings: english ? readEnglish : readRecordings,
+    ...(english ? { categorize: englishCategory, choose: chooseFromSources, recheck: (found) => args.includes('--recheck-refused') && (found.kind === 'none' || found.kind === 'other') } : {}),
     refresh: args.includes('--refresh'),
     recoverStale: args.includes('--recover-stale-lock'),
     deadline: Date.now() + minutes * 60_000,
     shouldStop: () => stopping,
-    // Wikimedia asks automated clients to say who they are.
-    userAgent: `VosliDictionaryBuild/1.0 (pronunciation metadata check${contact ? `; ${contact}` : ''})`,
+    userAgent,
   });
   console.log(JSON.stringify(result));
   if (result.stillToCheck) console.log('Not finished. Run the same command again to continue; finished checks are kept.');

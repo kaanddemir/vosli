@@ -114,6 +114,7 @@ export function SourcesScreen() {
           use={s.recordingListUse}
           notices={[{ label: s.noticeFor(t.lang.de.name), file: './pronunciation/de/LICENSE.txt' }, { label: s.noticeFor(t.lang.en.name), file: './pronunciation/en/LICENSE.txt' }]}
         />
+        <Source name={s.wiktionaryEnglish} href="https://en.wiktionary.org/" license="CC BY-SA 4.0" licenseHref={CC_BY_SA} by={s.wiktionaryBy} use={s.englishRecordingListUse} notices={[{ label: s.notice, file: './pronunciation/en/LICENSE.txt' }]} />
       </List>
       <List label={s.font}>
         <Source name="Fira Sans" href="https://github.com/mozilla/Fira" license="SIL Open Font License 1.1" by="The Mozilla Foundation and Telefonica S.A." notices={[{ label: s.notice, file: THIRD_PARTY }]} />

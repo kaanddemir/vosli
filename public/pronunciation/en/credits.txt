@@ -1,162 +1,388 @@
-L	0	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0/
-L	1	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0/
-L	2	CC0	https://creativecommons.org/publicdomain/zero/1.0/
-L	3	Public domain	
-L	4	CC BY 3.0 us	https://creativecommons.org/licenses/by/3.0/us/
-L	5	CC BY 3.0	https://creativecommons.org/licenses/by/3.0/
-L	6	CC BY 2.5	https://creativecommons.org/licenses/by/2.5/
-L	7	FAL	https://artlibre.org/licence/lal/en/
-L	8	CC BY 3.0 ee	https://creativecommons.org/licenses/by/3.0/ee/
-L	9	CC BY 4.0	https://creativecommons.org/licenses/by/4.0/
+L	0	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0/
+L	1	CC0	https://creativecommons.org/publicdomain/zero/1.0/
+L	2	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0/
+L	3	CC BY 4.0	https://creativecommons.org/licenses/by/4.0/
+L	4	Public domain	
+L	5	CC BY 3.0 us	https://creativecommons.org/licenses/by/3.0/us/
+L	6	CC BY 3.0	https://creativecommons.org/licenses/by/3.0/
+L	7	CC BY 2.5	https://creativecommons.org/licenses/by/2.5/
+L	8	FAL	https://artlibre.org/licence/lal/en/
+L	9	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5/
 L	10	CC BY-SA 2.5 pl	https://creativecommons.org/licenses/by-sa/2.5/pl/
-A	0	Dvortygirl
-A	1	Speaker: Vealhurl Recorder: Vealhurl
-A	2	Neskaya
-A	3	Speaker: Wodencafe Recorder: Wodencafe
-A	4	Speaker: Vininn126 Recorder: Vininn126
-A	5	Sylvanmoon
-A	6	EncycloPetey
-A	7	Paul2520
-A	8	TreeMama
-A	9	Steve Shives
-A	10	BirdHopper
-A	11	Muke
-A	12	DroEsperanto
-A	13	Association Shtooka, Judith Franck
-A	14	Celestianpower
-A	15	TheDaveRoss
-A	16	Persent101
-A	17	Mx. Granger
-A	18	Speaker: I learned some phrases Recorder: I learned some phrases
-A	19	recorded by Dvortygirl
-A	20	The New Mikemoral ♪♫
-A	21	Mike moral ♪♫
-A	22	TaxRebate
-A	23	Tomhannen
-A	24	தகவலுழவன்
-A	25	Gbeebani
-A	26	Mikemoral
-A	27	Speaker: Arlo Barnes Recorder: Arlo Barnes
-A	28	Whomping Walrus
-A	29	0x0077BE
-A	30	Doughaque
-A	31	LegionMammal978
-A	32	Romanophile
-A	33	Adam470
-A	34	Jcwf
-A	35	Jelkner
-A	36	Koavf
-A	37	Mahagaja
-A	38	Mountainmage
-A	39	Andrew Marsden
-A	40	Baymiwuk
-A	41	Blurpeace
-A	42	Dangherous~commonswiki
-A	43	Neoglitch
-A	44	SneverdleSnavis
-A	45	Speaker: Flame, not lame Recorder: Flame, not lame
-A	46	The Voice of Hassocks
-A	47	User:Xonique
-A	48	Anonymous101
-A	49	Connel MacKenzie
-A	50	DAVilla
-A	51	Gabriel Sjöberg
-A	52	I learned some phrases .
-A	53	Speaker: Flame, not lame Recorder: Flame
-A	54	Speaker: Naomi Persephone Amethyst Recorder: NaomiAmethyst
-A	55	The New Mikemoral ♪♫ 05:01, 18 November 2009 (UTC)
-A	56	Tom Morris
-A	57	ArtyUK
-A	58	Chris Melville
-A	59	D3VIL
-A	60	Evenstarx
-A	61	FreeMediaKid!
-A	62	Jmglov
-A	63	K schadd
-A	64	Leftmostcat
-A	65	Pariah24
-A	66	PyroGamer
-A	67	Ruakh
-A	68	Spacecat2
-A	69	Speaker: Back ache Recorder: Back ache
-A	70	Speaker: Grendelkhan Recorder: Grendelkhan
-A	71	Speaker: Mélange a trois Recorder: Mélange a trois
-A	72	Speaker: Neøn Recorder: Neøn
-A	73	Speaker: VCcortex Recorder: VCcortex
-A	74	Whoop whoop pull up
-A	75	Xnux
-A	76	Yerich
-A	77	user:Dvortygirl
-A	78	A.C. Norman
-A	79	ATMarsden
-A	80	Ajfweb
-A	81	Alex Dunkel ( Maky )
-A	82	Andrevan
-A	83	ArdClose
-A	84	Ash Phillips
-A	85	Baryonic Being~commonswiki
-A	86	Benjamander~commonswiki
-A	87	Blcumike
-A	88	Bosola~commonswiki Jimmy Breck-McKye
-A	89	Brett
-A	90	Caesura
-A	91	Cannona
-A	92	Davumaya
-A	93	Dclaguna
-A	94	Dcoetzee
-A	95	Dean14~commonswiki
-A	96	Diverine
-A	97	Dmcdevit
-A	98	Drjezza .
-A	99	Dsm.wiki
-A	100	Dvortygirl , revised by EncycloPetey to remove static
-A	101	Epolk
-A	102	FlyingJayX
-A	103	Gibraltar Rocks
-A	104	Haplology
-A	105	Harris Morgan
-A	106	Holek ( talk · contribs )
-A	107	Irønie .
-A	108	Jonathan Hearn
-A	109	Joselito
-A	110	MattJ
-A	111	Mmann1988
-A	112	Muke Tever
-A	113	Nesnad
-A	114	Nova Frye
-A	115	OR AlexMC
-A	116	Pendethan
-A	117	Pschemp
-A	118	Rappo
-A	119	Rubikfreak~commonswiki
-A	120	SalomeCzapiewski
-A	121	Skysong263
-A	122	Speaker: Persent101 Recorder: Persent101
-A	123	Speaker: Pink Bee Recorder: Pink Bee
-A	124	Speaker: Simplificationalizer Recorder: Simplificationalizer
-A	125	Speaker: StalJosA Recorder: StalJosA
+L	11	CC BY 3.0 ee	https://creativecommons.org/licenses/by/3.0/ee/
+L	12	CC BY-SA 1.0	https://creativecommons.org/licenses/by-sa/1.0/
+L	13	CC BY-SA 2.0 uk	https://creativecommons.org/licenses/by-sa/2.0/uk/
+A	0	Speaker: Vealhurl Recorder: Vealhurl
+A	1	Dvortygirl
+A	2	Speaker: Wodencafe Recorder: Wodencafe
+A	3	Speaker: Flame, not lame Recorder: Flame, not lame
+A	4	Neskaya
+A	5	Speaker: Neøn Recorder: Neøn
+A	6	Paul2520
+A	7	Speaker: Flame, not lame Recorder: Flame
+A	8	EncycloPetey
+A	9	Speaker: Grendelkhan Recorder: Grendelkhan
+A	10	Speaker: Persent101 Recorder: Persent101
+A	11	Speaker: Vininn126 Recorder: Vininn126
+A	12	Speaker: Naomi Persephone Amethyst Recorder: NaomiAmethyst
+A	13	Speaker: Simplificationalizer Recorder: Simplificationalizer
+A	14	Sylvanmoon
+A	15	Steve Shives
+A	16	Speaker: Sapaa Recorder: Sapaa
+A	17	Speaker: I learned some phrases Recorder: I learned some phrases
+A	18	Speaker: NaomiAmethyst Recorder: NaomiAmethyst
+A	19	Speaker: Sumxr Recorder: Sumxr
+A	20	Speaker: Qwertygiy Recorder: Qwertygiy
+A	21	Speaker: Yangolin Recorder: Yangolin
+A	22	Speaker: Aquild Recorder: Aquild
+A	23	BirdHopper
+A	24	TreeMama
+A	25	DroEsperanto
+A	26	Speaker: AnotherFriendlyHuman Recorder: AnotherFriendlyHuman
+A	27	0x0077BE
+A	28	Speaker: Tesco250 Recorder: Tesco250
+A	29	Speaker: Rho9998 Recorder: Rho9998
+A	30	Persent101
+A	31	Celestianpower
+A	32	Speaker: Knabrupt Recorder: Knabrupt
+A	33	Speaker: Pvanp7 Recorder: Pvanp7
+A	34	Muke
+A	35	I learned some phrases .
+A	36	Speaker: Eleanorrrrrrrrrr Recorder: Eleanorrrrrrrrrr
+A	37	The Voice of Hassocks
+A	38	Speaker: Gt59514 Recorder: Gt59514
+A	39	Speaker: عُثمان Recorder: Middle river exports
+A	40	Speaker: Back ache Recorder: Back ache
+A	41	TheDaveRoss
+A	42	Speaker: Mélange a trois Recorder: Mélange a trois
+A	43	Association Shtooka, Judith Franck
+A	44	Mikemoral
+A	45	Whomping Walrus
+A	46	Koavf
+A	47	Mx. Granger
+A	48	TaxRebate
+A	49	Tomhannen
+A	50	Speaker: JutishMale Recorder: JutishMale
+A	51	User:Xonique
+A	52	Gabriel Sjöberg
+A	53	LegionMammal978
+A	54	SalomeCzapiewski
+A	55	Speaker: AcpoKrane Recorder: AcpoKrane
+A	56	Speaker: Paul2520 Recorder: Paul2520
+A	57	Gbeebani
+A	58	Mike moral ♪♫
+A	59	Speaker: Aadenboy Recorder: Aadenboy
+A	60	Speaker: Zazollo Recorder: Zazollo
+A	61	Romanophile
+A	62	Xonique
+A	63	DAVilla
+A	64	Speaker: VCcortex Recorder: VCcortex
+A	65	recorded by Dvortygirl
+A	66	தகவலுழவன்
+A	67	FreeMediaKid!
+A	68	Mountainmage
+A	69	Speaker: Moire9 Recorder: Moire9
+A	70	Speaker: Scelultrix Recorder: Scelultrix
+A	71	Speaker: StalJosA Recorder: StalJosA
+A	72	Twocs
+A	73	Doughaque
+A	74	K schadd
+A	75	SneverdleSnavis
+A	76	Mahagaja
+A	77	Dcoetzee
+A	78	Baymiwuk
+A	79	Jelkner
+A	80	Speaker: Denendaden Recorder: Denendaden
+A	81	Blurpeace
+A	82	The New Mikemoral ♪♫
+A	83	Ruakh
+A	84	Speaker: Arlo Barnes Recorder: Arlo Barnes
+A	85	Speaker: StuckInLagToad Recorder: StuckInLagToad
+A	86	ArtyUK
+A	87	Dangherous~commonswiki
+A	88	Speaker: TranqyPoo Recorder: TranqyPoo
+A	89	Logictheo
+A	90	Rubikfreak~commonswiki
+A	91	Speaker: Soundguys Recorder: Soundguys
+A	92	Speaker: Vanderdecken Recorder: Vanderdecken
+A	93	Adam470
+A	94	Andrevan
+A	95	Andrew Marsden
+A	96	Dvortybot
+A	97	Eric Polk
+A	98	Master Conjurer
+A	99	Sgconlaw
+A	100	SinsOfSeven
+A	101	Speaker: Ookap Recorder: Ookap
+A	102	Dominic
+A	103	FlyingJayX
+A	104	GorillaWarfare
+A	105	Leftmostcat
+A	106	Neoglitch
+A	107	Speaker: Aika77 Recorder: Aika77
+A	108	Speaker: Mathmitch7 Recorder: Mathmitch7
+A	109	Tharthan
+A	110	Whoop whoop pull up
+A	111	Baryonic Being~commonswiki
+A	112	Caesura
+A	113	Connel MacKenzie
+A	114	Evenstarx
+A	115	LittleT889
+A	116	Nova Frye
+A	117	Spacecat2
+A	118	Speaker: 9h8s Recorder: 9h8s
+A	119	Speaker: Khangtran2008 Recorder: Khangtran2008
+A	120	Troll Control
+A	121	Xnux
+A	122	Cannona
+A	123	Faustus37
+A	124	FundyFox
+A	125	Iamnotanorange~commonswiki
 A	126	Speaker: The Editor's Apprentice Recorder: The Editor's Apprentice
-A	127	Speaker: TurtleMedicine Recorder: TurtleMedicine
-A	128	Speaker: Usmaan Recorder: Middle river exports
-A	129	Speaker: عُثمان Recorder: Middle river exports
-A	130	Switchercat
-A	131	Tharthan
-A	132	The New Mikemoral
-A	133	Travailen
-A	134	Troll Control
-A	135	Twocs
-A	136	Unjourparfait
-A	137	Well, girl, look at you!
-A	138	Whitecane17
-A	139	Xonique
-A	140	Yuri Ribeiro Sucupira
-A	141	ZooFari
-A	142	mikemoral
-A	143	recorded by TheDaveRoss
-A	144	seanan
-A	145	stalker of Amanda T and Amanda found out Dvortygirl
-A	146	theleekycauldron
-A	147	unjourparfait
-A	148	yuumei
-A	149	Æ&Œ
-A	150	த*உழவன்
+A	127	Speaker: Usmaan Recorder: Middle river exports
+A	128	Totallynotfairbro
+A	129	Gibraltar Rocks
+A	130	Jcwf
+A	131	NumberOne~commonswiki
+A	132	Asheiou
+A	133	Epolk
+A	134	Joe Mabel
+A	135	Mélange a trois
+A	136	Nesnad
+A	137	Speaker: AGuy271 Recorder: AGuy271
+A	138	Speaker: Berrely Recorder: Berrely
+A	139	Speaker: Fae7 Recorder: Fae7
+A	140	Speaker: Jtle515 Recorder: Jtle515
+A	141	Speaker: Lordgilman Recorder: Lordgilman
+A	142	Speaker: The editor 2345 Recorder: The editor 2345
+A	143	Tom Morris
+A	144	த*உழவன்
+A	145	8en
+A	146	A.C. Norman
+A	147	Ajfweb
+A	148	Alton
+A	149	Anonymous101
+A	150	ArdClose
+A	151	Cedar Tree
+A	152	Chris Melville
+A	153	D3VIL
+A	154	Davumaya
+A	155	Downtowngal
+A	156	Dsm.wiki
+A	157	GilbertoSilvaFan
+A	158	Pariah24
+A	159	Rappo
+A	160	Speaker: EnthusiasticLlama Recorder: EnthusiasticLlama
+A	161	Speaker: Gibraltar Rocks Recorder: Gibraltar Rocks
+A	162	Speaker: Hewsos Recorder: Hewsos
+A	163	Speaker: Izdeb04hw Recorder: Izdeb04hw
+A	164	Speaker: RGBLionGam3r17 Recorder: RGBLionGam3r17
+A	165	Speaker: TurtleMedicine Recorder: TurtleMedicine
+A	166	Speaker: UbiquitousSwizzy Recorder: UbiquitousSwizzy
+A	167	Speaker: VGPaleontologist Recorder: VGPaleontologist
+A	168	ThaesOfereode
+A	169	The New Mikemoral ♪♫ 05:01, 18 November 2009 (UTC)
+A	170	Whitecane17
+A	171	yuumei
+A	172	Alifshinobi
+A	173	AndreJustAndre
+A	174	Daviddwd
+A	175	Dclaguna
+A	176	Dinoroki
+A	177	Dmcdevit
+A	178	Emw
+A	179	G. Allen Morris III
+A	180	Gamingforfun365
+A	181	Gated-verb
+A	182	Haplology
+A	183	Harris Morgan
+A	184	Jeffrey Newill
+A	185	Jmglov
+A	186	Jonathan Hearn
+A	187	K6ka
+A	188	Kevin Steinhardt
+A	189	Logical123
+A	190	Mickey Mephistopheles
+A	191	Pagoda123
+A	192	Pro-Lick
+A	193	PyroGamer
+A	194	Scriptur
+A	195	Spawn777
+A	196	Speaker: BigDom Recorder: BigDom
+A	197	Speaker: Drkirstyross Recorder: Drkirstyross
+A	198	Speaker: Patricius17 Recorder: Patricius17
+A	199	Speaker: Pink Bee Recorder: Pink Bee
+A	200	Speaker: Presurakian Recorder: Presurakian
+A	201	Speaker: Samuel Muldoon Recorder: Muldoonsamuel55
+A	202	Speaker: SchwaSoup Recorder: SchwaSoup
+A	203	Speaker: Vincent.Xavier.Zell Recorder: Vincent.Xavier.Zell
+A	204	Speaker: Windazonthewrld Recorder: Windazonthewrld
+A	205	Speaker: Wreaderick Recorder: Wreaderick
+A	206	Switchercat
+A	207	The New Mikemoral
+A	208	Unjourparfait
+A	209	Willy Skillets
+A	210	Wonderfool~commonswiki
+A	211	Yerich
+A	212	Zapus
+A	213	mikemoral
+A	214	recorded by TheDaveRoss
+A	215	unjourparfait
+A	216	user:Dvortygirl
+A	217	ATMarsden
+A	218	Aaron Cannon
+A	219	Alanasings
+A	220	Alex Dunkel ( Maky )
+A	221	Alexconlin
+A	222	Andrew Moorehead
+A	223	Ash Phillips
+A	224	AutisticCatnip
+A	225	Benjamander~commonswiki
+A	226	Bestydom
+A	227	Big Blue Gnu
+A	228	BigDom
+A	229	Blcumike
+A	230	Bodhi Peace
+A	231	Bosola~commonswiki
+A	232	Bosola~commonswiki Jimmy Breck-McKye
+A	233	BradinDvorak
+A	234	Brett
+A	235	BrianAdler
+A	236	Brodern22
+A	237	CalebEvans
+A	238	CavinSays
+A	239	Cdhaptomos
+A	240	Chelmsfordian
+A	241	Corbanirby
+A	242	Daask
+A	243	Dabblequeen
+A	244	Dean14~commonswiki
+A	245	Derek Mawhinney
+A	246	Diverine
+A	247	Drjezza .
+A	248	Dvortygirl , revised by EncycloPetey to remove static
+A	249	Dziban303
+A	250	Eleazar
+A	251	Erutuon
+A	252	Fish bowl
+A	253	FlogFR
+A	254	FreeMediaKid! ( talk · contribs )
+A	255	Gabe Prus
+A	256	Geimfari
+A	257	Geoff Sebastian ( Geoff Sebastian )
+A	258	George.Saliba
+A	259	Goshzilla
+A	260	Harry Bond
+A	261	Hauskalainen
+A	262	Holek
+A	263	Holek ( talk · contribs )
+A	264	Hydrargyrum
+A	265	Irønie .
+A	266	Jacob Stentiford
+A	267	Jep1138
+A	268	Jmcw37
+A	269	Jobknick
+A	270	Johnzw
+A	271	Joselito
+A	272	Jusjih
+A	273	Kai Burghardt
+A	274	Krishna Chaitanya Velaga
+A	275	Lala love
+A	276	Las Vegas resident
+A	277	Lukys
+A	278	Lux01 at English Wikipedia
+A	279	Makswel
+A	280	Maky
+A	281	Martin Gardner
+A	282	MattJ
+A	283	Meepofdoom
+A	284	Meniscus
+A	285	Mgrand
+A	286	Mmann1988
+A	287	Montgolfière
+A	288	Muke Tever
+A	289	Myersdtm
+A	290	Neskaya .
+A	291	Nietzscheanlie
+A	292	NovumChase
+A	293	OR AlexMC
+A	294	Ocelots33
+A	295	Ozymandias the Great
+A	296	Pendethan
+A	297	Pomobigender
+A	298	PopularOutcast
+A	299	Pschemp
+A	300	R.koulen
+A	301	Rafael Będźkowski
+A	302	Recorded by EncycloPetey
+A	303	Rfc1394
+A	304	Richard Zicko
+A	305	Rockrunnerthecard
+A	306	Romanophile .
+A	307	Ruan123
+A	308	Scottdownie0506
+A	309	Seth Charles Peden
+A	310	Sgconlaw .
+A	311	Sheriffwalker7
+A	312	Skysong263
+A	313	Soundguys
+A	314	Spaceraisin
+A	315	Speaker: BFDICream Recorder: BFDICream
+A	316	Speaker: Byrhtnoð Recorder: Byrhtnoð
+A	317	Speaker: Bytekast Recorder: Bytekast
+A	318	Speaker: CaulkyAlphabet Recorder: CaulkyAlphabet
+A	319	Speaker: ChooseNow Recorder: ChooseNow
+A	320	Speaker: Fixinggoodd Recorder: Fixinggoodd
+A	321	Speaker: Frzzl Recorder: Frzzl
+A	322	Speaker: Güiseppi669 Recorder: Güiseppi669
+A	323	Speaker: HeatherMarieKosur Recorder: HeatherMarieKosur
+A	324	Speaker: Infrish 2 Recorder: Infrish 2
+A	325	Speaker: JGT Webb Recorder: JGT Webb
+A	326	Speaker: John Adams VI Recorder: John Adams VI
+A	327	Speaker: John.d.new77 Recorder: John.d.new77
+A	328	Speaker: Muldoonsamuel55 Recorder: Muldoonsamuel55
+A	329	Speaker: Nail123Real Recorder: Nail123Real
+A	330	Speaker: Noaius Paticus Recorder: Noaius Paticus
+A	331	Speaker: Notnullptr Recorder: Notnullptr
+A	332	Speaker: Ov3for Recorder: Ov3for
+A	333	Speaker: PRB Recorder: PRB
+A	334	Speaker: Pancakenuke Recorder: Pancakenuke
+A	335	Speaker: Renzei z Recorder: Renzei z
+A	336	Speaker: Saschajoon Recorder: Saschajoon
+A	337	Speaker: Schützenpanzer Recorder: Schützenpanzer
+A	338	Speaker: Waveymaster2244 Recorder: Waveymaster2244
+A	339	Speaker: Y. Dongchen Recorder: Y. Dongchen
+A	340	Speaker: Ʒødəlabiskɔt Recorder: Ʒødəlabiskɔt
+A	341	Swim123blue
+A	342	Tbom824
+A	343	Teimu.tm
+A	344	Testuser47
+A	345	The New Mikemoral ♪♫ 03:42, 21 December 2009 (UTC)
+A	346	The seraphim
+A	347	Thermann~commonswiki
+A	348	Thnidu
+A	349	Travailen
+A	350	User:Kai Burghardt
+A	351	User:Renard Migrant
+A	352	User:Slashme
+A	353	User:Sylvanmoon
+A	354	User:Tomhannen
+A	355	User:Widsith
+A	356	Well, girl, look at you!
+A	357	Wesley Clark
+A	358	Whoisjohngalt
+A	359	Wikieditor19920
+A	360	Wobble
+A	361	Xbony2
+A	362	Yuri Ribeiro Sucupira
+A	363	YuriSanCa
+A	364	ZooFari
+A	365	derivative of works from Dvortybot
+A	366	lcdhead
+A	367	seanan
+A	368	stalker of Amanda T and Amanda found out Dvortygirl
+A	369	theleekycauldron
+A	370	user:Connel MacKenzie
+A	371	w:User:Moulder
+A	372	Æ&Œ
+A	373	ᐊᑭᕈᐊᕈᖅ

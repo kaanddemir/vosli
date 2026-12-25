@@ -2,9 +2,28 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { syncCommons } from '../scripts/commons-sync.mjs';
+import { commonsApi, listCategory, syncCommons } from '../scripts/commons-sync.mjs';
 import { audioEntry, cacheText, creditTables, parseCache, type Confirmed } from '../scripts/dictionary-audio.mjs';
-import { chooseEnglishAudio, englishAudioEntry, englishAudioTag, englishCategory, englishFileCode, englishTitle, saysWord, varietyOf, type EnglishEntry, type EnglishRecord } from '../scripts/english-audio.mjs';
+import {
+  chooseEnglishAudio,
+  chooseFromSources,
+  commonsEntries,
+  englishAudioEntry,
+  englishAudioTag,
+  englishCategory,
+  englishFileCode,
+  englishTitle,
+  keptChoices,
+  meantEntries,
+  saidTwoWays,
+  saysWord,
+  steadySpeakers,
+  varietyOf,
+  wantedWords,
+  wiktionaryAudioEntry,
+  type EnglishEntry,
+  type EnglishRecord,
+} from '../scripts/english-audio.mjs';
 import { AUDIO_FILES, canDictate, createAudioIndex, parseAudioTags, saysLemma, spokenWord } from '../src/audio/audioIndex';
 import { createPlayer, type AudioLike } from '../src/audio/pronunciation';
 import { evaluateAnswer, hintsFor } from '../src/core/practice/answers';
@@ -47,6 +66,9 @@ describe('English recording titles', () => {
     expect(saysWord('En-us-it’s.ogg', "it's")).toBe(true);
     expect(saysWord('En-us-read2.ogg', 'read')).toBe(true);
     expect(saysWord('En-us-wolves.ogg', 'wolf')).toBe(false);
+    // The app reads a last number as the speaker's take, so a word that ends in one gets no recording.
+    expect(saysWord('LL-Q1860 (eng)-Speaker-K2.wav', 'K2')).toBe(false);
+    expect(commonsEntries(['En-uk-K2.ogg'], new Map([['K2', []]])).size).toBe(0);
     expect(saysWord('En-uk-to go.ogg', 'go')).toBe(false);
     expect(saysWord('En-uk-a wolf.ogg', 'wolf')).toBe(false);
     expect(saysWord('En-us-one.ogg', '1')).toBe(false);
@@ -141,6 +163,125 @@ describe('choosing English recordings at build time', () => {
     expect(parseCache(text)).toEqual(cache);
     const germanCache = new Map<string, Confirmed | false>([['De-Apfel.ogg', { title: 'De-Apfel.ogg', license: 'CC BY-SA 4.0', author: 'Jeuwre' }]]);
     expect(cacheText(germanCache)).toContain('De-Apfel.ogg\t\tCC BY-SA 4.0\tJeuwre\n');
+  });
+});
+
+describe('English Wiktionary as a source', () => {
+  const said = (ipa: string, ...tags: string[]): Sound => ({ ipa, tags });
+
+  it('takes American and British recordings by the editors’ labels, American first, and marks what must not be used', () => {
+    const entry = wiktionaryAudioEntry(
+      record('water', [
+        { audio: 'En-uk-water.ogg', tags: ['Received-Pronunciation'] },
+        { audio: 'LL-Q1860 (eng)-Speaker-water.wav', tags: ['General-American'] },
+        { audio: 'En-us-water.ogg', tags: ['US'] },
+        { audio: 'LL-Q1860 (eng)-Northerner-water.wav', tags: ['Scotland'] },
+        { audio: 'LL-Q1860 (eng)-Weak-water.wav', tags: ['US', 'unstressed'] },
+        { audio: 'En-us-waters.ogg', tags: ['US'] },
+      ]),
+    )!;
+    expect(entry.files).toEqual(['En-us-water.ogg', 'LL-Q1860 (eng)-Speaker-water.wav', 'En-uk-water.ogg']);
+    expect(entry.said.get('LL-Q1860 (eng)-Northerner-water.wav')).toEqual(new Set(['other']));
+    expect(entry.said.get('LL-Q1860 (eng)-Weak-water.wav')?.has('unfit')).toBe(true);
+    expect(entry.said.has('En-us-waters.ogg')).toBe(false);
+    expect(wiktionaryAudioEntry(record('water', [said('/ˈwɔːtə/', 'UK')]))).toBeNull();
+  });
+
+  it('tells spellings said two ways from one word written down differently', () => {
+    expect(saidTwoWays([record('lead', [said('/lɛd/')]), record('lead', [said('/liːd/')], 'verb')])).toBe(true);
+    // A label nobody knows hides no pronunciation.
+    expect(saidTwoWays([record('lead', [said('/lɛd/', 'CA]')]), record('lead', [said('/liːd/')], 'verb')])).toBe(true);
+    // Stress alone tells the noun from the verb.
+    expect(saidTwoWays([record('increase', [said('/ɪnˈkɹiːs/')], 'verb'), record('increase', [said('/ˈɪnkɹiːs/')])])).toBe(true);
+    // Only the titles say so.
+    expect(saidTwoWays([record('record', [us('En-us-record-noun.ogg'), us('En-us-record-verb.ogg')])])).toBe(true);
+    // One recording named for a part of speech is enough, and so are numbered ones that differ between entries.
+    expect(saidTwoWays([record('separate', [us('en-us-separate-verb.ogg')], 'verb'), record('separate', [us('en-us-separate-verb.ogg')], 'adj')])).toBe(true);
+    expect(saidTwoWays([record('blessed', [uk('LL-Q1860 (eng)-Speaker-blessed (adj).wav')], 'adj')])).toBe(true);
+    expect(saidTwoWays([record('upgrade', [uk('LL-Q1860 (eng)-Speaker-upgrade.wav')]), record('upgrade', [uk('LL-Q1860 (eng)-Speaker-upgrade2.wav')], 'verb')])).toBe(true);
+    expect(saidTwoWays([record('reuse', [uk('LL-Q1860 (eng)-Speaker-reuse2.wav')]), record('reuse', [uk('LL-Q1860 (eng)-Speaker-reuse2.wav'), uk('LL-Q1860 (eng)-Speaker-reuse.wav')], 'verb')])).toBe(true);
+    // Numbered takes on one entry are only variants of one word.
+    expect(saidTwoWays([record('Everest', [uk('LL-Q1860 (eng)-Speaker-Everest1.wav'), uk('LL-Q1860 (eng)-Speaker-Everest2.wav')])])).toBe(false);
+    // An American and a British transcription, and two ways to write one sound, are one pronunciation.
+    expect(saidTwoWays([record('go', [said('/ɡəʊ/', 'UK'), said('/ɡoʊ/', 'US')]), record('go', [said('/ɡoʊ/')], 'verb')])).toBe(false);
+    expect(saidTwoWays([record('red', [said('/ɹɛd/')]), record('red', [said('/red/')], 'adj')])).toBe(false);
+    expect(saidTwoWays([record('apple', [said('/ˈæp.əl/')])])).toBe(false);
+  });
+
+  it('gives a word whose second reading is rare a recording of the first entry only', () => {
+    const found = meantEntries([
+      record('do', [said('/duː/'), us('En-us-do.ogg')], 'verb'),
+      record('do', [said('/doʊ/'), us('LL-Q1860 (eng)-Singer-do.wav')]),
+    ]);
+    expect(found.flatMap((entry) => entry.files)).toEqual(['En-us-do.ogg']);
+    expect(found[1]!.said.get('LL-Q1860 (eng)-Singer-do.wav')?.has('unfit')).toBe(true);
+  });
+});
+
+describe('the three English sources together', () => {
+  const commonsOf = (word: string, ...titles: string[]) => commonsEntries(titles, new Map([[word, []]])).get(word);
+  const cache = new Map<string, Confirmed | false>(['En-us-cat.ogg', 'En-us-Cat.ogg', 'En-uk-cat.ogg'].map((title) => [title, confirmed(title, title.includes('-uk-') ? 'uk' : 'us')]));
+  const lookup = (name: string) => cache.get(name);
+  const titleOf = (choice: ReturnType<typeof chooseFromSources>) => choice.chosen.get('*')?.title;
+
+  it('finds Commons files by the wanted word they say, in its own case or in small letters', () => {
+    const found = commonsEntries(['En-uk-two.ogg', 'En-us-Two.ogg', 'En-us-Polish.ogg', 'En-au-two.ogg', 'En-us-three.ogg'], new Map<string, string[]>([['two', []], ['Polish', []], ['polish', []]]));
+    expect([...found.keys()].sort()).toEqual(['Polish', 'two']);
+    expect(found.get('two')!.files).toEqual(['En-us-Two.ogg', 'En-uk-two.ogg']);
+  });
+
+  it('keeps the recording German Wiktionary gave, then asks English Wiktionary, then Commons', () => {
+    const germanSource = entries(record('cat', [uk('En-uk-cat.ogg')]));
+    const wiktionary = [wiktionaryAudioEntry(record('cat', [us('En-us-cat.ogg')]))!];
+    const commons = [commonsOf('cat', 'En-us-Cat.ogg')!];
+    expect(titleOf(chooseFromSources({ german: germanSource, wiktionary, commons }, lookup))).toBe('En-uk-cat.ogg');
+    expect(titleOf(chooseFromSources({ wiktionary, commons }, lookup))).toBe('En-us-cat.ogg');
+    expect(titleOf(chooseFromSources({ commons }, lookup))).toBe('En-us-Cat.ogg');
+  });
+
+  it('gives a spelling said two ways nothing new, and takes nothing away from it', () => {
+    const wiktionary = [wiktionaryAudioEntry(record('cat', [us('En-us-cat.ogg')]))!];
+    expect(chooseFromSources({ wiktionary, twoWays: true }, lookup)).toMatchObject({ ambiguous: true, pending: [] });
+    expect(titleOf(chooseFromSources({ german: entries(record('cat', [us('En-us-cat.ogg')])), wiktionary, twoWays: true }, lookup))).toBe('En-us-cat.ogg');
+  });
+
+  it('never brings back through Commons what the editors ruled out', () => {
+    const wiktionary = [wiktionaryAudioEntry(record('cat', [{ audio: 'En-us-cat.ogg', tags: ['US', 'unstressed'] }]))!];
+    expect(titleOf(chooseFromSources({ wiktionary, commons: [commonsOf('cat', 'En-us-cat.ogg')!] }, lookup))).toBeUndefined();
+  });
+
+  it('takes a Lingua Libre file nobody labelled only from a speaker whose accent is beyond doubt', () => {
+    const labelled = (speaker: string, count: number, ...labels: string[]) => Array.from({ length: count }, (_, at): [string, Set<string>] => [`LL-Q1860 (eng)-${speaker}-word${at}.wav`, new Set(labels)]);
+    const mixed: [string, Set<string>][] = [...labelled('Mixed', 30, 'us'), ['LL-Q1860 (eng)-Mixed-other.wav', new Set(['uk'])]];
+    const speakers = steadySpeakers(new Map([...labelled('Steady', 20, 'uk'), ...labelled('Few', 19, 'us'), ...labelled('Elsewhere', 40, 'other'), ...mixed]));
+    expect([...speakers]).toEqual([['Steady', 'uk']]);
+    const files = ['Steady', 'Few', 'Elsewhere', 'Mixed', 'Unknown'].map((speaker) => `LL-Q1860 (eng)-${speaker}-cat.wav`);
+    const found = commonsEntries([...files, 'LL-Q1860 (eng)-Steady-Nice.wav'], new Map<string, string[]>([['cat', []], ['nice', []]]), speakers);
+    // Nice is the city: Lingua Libre titles are taken as written.
+    expect([...found.keys()]).toEqual(['cat']);
+    expect(found.get('cat')!.files).toEqual(['LL-Q1860 (eng)-Steady-cat.wav']);
+    expect(found.get('cat')!.said.get(files[0]!)).toEqual(new Set(['uk']));
+  });
+
+  it('puts an American recording from Commons before a British one from English Wiktionary', () => {
+    const wiktionary = [wiktionaryAudioEntry(record('cat', [uk('En-uk-cat.ogg')]))!];
+    expect(titleOf(chooseFromSources({ wiktionary, commons: [commonsOf('cat', 'En-us-cat.ogg')!] }, lookup))).toBe('En-us-cat.ogg');
+  });
+
+  it('keeps every shipped recording Commons still confirms, exactly as it is written', () => {
+    const shipped = 'cat\ta=*:b#1.0\ndog\ta=*:u=LL-Q1860_(eng)-A_B-dog.wav\ngone\ta=*:u\n';
+    const checks = new Map<string, Confirmed | false>([...cache, ['LL-Q1860 (eng)-A B-dog.wav', confirmed('LL-Q1860 (eng)-A B-dog.wav', 'en')], ['En-us-gone.ogg', false]]);
+    const kept = keptChoices(shipped, checks);
+    expect([...kept.keys()]).toEqual(['cat', 'dog']);
+    expect(englishAudioTag('cat', kept.get('cat')!, () => [1, 0])).toBe('a=*:b#1.0');
+    expect(englishAudioTag('dog', kept.get('dog')!, () => [0, 0])).toBe('a=*:u=LL-Q1860_(eng)-A_B-dog.wav');
+  });
+
+  it('wants the dictionary’s words with their lemmas, and every Essentials word first', () => {
+    const { wanted, first } = wantedWords('cats\tx\tcat\ndog\tx\n', ["  english('get up', 'x'),\n  english(\"o'clock\", 'x'),\n"]);
+    expect([...first]).toEqual(['get up', "o'clock"]);
+    expect(wanted.get('cats')).toEqual(['cat']);
+    expect([...wanted.keys()].sort()).toEqual(['cats', 'dog', 'get up', "o'clock"]);
   });
 });
 
@@ -360,5 +501,29 @@ describe('the English Commons check', () => {
     });
     expect(filters).toEqual(['LicenseShortName|Artist']);
     expect(readFileSync(cachePath, 'utf8')).toContain('De-Apfel.ogg\t\tCC BY-SA 4.0\tSpeaker\n');
+  });
+
+  it('lists a category page by page', async () => {
+    const asked: (string | null)[] = [];
+    const api = commonsApi({
+      userAgent: 'test',
+      sleep: () => Promise.resolve(),
+      log: () => {},
+      fetchImpl: async (_url, init) => {
+        const from = (init.body as URLSearchParams).get('cmcontinue');
+        asked.push(from);
+        const page = { query: { categorymembers: [{ title: from ? 'File:En-us-b.ogg' : 'File:En-us-a.ogg' }] }, ...(from ? {} : { continue: { cmcontinue: 'next' } }) };
+        return new Response(JSON.stringify(page), { status: 200 });
+      },
+    });
+    expect(await listCategory(api, 'U.S. English pronunciation', { sleep: () => Promise.resolve() })).toEqual(['En-us-a.ogg', 'En-us-b.ogg']);
+    expect(asked).toEqual([null, 'next']);
+    // A listing cut short goes on from the last page it kept.
+    asked.length = 0;
+    const kept: { titles: string[]; next: Record<string, string> | null }[] = [];
+    const from = { titles: ['En-us-a.ogg'], next: { cmcontinue: 'next' } };
+    expect(await listCategory(api, 'U.S. English pronunciation', { sleep: () => Promise.resolve(), from, onPage: (state) => kept.push(state) })).toEqual(['En-us-a.ogg', 'En-us-b.ogg']);
+    expect(asked).toEqual(['next']);
+    expect(kept.at(-1)).toEqual({ titles: ['En-us-a.ogg', 'En-us-b.ogg'], next: null });
   });
 });

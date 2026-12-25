@@ -35,7 +35,7 @@ const prepare = async (page: Page, locale: string, learning: string, hash = '#/s
   await expect(page.locator('h1')).toBeVisible();
 };
 
-const NOTICES = ['Copyright (c) 2026 Kaan Demir', 'Vosli German Dictionary Data', 'Copyright 2000-2026 by Kevin Atkinson', 'Vosli German Pronunciation Credits', 'Vosli English Pronunciation Credits', 'The Mozilla Foundation and Telefonica S.A.', 'CoreJS Company'];
+const NOTICES = ['Copyright (c) 2026 Kaan Demir', 'Vosli German Dictionary Data', 'Copyright 2000-2026 by Kevin Atkinson', 'Vosli German Pronunciation Credits', 'Vosli English Pronunciation Credits', 'Vosli English Pronunciation Credits', 'The Mozilla Foundation and Telefonica S.A.', 'CoreJS Company'];
 
 /** Presses every license text and reads what opens: the document itself, never the app. */
 async function openEachNotice(page: Page) {
@@ -72,7 +72,7 @@ for (const [locale, strings] of [['en', en], ['tr', tr], ['de', de]] as const) {
       await expect(page.locator('h1')).toHaveText(strings.settings.sources);
       await expect(page.locator('.list-label')).toHaveText([s.code, s.dictionaries, s.essentials, s.pronunciation, s.font, s.libraries]);
       const sources = page.locator('.source');
-      await expect(sources.locator('.source-name')).toHaveText([strings.appName, s.wiktionary, 'English Speller Database (ESDB)', 'CEFR-J Wordlist Version 1.6', 'TUFS Basic Vocabulary', 'google-books-ngram-frequency', 'Wikimedia Commons', s.wiktionary, 'Fira Sans', s.libraryNames]);
+      await expect(sources.locator('.source-name')).toHaveText([strings.appName, s.wiktionary, 'English Speller Database (ESDB)', 'CEFR-J Wordlist Version 1.6', 'TUFS Basic Vocabulary', 'google-books-ngram-frequency', 'Wikimedia Commons', s.wiktionary, s.wiktionaryEnglish, 'Fira Sans', s.libraryNames]);
       const links = await sources.evaluateAll((rows) => rows.map((row) => [...row.querySelectorAll('a')].map((link) => link.getAttribute('href'))));
       expect(links).toEqual([
         ['./LICENSE.txt'],
@@ -83,6 +83,7 @@ for (const [locale, strings] of [['en', en], ['tr', tr], ['de', de]] as const) {
         ['https://github.com/orgtre/google-books-ngram-frequency', 'https://creativecommons.org/licenses/by/3.0/'],
         ['https://commons.wikimedia.org/'],
         ['https://de.wiktionary.org/', CC, './pronunciation/de/LICENSE.txt', './pronunciation/en/LICENSE.txt'],
+        ['https://en.wiktionary.org/', CC, './pronunciation/en/LICENSE.txt'],
         ['https://github.com/mozilla/Fira', './third-party-licenses.txt'],
         ['./third-party-licenses.txt'],
       ]);
@@ -103,6 +104,7 @@ for (const [locale, strings] of [['en', en], ['tr', tr], ['de', de]] as const) {
         'CC BY 3.0 · orgtre, Google Books Ngram Corpus',
         'CC BY-SA, CC BY, CC0, GFDL, FAL',
         `CC BY-SA 4.0 · ${legal.wiktionaryBy}`,
+        `CC BY-SA 4.0 · ${legal.wiktionaryBy}`,
         'SIL Open Font License 1.1 · The Mozilla Foundation and Telefonica S.A.',
         'MIT, Apache 2.0, BSD',
       ]);
@@ -116,6 +118,7 @@ for (const [locale, strings] of [['en', en], ['tr', tr], ['de', de]] as const) {
         [],
         [],
         [legal.noticeFor(strings.lang.de.name), legal.noticeFor(strings.lang.en.name)],
+        [legal.notice],
         [legal.notice],
         [legal.notices],
       ]);
@@ -151,7 +154,7 @@ test('the page and its license notices open offline', async ({ page, context }) 
   await page.reload();
   await context.setOffline(true);
   await page.reload();
-  await expect(page.locator('.source')).toHaveCount(10);
+  await expect(page.locator('.source')).toHaveCount(11);
   await openEachNotice(page);
 });
 
@@ -174,7 +177,7 @@ test('every link to a source opens its own page beside the app when pressed', as
   await context.route(/^https:/, (route) => route.fulfill({ contentType: 'text/plain', body: route.request().url() }));
   await page.goto('./#/settings/sources');
   const links = page.locator('.source a[href^="https:"]');
-  await expect(links).toHaveCount(12);
+  await expect(links).toHaveCount(14);
   for (const link of await links.all()) {
     const href = (await link.getAttribute('href'))!;
     const [opened] = await Promise.all([context.waitForEvent('page'), link.click()]);

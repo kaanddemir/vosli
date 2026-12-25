@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { wantedWords } from '../scripts/english-audio.mjs';
 import { AUDIO_FILES, createAudioIndex, parseAudioTags, parseCredits, saysLemma } from '../src/audio/audioIndex';
 import { hasResources, LEARNING_LANGUAGES } from '../src/core/learningLanguage';
 
@@ -18,7 +19,7 @@ const ENGLISH_TITLE = /^(En-(us|uk|gb)-|LL-Q1860 \(eng\)-)/iu;
 
 describe('the English recordings list', () => {
   it('holds real recordings, sorted for lookup, one line per word', () => {
-    expect(lines.length).toBeGreaterThan(9000);
+    expect(lines.length).toBeGreaterThan(50_000);
     const words = lines.map((line) => line.split('\t')[0]!);
     expect(new Set(words).size).toBe(words.length);
     // Sorted by UTF-16 code unit, which binary search needs.
@@ -45,6 +46,20 @@ describe('the English recordings list', () => {
     expect(varieties.us).toBeGreaterThan(0);
     expect(varieties.uk).toBeGreaterThan(0);
     expect(varieties.us + varieties.uk).toBe(lines.length);
+  });
+
+  it('covers nearly all of the Essentials, and is small enough for the app to keep offline', () => {
+    const { first } = wantedWords('', ['enA1', 'enA2', 'enB1'].map((set) => readFileSync(join(import.meta.dirname, '..', 'src', 'data', 'starterSets', `${set}.ts`), 'utf8')));
+    const words = new Set(lines.map((line) => line.split('\t')[0]!));
+    expect(first.size).toBeGreaterThan(1400);
+    expect([...first].filter((word) => words.has(word)).length / first.size).toBeGreaterThan(0.97);
+    // vite.config.ts lets no larger file into the offline copy (maximumFileSizeToCacheInBytes).
+    expect(Buffer.byteLength(recordingsText)).toBeLessThan(6 * 1024 * 1024);
+  });
+
+  it('stays silent for spellings said two ways instead of guessing', () => {
+    const words = new Set(lines.map((line) => line.split('\t')[0]!));
+    for (const word of ['lead', 'live', 'desert', 'record', 'produce', 'permit', 'increase', 'separate', 'reuse', 'upgrade']) expect(words.has(word), word).toBe(false);
   });
 
   it('plays common words in English, and never for a German word of the same spelling', () => {

@@ -76,10 +76,15 @@ Vosli is a vocabulary learning app. Learners study **German, English or Other** 
   - Smart Review holds back only flagged words with no started card (`heldBack` in `src/data/smartReview.ts`), in every language. A disputed article is still never asked.
 - **Pronunciation:**
   - German: recordings are chosen at dictionary build time and stored as tags in `public/dictionary/de/lemmas.txt`.
-  - English: `public/pronunciation/en/recordings.txt`, built by `scripts/build-english-audio.mjs`. Rules (`scripts/english-audio.mjs`): the title, and any Commons redirect target, must say the word; Commons must file it as American or British English; American first. `tests/english-audio-data.test.ts` checks the shipped lists and layout.
+  - English: `public/pronunciation/en/recordings.txt`, built by `scripts/build-english-audio.mjs`. Rules (`scripts/english-audio.mjs`):
+    - Three sources, the first usable one decides: German Wiktionary's English entries (so a word keeps the recording it has), English Wiktionary (the main source, a separate Kaikki file), Commons' American, British and Lingua Libre categories. A Lingua Libre file nobody labelled counts only when its speaker's accent is beyond doubt (`steadySpeakers`).
+    - The title, and any Commons redirect target, must say the word; Commons and the editors' labels must agree on American or British English; American first. Weak, dated and non-native forms are left out.
+    - A word in the shipped list keeps its recording while Commons confirms it (`keptChoices`), so a rebuild only adds.
+    - A spelling said two ways (`lead`, `record`), and its forms, get no new recording. `ONE_MEANT` lists the few whose second word hardly anyone means; read a word's entries before adding it.
+    - Only words in the English dictionary or Essentials. `tests/english-audio-data.test.ts` checks the shipped lists and Essentials coverage.
   - Each language has its own index, and a word is only looked up in its own language's (`AUDIO_FILES` in `src/audio/audioIndex.ts`).
   - Playback streams from Commons through one shared player (`src/audio/pronunciation.ts`), only after a tap on `SpeakerButton`; switching workspace stops it. No TTS, no audio caching, no guessed filenames.
-- **Commons metadata sync:** `npm run audio:sync` (`scripts/sync-commons-audio.mjs`, logic in `scripts/commons-sync.mjs`) is an explicit, rate-limited, resumable command that writes `scripts/data/commons-audio-de.tsv` under a lock; `-- --language en` checks English recordings and their Commons categories into `commons-audio-en.tsv`. Builds read these files offline and leave unconfirmed recordings silent.
+- **Commons metadata sync:** `npm run audio:sync` (`scripts/sync-commons-audio.mjs`, logic in `scripts/commons-sync.mjs`) is an explicit, rate-limited, resumable command that writes `scripts/data/commons-audio-de.tsv` under a lock; `-- --language en --wiktionary <english.jsonl.gz>` checks English recordings and their Commons categories into `commons-audio-en.tsv`. Builds read these files offline and leave unconfirmed recordings silent.
 
 ## Adding New Learning Languages
 

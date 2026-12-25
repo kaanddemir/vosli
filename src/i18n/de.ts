@@ -635,6 +635,7 @@ export const de: Strings = {
     noticeFor: (language) => `Lizenztext (${language})`,
     citation: 'Quellenangabe',
     wiktionary: 'Deutschsprachiges Wiktionary',
+    wiktionaryEnglish: 'Englischsprachiges Wiktionary',
     wiktionaryBy: 'Wiktionary-Mitwirkende, über Kaikki.org',
     wiktionaryUse: 'Prüft deutsche Wörter und Artikel.',
     esdbUse: 'Prüft die englische Schreibweise.',
@@ -643,6 +644,7 @@ export const de: Strings = {
     frequencyUse: 'Dient dazu, die Häufigkeit der Wörter zu prüfen und Lücken zu finden.',
     recordingsUse: 'Die Lizenz jeder Aufnahme steht auf der Seite des Wortes. Das abgespielte Wort und deine IP-Adresse gehen an Wikimedia. Braucht Internet.',
     recordingListUse: 'Zeigt, welche Aufnahme zu einem Wort gehört.',
+    englishRecordingListUse: 'Zeigt, welche Aufnahme zu einem englischen Wort gehört.',
     libraryNames: 'Preact, Dexie, PDF.js, ts-fsrs, Workbox und andere',
   },
   restore: {

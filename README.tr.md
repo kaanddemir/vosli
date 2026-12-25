@@ -86,16 +86,17 @@ vosli/
 
 ## Veri Kaynakları
 
-- **Almanca sözlük ve telaffuz listeleri:** [Kaikki.org](https://kaikki.org/dewiktionary/rawdata.html) üzerinden Almanca Vikisözlük'ün 1 Kasım 2026 tarihli dökümünden üretilir.
+- **Almanca sözlük ve telaffuz listesi:** [Kaikki.org](https://kaikki.org/dewiktionary/rawdata.html) üzerinden Almanca Vikisözlük'ün 1 Kasım 2026 tarihli dökümünden üretilir.
 - **İngilizce sözlük:** [English Speller Database](https://github.com/en-wl/wordlist) (ESDB, eski adıyla SCOWL) verisinin 3 Aralık 2026 sürümünden üretilir.
 - **A1, A2 ve B1 Essentials:** Almanca ve İngilizce için kelime seçimi ve anlamlar Vosli'ye aittir. Düzeyler yol göstericidir, resmî bir CEFR listesi değildir. Başvurulan kaynaklar:
   - Düzeyler: *The CEFR-J Wordlist Version 1.6. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from https://www.cefr-j.org/download.html on 24/12/2026.*
   - Almanca başlangıç kelimeleri: [TUFS Basic Vocabulary](https://malindo.aa-ken.jp/TUFSOpenLgResources.html) (CC BY 4.0), Kawaguchi 2007; Bond, Nomoto, Morgado da Costa & Bond 2020.
   - Eksikler ve kelime sıklığı: orgtre'nin [google-books-ngram-frequency](https://github.com/orgtre/google-books-ngram-frequency) listesi (CC BY 3.0); verisi uygulamada yer almaz.
-- **Kayıtlar:** Almanca Vikisözlük'ün Almanca ve İngilizce maddelerine bağlı [Wikimedia Commons](https://commons.wikimedia.org/) dosyalarıdır. İngilizce kayıtlar yalnızca Commons onları Amerikan veya İngiliz İngilizcesi olarak sınıflandırıyorsa kullanılır.
+- **İngilizce telaffuz listesi:** [Kaikki.org](https://kaikki.org/dictionary/English/) üzerinden İngilizce Vikisözlük'ün (30 Ekim 2026) ve Almanca Vikisözlük'ün (1 Kasım 2026) İngilizce maddelerinden üretilir. İkisinde de kaydı olmayan kelimeler için, [Lingua Libre](https://lingualibre.org/) kayıtları dahil, Wikimedia Commons'ın kendi kategorilerine bakılır.
+- **Kayıtlar:** [Wikimedia Commons](https://commons.wikimedia.org/) dosyalarıdır. Her birinin lisansı ve yazarı orada kontrol edilmiştir. İngilizce kayıtlar yalnızca Amerikan veya İngiliz İngilizcesiyse kullanılır; *lead* gibi iki türlü okunan kelimelere yeni kayıt eklenmez.
 - **Gizlilik:** kayıtlar uygulamayla gelmez ve saklanmaz. Her biri hoparlöre dokunduğunda Commons'tan yüklenir; bu yüzden telaffuz internet gerektirir ve Wikimedia dinlenen kelimeyi görebilir.
 
-Güncelleme adımları [scripts/build-dictionary.mjs](scripts/build-dictionary.mjs), [scripts/build-english-dictionary.mjs](scripts/build-english-dictionary.mjs), [scripts/sync-commons-audio.mjs](scripts/sync-commons-audio.mjs) (İngilizce için `--language en`) ve [scripts/build-english-audio.mjs](scripts/build-english-audio.mjs) dosyalarının başında anlatılır.
+Güncelleme adımları [scripts/build-dictionary.mjs](scripts/build-dictionary.mjs), [scripts/build-english-dictionary.mjs](scripts/build-english-dictionary.mjs), [scripts/sync-commons-audio.mjs](scripts/sync-commons-audio.mjs) (İngilizce için `--language en --wiktionary <file>`) ve [scripts/build-english-audio.mjs](scripts/build-english-audio.mjs) dosyalarının başında anlatılır.
 
 ## Lisans
 

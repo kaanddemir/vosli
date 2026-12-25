@@ -630,6 +630,7 @@ export const en: Strings = {
     noticeFor: (language) => `License Text (${language})`,
     citation: 'Citation',
     wiktionary: 'German Wiktionary',
+    wiktionaryEnglish: 'English Wiktionary',
     wiktionaryBy: 'Wiktionary contributors, via Kaikki.org',
     wiktionaryUse: 'Checks German words and articles.',
     esdbUse: 'Checks English spelling.',
@@ -638,6 +639,7 @@ export const en: Strings = {
     frequencyUse: 'Used to check how common words are and find gaps.',
     recordingsUse: 'Each word’s page names the license of its recording. The word you play and your IP address go to Wikimedia. Needs internet.',
     recordingListUse: 'Shows which recording belongs to a word.',
+    englishRecordingListUse: 'Shows which recording belongs to an English word.',
     libraryNames: 'Preact, Dexie, PDF.js, ts-fsrs, Workbox and others',
   },
   restore: {
