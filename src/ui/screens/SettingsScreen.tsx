@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { loadArticleColors, saveArticleColors } from '../../articleColors';
 import { hasArticles, LEARNING_LANGUAGES, type LearningLanguage } from '../../core/learningLanguage';
 import { DEFAULT_DAILY_GOAL, goalTarget, isOffered, type DailyGoal } from '../../core/dailyGoal';
-import { exportBackupText, parseBackup, restoreBackup, type BackupContents, type BackupError, type BackupFile } from '../../data/backup';
+import { DamagedBackupError, exportBackupText, parseBackup, restoreBackup, type BackupContents, type BackupError, type BackupFile } from '../../data/backup';
 import { readDailyGoal, saveDailyGoal } from '../../data/learningMeta';
 import { countLibrary, getLastBackupAt, type LanguageCounts } from '../../data/repository';
 import { afterDataReplaced, resetAllData, saveResetNotice } from '../../data/reset';
@@ -98,16 +98,25 @@ export function SettingsScreen() {
     }
   }, [pending]);
 
-  const download = async () => {
+  /** Saves the file. False when it holds damaged records: it is saved all the same, but is no backup to count on. */
+  const download = async (): Promise<boolean> => {
     const now = Date.now();
-    downloadText(await exportBackupText(db, now), now);
+    try {
+      downloadText(await exportBackupText(db, now), now);
+    } catch (error) {
+      if (!(error instanceof DamagedBackupError)) throw error;
+      console.warn('Backup cannot be restored', error.errors);
+      downloadText(error.text, now);
+      return false;
+    }
     setLastBackup(now);
+    return true;
   };
 
   const onDownload = async () => {
     try {
-      await download();
-      setStatus({ text: t.settings.downloaded, error: false });
+      const restorable = await download();
+      setStatus({ text: restorable ? t.settings.downloaded : t.settings.downloadDamaged, error: !restorable });
     } catch {
       setStatus({ text: t.settings.downloadFailed, error: true });
     }
@@ -118,7 +127,16 @@ export function SettingsScreen() {
     const file = input.files?.[0];
     input.value = '';
     if (!file) return;
-    const parsed = parseBackup(await file.text());
+    let text: string;
+    try {
+      text = await file.text();
+    } catch (error) {
+      // The browser could not open it: moved, deleted, or still in the cloud.
+      console.warn('Backup file unreadable', error);
+      setStatus({ text: `${t.restore.rejected} ${t.restore.unreadable}`, error: true });
+      return;
+    }
+    const parsed = parseBackup(text);
     if (parsed.ok) {
       setStatus(null);
       try {
@@ -140,6 +158,7 @@ export function SettingsScreen() {
     restoreInProgress.current = true;
     setRestoring(true);
     try {
+      // Damaged data must not stand in the way of a good backup, so any saved copy will do.
       await download();
       await restoreBackup(db, pending.backup);
     } catch {

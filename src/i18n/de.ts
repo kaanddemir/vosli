@@ -610,6 +610,7 @@ export const de: Strings = {
     restore: 'Sicherung wiederherstellen',
     downloaded: 'Sicherung heruntergeladen.',
     downloadFailed: 'Die Sicherung konnte nicht erstellt werden.',
+    downloadDamaged: 'Ein Teil deiner Daten ist beschädigt, daher lässt sich diese Datei nicht wiederherstellen. Bewahre sie zusammen mit deinen früheren Sicherungen auf.',
     backupFileName: (stamp) => `vosli-sicherung-${stamp}.json`,
     dataManagement: 'Daten',
     reset: 'Alle Daten zurücksetzen',
@@ -670,8 +671,9 @@ export const de: Strings = {
     done: 'Sicherung wiederhergestellt.',
     failed: 'Wiederherstellen fehlgeschlagen. Deine Daten sind unverändert.',
     rejected: 'Die Datei konnte nicht wiederhergestellt werden. Deine Daten sind unverändert.',
+    unreadable: 'Die Datei konnte nicht geöffnet werden. Prüfe, ob sie auf diesem Gerät gespeichert ist, und wähle sie erneut aus.',
     errors: {
-      not_json: 'Die Datei konnte nicht gelesen werden.',
+      not_json: 'Die Datei ist beschädigt, unvollständig oder keine Sicherung.',
       not_a_backup: 'Das ist keine Vosli-Sicherung.',
       newer_format: 'Die Sicherung wurde mit einer neueren Version erstellt.',
       newer_schema: 'Die Sicherung wurde mit einer neueren Version erstellt.',

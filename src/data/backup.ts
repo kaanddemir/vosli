@@ -61,10 +61,25 @@ export async function createBackup(db: AppDatabase, now: number): Promise<Backup
   });
 }
 
-/** Creates the file text and records the backup time. */
+/** Something stored is damaged, so a restore would refuse the file. Its text is kept: a damaged copy is better than none. */
+export class DamagedBackupError extends Error {
+  override readonly name = 'DamagedBackupError';
+  constructor(
+    readonly text: string,
+    readonly errors: readonly BackupError[],
+  ) {
+    super(`Backup cannot be restored: ${errors[0]?.code} ${errors[0]?.detail}`);
+  }
+}
+
+/**
+ * Creates the file text, reads it back by the rules of a restore, and only then records the backup time: a file that
+ * could not be restored never counts as a backup.
+ */
 export async function exportBackupText(db: AppDatabase, now: number): Promise<string> {
-  const backup = await createBackup(db, now);
-  const text = JSON.stringify(backup);
+  const text = JSON.stringify(await createBackup(db, now));
+  const parsed = parseBackup(text);
+  if (!parsed.ok) throw new DamagedBackupError(text, parsed.errors);
   await db.meta.put({ key: 'lastBackupAt', value: now });
   return text;
 }

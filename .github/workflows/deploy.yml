@@ -27,6 +27,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # A failing test stops here, so nothing is deployed: a broken migration must never reach anyone's data.
+      - run: npm test
       # Builds from the committed dictionary and Commons metadata; never runs audio:sync or downloads a dump.
       - run: npm run build
       - uses: actions/configure-pages@v6

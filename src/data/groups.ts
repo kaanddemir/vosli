@@ -3,6 +3,7 @@ import { normalizeText } from '../core/identity';
 import { newId } from '../core/id';
 import type { AppDatabase } from './db';
 import type { Group, GroupMember, LearningLanguage, Word } from './types';
+import { noteUnsaved } from './unsaved';
 import { LanguageMismatchError, purgeWords, wordTables } from './words';
 
 export const GROUP_NAME_MAX = 80;
@@ -66,11 +67,14 @@ export async function createCustomGroup(db: AppDatabase, name: string, now: numb
 }
 
 /** Changes only the name. The id, the source and every membership stay, so nothing that points at the collection changes. */
-export async function renameGroup(db: AppDatabase, id: string, name: string): Promise<void> {
-  await db.transaction('rw', db.groups, async () => {
+export async function renameGroup(db: AppDatabase, id: string, name: string, now = Date.now()): Promise<void> {
+  await db.transaction('rw', db.groups, db.meta, async () => {
     const group = await db.groups.get(id);
     if (!group) throw new GroupNotFoundError(id);
-    await db.groups.update(id, { name: await checkName(db, name, id, group.language, group.kind) });
+    const clean = await checkName(db, name, id, group.language, group.kind);
+    if (clean === group.name) return;
+    await db.groups.update(id, { name: clean });
+    await noteUnsaved(db, now);
   });
 }
 
@@ -79,12 +83,13 @@ export async function renameGroup(db: AppDatabase, id: string, name: string): Pr
  * review logs, sources and import rows are outside the transaction, so they stay: a word shared with another
  * collection stays in it, and a PDF imported again is still recognized and gets its collection back.
  */
-export async function deleteGroups(db: AppDatabase, ids: readonly string[]): Promise<void> {
-  await db.transaction('rw', db.groups, db.groupMembers, async () => {
+export async function deleteGroups(db: AppDatabase, ids: readonly string[], now = Date.now()): Promise<void> {
+  await db.transaction('rw', db.groups, db.groupMembers, db.meta, async () => {
     for (const id of ids) {
       await db.groupMembers.where('[groupId+wordId]').between([id, Dexie.minKey], [id, Dexie.maxKey]).delete();
       await db.groups.delete(id);
     }
+    await noteUnsaved(db, now);
   });
 }
 
@@ -109,12 +114,12 @@ export async function previewGroupDeletion(db: AppDatabase, ids: readonly string
  * Removes collections and, permanently, the words only they hold, all or none. Only words the learner was
  * shown are removed, and each is checked again here: one that joined another list since then stays.
  */
-export async function deleteGroupsWithWords(db: AppDatabase, ids: readonly string[], confirmedWordIds: readonly string[]): Promise<void> {
+export async function deleteGroupsWithWords(db: AppDatabase, ids: readonly string[], confirmedWordIds: readonly string[], now = Date.now()): Promise<void> {
   await db.transaction('rw', [db.groups, ...wordTables(db)], async () => {
     const confirmed = new Set(confirmedWordIds);
     const { ownWordIds } = await previewGroupDeletion(db, ids);
     await purgeWords(db, ownWordIds.filter((id) => confirmed.has(id)));
-    await deleteGroups(db, ids);
+    await deleteGroups(db, ids, now);
   });
 }
 
@@ -136,12 +141,13 @@ export async function addWordsToGroup(db: AppDatabase, groupId: string, wordIds:
  * exactly. Only memberships change: the words, their other collections, cards and history are outside the
  * transaction, so Dexie would refuse any write to them. A word no longer in the list is passed over.
  */
-export async function removeWordsFromGroup(db: AppDatabase, groupId: string, wordIds: readonly string[]): Promise<GroupMember[]> {
-  return db.transaction('rw', db.groups, db.groupMembers, async () => {
+export async function removeWordsFromGroup(db: AppDatabase, groupId: string, wordIds: readonly string[], now = Date.now()): Promise<GroupMember[]> {
+  return db.transaction('rw', db.groups, db.groupMembers, db.meta, async () => {
     await customGroup(db, groupId);
     const found = await db.groupMembers.bulkGet([...new Set(wordIds)].map((wordId) => [groupId, wordId]));
     const members = found.filter((member): member is GroupMember => member !== undefined);
     await db.groupMembers.bulkDelete(members.map((member) => [member.groupId, member.wordId]));
+    if (members.length) await noteUnsaved(db, now);
     return members;
   });
 }
@@ -155,14 +161,15 @@ export async function removeWordFromGroup(db: AppDatabase, groupId: string, word
  * Puts removed memberships back exactly as they were, all or none. A word deleted in the meantime is
  * passed over, so no membership ever points at a word that is gone. Words are only read here.
  */
-export async function restoreGroupMembers(db: AppDatabase, members: readonly GroupMember[]): Promise<void> {
-  await db.transaction('rw', db.groups, db.groupMembers, db.words, async () => {
+export async function restoreGroupMembers(db: AppDatabase, members: readonly GroupMember[], now = Date.now()): Promise<void> {
+  await db.transaction('rw', db.groups, db.groupMembers, db.words, db.meta, async () => {
     const groups = new Map<string, Group>();
     for (const groupId of new Set(members.map((member) => member.groupId))) groups.set(groupId, await customGroup(db, groupId));
     const words = await db.words.bulkGet(members.map((member) => member.wordId));
     const kept = members.filter((_, at) => words[at] !== undefined && words[at]!.deletedAt === null);
     members.forEach((member, at) => words[at] && assertSameLanguage(groups.get(member.groupId)!, words[at]!));
     await db.groupMembers.bulkPut(kept);
+    if (kept.length) await noteUnsaved(db, now);
   });
 }
 
@@ -170,7 +177,7 @@ export const restoreGroupMember = (db: AppDatabase, member: GroupMember): Promis
 
 /** Makes a word's custom-list memberships match the choice. Memberships of PDF collections are left alone. */
 export async function setWordCustomGroups(db: AppDatabase, wordId: string, groupIds: readonly string[], now: number): Promise<void> {
-  await db.transaction('rw', db.groups, db.groupMembers, db.words, async () => {
+  await db.transaction('rw', db.groups, db.groupMembers, db.words, db.meta, async () => {
     const wanted = new Set(groupIds);
     const word = await db.words.get(wordId);
     for (const id of wanted) {
@@ -179,9 +186,9 @@ export async function setWordCustomGroups(db: AppDatabase, wordId: string, group
     }
     const custom = new Set(await db.groups.where('kind').equals('custom').primaryKeys());
     const members = await db.groupMembers.where('wordId').equals(wordId).toArray();
-    for (const member of members) {
-      if (custom.has(member.groupId) && !wanted.has(member.groupId)) await db.groupMembers.delete([member.groupId, wordId]);
-    }
+    const left = members.filter((member) => custom.has(member.groupId) && !wanted.has(member.groupId));
+    for (const member of left) await db.groupMembers.delete([member.groupId, wordId]);
+    if (left.length) await noteUnsaved(db, now);
     const current = new Set(members.map((member) => member.groupId));
     for (const id of wanted) if (!current.has(id)) await db.groupMembers.add({ groupId: id, wordId, addedAt: now, importRowId: null });
   });

@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
-import { exportBackupText, parseBackup, restoreBackup, type BackupFile, type ParsedBackup } from '../src/data/backup';
+import { createBackup, parseBackup, restoreBackup, type BackupFile, type ParsedBackup } from '../src/data/backup';
 import { AppDatabase, MigrationFailedError, openDatabase } from '../src/data/db';
 import { createCustomGroup, deleteGroups, deleteGroupsWithWords, previewGroupDeletion } from '../src/data/groups';
 import { learningMetaEntries } from '../src/data/learningMeta';
@@ -225,7 +225,7 @@ describe('backups with lessons', () => {
   async function version2Backup(): Promise<BackupFile> {
     const db = track(await openDatabase({ name: uniqueDbName() }));
     await seedWithLessons(db);
-    const backup = JSON.parse(await exportBackupText(db, T0)) as BackupFile;
+    const backup = JSON.parse(JSON.stringify(await createBackup(db, T0))) as BackupFile;
     backup.tables.meta = backup.tables.meta.map((row) => (row.key === 'schemaVersion' ? { ...row, value: 2 } : row));
     return { ...backup, schemaVersion: 2 };
   }
@@ -234,7 +234,7 @@ describe('backups with lessons', () => {
   async function version1Backup(): Promise<BackupFile> {
     const db = track(await openDatabase({ name: uniqueDbName() }));
     await seedWithLessons(db, { english: false });
-    const backup = JSON.parse(await exportBackupText(db, T0)) as BackupFile;
+    const backup = JSON.parse(JSON.stringify(await createBackup(db, T0))) as BackupFile;
     const tables = backup.tables as Record<string, Row[]>;
     for (const name of OWNED_TABLES) tables[name] = tables[name]!.map(({ language: _language, ...rest }) => rest);
     tables.meta = tables.meta!.filter((row) => row.key !== 'learningLanguage' && row.key !== 'onboarding').map((row) => (row.key === 'schemaVersion' ? { ...row, value: 1 } : row));
@@ -300,7 +300,7 @@ describe('backups with lessons', () => {
   it('refuses a version 3 backup that holds a lesson: the app never writes one', async () => {
     const db = track(await openDatabase({ name: uniqueDbName() }));
     await seedLibrary(db);
-    const backup = JSON.parse(await exportBackupText(db, T0)) as BackupFile;
+    const backup = JSON.parse(JSON.stringify(await createBackup(db, T0))) as BackupFile;
     expect(backup.schemaVersion).toBe(3);
     expect(parseBackup(JSON.stringify(backup)).ok).toBe(true);
     backup.tables.groups.push({ id: 'g-lesson', language: 'de', kind: 'lesson', name: 'Lektion 1', order: 2, sourceId: null, createdAt: T0 });

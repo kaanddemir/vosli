@@ -90,7 +90,6 @@ export function App() {
         const workspace = await readWorkspace(db);
         if (!active) return db.close();
         setState({ status: 'ready', db, ...workspace });
-        void requestPersistence();
       })
       .catch((error: unknown) => active && setState({ status: 'error', message: messageFor(error) }));
     return () => {
@@ -166,6 +165,7 @@ export function App() {
     // The interface language is saved only once the welcome is: until then it was tried, not chosen.
     saveLocale(choice.locale);
     announceWorkspaceChange();
+    if (added) void requestPersistence();
     // Where the chosen start begins.
     location.hash = added ? hrefForGroup(added.group.id) : choice.start === 'import' ? hrefFor('import') : hrefFor('home');
     apply(await readWorkspace(db));

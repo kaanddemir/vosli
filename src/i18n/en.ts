@@ -605,6 +605,7 @@ export const en: Strings = {
     restore: 'Restore backup',
     downloaded: 'Backup downloaded.',
     downloadFailed: 'Couldn’t create the backup.',
+    downloadDamaged: 'Some of your data is damaged, so this file can’t be restored. Keep it along with your earlier backups.',
     backupFileName: (stamp) => `vosli-backup-${stamp}.json`,
     dataManagement: 'Data',
     reset: 'Reset all data',
@@ -661,8 +662,9 @@ export const en: Strings = {
     done: 'Backup restored.',
     failed: 'Restore failed. Your data hasn’t changed.',
     rejected: 'Couldn’t restore the file. Your data hasn’t changed.',
+    unreadable: 'The file couldn’t be opened. Make sure it’s saved on this device, then choose it again.',
     errors: {
-      not_json: 'Couldn’t read the file.',
+      not_json: 'The file is damaged or incomplete, or isn’t a backup.',
       not_a_backup: 'This isn’t a Vosli backup.',
       newer_format: 'The backup was made with a newer version.',
       newer_schema: 'The backup was made with a newer version.',

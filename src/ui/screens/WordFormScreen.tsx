@@ -16,6 +16,7 @@ import { getActiveWord, listCustomGroups } from '../../data/repository';
 import type { Group, Word } from '../../data/types';
 import { addWord, DuplicateWordError, updateWord, type AddOutcome } from '../../data/words';
 import { t } from '../../i18n/strings';
+import { requestPersistence } from '../../storage';
 import { GroupChecks } from '../components/GroupChecks';
 import { PopoverButton } from '../components/PopoverButton';
 import { IssueList, validationText } from '../components/Validation';
@@ -365,6 +366,7 @@ export function WordNewScreen({ groupId }: { groupId?: string | undefined } = {}
           onSave={async (draft, groupIds, choice) => {
             const outcome = await addWord(db, draft, choice, groupIds, Date.now(), language);
             if (outcome.kind === 'conflict') return outcome.found;
+            void requestPersistence();
             if (list) location.replace(hrefForGroup(list.id));
             else placeForWord(outcome.word.id);
           }}

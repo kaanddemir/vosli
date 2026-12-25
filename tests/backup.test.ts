@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createBackup, exportBackupText, parseBackup, restoreBackup, type BackupFile, type ParsedBackup } from '../src/data/backup';
+import { createBackup, DamagedBackupError, exportBackupText, parseBackup, restoreBackup, type BackupFile, type ParsedBackup } from '../src/data/backup';
 import { openDatabase, type AppDatabase } from '../src/data/db';
 import { SCHEMA_VERSION } from '../src/data/schema';
 import { makeWord, T0, uniqueDbName } from './support/fixtures';
@@ -77,6 +77,20 @@ describe('backup round trip', () => {
     const db = await fresh();
     await exportBackupText(db, T0);
     expect((await db.meta.get('lastBackupAt'))?.value).toBe(T0);
+  });
+
+  it('does not count a file that could not be restored, but still hands it over', async () => {
+    const db = await fresh();
+    await seedLibrary(db);
+    await exportBackupText(db, T0);
+    await db.reviewLogs.add({ mode: 'practice', wordId: 'gone', track: 'de_tr', at: T0, typed: '', result: 'correct', hintsUsed: 0 });
+    const error = await exportBackupText(db, T0 + 5).then(() => null, (reason: unknown) => reason);
+    expect(error).toBeInstanceOf(DamagedBackupError);
+    const { text, errors } = error as DamagedBackupError;
+    expect(errors.map((entry) => entry.code)).toEqual(['broken_reference']);
+    expect((JSON.parse(text) as BackupFile).tables.words).toHaveLength(5);
+    expect((await db.meta.get('lastBackupAt'))?.value).toBe(T0);
+    expect(await db.words.count()).toBe(5);
   });
 
   it('leaves existing data untouched when a restore fails midway', async () => {

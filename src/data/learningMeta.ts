@@ -3,6 +3,7 @@ import { goalHistoryFrom, goalOn, withGoal, type GoalEntry } from '../core/goalH
 import { isLearningLanguage, type LearningLanguage } from '../core/learningLanguage';
 import type { AppDatabase } from './db';
 import type { Onboarding } from './types';
+import { noteUnsaved } from './unsaved';
 
 /**
  * Two records in meta that belong together: which learning language is active, and how that was settled. Both are
@@ -60,6 +61,7 @@ export async function noteGoal(db: AppDatabase, goal: DailyGoal, at: number): Pr
 
 export async function saveDailyGoal(db: AppDatabase, goal: DailyGoal, now = Date.now()): Promise<void> {
   await db.transaction('rw', db.meta, async () => {
+    if ((await readDailyGoal(db)) !== goal) await noteUnsaved(db, now);
     await db.meta.put({ key: DAILY_GOAL_KEY, value: goal });
     await noteGoal(db, goal, now);
   });

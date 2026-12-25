@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import Dexie from 'dexie';
 import { applyGrade } from '../src/core/scheduling/fsrs';
 import { MigrationFailedError, NewerSchemaError, openDatabase, type AppDatabase } from '../src/data/db';
-import { getActiveWord, getGroupWithWords, isBackupDue, listActiveWords, listGroupsOfWord, listGroupSummaries, recordPracticeAttempt } from '../src/data/repository';
+import { getActiveWord, getGroupWithWords, listActiveWords, listGroupsOfWord, listGroupSummaries, recordPracticeAttempt } from '../src/data/repository';
 import { MIGRATIONS, SCHEMA_VERSION, type Migration } from '../src/data/schema';
 import { saveReview } from '../src/data/smartReview';
 import { makeCard, makeFsrs, makeWord, T0, uniqueDbName } from './support/fixtures';
@@ -228,16 +228,6 @@ describe('schema safety', () => {
     expect(db.backendDB().version).toBe(SCHEMA_VERSION * 10);
     db.close();
     await Dexie.delete(name);
-  });
-});
-
-describe('backup reminder', () => {
-  const DAY = 86_400_000;
-  it('stays quiet with nothing to lose', () => expect(isBackupDue(0, null, T0)).toBe(false));
-  it('asks when there are words and no backup', () => expect(isBackupDue(1, null, T0)).toBe(true));
-  it('asks after 7 days', () => {
-    expect(isBackupDue(1, T0, T0 + 6 * DAY)).toBe(false);
-    expect(isBackupDue(1, T0, T0 + 7 * DAY)).toBe(true);
   });
 });
 

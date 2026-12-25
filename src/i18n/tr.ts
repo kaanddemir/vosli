@@ -615,6 +615,7 @@ export const tr = {
     restore: 'Yedekten geri yükle',
     downloaded: 'Yedek indirildi.',
     downloadFailed: 'Yedek oluşturulamadı.',
+    downloadDamaged: 'Verilerinin bir kısmı bozuk, bu yüzden bu dosya geri yüklenemez. Dosyayı önceki yedeklerinle birlikte sakla.',
     backupFileName: (stamp: string) => `vosli-yedek-${stamp}.json`,
     dataManagement: 'Veri yönetimi',
     reset: 'Tüm verileri sıfırla',
@@ -671,8 +672,9 @@ export const tr = {
     done: 'Yedek geri yüklendi.',
     failed: 'Geri yükleme başarısız. Verilerin değişmedi.',
     rejected: 'Dosya geri yüklenemedi. Verilerin değişmedi.',
+    unreadable: 'Dosya açılamadı. Bu cihazda kayıtlı olduğundan emin olup yeniden seç.',
     errors: {
-      not_json: 'Dosya okunamadı.',
+      not_json: 'Dosya bozuk, eksik ya da bir yedek değil.',
       not_a_backup: 'Bu bir Vosli yedeği değil.',
       newer_format: 'Yedek daha yeni bir sürümle alınmış.',
       newer_schema: 'Yedek daha yeni bir sürümle alınmış.',

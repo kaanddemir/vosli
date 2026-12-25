@@ -6,6 +6,7 @@ import type { AppDatabase } from './db';
 import { createCustomGroup, GROUP_NAME_MAX, GroupNameError } from './groups';
 import type { Group, ImportRow, Source, Word } from './types';
 import { addDismissals } from './dismissals';
+import { noteUnsaved } from './unsaved';
 import { isDismissalKey } from '../core/issues';
 import { assertSameLanguage } from './groups';
 import { activeWordsOf, insertWord, knownEntryOf, LanguageMismatchError, withMeanings } from './words';
@@ -104,6 +105,8 @@ export async function commitImport(db: AppDatabase, input: { source: ImportSourc
     // A file imported into another language before is a different source here, so its rows link nothing of this one.
     let source: Source | undefined = await db.sources.where('[language+fileHash]').equals([language, input.source.fileHash]).first();
     const isRepeat = source !== undefined;
+    // Whether this import leaves anything a backup would hold. The same file again may change nothing.
+    let changed = !isRepeat;
     if (!source) {
       source = { id: newId(), language, fileName: input.source.fileName, fileHash: input.source.fileHash, importedAt: now, pipelineVersion: input.source.pipelineVersion };
       await db.sources.add(source);
@@ -149,7 +152,10 @@ export async function commitImport(db: AppDatabase, input: { source: ImportSourc
       if (!action) {
         if (outcome === 'invalid') summary.invalid++;
         else summary.excluded++;
-        if (!recorded.has(rowKey(base)) && (base.german || base.turkish)) await db.importRows.add({ ...base, decision: 'skipped', wordId: null });
+        if (!recorded.has(rowKey(base)) && (base.german || base.turkish)) {
+          await db.importRows.add({ ...base, decision: 'skipped', wordId: null });
+          changed = true;
+        }
         continue;
       }
 
@@ -167,7 +173,10 @@ export async function commitImport(db: AppDatabase, input: { source: ImportSourc
         const merged = withMeanings(existing, row.meanings, now);
         const plural = row.draft.linked ? '' : normalizeText(row.draft.plural);
         const updated = plural && !merged.plural ? { ...merged, plural, updatedAt: now } : merged;
-        if (updated !== existing) await db.words.put(updated);
+        if (updated !== existing) {
+          await db.words.put(updated);
+          changed = true;
+        }
         summary.meaningsAdded += updated.meanings.length - existing.meanings.length;
         word = updated;
         words.set(word.id, word);
@@ -183,6 +192,7 @@ export async function commitImport(db: AppDatabase, input: { source: ImportSourc
         const skipped = sameRow.find((entry) => entry.wordId === null);
         const importRow: ImportRow = { ...base, id: skipped?.id ?? base.id, decision: action.create ? 'new' : 'existing', wordId: word.id };
         await db.importRows.put(importRow);
+        changed = true;
         rowId = importRow.id;
         recorded.set(rowKey(base), [...sameRow.filter((entry) => entry !== skipped), importRow]);
       }
@@ -194,7 +204,8 @@ export async function commitImport(db: AppDatabase, input: { source: ImportSourc
       if (pdfGroup && (await join(pdfGroup, word.id, rowId))) joined = true;
       if (!made.has(rowRef(row.draft.id)) && outcome === 'existing' && (newToSource || joined)) linked.add(word.id);
     }
-    await addDismissals(db, reviewed.filter((row) => !row.draft.excluded).flatMap((row) => row.draft.dismissed.filter(isDismissalKey)));
+    await addDismissals(db, reviewed.filter((row) => !row.draft.excluded).flatMap((row) => row.draft.dismissed.filter(isDismissalKey)), now);
+    if (changed) await noteUnsaved(db, now);
     summary.linked = linked.size;
     return summary;
   });

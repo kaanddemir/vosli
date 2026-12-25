@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'preact/hooks';
 import { loadValidator, peekValidator } from '../../dictionary/loadDictionary';
-import { countLibrary, getLastBackupAt, isBackupDue } from '../../data/repository';
+import { isBackupDue } from '../../data/repository';
 import { takeResetNotice } from '../../data/reset';
 import { loadReviewData, overviewOf, type ReviewOverview } from '../../data/smartReview';
 import { formatDay } from '../../i18n/format';
@@ -48,11 +48,10 @@ export function HomeScreen() {
     let active = true;
     let preload = 0;
     void (async () => {
-      const [lastBackupAt, library] = await Promise.all([getLastBackupAt(db), countLibrary(db)]);
-      // A backup holds every language, so the reminder counts them all.
-      const allWords = Object.values(library.words).reduce((sum, count) => sum + count, 0);
+      // A backup holds every language, so the reminder looks at them all.
+      const backupDue = await isBackupDue(db, now);
       const show = (overview: ReviewOverview, checking: boolean) => {
-        if (active) setSummary({ ...overview, checking, backupDue: isBackupDue(allWords, lastBackupAt, now) });
+        if (active) setSummary({ ...overview, checking, backupDue });
       };
       const stored = await loadReviewData(db, null, language, now);
       // An empty library has nothing to check, and a stored result for exactly these words is as good as a new one.

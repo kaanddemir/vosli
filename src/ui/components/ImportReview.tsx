@@ -14,6 +14,7 @@ import { loadValidator } from '../../dictionary/loadDictionary';
 import type { PdfNotice, PdfReviewInfo } from '../../pdf/importPdf';
 import { formatCount } from '../../i18n/format';
 import { t } from '../../i18n/strings';
+import { requestPersistence } from '../../storage';
 import { useDb } from '../dbContext';
 import { useLoad } from '../useLoad';
 import { Icon } from './Icon';
@@ -323,7 +324,9 @@ export function ImportReview({ drafts, source, pdf, onChange, onDone, title, eye
     setError(null);
     const importTarget: ImportTarget = target === NEW_LIST ? { kind: 'new_group', name: listName } : target ? { kind: 'group', id: target } : { kind: 'none' };
     try {
-      onDone(await commitImport(db, { source, drafts, target: importTarget, collections: pdf?.collections }, Date.now()));
+      const summary = await commitImport(db, { source, drafts, target: importTarget, collections: pdf?.collections }, Date.now());
+      void requestPersistence();
+      onDone(summary);
     } catch (failure) {
       setBusy(false);
       setConfirming(false);

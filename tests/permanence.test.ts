@@ -128,7 +128,8 @@ describe('permanent deletion', () => {
     for (const table of ['words', 'cards', 'reviewLogs', 'groupMembers', 'importRows'] as const) expect(after[table]).toEqual(without(before[table]));
     expect(after.groups).toEqual(before.groups);
     expect(after.sources).toEqual(before.sources);
-    expect(after.meta).toEqual(before.meta);
+    // Only the note that something is not backed up yet is new.
+    expect(after.meta.filter((row) => row.key !== 'unsavedSince')).toEqual(before.meta);
   });
 
   it('a backup taken after it is valid, so nothing is left broken', async () => {

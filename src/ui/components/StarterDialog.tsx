@@ -3,6 +3,7 @@ import type { ResourceLanguage } from '../../core/learningLanguage';
 import { addStarterCollection, STARTER_MEANING_LANGUAGES, starterSize, type StarterLevel, type StarterMeaningLanguage, type StarterResult } from '../../data/starter';
 import { currentLocale, DOCUMENT_LANG, LOCALE_NAMES, type Locale } from '../../i18n/locale';
 import { t } from '../../i18n/strings';
+import { requestPersistence } from '../../storage';
 import { useDb } from '../dbContext';
 import { Modal } from './Modal';
 
@@ -32,7 +33,11 @@ export function StarterDialog({ language, level = 'a1', onAdded, onConfirm, onCl
     setFailed(false);
     try {
       if (onConfirm) await onConfirm(meanings);
-      else onAdded?.(await addStarterCollection(db, language, t.starter.names[level], meanings, Date.now(), level));
+      else {
+        const result = await addStarterCollection(db, language, t.starter.names[level], meanings, Date.now(), level);
+        void requestPersistence();
+        onAdded?.(result);
+      }
     } catch (error) {
       console.error(error);
       setFailed(true);

@@ -1,4 +1,5 @@
 import type { AppDatabase } from './db';
+import { noteUnsaved } from './unsaved';
 
 const KEY = 'dictionaryDismissals';
 
@@ -9,8 +10,12 @@ export async function readDismissals(db: AppDatabase): Promise<ReadonlySet<strin
 }
 
 /** Runs inside the caller's transaction when there is one. */
-export async function addDismissals(db: AppDatabase, keys: readonly string[]): Promise<void> {
+export async function addDismissals(db: AppDatabase, keys: readonly string[], now = Date.now()): Promise<void> {
   if (keys.length === 0) return;
-  const current = await readDismissals(db);
-  await db.meta.put({ key: KEY, value: [...new Set([...current, ...keys])] });
+  await db.transaction('rw', db.meta, async () => {
+    const current = await readDismissals(db);
+    if (keys.every((key) => current.has(key))) return;
+    await db.meta.put({ key: KEY, value: [...new Set([...current, ...keys])] });
+    await noteUnsaved(db, now);
+  });
 }

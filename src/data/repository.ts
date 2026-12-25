@@ -1,7 +1,10 @@
 import Dexie from 'dexie';
 import type { AppDatabase } from './db';
 import type { Group, LearningLanguage, PracticeLog, Source, Word } from './types';
+import { getLastBackupAt, getUnsavedSince } from './unsaved';
 import { activeWordsOf } from './words';
+
+export { getLastBackupAt };
 
 /**
  * Records a Free Practice attempt. The transaction does not include cards, so this cannot change
@@ -15,17 +18,33 @@ export async function recordPracticeAttempt(db: AppDatabase, attempt: Omit<Pract
   });
 }
 
-export async function getLastBackupAt(db: AppDatabase): Promise<number | null> {
-  const entry = await db.meta.get('lastBackupAt');
-  return typeof entry?.value === 'number' ? entry.value : null;
-}
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** How long new work may go without a backup before Home mentions it, and how long a learner's first work may. */
+const BACKUP_REMINDER_MS = 7 * DAY_MS;
+const FIRST_BACKUP_REMINDER_MS = 3 * DAY_MS;
 
-const BACKUP_REMINDER_MS = 7 * 24 * 60 * 60 * 1000;
-
-/** True once there is something to lose and no backup in the last 7 days. */
-export function isBackupDue(wordCount: number, lastBackupAt: number | null, now: number): boolean {
-  if (wordCount === 0) return false;
-  return lastBackupAt === null || now - lastBackupAt >= BACKUP_REMINDER_MS;
+/**
+ * True when a change of at least that age is in no backup. Additions and answers are found by their own times, which
+ * also covers libraries from before changes were noted; removals, new names and edits by the note (unsaved.ts).
+ * No change since the last backup means nothing to lose, however long ago it was.
+ */
+export async function isBackupDue(db: AppDatabase, now: number): Promise<boolean> {
+  return db.transaction('r', db.words, db.reviewLogs, db.groups, db.groupMembers, db.meta, async () => {
+    const lastBackupAt = await getLastBackupAt(db);
+    const since = lastBackupAt ?? -Infinity;
+    const until = now - (lastBackupAt === null ? FIRST_BACKUP_REMINDER_MS : BACKUP_REMINDER_MS);
+    if (until <= since) return false;
+    const empty = (await db.words.filter((word) => word.deletedAt === null).first()) === undefined && (await db.groups.count()) === 0;
+    if (empty) return false;
+    const unsaved = (at: number) => at > since && at <= until;
+    const noted = await getUnsavedSince(db);
+    if (noted !== null && unsaved(noted)) return true;
+    // The indexed tables first, and each stops at the first record it finds.
+    if (await db.words.where('updatedAt').between(since, until, false, true).first()) return true;
+    if (await db.reviewLogs.where('at').between(since, until, false, true).first()) return true;
+    if (await db.groups.filter((group) => unsaved(group.createdAt)).first()) return true;
+    return (await db.groupMembers.filter((member) => unsaved(member.addedAt)).first()) !== undefined;
+  });
 }
 
 const COLLATORS: Readonly<Record<LearningLanguage, Intl.Collator>> = { de: new Intl.Collator('de'), en: new Intl.Collator('en'), other: new Intl.Collator('en') };

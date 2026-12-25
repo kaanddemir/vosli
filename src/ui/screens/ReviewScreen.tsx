@@ -11,6 +11,7 @@ import { flaggedWaiting, isStudied, issuesFor, loadReviewData, nextSession, only
 import type { Word } from '../../data/types';
 import { formatCount, formatTime } from '../../i18n/format';
 import { t } from '../../i18n/strings';
+import { requestPersistence } from '../../storage';
 import { EmptyFox } from '../components/EmptyFox';
 import { FlaggedWords } from '../components/FlaggedWords';
 import { Icon } from '../components/Icon';
@@ -341,6 +342,8 @@ function Finished({ session, data, onContinue, onMore, onClose }: { session: Rev
   const language = useLearningLanguage();
   const [now, setNow] = useState(() => Date.now());
   const waiting = waitingCards(data, now);
+  // A calm moment, with progress worth keeping. It also reaches learners who added their words long ago.
+  useEffect(() => void requestPersistence(), []);
   useEffect(() => {
     const tick = () => setNow(Date.now());
     const timer = setInterval(tick, 1000);

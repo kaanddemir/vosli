@@ -6,6 +6,7 @@ import { affectedTracks } from '../core/scheduling/invalidation';
 import { fieldsFor, meaningKey, type WordDraft } from '../core/vocabulary';
 import type { AppDatabase } from './db';
 import type { LearningLanguage, Meaning, Word } from './types';
+import { noteUnsaved } from './unsaved';
 
 export class WordNotFoundError extends Error {
   override readonly name = 'WordNotFoundError';
@@ -74,8 +75,8 @@ export async function purgeWords(db: AppDatabase, ids: readonly string[]): Promi
 
 const purgeWord = (db: AppDatabase, id: string) => purgeWords(db, [id]);
 
-/** The tables purgeWord writes to, for transactions that may need it. */
-export const wordTables = (db: AppDatabase) => [db.words, db.cards, db.reviewLogs, db.groupMembers, db.importRows];
+/** The tables a change to words writes to, its note for the backup reminder included. */
+export const wordTables = (db: AppDatabase) => [db.words, db.cards, db.reviewLogs, db.groupMembers, db.importRows, db.meta];
 
 /**
  * Words hidden by earlier versions of the app, which only marked them as deleted. A marked word was
@@ -129,7 +130,10 @@ export async function addWord(db: AppDatabase, draft: WordDraft, choice: string 
       const existing = target ? active.find((candidate) => candidate.id === target) : undefined;
       if (!existing) return { kind: 'conflict', found };
       word = withMeanings(existing, draft.meanings, now);
-      if (word !== existing) await db.words.put(word);
+      if (word !== existing) {
+        await db.words.put(word);
+        await noteUnsaved(db, now);
+      }
     }
 
     for (const groupId of groupIds) {
@@ -161,27 +165,33 @@ export async function updateWord(db: AppDatabase, id: string, draft: WordDraft, 
     const updated: Word = { ...word, ...fields, meanings: toMeanings(draft.meanings, word.meanings), updatedAt: now };
     await db.words.put(updated);
     for (const track of affectedTracks(word, updated)) await db.cards.delete([id, track]);
+    await noteUnsaved(db, now);
     return updated;
   });
 }
 
 export async function setFavorite(db: AppDatabase, id: string, favorite: boolean, now: number): Promise<void> {
-  await db.transaction('rw', db.words, async () => {
+  await db.transaction('rw', db.words, db.meta, async () => {
     const word = await db.words.get(id);
     if (!word || word.deletedAt !== null) throw new WordNotFoundError(id);
     await db.words.put({ ...word, favoritedAt: favorite ? now : null, updatedAt: now });
+    await noteUnsaved(db, now);
   });
 }
 
 /** Permanent and atomic: the word and its learning data are all gone, or nothing changed. Only a restored backup can bring it back. */
 /** Permanently removes several words, all or none. One already gone is passed over. */
-export async function deleteWords(db: AppDatabase, ids: readonly string[]): Promise<void> {
-  await db.transaction('rw', wordTables(db), () => purgeWords(db, ids));
+export async function deleteWords(db: AppDatabase, ids: readonly string[], now = Date.now()): Promise<void> {
+  await db.transaction('rw', wordTables(db), async () => {
+    await purgeWords(db, ids);
+    await noteUnsaved(db, now);
+  });
 }
 
-export async function deleteWord(db: AppDatabase, id: string): Promise<void> {
+export async function deleteWord(db: AppDatabase, id: string, now = Date.now()): Promise<void> {
   await db.transaction('rw', wordTables(db), async () => {
     if (!(await db.words.get(id))) throw new WordNotFoundError(id);
     await purgeWord(db, id);
+    await noteUnsaved(db, now);
   });
 }

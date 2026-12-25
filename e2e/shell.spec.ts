@@ -206,7 +206,7 @@ test.describe('layout', () => {
     await expect(page.getByRole('link', { name: t.nav.settings })).toHaveCount(1);
   });
 
-  test('storage protection is asked for automatically, and Settings has no row about it', async ({ page }) => {
+  test('storage protection is not asked for at startup, and Settings has no row about it', async ({ page }) => {
     await page.addInitScript(() => {
       const counter = window as unknown as { persistAsked: number };
       counter.persistAsked = 0;
@@ -216,7 +216,8 @@ test.describe('layout', () => {
       };
     });
     await open(page, '#/settings');
-    await expect.poll(() => page.evaluate(() => (window as unknown as { persistAsked: number }).persistAsked)).toBe(1);
+    // Asked once a word is saved instead, as the backup tests below check.
+    expect(await page.evaluate(() => (window as unknown as { persistAsked: number }).persistAsked)).toBe(0);
     await expect(page.getByRole('main')).not.toContainText('Depolama');
     await expect(page.getByRole('main')).not.toContainText('Kalıcı');
     await expect(page.getByRole('button', { name: t.settings.download })).toBeVisible();
@@ -393,7 +394,51 @@ test.describe('backup and restore through the interface', () => {
     expect(await readWords(page)).toEqual(['Fuß']);
   });
 
-  test('home shows a reminder once there are words and no backup', async ({ page }) => {
+  test('a file the browser cannot open is explained, and nothing changes', async ({ page }) => {
+    await open(page, '#/settings');
+    await putWord(page, 'a', 'Fuß');
+    await page.evaluate(() => {
+      File.prototype.text = () => Promise.reject(new DOMException('gone', 'NotReadableError'));
+    });
+    await page.locator('input[type=file]').setInputFiles({ name: 'cloud.json', mimeType: 'application/json', buffer: Buffer.from('{}') });
+    await expect(page.getByRole('status').filter({ hasText: t.restore.unreadable })).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    expect(await readWords(page)).toEqual(['Fuß']);
+  });
+
+  test('damaged data is saved with a warning and does not count as a backup', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Downloads differ on mobile emulation; covered on desktop and by unit tests');
+    await open(page, '#/settings');
+    await putWord(page, 'a', '');
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: t.settings.download }).click()]);
+    expect(download.suggestedFilename()).toMatch(/\.json$/);
+    await expect(page.getByRole('status').filter({ hasText: t.settings.downloadDamaged })).toBeVisible();
+    await expect(page.getByTestId('last-backup')).toHaveText(t.settings.never);
+    await page.reload();
+    await expect(page.getByTestId('last-backup')).toHaveText(t.settings.never);
+  });
+
+  test('lasting storage is asked for once a word is saved, not at startup', async ({ page }) => {
+    await page.addInitScript(() => {
+      const asked = { count: 0 };
+      Object.assign(globalThis, { asked });
+      navigator.storage.persisted = () => Promise.resolve(false);
+      navigator.storage.persist = () => {
+        asked.count++;
+        return Promise.resolve(false);
+      };
+    });
+    const asked = () => page.evaluate(() => (globalThis as unknown as { asked: { count: number } }).asked.count);
+    await open(page, '#/dictionary/new');
+    expect(await asked()).toBe(0);
+    await page.getByLabel(t.lang.de.word, { exact: true }).fill('gehen');
+    await page.getByLabel(t.lang.de.meaning).first().fill('gitmek');
+    await page.getByRole('button', { name: t.common.save }).click();
+    await expect.poll(() => readWords(page)).toEqual(['gehen']);
+    await expect.poll(asked).toBe(1);
+  });
+
+  test('home shows a reminder once older words have no backup', async ({ page }) => {
     await open(page);
     await expect(page.getByText(t.home.backupDue)).toHaveCount(0);
     await putWord(page, 'a', 'Fuß');
