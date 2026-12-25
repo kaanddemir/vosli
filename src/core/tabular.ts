@@ -1,4 +1,5 @@
 import type { LearningLanguage } from './learningLanguage';
+import { OTHER_COMMAS, OTHER_SEMICOLONS } from './neutral';
 import { foldForSearch } from './search';
 import { normalizeText } from './identity';
 import { parseArticle, splitArticle } from './vocabulary';
@@ -93,6 +94,7 @@ export interface ColumnMapping {
 const ROLES_OF: Readonly<Record<LearningLanguage, readonly ColumnRole[]>> = {
   de: ['german', 'article', 'turkish', 'plural', 'ignore'],
   en: ['german', 'turkish', 'ignore'],
+  other: ['german', 'turkish', 'ignore'],
 };
 export const columnRolesFor = (language: LearningLanguage): readonly ColumnRole[] => ROLES_OF[language];
 
@@ -100,6 +102,7 @@ export const columnRolesFor = (language: LearningLanguage): readonly ColumnRole[
 const WORD_HEADERS: Readonly<Record<LearningLanguage, readonly string[]>> = {
   de: ['almanca', 'deutsch', 'german'],
   en: ['ingilizce', 'englisch', 'english'],
+  other: [],
 };
 
 const headerNames = (language: LearningLanguage): Record<Exclude<ColumnRole, 'ignore'>, readonly string[]> => ({
@@ -155,13 +158,13 @@ export interface ParsedRow {
 }
 
 /** An article column wins; otherwise der Apfel in the German column is split. An article it cannot read stays visible for correction. */
-export function rowsFromTable(rows: readonly string[][], mapping: ColumnMapping): ParsedRow[] {
+export function rowsFromTable(rows: readonly string[][], mapping: ColumnMapping, language?: LearningLanguage): ParsedRow[] {
   const column = (role: ColumnRole) => mapping.roles.indexOf(role);
   const [german, article, turkish, plural] = [column('german'), column('article'), column('turkish'), column('plural')];
   const cell = (row: readonly string[], index: number) => (index >= 0 ? (row[index] ?? '') : '');
   return rows.slice(mapping.hasHeader ? 1 : 0).map((row, index) => {
     const typed = cell(row, article);
-    const split = splitArticle(cell(row, german));
+    const split = language === 'other' ? { article: null, lemma: normalizeText(cell(row, german)) } : splitArticle(cell(row, german));
     return {
       rowIndex: index + (mapping.hasHeader ? 1 : 0),
       german: typed ? normalizeText(cell(row, german)) : split.lemma,
@@ -175,12 +178,16 @@ export function rowsFromTable(rows: readonly string[][], mapping: ColumnMapping)
 /** Separators a person types between a word and its meaning, strongest first. Hyphens need spaces: E-Mail is one word. */
 const LINE_SEPARATORS: readonly RegExp[] = [/\t+/u, /\s*=\s*/u, /\s+[–—-]\s+/u, /\s*;\s*/u, /\s*:\s+/u, /\s*,\s*/u];
 
-export function splitLine(line: string): { german: string; turkish: string } {
+/** The same, with the marks other scripts use. A full-width colon has its space built in. */
+const OTHER_LINE_SEPARATORS: readonly RegExp[] = [/\t+/u, /\s*[=＝]\s*/u, /\s+[–—-]\s+/u, new RegExp(`\\s*[${OTHER_SEMICOLONS}]\\s*`, 'u'), /\s*(?::\s+|：\s*)/u, new RegExp(`\\s*[${OTHER_COMMAS}]\\s*`, 'u')];
+
+export function splitLine(line: string, language?: LearningLanguage): { german: string; turkish: string } {
   const value = normalizeText(line.replace(/\t/g, '\u0001')).replace(/\u0001/g, '\t');
+  const other = language === 'other';
   // Apfel, der, elma: the comma belongs to the article form before it separates the meaning.
-  const suffixed = /^(.+?,\s*(?:der|die|das))\s*,\s*(.+)$/iu.exec(value);
+  const suffixed = other ? null : /^(.+?,\s*(?:der|die|das))\s*,\s*(.+)$/iu.exec(value);
   if (suffixed) return { german: suffixed[1]!, turkish: suffixed[2]! };
-  for (const separator of LINE_SEPARATORS) {
+  for (const separator of other ? OTHER_LINE_SEPARATORS : LINE_SEPARATORS) {
     const match = separator.exec(value);
     if (match && match.index > 0) return { german: value.slice(0, match.index).trim(), turkish: value.slice(match.index + match[0].length).trim() };
   }
@@ -188,15 +195,15 @@ export function splitLine(line: string): { german: string; turkish: string } {
 }
 
 /** One entry per line. A line without a meaning stays, so it can be completed in the review. */
-export function rowsFromLines(text: string): ParsedRow[] {
+export function rowsFromLines(text: string, language?: LearningLanguage): ParsedRow[] {
   const rows: ParsedRow[] = [];
   text
     .replace(/^﻿/, '')
     .split(/\r\n|\r|\n/)
     .forEach((line, rowIndex) => {
       if (!line.trim()) return;
-      const { german, turkish } = splitLine(line);
-      const split = splitArticle(german);
+      const { german, turkish } = splitLine(line, language);
+      const split = language === 'other' ? { article: null, lemma: german } : splitArticle(german);
       rows.push({ rowIndex, german: split.lemma, article: split.article ?? '', turkish, plural: '' });
     });
   return rows;
@@ -214,5 +221,5 @@ export function parseImportText(text: string, origin: 'paste' | 'file', language
     const table = parseDelimited(text, delimiter);
     return { kind: 'table', table, ...guessColumns(table, language) };
   }
-  return { kind: 'lines', rows: rowsFromLines(text) };
+  return { kind: 'lines', rows: rowsFromLines(text, language) };
 }

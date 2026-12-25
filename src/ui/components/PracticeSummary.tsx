@@ -8,7 +8,7 @@ import { Icon } from './Icon';
 import { List, Row } from './List';
 import { Screen } from './Screen';
 import { meaningsOf, wordLabel } from './WordList';
-import { meaningLang, useLearningLanguage } from '../workspace';
+import { meaningLang, textIn, useLearningLanguage, wordLang } from '../workspace';
 
 interface PracticeSummaryProps {
   summary: RoundSummary;
@@ -53,7 +53,7 @@ export function PracticeSummary({ summary, wordOf, title = t.practice.summaryTit
           <List label={t.practice.toReview}>
             {review.map((item) => {
               const word = wordOf(item.wordId);
-              return word ? <Row key={`${item.wordId}|${item.track}`} lang={language} title={wordLabel(word)} detail={<span lang={meaningLang(language)}>{meaningsOf(word)}</span>} value={item.last === 'clean' ? <><Icon name="check" /><span class="visually-hidden">{t.practice.recovered}</span></> : undefined} /> : null;
+              return word ? <Row key={`${item.wordId}|${item.track}`} lang={wordLang(language)} title={wordLabel(word)} detail={<span {...textIn(meaningLang(language))}>{meaningsOf(word)}</span>} value={item.last === 'clean' ? <><Icon name="check" /><span class="visually-hidden">{t.practice.recovered}</span></> : undefined} /> : null;
             })}
           </List>
         )}

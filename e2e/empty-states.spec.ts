@@ -1,17 +1,37 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Page } from '@playwright/test';
-import { expect, learnEnglish, test } from './fixtures';
+import { expect, test } from './fixtures';
 import { t } from '../src/i18n/strings';
 
-// A German workspace offers A1 Essentials as a list in Collections, so its empty state belongs to English learners.
 const SCREENS = [
   { hash: '#/dictionary', title: t.dictionary.emptyTitle, support: t.dictionary.emptySupport, primary: t.dictionary.addWord },
   { hash: '#/collections', title: t.collections.emptyTitle, support: t.collections.emptySupport, primary: t.collections.create },
 ];
 
+/** German and English offer A1 Essentials in Collections, so its empty state is met in the Other workspace, which has no starter set. */
+const learnOther = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open('vosli');
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const tx = request.result.transaction('meta', 'readwrite');
+          tx.objectStore('meta').put({ key: 'learningLanguage', value: 'other' });
+          tx.oncomplete = () => {
+            request.result.close();
+            resolve();
+          };
+        };
+      }),
+  );
+
 const open = async (page: Page, hash: string, title: string) => {
-  if (hash === '#/collections') await learnEnglish(page);
   await page.goto(`./${hash}`);
+  if (hash === '#/collections') {
+    await expect(page.locator('h1')).toBeVisible();
+    await learnOther(page);
+  }
   await page.reload();
   await expect(page.getByText(title)).toBeVisible();
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
@@ -46,7 +66,7 @@ for (const { hash, title, support, primary } of SCREENS) {
   }
 }
 
-test('the letters over the book belong to the learning language, whatever the interface language', async ({ page }) => {
+test('the letters in the book belong to the learning language, whatever the interface language', async ({ page }) => {
   const letters = () => page.locator('.empty-fox-letter').allTextContents();
   await open(page, '#/dictionary', t.dictionary.emptyTitle);
   expect(await letters()).toEqual(['ä', 'ß']);
@@ -72,11 +92,12 @@ test('the letters over the book belong to the learning language, whatever the in
   await expect(page.locator('.empty-fox')).toHaveAttribute('aria-hidden', 'true');
   await expect.poll(letters).toEqual(['A', 'Z']);
   const [left, right] = await page.locator('.empty-fox-letter').evaluateAll((items) => items.map((item) => [item.getAttribute('x'), item.getAttribute('y'), item.getAttribute('transform')]));
-  expect(left).toEqual(['34', '52', 'rotate(-10 34 52)']);
-  expect(right).toEqual(['172', '44', 'rotate(9 172 44)']);
+  // One on each page, the same distance from the fold.
+  expect(left).toEqual(['74', '116', null]);
+  expect(right).toEqual(['146', '116', null]);
 });
 
-test('other empty messages stay plain, so the fox marks only a real first visit', async ({ page }) => {
+test('a page that does not exist stays plain: the fox is for empty places, not for errors', async ({ page }) => {
   await page.goto('./#/collections/none');
   await expect(page.getByText(t.collections.notFound).first()).toBeVisible();
   await expect(page.locator('.empty-fox')).toHaveCount(0);
@@ -152,11 +173,14 @@ test.describe('no favorites yet', () => {
     await expect(page.locator('.empty .btn')).toHaveCount(0);
   });
 
-  test('a search with no results stays plain', async ({ page }) => {
+  test('a search with no results has the fox with its magnifying glass, and the answer in view above a phone keyboard', async ({ page }) => {
     await openFavorites(page);
     await page.getByLabel(t.dictionary.searchLabel).fill('yokbuyle');
-    await expect(page.getByText(t.dictionary.noResults('yokbuyle'))).toBeVisible();
-    await expect(page.locator('.empty-fox')).toHaveCount(0);
+    await expect(page.locator('.empty-fox')).toHaveAttribute('data-scene', 'search');
+    await expect(page.locator('.empty-fox')).toHaveAttribute('aria-hidden', 'true');
+    await page.setViewportSize({ width: 390, height: 844 });
+    const answer = (await page.getByText(t.dictionary.noResults('yokbuyle'), { exact: true }).boundingBox())!;
+    expect(answer.y + answer.height).toBeLessThan(844 - 336);
   });
 
   test('going back to all words brings the list back', async ({ page }) => {
@@ -201,6 +225,50 @@ test.describe('no favorites yet', () => {
       await expect(page.getByText(t.dictionary.noFavoritesSupport)).toBeInViewport({ ratio: 1 });
       await open(page, '#/collections', t.collections.emptyTitle);
       expect(Math.abs((await page.locator('.empty-fox').boundingBox())!.width - size)).toBeLessThanOrEqual(1);
+    });
+  }
+});
+
+test.describe('studying with nothing to study', () => {
+  for (const hash of ['#/practice', '#/review']) {
+    for (const [width, height] of [[320, 568], [390, 844], [1280, 800]] as const) {
+      test(`${hash} without words shows the fox and the way to add some at ${width}x${height}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await page.goto(`./${hash}`);
+        await expect(page.getByText(t.practice.emptyTitle)).toBeVisible();
+        await expect(page.locator('.empty-fox')).toHaveAttribute('data-scene', 'practice');
+        await expect(page.getByRole('main').getByRole('link', { name: t.nav.import })).toBeInViewport({ ratio: 1 });
+        expect(await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight])).toEqual([0, 0]);
+      });
+    }
+  }
+});
+
+test('the drawing grows as one piece with larger text, letters included', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  await open(page, '#/dictionary', t.dictionary.emptyTitle);
+  const share = () => page.evaluate(() => document.querySelector('.empty-fox-letter')!.getBoundingClientRect().height / document.querySelector('.empty-fox')!.getBoundingClientRect().height);
+  const usual = await share();
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+  expect(await share()).toBeCloseTo(usual, 1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test.describe('a slow start', () => {
+  for (const [width, height] of [[320, 568], [1280, 800]] as const) {
+    test(`shows the fox over the loading text at ${width}x${height}, only once the wait is noticeable`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      // The dictionary never answers, so Smart Review keeps loading.
+      await page.route('**/dictionary/**', () => undefined);
+      await page.goto('./#/review');
+      const loading = page.locator('.screen > .loading');
+      await expect(loading).toBeVisible();
+      await expect(loading).toHaveAttribute('role', 'status');
+      const fox = (await loading.locator('.loading-fox').boundingBox())!;
+      const text = (await page.getByText(t.common.loading, { exact: true }).boundingBox())!;
+      expect(text.y).toBeGreaterThanOrEqual(fox.y + fox.height);
+      expect(Math.abs(fox.x + fox.width / 2 - (text.x + text.width / 2))).toBeLessThanOrEqual(1);
+      expect(await loading.evaluate((item) => getComputedStyle(item).animationDelay)).toBe('0.4s');
     });
   }
 });

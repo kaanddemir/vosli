@@ -243,8 +243,8 @@ for (const scheme of ['light', 'dark'] as const) {
     const form = await new AxeBuilder({ page }).exclude('.letters').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(form.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
 
-    await open(page, '#/settings');
-    await expect(page.getByRole('link', { name: t.settings.dictionaryLicense })).toHaveAttribute('href', /by-sa\/4\.0/);
+    await open(page, '#/settings/sources');
+    await expect(page.getByRole('link', { name: 'CC BY-SA 4.0' }).first()).toHaveAttribute('href', /by-sa\/4\.0/);
     // Colors ease in after a page load, and contrast can only be judged once they have arrived.
     await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => undefined))));
     const settings = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();

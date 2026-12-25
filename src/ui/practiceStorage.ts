@@ -47,8 +47,8 @@ export const saveSession = (language: LearningLanguage, session: unknown): void 
 export const readSavedReview = (language: LearningLanguage): unknown => read(() => sessionStorage, keyFor(REVIEW_SESSION_KEY, language));
 export const saveReviewSession = (language: LearningLanguage, session: unknown): void => write(() => sessionStorage, keyFor(REVIEW_SESSION_KEY, language), session);
 
-export const readReviewIncludeFlagged = (): boolean => read(() => localStorage, REVIEW_FLAGGED_KEY) === true;
-export const saveReviewIncludeFlagged = (include: boolean): void => write(() => localStorage, REVIEW_FLAGGED_KEY, include);
+export const readReviewIncludeFlagged = (language: LearningLanguage): boolean => read(() => localStorage, keyFor(REVIEW_FLAGGED_KEY, language)) === true;
+export const saveReviewIncludeFlagged = (language: LearningLanguage, include: boolean): void => write(() => localStorage, keyFor(REVIEW_FLAGGED_KEY, language), include);
 
 /** How Free Practice studies: by typing answers, by typing what is heard, by looking through cards, or by choosing in a test; and which side cards show first. */
 export type StudyMode = 'typed' | 'listen' | 'cards' | 'test';
@@ -63,7 +63,7 @@ const STUDIES: readonly StudyMode[] = ['typed', 'listen', 'cards', 'test'];
  * The ways each learning language can be studied. Both have recordings of their own, so both can be studied by ear;
  * a language added without recordings would leave listen out here, and never resume in it.
  */
-const STUDIES_OF: Readonly<Record<LearningLanguage, readonly StudyMode[]>> = { de: STUDIES, en: STUDIES };
+const STUDIES_OF: Readonly<Record<LearningLanguage, readonly StudyMode[]>> = { de: STUDIES, en: STUDIES, other: STUDIES.filter((study) => study !== 'listen') };
 export const studiesFor = (language: LearningLanguage): readonly StudyMode[] => STUDIES_OF[language];
 
 export function parseStudyChoice(value: unknown, language: LearningLanguage = 'de'): StudyChoice {

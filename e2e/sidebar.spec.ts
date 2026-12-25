@@ -75,17 +75,13 @@ test('works from the keyboard', async ({ page }) => {
 });
 
 for (const viewport of [{ width: 768, height: 1024 }, { width: 1024, height: 768 }, { width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 2560, height: 1300 }]) {
-  test(`Home adapts at ${viewport.width}px: centered, with bunting and scene across the content`, async ({ page }) => {
+  test(`Home adapts at ${viewport.width}px: centered, with the scene across the content`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await open(page);
     for (const toggle of [collapseButton, expandButton]) {
       const main = (await page.locator('main').boundingBox())!;
       const stage = (await page.locator('.today-title').boundingBox())!;
       expect(Math.abs(stage.x + stage.width / 2 - (main.x + main.width / 2))).toBeLessThanOrEqual(1);
-      const garland = page.locator('.today-garland-wide');
-      await expect(garland).toBeVisible();
-      await expect.poll(async () => (await garland.boundingBox())?.width).toBe(main.width);
-      await expect.poll(async () => (await garland.boundingBox())?.x).toBe(main.x);
       expect((await page.locator('.today-scene-art').boundingBox())!.width).toBe(main.width);
       await noSideScroll(page);
       await toggle(page).click();
@@ -93,7 +89,7 @@ for (const viewport of [{ width: 768, height: 1024 }, { width: 1024, height: 768
   });
 }
 
-for (const route of ['#/dictionary', '#/collections', '#/settings', '#/import']) {
+for (const route of ['#/dictionary', '#/collections', '#/settings', '#/settings/sources', '#/import']) {
   test(`${route} stays centered and without sideways scrolling when collapsed`, async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await open(page, route);
@@ -323,17 +319,6 @@ test.describe('animation', () => {
     await expect(expandButton(page)).toBeAttached();
     await expect.poll(() => width(page)).toBe(72);
     await noSideScroll(page);
-  });
-
-  test('the bunting does not redraw until the width settles', async ({ page }) => {
-    await open(page);
-    const garland = page.locator('.today-garland-wide');
-    const before = await garland.getAttribute('viewBox');
-    await page.locator('.sidebar-toggle').click();
-    await page.waitForTimeout(100);
-    expect(await garland.getAttribute('viewBox')).toBe(before);
-    await expect.poll(() => garland.getAttribute('viewBox')).not.toBe(before);
-    expect((await garland.boundingBox())!.width).toBe((await page.locator('main').boundingBox())!.width);
   });
 
   test('Home has no layout shift while toggling', async ({ page }) => {

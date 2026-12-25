@@ -4,11 +4,11 @@ Guidance for AI coding agents working on Vosli. For what the app does and how to
 
 ## Project Overview
 
-Vosli is a vocabulary learning app. Learners study **German or English** (the *learning language*, one workspace each) and enter their own meanings. The UI is **English (default), Turkish or German** (the *interface language*). Both are chosen in Settings and apply without a reload; the learning language is also chosen on first start. Reset all data keeps a valid interface language and otherwise starts in English.
+Vosli is a vocabulary learning app. Learners study **German, English or Other** (the *learning language*, one workspace each; Other holds words of any language) and enter their own meanings. The UI is **English (default), Turkish or German** (the *interface language*). Both are chosen in Settings and apply without a reload; the learning language is also chosen on first start. Reset all data keeps a valid interface language and otherwise starts in English.
 
 - Words are added by hand or imported (pasted text, CSV, text-based PDF) with a preview, then organized into favorites and collections.
 - Study modes: **Free Practice** (typing, listening, cards, multiple-choice Test) and **Smart Review** (FSRS-6).
-- German words are checked against an offline dictionary; English words are not. Pronunciation plays human recordings from Wikimedia Commons: German, and American or British English.
+- Words are checked against their own language's offline dictionary, which only advises. Pronunciation plays human recordings from Wikimedia Commons: German, and American or British English.
 - No server or account. Data lives in IndexedDB, backs up to one JSON file, and the app works offline as an installable PWA.
 - Stack: Preact, TypeScript, Vite, vite-plugin-pwa, Dexie, ts-fsrs, PDF.js; Vitest, Playwright and axe for tests.
 
@@ -28,13 +28,24 @@ Vosli is a vocabulary learning app. Learners study **German or English** (the *l
   - No hardcoded interface text in components. Every key exists in every language; counts are passed as numbers so each language pluralizes them.
   - A learner's word goes into a sentence exactly as saved (`der Apfel`): German templates quote it („…“) or put it after a colon, never re-inflect it.
   - Read `t` while rendering, never at module level, or a language change will not reach it.
-- **Vite + PWA:** Workbox precaches the build output, including `public/dictionary/de/*.txt` and `public/pronunciation/<language>/*.txt`. Everything the app needs offline must be in the build; the only runtime network call is pronunciation playback.
+- **Vite + PWA:** Workbox precaches the build output, including `public/dictionary/<language>/*.txt` and `public/pronunciation/<language>/*.txt`. Everything the app needs offline must be in the build; the only runtime network call is pronunciation playback.
 - **Dexie/IndexedDB:** schema changes are a new entry appended to `MIGRATIONS` in `src/data/schema.ts`; never edit a released migration. Backups (`src/data/backup.ts`) check the schema version and must keep reading older ones: a v1 backup is checked by the frozen rules in `src/data/backupV1.ts` (never edit it), converted to German, then checked by the current rules. A restore replaces every table in one transaction, then the app reloads.
 - **Learning languages:**
-  - Data: words, groups and sources carry `language: 'de' | 'en'` (`src/core/learningLanguage.ts`). Word identity and source file hash are unique per language (`[language+identityKey]`, `[language+fileHash]`). Cards, logs, memberships and import rows follow their word or source. Data functions take the language explicitly; writes refuse cross-language links (`LanguageMismatchError`). `meta` holds `learningLanguage` and `onboarding` (`src/data/learningMeta.ts`).
+  - Data: words, groups and sources carry `language: 'de' | 'en' | 'other'` (`src/core/learningLanguage.ts`). Word identity and source file hash are unique per language (`[language+identityKey]`, `[language+fileHash]`). Cards, logs, memberships and import rows follow their word or source. Data functions take the language explicitly; writes refuse cross-language links (`LanguageMismatchError`). `meta` holds `learningLanguage` and `onboarding` (`src/data/learningMeta.ts`).
   - UI: `useLearningLanguage()` (`src/ui/workspace.ts`) gives the open workspace; screens are keyed by it. Saved sessions and settings are per language (`src/ui/practiceStorage.ts`). A switch waits while a study session, an import or an unsaved edit is open. Settings asks before switching (`WorkspaceSwitcher`); the welcome and a backup restore do not.
-  - German only: article colors, the article choice and letters, dictionary checks, the import review's filter, Article/Plural import columns (`columnRolesFor`, `draftsFor`).
-  - Per-workspace visuals: Home's scene (`HomeScene`) is Berlin with black, red and gold bunting for German and London with navy, red and off-white for English, around the same fox. The Dictionary's empty-state letters (`EmptyFox`) are ä/ß or A/Z.
+  - Ask `hasArticles` and `hasResources` (dictionary, recordings, starter set) rather than naming languages. `ResourceLanguage` is `de | en`; "not German" never means English.
+  - **Other** is one generic workspace, not a language: never ask, guess or name which language a word is. It has no dictionary, spelling rules, articles, letter keys, recordings, listening or starter set, and loads none of their files.
+    - Its text is compared only by `src/core/neutral.ts`: second encodings, direction marks, punctuation and capitals are set aside; accents, vowel signs and all other letters count. These rules and its import separators apply to Other alone.
+    - Its text gets `lang=""` and `dir="auto"` through `textIn(wordLang(…))` and `textIn(meaningLang(…))`; use them for any learner text. The interface itself stays left to right.
+  - German only: article colors, the article choice and letters, article checks, Article/Plural import columns (`columnRolesFor`, `draftsFor`).
+  - Per-workspace visuals: Home's scene (`HomeScene`) is one street with three skylines around the same fox, with shared plots, windows and center roof: Berlin for German, Britain and America side by side for English, building styles from many regions and no single place for Other. Nothing decorates the top of Home.
+  - Empty places (`EmptyFox`) show the fox behind what the screen is about, one scene each for words, collections, favorites, no search results, no words to study and nothing due. Only the Dictionary's book differs: ä/ß, A/Z, plain lines for Other. Errors and missing pages stay plain.
+- **Starter sets:** A1, A2 and B1 Essentials for German and for English, one file each in `src/data/starterSets/`, loaded only when a set is added (`src/data/starter.ts`, `StarterDialog`). Collections offers every set not yet added, in no required order; the welcome and an empty Home offer A1 only. Nothing is added until the learner agrees.
+  - Meanings: German in English or Turkish, English in Turkish or German. The dialog always asks which; it opens on the interface language where the set has it, otherwise on none.
+  - Selection and meanings are Vosli's own. Never pick words from an exam provider's list or a source without clear permission. The references and their citations are in `entry.ts`, the READMEs and Sources & Licenses.
+  - English words are never earlier than their CEFR-J level, except the few everyday ones named in `entry.ts`. German levels are a guide: no openly licensed German list has CEFR levels.
+  - A word stands in one set of its language only. Words may share a meaning only where a note in parentheses tells them apart (`o (erkek)`, `o (kadın)`). `tests/starter-sets.test.ts` checks all of this, the dictionary checks and the answers; update `SIZES` when a set changes.
+  - Changing a set never touches lists learners already added.
 - **Vocabulary identity:** `identityKey()` in `src/core/identity.ts` decides when two rows are the same word (lemma, article, optional sense tag; case-sensitive), within one learning language. Duplicate detection and imports go through it.
 - **FSRS:** `src/core/scheduling/fsrs.ts` is the only module that imports ts-fsrs. The scheduler version is pinned on purpose. Cards are scheduled per word and track: `de_tr` (word to meaning), `tr_de` (meaning to word) and, German only, `article`. The track names are historical and also used for English.
 - **Study modes:**
@@ -44,11 +55,17 @@ Vosli is a vocabulary learning app. Learners study **German or English** (the *l
   - Card Study is unscored and writes nothing to scheduling.
   - Test (`src/core/practice/choices.ts`, `test.ts`) is read-only: options come only from saved words; its state lives in `sessionStorage`.
 - **Language data layout:** one folder or file per learning language code:
-  - `public/dictionary/de/`: the German dictionary (English has none).
+  - `public/dictionary/<language>/`: the dictionary and its `LICENSE.txt`.
   - `public/pronunciation/<language>/`: `credits.txt` and `LICENSE.txt`, plus `recordings.txt` for English.
   - `scripts/data/commons-audio-<language>.tsv`: Commons checks (`commonsCachePath` in `scripts/dictionary-audio.mjs`).
   - The build scripts take the `public` folder and write their language's folders. Generated files are never hand-edited.
+- **Sources & Licenses** (`#/settings/sources`, `SourcesScreen`): every source, credit and license of the app, for German and English, the same in every workspace. A new data source adds its credit here and in the READMEs. License notices link to the files in the build, so they open offline.
+  - Every entry is one `Source`, in one order: name (link), license · author, use, then a last line of links (license texts, citation). Standard licenses show their official name; custom terms are never summarized, only linked in full. What an entry lacks is left out; citations are complete and in their owner's wording.
+  - Vosli's own MIT license (`LICENSE.txt`) stays apart from third-party ones. `third-party-licenses.txt` is written at build time: Vite lists the bundled packages, `scripts/third-party-notices.mjs` adds what it cannot see (libraries inside PDF.js, the service worker, the correct Fira Sans notice). License texts are copied unchanged; `tests/licenses.test.ts` fails when an update needs a new check.
 - **Dictionary:** sorted text files read by binary search (`src/core/dictionary.ts`), built by `scripts/build-dictionary.mjs` from a Kaikki/Wiktionary dump. It only warns and suggests; it never silently changes a learner's words.
+  - `loadValidator(language)` (`src/dictionary/loadDictionary.ts`) gives each language's check behind one `Validate` type: German `src/core/validation.ts`, English `src/core/englishValidation.ts`. Accepted warnings (`dismissalKey`) and the stored result (`flaggedCache.ts`) are per language; German keeps its original keys.
+  - English: `public/dictionary/en/words.txt`, built by `scripts/build-english-dictionary.mjs` from a pinned ESDB commit (size 80 and below, no Australian English; both limits keep its license simple). It warns only about likely slips and names written small, never about unknown words. US/UK variants count as correct answers with a note.
+  - Smart Review holds back only flagged words with no started card (`heldBack` in `src/data/smartReview.ts`), in every language. A disputed article is still never asked.
 - **Pronunciation:**
   - German: recordings are chosen at dictionary build time and stored as tags in `public/dictionary/de/lemmas.txt`.
   - English: `public/pronunciation/en/recordings.txt`, built by `scripts/build-english-audio.mjs`. Rules (`scripts/english-audio.mjs`): the title, and any Commons redirect target, must say the word; Commons must file it as American or British English; American first. `tests/english-audio-data.test.ts` checks the shipped lists and layout.
@@ -58,7 +75,7 @@ Vosli is a vocabulary learning app. Learners study **German or English** (the *l
 
 ## Adding New Learning Languages
 
-**Current implementation:** German and English. Only `de` may have articles or `article` cards. German-specific: articles (`der`/`die`/`das`), gender, the `article` track, noun capitalization, German answer checking, the dictionary format and Commons `De-` recording names. English has no articles and no dictionary check, and its own answer rules (case-insensitive with a note, apostrophes kept).
+**Current implementation:** German and English, plus Other for everything else. Only `de` may have articles or `article` cards. German-specific: articles (`der`/`die`/`das`), gender, the `article` track, noun capitalization, German answer checking, the dictionary format and Commons `De-` recording names. English has no articles, and has its own spelling check and its own answer rules (case-insensitive with a note, apostrophes kept).
 
 **Guidelines for when that work is requested:**
 
@@ -71,7 +88,7 @@ Vosli is a vocabulary learning app. Learners study **German or English** (the *l
 - Keep the FSRS engine language-agnostic; tracks are what vary per language.
 - Extend shared abstractions only when a real language needs them.
 
-**Interface language vs. learning language:** the *interface language* is the UI locale (all text in `src/i18n`). The *learning language* is what is studied (vocabulary, grammar, pronunciation, exercises). They are chosen independently: a German interface is not a German learning language. Meanings are the learner's own (`meaningLang()` tags them `lang="tr"` in the German workspace only).
+**Interface language vs. learning language:** the *interface language* is the UI locale (all text in `src/i18n`). The *learning language* is what is studied (vocabulary, grammar, pronunciation, exercises). They are chosen independently: a German interface is not a German learning language. Meanings are the learner's own (`meaningLang()` tags them `lang="tr"` in the German workspace, and as unknown in Other).
 
 - Never infer one from the other.
 - Keep UI translations out of vocabulary data, grammar rules, pronunciation and learning logic.

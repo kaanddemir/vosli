@@ -7,9 +7,11 @@ import type { FsrsState } from '../../core/scheduling/fsrs';
 import { batchFrom } from '../../core/scheduling/queue';
 import { askItem, askedCount, createReviewSession, delayItem, dropItem, endSession, leaveFeedback, markReviewHint, nextStep, recordAnswer, returningCount, reviveReviewSession, totalCount, verdictFor, type ReviewSession, type SaveResult } from '../../core/scheduling/reviewSession';
 import { loadValidator } from '../../dictionary/loadDictionary';
-import { flaggedWaiting, issuesFor, loadReviewData, planFrom, readCardState, saveReview, waitingCards, type ReviewData } from '../../data/smartReview';
+import { variantsOf } from '../../data/practice';
+import { flaggedWaiting, isStudied, issuesFor, loadReviewData, planFrom, readCardState, saveReview, waitingCards, type ReviewData } from '../../data/smartReview';
 import type { Word } from '../../data/types';
 import { t } from '../../i18n/strings';
+import { EmptyFox } from '../components/EmptyFox';
 import { FlaggedWords } from '../components/FlaggedWords';
 import { Icon } from '../components/Icon';
 import { PracticeSummary } from '../components/PracticeSummary';
@@ -41,7 +43,7 @@ export function ReviewScreen() {
   const language = useLearningLanguage();
   const [session, setSessionState] = useState<ReviewSession | null>(null);
   const [shown, setShown] = useState<Shown | null>(null);
-  const [includeFlagged, setIncludeFlagged] = useState(readReviewIncludeFlagged);
+  const [includeFlagged, setIncludeFlagged] = useState(() => readReviewIncludeFlagged(language));
   const [data, setData] = useState<ReviewData | null>(null);
   const [starting, setStarting] = useState(false);
   const sessionRef = useRef<ReviewSession | null>(null);
@@ -62,8 +64,7 @@ export function ReviewScreen() {
 
   const readData = useCallback(async () => {
     // Waits for the dictionary, because a disputed article must not be asked as fact. It gives up by itself if it cannot load.
-    // The dictionary is German: another language neither waits for it nor loads it.
-    const latest = await loadReviewData(db, language === 'de' ? await loadValidator() : null, language);
+    const latest = await loadReviewData(db, await loadValidator(language), language);
     dataRef.current = latest;
     setData(latest);
     return latest;
@@ -96,7 +97,7 @@ export function ReviewScreen() {
       const item = next.items[step.index]!;
       const { word, card } = await readCardState(db, item.wordId, item.track);
       const issues = word && reference ? issuesFor(word, reference) : [];
-      const verdict = verdictFor(item, { word, card, doubt: doubtFrom(issues), leftOut: issues.length > 0 && !next.includeFlagged }, now);
+      const verdict = verdictFor(item, { word, card, doubt: doubtFrom(issues), leftOut: issues.length > 0 && !next.includeFlagged && !isStudied(item.wordId, { ...reference!, cards: card ? [...reference!.cards, card] : reference!.cards }) }, now);
       if (verdict.kind === 'ask') {
         next = askItem(next, step.index);
         show({ word: word!, expected: card?.fsrs ?? null });
@@ -154,7 +155,7 @@ export function ReviewScreen() {
       const item = current.items[current.current]!;
       const clean = text.trim();
       const issues = dataRef.current ? issuesFor(question.word, dataRef.current) : [];
-      const evaluation = evaluateAnswer(question.word, item.track, clean, { library, doubt: doubtFrom(issues) });
+      const evaluation = evaluateAnswer(question.word, item.track, clean, { library, doubt: doubtFrom(issues), variants: variantsOf(question.word, dataRef.current?.validate ?? null) });
       const at = Date.now();
       let result: SaveResult;
       try {
@@ -258,7 +259,7 @@ export function ReviewScreen() {
   if (data.words.length === 0) {
     return (
       <Screen title={t.review.title} actions={closeButton}>
-        <EmptyState title={t.practice.emptyTitle}>
+        <EmptyState title={t.practice.emptyTitle} art={<EmptyFox scene="practice" />}>
           <a class="btn" href={hrefFor('import')}>{t.nav.import}</a>
         </EmptyState>
       </Screen>
@@ -271,7 +272,7 @@ export function ReviewScreen() {
   return (
     <Screen title={t.review.title} actions={closeButton}>
       {questions === 0 && flagged.length === 0 ? (
-        <EmptyState title={t.review.emptyTitle}>
+        <EmptyState title={t.review.emptyTitle} art={<EmptyFox scene="rested" />}>
           <a class="btn" href={hrefFor('practice')}>{t.home.freePractice}</a>
         </EmptyState>
       ) : (
@@ -283,7 +284,7 @@ export function ReviewScreen() {
               include={includeFlagged}
               onInclude={(include) => {
                 setIncludeFlagged(include);
-                saveReviewIncludeFlagged(include);
+                saveReviewIncludeFlagged(language, include);
               }}
             />
           )}
@@ -305,7 +306,7 @@ export function ReviewScreen() {
 function Finished({ session, data, onContinue, onClose }: { session: ReviewSession; data: ReviewData; onContinue: () => void; onClose: () => void }) {
   const language = useLearningLanguage();
   const [now, setNow] = useState(() => Date.now());
-  const waiting = waitingCards(data, session.includeFlagged, now);
+  const waiting = waitingCards(data, now);
   useEffect(() => {
     const tick = () => setNow(Date.now());
     const timer = setInterval(tick, 1000);

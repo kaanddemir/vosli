@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { AUTOCORRECT_OFF } from '../inputProps';
+import { hasResources } from '../../core/learningLanguage';
 import { searchWords } from '../../core/search';
 import { addWordsToGroup, createCustomGroup, GROUP_NAME_MAX, GroupNameError, removeWordsFromGroup, renameGroup, restoreGroupMembers, type GroupNameProblem } from '../../data/groups';
 import { getGroupWithWords, listActiveWords, listGroupSummaries, listGroupWordIds } from '../../data/repository';
 import type { Group, GroupKind, GroupMember, Word } from '../../data/types';
 import { formatCount } from '../../i18n/format';
 import { inEveryLocale, t } from '../../i18n/strings';
-import { isStarterCollection, STARTER_LANGUAGE, STARTER_SIZE } from '../../data/starter';
+import { isStarterCollection, STARTER_LEVELS, starterSize, type StarterLevel } from '../../data/starter';
 import { StarterDialog } from '../components/StarterDialog';
 import { DeleteCollectionsDialog } from '../components/DeleteCollectionsDialog';
 import { EmptyFox } from '../components/EmptyFox';
@@ -20,7 +21,7 @@ import { WordList } from '../components/WordList';
 import { useDb } from '../dbContext';
 import { hrefFor, hrefForGroup, hrefForNewWord } from '../router';
 import { useLoad } from '../useLoad';
-import { meaningLang, useLearningLanguage } from '../workspace';
+import { meaningLang, textIn, useLearningLanguage, wordLang } from '../workspace';
 
 const KINDS: readonly GroupKind[] = ['pdf', 'custom'];
 
@@ -94,12 +95,14 @@ export function CollectionsScreen() {
   const [selected, setSelected] = useState<ReadonlySet<string> | null>(null);
   const [confirming, setConfirming] = useState(false);
   const allSelected = selected?.size === groups?.length;
-  const [offering, setOffering] = useState(false);
-  // A1 Essentials is part of the German workspace from the start: shown among the lists as any list is, and only
-  // written to the learner's words once they open it and agree. Once added, the real list stands in its place.
-  const starterNames = inEveryLocale((strings) => strings.starter.name);
-  const canAddStarter = language === STARTER_LANGUAGE && groups !== null && !groups.some(({ group }) => isStarterCollection(group, starterNames));
-  const shownCount = (groups?.length ?? 0) + (canAddStarter ? 1 : 0);
+  const [offering, setOffering] = useState<StarterLevel | null>(null);
+  // The Essentials are part of every workspace from the start: shown among the lists as any list is, and only
+  // written to the learner's words once they open one and agree. Once added, the real list stands in its place.
+  const offers = !hasResources(language) || groups === null ? [] : STARTER_LEVELS.filter((level) => {
+    const names = inEveryLocale((strings) => strings.starter.names[level]);
+    return !groups.some(({ group }) => isStarterCollection(group, names));
+  });
+  const shownCount = (groups?.length ?? 0) + offers.length;
 
   const toggle = (id: string, on: boolean) => {
     const next = new Set(selected);
@@ -140,8 +143,9 @@ export function CollectionsScreen() {
     >
       {state.status === 'loading' && <LoadingState />}
       {state.status === 'error' && <LoadError onRetry={() => void reload()} />}
-      {groups?.length === 0 && !canAddStarter && (
-        <EmptyState title={t.collections.emptyTitle} support={t.collections.emptySupport} art={<EmptyFox scene="box" />}>
+      {/* For a workspace without a starter set. Elsewhere the row below is there instead. */}
+      {groups?.length === 0 && offers.length === 0 && (
+        <EmptyState title={t.collections.emptyTitle} support={t.collections.emptySupport} art={<EmptyFox scene="collections" />}>
           <div class="empty-actions">
             {newList(true)}
             <a class="btn" href={hrefFor('import')}>{t.nav.import}</a>
@@ -160,7 +164,7 @@ export function CollectionsScreen() {
       )}
       {KINDS.map((kind) => {
         const ofKind = groups?.filter(({ group }) => group.kind === kind) ?? [];
-        const starterHere = kind === 'custom' && canAddStarter && !selected;
+        const starterHere = kind === 'custom' && offers.length > 0 && !selected;
         return (
           (ofKind.length > 0 || starterHere) && (
             <List key={kind} label={t.collections.kinds[kind]}>
@@ -178,14 +182,16 @@ export function CollectionsScreen() {
                 ),
               )}
               {/* Looks and reads like every list; opening it asks before anything is added. */}
-              {starterHere && <Row title={t.starter.name} value={formatCount(STARTER_SIZE)} chevron onClick={() => setOffering(true)} />}
+              {starterHere && hasResources(language) && offers.map((level) => <Row key={level} title={t.starter.names[level]} value={formatCount(starterSize(language, level))} chevron onClick={() => setOffering(level)} />)}
             </List>
           )
         );
       })}
-      {offering && (
+      {offering && hasResources(language) && (
         <StarterDialog
-          onClose={() => setOffering(false)}
+          language={language}
+          level={offering}
+          onClose={() => setOffering(null)}
           onAdded={({ group }) => {
             location.hash = hrefForGroup(group.id);
           }}
@@ -235,7 +241,7 @@ function WordPicker({ group, onClose, onAdded }: { group: Group; onClose: () => 
   const [busy, setBusy] = useState(false);
 
   const words = state.status === 'ready' ? state.data : null;
-  const results = useMemo(() => searchWords(words ?? [], query), [words, query]);
+  const results = useMemo(() => searchWords(words ?? [], query, language), [words, query, language]);
 
   const toggle = (word: Word, on: boolean) => {
     const next = new Set(selected);
@@ -291,8 +297,8 @@ function WordPicker({ group, onClose, onAdded }: { group: Group; onClose: () => 
                   <label class="check-row">
                     <input type="checkbox" checked={selected.has(word.id)} onChange={(event) => toggle(word, event.currentTarget.checked)} />
                     <span class="row-text">
-                      <span class="row-title" lang={language}><GermanWord word={word} /></span>
-                      <span class="row-detail" lang={meaningLang(language)}>{meaningsOf(word)}</span>
+                      <span class="row-title" {...textIn(wordLang(language))}><GermanWord word={word} /></span>
+                      <span class="row-detail" {...textIn(meaningLang(language))}>{meaningsOf(word)}</span>
                     </span>
                   </label>
                 </li>
@@ -430,7 +436,7 @@ export function GroupScreen({ groupId }: { groupId: string }) {
       </p>
       {failed && dialog === null && <p class="status-error" role="alert">{t.common.saveFailed}</p>}
       {list.length === 0 ? (
-        <EmptyState title={t.collections.emptyGroup}>
+        <EmptyState title={t.collections.emptyGroup} art={<EmptyFox scene="collections" />}>
           {custom && (
             <div class="empty-actions">
               {addButton(true)}

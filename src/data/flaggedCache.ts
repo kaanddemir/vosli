@@ -1,7 +1,8 @@
 import type { Issue } from '../core/issues';
-import type { Word } from './types';
+import type { LearningLanguage, Word } from './types';
 
-const KEY = 'vosli.flag-check';
+/** One result per learning language, so switching workspaces keeps both. German keeps the name it always had. */
+const keyOf = (language: LearningLanguage) => (language === 'de' ? 'vosli.flag-check' : `vosli.flag-check.${language}`);
 
 /**
  * The last dictionary result on this device, kept out of the database so backups stay about learning
@@ -23,18 +24,18 @@ export function checkSignature(words: readonly Pick<Word, 'id' | 'lemma' | 'arti
   return `${__BUILD_ID__}:${words.length}:${(hash >>> 0).toString(36)}`;
 }
 
-export function readCheckedFlags(signature: string): Map<string, Issue[]> | null {
+export function readCheckedFlags(language: LearningLanguage, signature: string): Map<string, Issue[]> | null {
   try {
-    const stored = JSON.parse(localStorage.getItem(KEY) ?? 'null') as { signature?: unknown; flagged?: [string, Issue[]][] } | null;
+    const stored = JSON.parse(localStorage.getItem(keyOf(language)) ?? 'null') as { signature?: unknown; flagged?: [string, Issue[]][] } | null;
     return stored?.signature === signature && Array.isArray(stored.flagged) ? new Map(stored.flagged) : null;
   } catch {
     return null;
   }
 }
 
-export function saveCheckedFlags(signature: string, flagged: ReadonlyMap<string, Issue[]>): void {
+export function saveCheckedFlags(language: LearningLanguage, signature: string, flagged: ReadonlyMap<string, Issue[]>): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ signature, flagged: [...flagged] }));
+    localStorage.setItem(keyOf(language), JSON.stringify({ signature, flagged: [...flagged] }));
   } catch {
     /* Not remembered, which is fine. */
   }

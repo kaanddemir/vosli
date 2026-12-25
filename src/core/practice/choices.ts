@@ -1,6 +1,6 @@
 import { ARTICLES, type PartOfSpeech } from '../vocabulary';
 import { normalizeText, type Article } from '../identity';
-import { evaluateAnswer, isAccepted, lemmasOf, meaningKeysOf, NO_DOUBT, type AnswerWord, type DictionaryDoubt, type Track } from './answers';
+import { evaluateAnswer, isAccepted, lemmaKeysOf, lemmasOf, meaningKeysOf, NO_DOUBT, type AnswerWord, type DictionaryDoubt, type Track } from './answers';
 import { shuffled, tracksFor, type PracticeMode } from './selection';
 
 /**
@@ -65,7 +65,9 @@ const spellingKey = (text: string) =>
 const categoryOf = (word: ChoiceWord): Category => (word.article ? 'noun' : /\s/u.test(normalizeText(word.lemma)) ? 'phrase' : 'word');
 
 function entryFor(word: ChoiceWord): Entry {
-  return { word, german: [...new Set(lemmasOf(word).map(spellingKey))], meanings: [...meaningKeysOf(word)], noun: word.article !== null, category: categoryOf(word) };
+  // In the Other workspace an accent or a vowel sign makes another word: año is a fair wrong option for ano.
+  const german = word.language === 'other' ? lemmaKeysOf(word) : [...new Set(lemmasOf(word).map(spellingKey))];
+  return { word, german, meanings: [...meaningKeysOf(word)], noun: word.article !== null, category: categoryOf(word) };
 }
 
 /** ev and ev sahibi, almak and satın almak: one is part of the other, so neither is safely wrong. */

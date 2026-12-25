@@ -1,6 +1,7 @@
 import type { Dictionary, LemmaEntry } from './dictionary';
 import { stripClosingPunctuation, type Article } from './identity';
 import { UNCHECKED, type Issue, type IssueCode, type Suggestion, type Validation, type ValidationNote, type ValidationStatus } from './issues';
+import { MAX_SUGGESTIONS, MIN_SPELL_LENGTH, slipsOf } from './spelling';
 import { meaningKey, parseArticle, splitMeanings } from './vocabulary';
 
 
@@ -52,9 +53,6 @@ function compoundHead(dict: Dictionary, word: string, depth = 1): LemmaEntry | n
 const DIGRAPHS: readonly (readonly [string, string])[] = [['ae', 'ä'], ['oe', 'ö'], ['ue', 'ü'], ['Ae', 'Ä'], ['Oe', 'Ö'], ['Ue', 'Ü'], ['ss', 'ß'], ['ß', 'ss']];
 const LETTERS = 'abcdefghijklmnopqrstuvwxyzäöüßé';
 const ACCENTED: Readonly<Record<string, string>> = { a: 'ä', o: 'ö', u: 'ü', e: 'é' };
-/** More close words than this means the typing could have been aiming at anything. */
-const MAX_SUGGESTIONS = 3;
-const MIN_SPELL_LENGTH = 4;
 
 function digraphVariants(word: string): string[] {
   const found = new Set<string>();
@@ -67,20 +65,12 @@ function digraphVariants(word: string): string[] {
 /** Every word one typing slip away. Accent slips come first: Tur for Tür is likelier than Tor. */
 function nearby(word: string): { accent: string[]; other: string[] } {
   const accent = new Set<string>();
-  const other = new Set<string>();
-  const first = word.charAt(0);
-  const keepCase = (text: string) => (isCapitalized(first) ? upperFirst(text) : text);
+  const keepCase = (text: string) => (isCapitalized(word.charAt(0)) ? upperFirst(text) : text);
   for (let i = 0; i < word.length; i++) {
-    const before = word.slice(0, i);
-    const after = word.slice(i + 1);
-    const char = word.charAt(i);
-    const mark = ACCENTED[char.toLocaleLowerCase('de')];
-    if (mark) accent.add(keepCase(before + mark + after));
-    other.add(keepCase(before + after));
-    if (i + 1 < word.length) other.add(keepCase(before + word.charAt(i + 1) + char + word.slice(i + 2)));
-    for (const letter of LETTERS) other.add(keepCase(before + letter + after));
+    const mark = ACCENTED[word.charAt(i).toLocaleLowerCase('de')];
+    if (mark) accent.add(keepCase(word.slice(0, i) + mark + word.slice(i + 1)));
   }
-  for (let i = 0; i <= word.length; i++) for (const letter of LETTERS) other.add(keepCase(word.slice(0, i) + letter + word.slice(i)));
+  const other = new Set([...slipsOf(word, LETTERS)].map(keepCase));
   other.delete(word);
   for (const seen of accent) other.delete(seen);
   return { accent: [...accent], other: [...other] };
@@ -243,15 +233,18 @@ export function validateEntry(dict: Dictionary, german: string, articleText: str
   return article ? checkWithArticle(dict, word, article, turkish) : checkWithoutArticle(dict, word);
 }
 
-/** Remembers answers, so unchanged rows are not checked again each time another row changes. */
+/** One learning language's check of an entry: its text, its article if the language has them, and its meanings. */
 export type Validate = (german: string, article: string, turkish: string) => Validation;
 
-export function createValidator(dict: Dictionary): Validate {
+/** Remembers answers, so unchanged rows are not checked again each time another row changes. */
+export function remembered(check: Validate): Validate {
   const known = new Map<string, Validation>();
   return (german, article, turkish) => {
     const key = `${german}\t${article}\t${turkish}`;
     let answer = known.get(key);
-    if (!answer) known.set(key, (answer = validateEntry(dict, german, article, turkish)));
+    if (!answer) known.set(key, (answer = check(german, article, turkish)));
     return answer;
   };
 }
+
+export const createValidator = (dict: Dictionary): Validate => remembered((german, article, turkish) => validateEntry(dict, german, article, turkish));

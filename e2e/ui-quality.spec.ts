@@ -4,7 +4,7 @@ import { expect, test } from './fixtures';
 import { formatCount } from '../src/i18n/format';
 import { t } from '../src/i18n/strings';
 
-const ROUTES = ['#/', '#/dictionary', '#/collections', '#/practice', '#/review', '#/import', '#/settings'];
+const ROUTES = ['#/', '#/dictionary', '#/collections', '#/practice', '#/review', '#/import', '#/settings', '#/settings/sources'];
 
 async function open(page: Page, hash = '#/') {
   await page.goto(`./${hash}`);

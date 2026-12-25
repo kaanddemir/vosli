@@ -1,6 +1,7 @@
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
+import { NOTICES_FILE, thirdPartyNotices } from './scripts/third-party-notices.mjs';
 
 // Relative base and hash routes let the app run from any static host path.
 export default defineConfig({
@@ -8,16 +9,17 @@ export default defineConfig({
   // Marks stored dictionary results, which only hold for the build that made them.
   define: { __BUILD_ID__: JSON.stringify(String(Date.now())) },
   // Minifying drops the notices of bundled packages, and their licenses ask that they ship with the code.
-  build: { target: 'es2022', license: { fileName: 'third-party-licenses.md' } },
+  build: { target: 'es2022', license: { fileName: NOTICES_FILE } },
   plugins: [
     preact(),
+    thirdPartyNotices(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
       manifest: {
         name: 'Vosli',
         short_name: 'Vosli',
-        description: 'Learn German or English vocabulary with Vosli: add your own words, practice them and review them at the right time.',
+        description: 'Learn German vocabulary with your own words: add them, practice them and review them at the right time.',
         lang: 'en',
         id: './',
         start_url: '.',

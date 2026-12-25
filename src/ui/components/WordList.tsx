@@ -7,7 +7,7 @@ import { hrefForWord } from '../router';
 import { Icon } from './Icon';
 import { List } from './List';
 import { SpeakerButton } from './SpeakerButton';
-import { meaningLang, useLearningLanguage } from '../workspace';
+import { meaningLang, textIn, useLearningLanguage, wordLang } from '../workspace';
 
 const PAGE = 100;
 
@@ -67,7 +67,7 @@ function RevealedAnswer({ lang, focus, onFocused, children }: { lang: string | u
     // Once only: a later search or page of results must not pull focus back here.
     onFocused();
   }, []);
-  return <span ref={ref as Ref<HTMLSpanElement>} class="row-detail row-answer" lang={lang} tabIndex={-1}>{children}</span>;
+  return <span ref={ref as Ref<HTMLSpanElement>} class="row-detail row-answer" {...textIn(lang)} tabIndex={-1}>{children}</span>;
 }
 
 export function WordList({ words, groupId, selection, view }: { words: readonly Word[]; groupId?: string; selection?: Selection | undefined; view?: ListView | undefined }) {
@@ -80,8 +80,8 @@ export function WordList({ words, groupId, selection, view }: { words: readonly 
   // Which side leads, with its language, so a screen reader reads each line in the right voice.
   const sides = (word: Word) =>
     turkishFirst
-      ? { top: meaningsOf(word), topLang: meaning, bottom: german(word), bottomLang: language }
-      : { top: german(word), topLang: language, bottom: meaningsOf(word), bottomLang: meaning };
+      ? { top: meaningsOf(word), topLang: meaning, bottom: german(word), bottomLang: wordLang(language) }
+      : { top: german(word), topLang: wordLang(language), bottom: meaningsOf(word), bottomLang: meaning };
 
   return (
     <>
@@ -95,8 +95,8 @@ export function WordList({ words, groupId, selection, view }: { words: readonly 
                 <label class="check-row select-row">
                   <input type="checkbox" checked={selection.ids.has(word.id)} onChange={(event) => selection.onToggle(word, event.currentTarget.checked)} />
                   <span class="row-text">
-                    <span class="row-title" lang={topLang}>{top}</span>
-                    <span class="row-detail" lang={bottomLang}>{bottom}</span>
+                    <span class="row-title" {...textIn(topLang)}>{top}</span>
+                    <span class="row-detail" {...textIn(bottomLang)}>{bottom}</span>
                   </span>
                   {word.favoritedAt !== null && <span class="row-value"><Favorite /></span>}
                 </label>
@@ -112,7 +112,7 @@ export function WordList({ words, groupId, selection, view }: { words: readonly 
               <li key={word.id} class="list-item">
                 <div class="row row-stretch">
                   <span class="row-text">
-                    <a class="row-title row-link" href={hrefForWord(word.id, groupId)} lang={topLang}>{top}</a>
+                    <a class="row-title row-link" href={hrefForWord(word.id, groupId)} {...textIn(topLang)}>{top}</a>
                     {revealed ? (
                       <RevealedAnswer lang={bottomLang} focus={focusAnswer.current === word.id} onFocused={() => (focusAnswer.current = null)}>{bottom}</RevealedAnswer>
                     ) : (
@@ -147,8 +147,8 @@ export function WordList({ words, groupId, selection, view }: { words: readonly 
             <li key={word.id} class="list-item">
               <div class="row row-press row-stretch">
                 <a class="row-text row-link" href={hrefForWord(word.id, groupId)}>
-                  <span class="row-title" lang={topLang}>{top}</span>
-                  <span class="row-detail"><span lang={bottomLang}>{bottom}</span></span>
+                  <span class="row-title" {...textIn(topLang)}>{top}</span>
+                  <span class="row-detail"><span {...textIn(bottomLang)}>{bottom}</span></span>
                   {word.favoritedAt !== null && <span class="visually-hidden">{t.dictionary.favorite}</span>}
                 </a>
                 {word.favoritedAt !== null && <FavoriteMark />}

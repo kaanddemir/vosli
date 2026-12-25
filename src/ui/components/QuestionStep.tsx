@@ -11,8 +11,11 @@ import { player } from '../../audio/pronunciation';
 import { PracticeView, type FeedbackLine, type FeedbackView, type ListenPrompt } from './PracticeView';
 import { usePlaybackStatus, usePreparedPronunciation, usePronunciation, useAudioIndex } from './SpeakerButton';
 import { wordLabel } from './WordList';
-import { meaningLang, useLearningLanguage } from '../workspace';
-import type { LearningLanguage } from '../../core/learningLanguage';
+import { meaningLang, useLearningLanguage, wordLang } from '../workspace';
+import { hasArticles, type LearningLanguage } from '../../core/learningLanguage';
+
+/** Keeps a masked right-to-left word in its own reading order inside the sentence that shows it. */
+const isolated = (text: string) => `\u2068${text}\u2069`;
 
 const ARTICLE_CHOICES = ['der', 'die', 'das'] as const;
 /** A quick second press of Enter is a double press, not someone who has read the feedback. */
@@ -23,7 +26,7 @@ const isCoarse = () => matchMedia('(pointer: coarse)').matches;
 const bareOrFull = (word: Word, doubtful: boolean) => (doubtful ? word.lemma : wordLabel(word));
 const meaningList = (word: Word) => word.meanings.map((meaning) => meaning.text).join(', ');
 /** The saved word the answer turned out to be, in its language, then what it means. */
-const otherWord = (label: string, meanings: readonly string[], language: LearningLanguage): FeedbackLine => ({ label: { text: label, lang: language }, text: meanings.join(', '), lang: meaningLang(language) });
+const otherWord = (label: string, meanings: readonly string[], language: LearningLanguage): FeedbackLine => ({ label: { text: label, lang: wordLang(language) }, text: meanings.join(', '), lang: meaningLang(language) });
 
 function feedbackFor(answered: Answered, track: QuestionKind, word: Word, issues: readonly Issue[]): FeedbackView {
   const doubt = doubtFrom(issues);
@@ -32,10 +35,10 @@ function feedbackFor(answered: Answered, track: QuestionKind, word: Word, issues
   const stored = wordLabel(word);
   const shown = bareOrFull(word, doubt.article);
   const meaningTag = meaningLang(word.language);
-  const german = (label: string, text: string): FeedbackLine => ({ label: { text: label }, text, lang: word.language });
+  const german = (label: string, text: string): FeedbackLine => ({ label: { text: label }, text, lang: wordLang(word.language) });
   const meanings = (label: string, text: string): FeedbackLine => ({ label: { text: label }, text, lang: meaningTag });
   /** The answer as a word, so its article can take its color. A doubtful article is left out, as in the text. */
-  const answerWord = (full: boolean): FeedbackLine => ({ text: full ? stored : shown, lang: word.language, word: full || !doubt.article ? word : { article: null, lemma: word.lemma } });
+  const answerWord = (full: boolean): FeedbackLine => ({ text: full ? stored : shown, lang: wordLang(word.language), word: full || !doubt.article ? word : { article: null, lemma: word.lemma } });
   // Heard only from feedback, after the answer. A doubted article is left out of its label, as it is from the text.
   const speak = doubt.article ? { lemma: word.lemma, article: null, pos: word.pos } : word;
   const otherLabel = evaluation.other ? `${evaluation.other.article ? `${evaluation.other.article} ` : ''}${evaluation.other.lemma}` : '';
@@ -50,6 +53,7 @@ function feedbackFor(answered: Answered, track: QuestionKind, word: Word, issues
     if (evaluation.correct) {
       if (evaluation.note === 'case') lines.push(german(t.practice.caseNote, shown));
       if (evaluation.note === 'dictionary') lines.push(german(t.practice.dictionaryNote, stored));
+      if (evaluation.note === 'variant') lines.push(german(t.practice.variantNote, stored));
       return { kind: 'correct', title: hinted ? t.practice.correctHinted : t.practice.correct, answer: answerWord(false), lines: [meaning, ...lines], ...caution };
     }
     if (typed === '') return { kind: 'revealed', title: t.practice.revealed, answer: answerWord(false), lines: [meaning], ...caution };
@@ -63,6 +67,7 @@ function feedbackFor(answered: Answered, track: QuestionKind, word: Word, issues
     if (evaluation.result === 'also_valid') lines.push(german(t.practice.alsoAsked, stored));
     if (evaluation.note === 'case') lines.push(german(t.practice.caseNote, shown));
     if (evaluation.note === 'dictionary') lines.push(german(t.practice.dictionaryNote, stored));
+    if (evaluation.note === 'variant') lines.push(german(t.practice.variantNote, stored));
     if (track === 'de_tr') {
       const rest = word.meanings.map((meaning) => meaning.text).filter((text) => meaningKey(text) !== meaningKey(typed));
       if (rest.length > 0 && rest.length < word.meanings.length) lines.push(meanings(t.practice.alsoMeans, rest.join(', ')));
@@ -278,17 +283,17 @@ export function QuestionStep({ word, track, listen, issues, stepKey, answered, h
       cue={cue}
       tag={tag}
       question={question}
-      questionLang={track === 'tr_de' ? meaningLang(language) : language}
+      questionLang={track === 'tr_de' ? meaningLang(language) : wordLang(language)}
       listen={listenPrompt}
       {...(track === 'article' ? { detail: meaningList(word) } : {})}
       answer={answered ? answered.typed : typed}
-      answerLang={track === 'de_tr' ? meaningLang(language) : language}
+      answerLang={track === 'de_tr' ? meaningLang(language) : wordLang(language)}
       feedback={feedback}
-      hint={hint}
+      hint={hint && language === 'other' ? isolated(hint) : hint}
       hintSpoken={hintSpoken}
       hintMore={hintMore}
       hintAvailable={stages.length > 0}
-      showLetters={language === 'de' && (track === 'tr_de' || listening)}
+      showLetters={hasArticles(language) && (track === 'tr_de' || listening)}
       {...(track === 'article' ? { choices: ARTICLE_CHOICES } : {})}
       announcement={say}
       actionLabel={answered ? (lastStep ? t.practice.seeSummary : t.practice.next) : t.practice.check}

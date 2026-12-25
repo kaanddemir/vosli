@@ -1,6 +1,7 @@
 import Dexie from 'dexie';
 import { classifyEntry, indexKnown, SEPARATE, type Classification, type KnownEntry } from '../core/review';
 import { newId } from '../core/id';
+import { hasArticles } from '../core/learningLanguage';
 import { affectedTracks } from '../core/scheduling/invalidation';
 import { fieldsFor, meaningKey, type WordDraft } from '../core/vocabulary';
 import type { AppDatabase } from './db';
@@ -28,7 +29,7 @@ export class LanguageMismatchError extends Error {
 
 /** German nouns carry der, die or das. No other learning language has them, so nothing else may store one. */
 export function assertArticleFits(language: LearningLanguage, article: Word['article']): void {
-  if (article !== null && language !== 'de') throw new LanguageMismatchError(`A ${language} word cannot have the article ${article}`);
+  if (article !== null && !hasArticles(language)) throw new LanguageMismatchError(`A ${language} word cannot have the article ${article}`);
 }
 
 /** The word holding an identity within one language. The same spelling in another language is another word. */

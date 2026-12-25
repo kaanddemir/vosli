@@ -1,5 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { t } from '../../i18n/strings';
+import { textIn } from '../workspace';
+import { FoxHead } from './FoxMascot';
 import { Icon } from './Icon';
 
 interface ScreenProps {
@@ -33,7 +35,7 @@ export function Screen({ title, eyebrow, eyebrowClip = false, back, actions, tit
         <div class="page-title-row">
           <div class="page-title">
             {eyebrow && <p class={eyebrowClip ? 'eyebrow eyebrow-clip' : 'eyebrow'} title={eyebrowClip ? eyebrow : undefined}>{eyebrow}</p>}
-            {title !== null && <h1 lang={titleLang}>{title}</h1>}
+            {title !== null && <h1 {...textIn(titleLang)}>{title}</h1>}
           </div>
           {actions && <div class="page-actions">{actions}</div>}
         </div>
@@ -58,7 +60,12 @@ export function EmptyState({ title, support, art, children }: { title: string; s
 }
 
 /** Only appears if reading takes noticeably long, so a normal visit never flickers. */
-export const LoadingState = () => <p class="loading" role="status">{t.common.loading}</p>;
+export const LoadingState = () => (
+  <div class="loading" role="status">
+    <svg class="loading-fox" viewBox="0 0 512 512" aria-hidden="true"><FoxHead face="open" /></svg>
+    <p>{t.common.loading}</p>
+  </div>
+);
 
 export const LoadError = ({ onRetry }: { onRetry: () => void }) => (
   <EmptyState title={t.common.loadFailed}>

@@ -23,20 +23,15 @@
   /* Behind the first-start welcome: Home stays recognizable, but out of focus. */
   --backdrop-blur: 6px;
   /* Home roofline. Decorative and never behind text, so only the steps between them matter. */
-  --scene-far: #efebe3;
-  --scene-near: #e4ded3;
-  --scene-window: #f1ede6;
+  --scene-far: #e9e3d8;
+  --scene-near: #ded6c8;
+  --scene-window: #eee9e0;
   --scene-lit: #e3a999;
   --scene-glow: rgb(183 71 58 / 0.2);
   --fox: #b7473a;
-  --flag-black: #3d3a36;
-  --flag-red: #b7473a;
-  --flag-gold: #c9a24e;
-  --flag-cream: #e6dcc8;
-  /* English workspace: the Union Jack's navy, red and white, muted to sit beside the German flags. */
-  --flag-navy: #2f3f5f;
-  --flag-crimson: #a93a44;
-  --flag-white: #e1ded7;
+  /* The two quiet colors of the drawings on empty screens, beside the fox's red. */
+  --art-gold: #c9a24e;
+  --art-cream: #e6dcc8;
   /* Optional article colors: muted, and at least 4.5:1 on every surface a word sits on. */
   --article-der: #3c6694;
   --article-die: #a63f6b;
@@ -49,8 +44,8 @@
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-2xl: 2rem;
-  /* Letters drawn into an illustration, not text to read. */
-  --text-art: 1.5rem;
+  /* Letters drawn into an illustration, in its own units: it grows as a whole. */
+  --text-art: 25px;
   --text-display: clamp(2.25rem, 1.9rem + 1.6vw, 3rem);
   --weight-regular: 400;
   --weight-medium: 500;
@@ -124,19 +119,14 @@
   --success-soft: #1f2a24;
   --fill: rgb(242 238 232 / 0.07);
   --scrim: rgb(0 0 0 / 0.6);
-  --scene-far: #212120;
-  --scene-near: #2b2a28;
-  --scene-window: #1f1f1e;
+  --scene-far: #2a2927;
+  --scene-near: #35332f;
+  --scene-window: #232221;
   --scene-lit: #8f5448;
   --scene-glow: rgb(213 110 97 / 0.22);
   --fox: #b7473a;
-  --flag-black: #55524d;
-  --flag-red: #b5574b;
-  --flag-gold: #b08f47;
-  --flag-cream: #cfc6b4;
-  --flag-navy: #4d5c7c;
-  --flag-crimson: #b0525a;
-  --flag-white: #d3cfc7;
+  --art-gold: #b08f47;
+  --art-cream: #cfc6b4;
   --article-der: #8eaed4;
   --article-die: #df98b6;
   --article-das: #b8a2dc;

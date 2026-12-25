@@ -1,4 +1,4 @@
-Vosli German pronunciation credits
+Vosli German Pronunciation Credits
 
 Source: the recordings linked on German entries of German Wiktionary (https://de.wiktionary.org/), by its
 contributors, data dump of 2026-11-01, via Kaikki.org (https://kaikki.org/dewiktionary/rawdata.html), each checked

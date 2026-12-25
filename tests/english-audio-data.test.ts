@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { AUDIO_FILES, createAudioIndex, parseAudioTags, parseCredits, saysLemma } from '../src/audio/audioIndex';
-import { LEARNING_LANGUAGES } from '../src/core/learningLanguage';
+import { hasResources, LEARNING_LANGUAGES } from '../src/core/learningLanguage';
 
 /**
  * The English pronunciation list as shipped, built offline from the Commons check: every line must be one the app can
@@ -73,14 +73,15 @@ describe('the German recordings list, beside it', () => {
 
 describe('the shipped language data, one folder per language', () => {
   it('has every file the app reads, with its license beside it', () => {
-    for (const language of LEARNING_LANGUAGES) {
+    for (const language of LEARNING_LANGUAGES.filter(hasResources)) {
       for (const path of Object.values(AUDIO_FILES[language])) expect(existsSync(join(import.meta.dirname, '..', 'public', path)), path).toBe(true);
       // Every credits file reads, and names authors and licenses.
       const credits = parseCredits(publicFile(AUDIO_FILES[language].credits));
       expect(credits.license(0), language).not.toBeNull();
       expect(existsSync(join(import.meta.dirname, '..', 'public', 'pronunciation', language, 'LICENSE.txt')), language).toBe(true);
     }
-    expect(readdirSync(join(import.meta.dirname, '..', 'public', 'dictionary')).sort()).toEqual(['de']);
+    expect(readdirSync(join(import.meta.dirname, '..', 'public', 'dictionary')).sort()).toEqual(['de', 'en']);
+    expect(readdirSync(join(import.meta.dirname, '..', 'public', 'dictionary', 'en')).sort()).toEqual(['LICENSE.txt', 'words.txt']);
     expect(readdirSync(join(import.meta.dirname, '..', 'public', 'dictionary', 'de')).sort()).toEqual(['LICENSE.txt', 'forms.txt', 'lemmas.txt']);
     expect(readdirSync(join(import.meta.dirname, '..', 'public', 'pronunciation')).sort()).toEqual(['de', 'en']);
   });

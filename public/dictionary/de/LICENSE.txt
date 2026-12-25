@@ -1,4 +1,4 @@
-Vosli dictionary data
+Vosli German Dictionary Data
 
 Source: German Wiktionary (https://de.wiktionary.org/) by its contributors, data dump of
 2026-11-01, via Kaikki.org (https://kaikki.org/dewiktionary/rawdata.html).

@@ -15,7 +15,7 @@ import { GermanWord, wordLabel } from '../components/WordList';
 import { useDb } from '../dbContext';
 import { hrefFor, hrefForGroup, hrefForWordEdit } from '../router';
 import { useLoad } from '../useLoad';
-import { meaningLang, useLearningLanguage } from '../workspace';
+import { meaningLang, textIn, useLearningLanguage, wordLang } from '../workspace';
 
 function ListsDialog({ word, groups, onClose, onSaved }: { word: Word; groups: readonly Group[]; onClose: () => void; onSaved: () => void }) {
   const db = useDb();
@@ -145,7 +145,7 @@ export function WordScreen({ wordId, groupId }: { wordId: string; groupId?: stri
   );
 
   return (
-    <Screen title={<GermanWord word={word} quiet={false} />} titleLang={language} eyebrow={t.dictionary.pos[word.pos] || undefined} back={back} actions={actions}>
+    <Screen title={<GermanWord word={word} quiet={false} />} titleLang={wordLang(language)} eyebrow={t.dictionary.pos[word.pos] || undefined} back={back} actions={actions}>
       {failed && dialog === null && <p class="status-error" role="alert">{t.common.saveFailed}</p>}
       <List label={t.dictionary.meanings}>
         {word.meanings.map((meaning, index) => (
@@ -154,7 +154,7 @@ export function WordScreen({ wordId, groupId }: { wordId: string; groupId?: stri
       </List>
       {word.plural && (
         <List>
-          <Row title={t.dictionary.plural} value={<span lang={language}>{word.plural}</span>} />
+          <Row title={t.dictionary.plural} value={<span {...textIn(wordLang(language))}>{word.plural}</span>} />
         </List>
       )}
       <List label={t.nav.collections}>

@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { AUTOCORRECT_OFF } from '../inputProps';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { hasArticles, hasResources } from '../../core/learningLanguage';
 import { needsAttention, reviewRows, rowCorrections, rowWarnings, SEPARATE, tallyRows, WARNING_FLAGS, type ImportDraft, type KnownEntry, type ReviewedRow, type RowStatus } from '../../core/review';
 import { dismissalKey, openIssues, UNCHECKED, type Issue, type Suggestion, type Validation } from '../../core/issues';
 import { ARTICLES } from '../../core/vocabulary';
@@ -20,7 +21,7 @@ import { ConfirmDialog } from './Modal';
 import { PopoverButton } from './PopoverButton';
 import { IssueList, validationText } from './Validation';
 import { LoadError, LoadingState, Screen } from './Screen';
-import { meaningLang, useLearningLanguage } from '../workspace';
+import { meaningLang, textIn, useLearningLanguage, wordLang } from '../workspace';
 
 const PAGE = 100;
 const label = (entry: Pick<KnownEntry, 'article' | 'lemma'>) => (entry.article ? `${entry.article} ${entry.lemma}` : entry.lemma);
@@ -92,12 +93,12 @@ function RowEditor({ row, validation, onChange }: { row: ReviewedRow; validation
   const language = useLearningLanguage();
   const { draft } = row;
   const origin = [draft.page > 0 ? t.import.rowOrigin(draft.page, draft.rowIndex) : '', ...rowCorrections(draft).map((flag) => t.import.corrections[flag])].filter(Boolean);
-  const checked = validationText(validation);
+  const checked = hasResources(language) ? validationText(validation) : '';
   const known = ARTICLES.includes(draft.article.toLowerCase() as (typeof ARTICLES)[number]) || draft.article === '';
   return (
     <div class="review-editor">
       {/* German nouns carry an article; another language's rows are only their text. */}
-      {language === 'de' && (
+      {hasArticles(language) && (
         <div class="form-field review-article">
           <label class="form-label" for={`article-${draft.id}`}>{t.import.articleField}</label>
           <select id={`article-${draft.id}`} class="field field-compact" lang="de" value={known ? draft.article.toLowerCase() : draft.article} onChange={(event) => onChange({ article: event.currentTarget.value })}>
@@ -109,11 +110,11 @@ function RowEditor({ row, validation, onChange }: { row: ReviewedRow; validation
       )}
       <div class="form-field review-german">
         <label class="form-label" for={`german-${draft.id}`}>{t.lang[language].word}</label>
-        <input id={`german-${draft.id}`} class="field field-compact" type="text" lang={language} value={draft.german} autocomplete="off" autocapitalize="off" autocorrect={AUTOCORRECT_OFF} spellcheck={false} onInput={(event) => onChange({ german: event.currentTarget.value })} />
+        <input id={`german-${draft.id}`} class="field field-compact" type="text" {...textIn(wordLang(language))} value={draft.german} autocomplete="off" autocapitalize="off" autocorrect={AUTOCORRECT_OFF} spellcheck={false} onInput={(event) => onChange({ german: event.currentTarget.value })} />
       </div>
       <div class="form-field review-turkish">
         <label class="form-label" for={`turkish-${draft.id}`}>{t.lang[language].meaning}</label>
-        <input id={`turkish-${draft.id}`} class="field field-compact" type="text" lang={meaningLang(language)} value={draft.turkish} autocomplete="off" onInput={(event) => onChange({ turkish: event.currentTarget.value })} />
+        <input id={`turkish-${draft.id}`} class="field field-compact" type="text" {...textIn(meaningLang(language))} value={draft.turkish} autocomplete="off" onInput={(event) => onChange({ turkish: event.currentTarget.value })} />
       </div>
       {origin.length > 0 && <p class="review-origin" data-testid="row-origin">{origin.join(' · ')}</p>}
       {checked && <p class="review-origin" data-testid="row-check">{checked}</p>}
@@ -144,11 +145,11 @@ function ReviewItem({ row, validation, issues, onChange }: { row: ReviewedRow; v
           <input type="checkbox" checked={!draft.excluded} aria-label={t.import.include(name)} onChange={(event) => onChange({ excluded: !event.currentTarget.checked })} />
         </label>
         <div class="row-text">
-          <span class="row-title" lang={language}>
+          <span class="row-title" {...textIn(wordLang(language))}>
             {row.article && <span class="article">{row.article} </span>}
             {row.lemma || t.import.emptyRow}
           </span>
-          <span class="row-detail" lang={meaningLang(language)}>{draft.turkish || '–'}</span>
+          <span class="row-detail" {...textIn(meaningLang(language))}>{draft.turkish || '–'}</span>
         </div>
         <span class={`badge ${badge.attention ? 'badge-attention' : ''} ${badge.quiet ? 'badge-quiet' : ''}`}>{badge.text}</span>
         {count > 0 && (
@@ -168,7 +169,7 @@ function ReviewItem({ row, validation, issues, onChange }: { row: ReviewedRow; v
               onClick={() => {
                 // The button is about to go away, and focus must not go with it.
                 editButton.current?.focus({ preventScroll: true });
-                onChange({ dismissed: [...draft.dismissed, ...warnings, ...issues.map((item) => dismissalKey(item.code, draft.german, draft.article))] });
+                onChange({ dismissed: [...draft.dismissed, ...warnings, ...issues.map((item) => dismissalKey(item.code, draft.german, draft.article, language))] });
               }}
             >
               {t.import.warningAccept}
@@ -226,21 +227,21 @@ interface ImportReviewProps {
 /** Works on drafts from any parser: it never knows whether they came from a paste, a CSV file or a PDF. */
 export function ImportReview({ drafts, source, pdf, onChange, onDone, title, eyebrow, back, cancel, children }: ImportReviewProps) {
   const db = useDb();
-  // Rows are compared with the words of the language the import began in, never another's. The dictionary is German.
+  // Rows are compared with the words of the language the import began in, never another's, and checked by its dictionary.
   const { language } = source;
   const { state, reload } = useLoad(async () => {
-    const [words, groups, dismissed, dictionary] = await Promise.all([listActiveWords(db, language), listCustomGroups(db, language), readDismissals(db), language === 'de' ? loadValidator() : Promise.resolve(null)]);
+    const [words, groups, dismissed, dictionary] = await Promise.all([listActiveWords(db, language), listCustomGroups(db, language), readDismissals(db), loadValidator(language)]);
     return { known: words.map(knownEntryOf), groups, dismissed, validate: dictionary, available: dictionary !== null };
   }, [db, language]);
 
   const known = state.status === 'ready' ? state.data.known : null;
-  const rows = useMemo(() => (known ? reviewRows(drafts, known) : []), [drafts, known]);
+  const rows = useMemo(() => (known ? reviewRows(drafts, known, language) : []), [drafts, known, language]);
   const problems = rows.filter((row) => needsAttention(row.status));
 
   const ready = state.status === 'ready' ? state.data : null;
   /** Rows already answered, rows that cannot be saved as they are, and rows left out have nothing to advise on. */
   const validationOf = (row: ReviewedRow): Validation => (!ready || row.draft.linked || row.status.kind === 'invalid' || row.status.kind === 'excluded' || !ready.validate ? UNCHECKED : ready.validate(row.draft.german, row.draft.article, row.draft.turkish));
-  const issuesOf = (row: ReviewedRow): Issue[] => openIssues(validationOf(row), row.draft.german, row.draft.article, ready ? new Set([...ready.dismissed, ...row.draft.dismissed]) : row.draft.dismissed);
+  const issuesOf = (row: ReviewedRow): Issue[] => openIssues(validationOf(row), row.draft.german, row.draft.article, ready ? new Set([...ready.dismissed, ...row.draft.dismissed]) : row.draft.dismissed, language);
   const hasWarning = (row: ReviewedRow) => issuesOf(row).length > 0 || rowWarnings(row.draft).length > 0;
   const warned = rows.filter(hasWarning);
   const hasFlag = (draft: ImportDraft) => draft.flags.some((flag) => (WARNING_FLAGS as readonly string[]).includes(flag));
@@ -253,10 +254,7 @@ export function ImportReview({ drafts, source, pdf, onChange, onDone, title, eye
   // A row being fixed stays on screen until the filter changes, instead of vanishing mid-typing.
   const [pinned, setPinned] = useState<ReadonlySet<string> | null>(null);
   // What the file itself may have got wrong opens first. Dictionary advice waits in its filter, so a list never opens half hidden.
-  // German rows are sorted by what needs a look: the file, the dictionary and articles. Another language has no
-  // dictionary or article warnings to sort by, so all its rows show at once, each with its own message.
-  const filtered = language === 'de';
-  const activeFilter: Filter = !filtered ? 'all' : filter ?? (problems.length ? 'problems' : rows.some((row) => rowWarnings(row.draft).length > 0) ? 'warnings' : 'all');
+  const activeFilter: Filter = filter ?? (problems.length ? 'problems' : rows.some((row) => rowWarnings(row.draft).length > 0) ? 'warnings' : 'all');
   const matching = (which: Filter) => (which === 'warnings' ? warned : which === 'problems' ? problems : rows);
   const pins = pinned ?? new Set(matching(activeFilter).map((row) => row.draft.id));
   const visible = activeFilter === 'all' ? rows : rows.filter((row) => pins.has(row.draft.id) || (activeFilter === 'warnings' ? hasWarning(row) : needsAttention(row.status)));
@@ -318,7 +316,7 @@ export function ImportReview({ drafts, source, pdf, onChange, onDone, title, eye
     setConfirming(true);
   };
 
-  const notes = [...(pdf ? [...pdf.info.notices.filter((notice) => !isBackground(notice)).map(noticeText), ...(pdf.info.remaining === 'all' ? [t.import.notices.reused] : []), ...(pdf.info.remaining === 'some' ? [t.import.notices.reusedPartly(pdf.info.missingWords)] : []), ...(pdf.info.sameNameDifferent ? [t.import.notices.sameName] : [])] : []), ...(ready && language === 'de' && !ready.available ? [t.validation.unavailable] : [])];
+  const notes = [...(pdf ? [...pdf.info.notices.filter((notice) => !isBackground(notice)).map(noticeText), ...(pdf.info.remaining === 'all' ? [t.import.notices.reused] : []), ...(pdf.info.remaining === 'some' ? [t.import.notices.reusedPartly(pdf.info.missingWords)] : []), ...(pdf.info.sameNameDifferent ? [t.import.notices.sameName] : [])] : []), ...(ready && !ready.available ? [t.validation.unavailable] : [])];
 
   const commit = async () => {
     setBusy(true);
@@ -385,9 +383,10 @@ export function ImportReview({ drafts, source, pdf, onChange, onDone, title, eye
   if (state.status === 'loading') return <Screen {...shell} actions={cancel}><LoadingState /></Screen>;
   if (state.status === 'error') return <Screen {...shell} actions={cancel}><LoadError onRetry={() => void reload()} /></Screen>;
 
-  const info = (
+  // While every row still waits to be checked there is nothing to count, and without a note nothing to open.
+  const info = (tally.length > 0 || notes.length > 0) && (
     <PopoverButton id="import-info" icon="info" attention={notes.length > 0} label={t.import.infoLabel}>
-      <span class="popover-line popover-lead" data-testid="review-tally">{tally.join(' · ')}</span>
+      {tally.length > 0 && <span class="popover-line popover-lead" data-testid="review-tally">{tally.join(' · ')}</span>}
       {notes.length > 0 && (
         <span class="pdf-notes" data-testid="pdf-notes">
           {notes.map((note) => <span key={note} class="popover-line">{note}</span>)}
@@ -419,21 +418,17 @@ export function ImportReview({ drafts, source, pdf, onChange, onDone, title, eye
         )}
       </div>
 
-      {(filtered || problems.length > 0) && (
-        <div class="review-toolbar">
-          {filtered && (
-            <fieldset class="segmented" aria-label={t.import.filterLabel}>
-              {([...['problems' as const], ...(canWarn ? ['warnings' as const] : []), 'all' as const]).map((option) => (
-                <label key={option}>
-                  <input ref={activeFilter === option ? filterRadio : null} type="radio" name="review-filter" value={option} checked={activeFilter === option} onChange={() => chooseFilter(option)} />
-                  <span>{option === 'all' ? t.import.filterAll : option === 'warnings' ? `${t.import.filterWarnings} (${formatCount(warned.length)})` : `${t.import.filterProblems} (${formatCount(problems.length)})`}</span>
-                </label>
-              ))}
-            </fieldset>
-          )}
-          {problems.length > 0 && <button type="button" class="btn btn-small btn-quiet" onClick={excludeProblems}>{t.import.excludeProblems}</button>}
-        </div>
-      )}
+      <div class="review-toolbar">
+        <fieldset class="segmented" aria-label={t.import.filterLabel}>
+          {([...['problems' as const], ...(canWarn ? ['warnings' as const] : []), 'all' as const]).map((option) => (
+            <label key={option}>
+              <input ref={activeFilter === option ? filterRadio : null} type="radio" name="review-filter" value={option} checked={activeFilter === option} onChange={() => chooseFilter(option)} />
+              <span>{option === 'all' ? t.import.filterAll : option === 'warnings' ? `${t.import.filterWarnings} (${formatCount(warned.length)})` : `${t.import.filterProblems} (${formatCount(problems.length)})`}</span>
+            </label>
+          ))}
+        </fieldset>
+        {problems.length > 0 && <button type="button" class="btn btn-small btn-quiet" onClick={excludeProblems}>{t.import.excludeProblems}</button>}
+      </div>
 
       {visible.length === 0 ? (
         <p class="review-empty">{activeFilter === 'warnings' ? t.import.noWarnings : t.import.noProblems}</p>

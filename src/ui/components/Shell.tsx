@@ -24,6 +24,8 @@ function sectionOf(place: Place): string {
     case 'group':
     case 'import':
       return 'collections';
+    case 'sources':
+      return 'settings';
     default:
       return place.route;
   }

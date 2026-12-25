@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { AudioIndex } from '../../audio/audioIndex';
 import type { DictionaryDoubt, Track } from '../../core/practice/answers';
+import { hasArticles } from '../../core/learningLanguage';
 import { createChoicePool, testKindsFor, type ChoicePool } from '../../core/practice/choices';
 import { ALL_WORDS, doubtFrom, questionsFor, wordsInScope, type PracticeMode, type PracticeScope } from '../../core/practice/selection';
 import type { CardDirection } from '../../core/practice/cards';
@@ -11,6 +12,7 @@ import { formatCount } from '../../i18n/format';
 import { t } from '../../i18n/strings';
 import type { StudyChoice } from '../practiceStorage';
 import { hrefFor } from '../router';
+import { EmptyFox } from './EmptyFox';
 import { FlaggedWords } from './FlaggedWords';
 import { Icon } from './Icon';
 import { EmptyState, Screen } from './Screen';
@@ -131,7 +133,7 @@ export function PracticeSetup({ data, settings, study, onChange, onStudyChange, 
   if (data.words.length === 0) {
     return (
       <Screen title={t.practice.title} actions={close}>
-        <EmptyState title={t.practice.emptyTitle}>
+        <EmptyState title={t.practice.emptyTitle} art={<EmptyFox scene="practice" />}>
           <a class="btn" href={hrefFor('import')}>{t.nav.import}</a>
         </EmptyState>
       </Screen>
@@ -197,7 +199,7 @@ export function PracticeSetup({ data, settings, study, onChange, onStudyChange, 
             <legend class="list-label">{t.practice.modeLabel}</legend>
             <div class="segmented segmented-grid">
               {/* Article questions are German only. */}
-              {MODES.filter((mode) => mode !== 'article' || language === 'de').map((mode) => (
+              {MODES.filter((mode) => mode !== 'article' || hasArticles(language)).map((mode) => (
                 <label key={mode}>
                   <input type="radio" name="practice-mode" checked={settings.mode === mode} onChange={() => onChange({ ...settings, mode })} />
                   <span>{mode === 'tr_de' || mode === 'de_tr' ? t.lang[language].directions[mode] : t.practice.modes[mode]}</span>

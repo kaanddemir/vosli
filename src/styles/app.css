@@ -20,6 +20,8 @@ body {
   font-weight: var(--weight-regular);
   line-height: var(--leading-normal);
   overflow-wrap: break-word;
+  /* The interface runs left to right. A right-to-left word turns only its own text, not where a row or title begins. */
+  text-align: left;
 }
 
 h1,
@@ -852,7 +854,7 @@ main:focus {
   border: 0;
   background: none;
   color: var(--text);
-  text-align: start;
+  text-align: left;
 }
 
 .row-press {
@@ -1176,6 +1178,18 @@ main:focus {
   }
 }
 
+/* While searching on a phone the keyboard takes half the window, and the answer should still be in view above it. */
+@media (max-width: 47.99rem) {
+  .empty:has(> [data-scene='search']) {
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+
+  .empty > .empty-fox[data-scene='search'] {
+    width: min(9rem, 50%);
+  }
+}
+
 .delete-options {
   min-width: 0;
   margin: 0;
@@ -1235,14 +1249,27 @@ main:focus {
   background: radial-gradient(closest-side, var(--scene-glow), transparent);
 }
 
+.empty-fox-ground {
+  fill: var(--scene-near);
+}
+
 .empty-fox-letter {
-  fill: var(--border-strong);
+  fill: var(--text-muted);
   font-size: var(--text-art);
   font-weight: var(--weight-medium);
+  text-anchor: middle;
 }
 
 .empty-fox-cover {
   fill: var(--accent);
+}
+
+.empty-fox-gold {
+  fill: var(--art-gold);
+}
+
+.empty-fox-cream {
+  fill: var(--art-cream);
 }
 
 .empty-fox-paper {
@@ -1252,6 +1279,15 @@ main:focus {
   stroke-linejoin: round;
 }
 
+.empty-fox-pages {
+  fill: var(--surface);
+}
+
+.empty-fox-fold {
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
 .empty-fox-line {
   fill: none;
   stroke: var(--border);
@@ -1259,12 +1295,27 @@ main:focus {
   stroke-linecap: round;
 }
 
-.empty-fox-spark {
-  fill: var(--border-strong);
+.empty-fox-plus {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+  stroke-linecap: round;
 }
 
 .empty-fox-paw {
   fill: var(--fox);
+}
+
+/* Seen through the glass, the eye is only larger: the same red around the same ink. */
+.empty-fox-glass {
+  fill: var(--fox);
+  stroke: var(--art-gold);
+  stroke-width: 5;
+}
+
+.empty-fox-handle {
+  stroke: var(--art-gold);
+  stroke-width: 7;
+  stroke-linecap: round;
 }
 
 /* The same red as the fox, so a ring of page colour keeps the heart a thing of its own. */
@@ -1321,11 +1372,39 @@ main:focus {
 
 /* Only appears if opening the database is slow, so a normal launch never flickers. */
 .loading {
-  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-4);
   color: var(--text-muted);
   text-align: center;
   visibility: hidden;
   animation: reveal-loading 1ms 400ms forwards;
+}
+
+.loading-fox {
+  width: 4rem;
+  height: 4rem;
+  animation: breathe-loading 1.6s ease-in-out infinite;
+}
+
+/* With nothing else to show yet, it rests in the middle of what is left of the window. */
+.screen:has(> .loading) {
+  flex: 1;
+}
+
+.screen > .loading {
+  flex: 1;
+  justify-content: center;
+  padding-block: 0;
+}
+
+/* A long wait still looks alive. */
+@keyframes breathe-loading {
+  50% {
+    opacity: 0.55;
+  }
 }
 
 @keyframes reveal-loading {
@@ -1350,17 +1429,17 @@ main:focus {
   text-align: center;
 }
 
-/* Unequal spacers rest the composition just above true center, where it reads as centered. */
+/* Unequal spacers rest the composition above true center, where it reads as centered over the scene. */
 .today::before {
   content: '';
-  flex: 2 0 var(--space-5);
+  flex: 1 0 var(--space-5);
 }
 
 .today::after {
   content: '';
   /* Keeps the actions clear of the roofline and the fox's ears, whatever the window height. The scene starts above the tab bar. */
   --fox-clearance: calc(var(--fox-reach) + var(--space-2) + var(--tab-bar) - var(--nav-clearance));
-  flex: 3 0 max(calc(var(--scene-height) + var(--tab-bar) - var(--nav-clearance)), var(--fox-clearance));
+  flex: 2 0 max(calc(var(--scene-height) + var(--tab-bar) - var(--nav-clearance)), var(--fox-clearance));
 }
 
 /* The fox rises behind a Berlin roofline, which fades down into the page. Nothing here holds text. */
@@ -1369,7 +1448,7 @@ main:focus {
   overflow-x: clip;
 }
 
-.today > :not(.today-scene, .today-bunting) {
+.today > :not(.today-scene) {
   position: relative;
   z-index: 1;
 }
@@ -1492,80 +1571,6 @@ main:focus {
   }
 }
 
-/* Festival bunting strung across the top of the window. See HomeScene for why it is drawn to the width. */
-.today-bunting {
-  position: absolute;
-  inset: env(safe-area-inset-top, 0px) 0 auto;
-  pointer-events: none;
-}
-
-.today-garland {
-  display: block;
-  width: 100%;
-  height: auto;
-  fill: none;
-}
-
-.today-garland-wide {
-  display: none;
-  /* Redrawn once the width settles, with more or fewer flags. This softens that one change. */
-  animation: garland-settle var(--sidebar-duration) var(--ease-out);
-}
-
-@keyframes garland-settle {
-  from {
-    opacity: 0.35;
-  }
-}
-
-.flag-string {
-  stroke: var(--border-strong);
-  stroke-width: 1;
-}
-
-.flag-black {
-  fill: var(--flag-black);
-}
-
-.flag-red {
-  fill: var(--flag-red);
-}
-
-.flag-gold {
-  fill: var(--flag-gold);
-}
-
-.flag-cream {
-  fill: var(--flag-cream);
-}
-
-.flag-navy {
-  fill: var(--flag-navy);
-}
-
-.flag-crimson {
-  fill: var(--flag-crimson);
-}
-
-.flag-white {
-  fill: var(--flag-white);
-}
-
-@media (min-width: 48rem) {
-  .today-garland-narrow {
-    display: none;
-  }
-
-  .today-garland-wide {
-    display: block;
-  }
-
-  /* The garland's tallest height, 102px, less the padding above the stage, keeps the statement clear of it. */
-  .today::before {
-    flex-basis: calc(102px - var(--space-7) + var(--space-3));
-  }
-}
-
 .scene-far {
   fill: var(--scene-far);
 }
@@ -1598,17 +1603,6 @@ main:focus {
   }
 }
 
-/* The garland gives way first, just before the scene does. */
-@media (min-width: 48rem) and (max-height: 37rem) {
-  .today-bunting {
-    display: none;
-  }
-
-  .today::before {
-    flex-basis: var(--space-5);
-  }
-}
-
 /* Near the limit, only the fox needs to stay clear. The roofline behind it can pass behind the actions' space. */
 @media (max-height: 43rem) {
   .today::after {
@@ -1620,12 +1614,8 @@ main:focus {
   }
 }
 
-/* A line more under the actions, and the garland has to go a little sooner to avoid scrolling. */
+/* A line more under the actions takes the room above them, to avoid scrolling. */
 @media (min-width: 48rem) and (max-height: 43rem) {
-  .today:has(.today-reminder, .today-notice) .today-bunting {
-    display: none;
-  }
-
   .today:has(.today-reminder, .today-notice)::before {
     flex-basis: 0;
   }
@@ -1643,10 +1633,6 @@ main:focus {
 
   .today::after {
     flex-basis: var(--space-5);
-  }
-
-  .today-bunting {
-    display: none;
   }
 }
 
@@ -1703,6 +1689,7 @@ main:focus {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  max-width: 100%;
   min-height: var(--tap);
   padding-inline: var(--space-4) var(--space-3);
   border: 1px solid var(--border);
@@ -1714,6 +1701,13 @@ main:focus {
   font-weight: var(--weight-medium);
   cursor: pointer;
   transition: color 150ms ease, border-color 150ms ease, transform 120ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+
+/* One long word on enlarged text, in the wider fallback font, breaks rather than leaving the pill. */
+.plan-btn span {
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .plan-btn .icon {
@@ -1898,7 +1892,7 @@ main:focus {
     }
 
     .today-title {
-      margin-top: var(--space-1);
+      margin-top: 0;
     }
 
     .today-support {
@@ -1910,7 +1904,7 @@ main:focus {
     }
 
     .today-status {
-      margin-top: var(--space-1);
+      margin-top: 0;
     }
   }
 }
@@ -2376,9 +2370,66 @@ select.field {
   margin-block: calc(var(--space-2) * -1);
 }
 
-.source-credit a {
+/* Sources & Licenses. One shape for every source: its name, its license and author, its use, its legal texts. */
+.source {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.source-name {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+}
+
+.source-meta,
+.source-citation {
+  color: var(--text-muted);
+}
+
+/* The padding gives a finger room without moving the lines apart. */
+.source a {
+  padding: var(--space-1) 0;
   color: inherit;
   text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.source-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  /* Takes back the links' own padding, so this line sits as close as the others. */
+  margin-block: calc(var(--space-1) * -1);
+}
+
+.source-legal a,
+.source-legal button {
+  margin: 0;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.source-citation:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
 .popover-lead {
@@ -3759,7 +3810,7 @@ button.today-reminder {
 /* ---------- Reduced motion: state changes stay, movement goes. ---------- */
 @media (prefers-reduced-motion: reduce) {
   .screen,
-  .today-garland-wide,
+  .loading-fox,
   dialog[open] {
     animation: none;
   }

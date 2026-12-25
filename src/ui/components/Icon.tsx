@@ -24,7 +24,8 @@ const PATHS = {
   remove: 'M6 12h12',
   info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 7.5v.01',
   warning: 'M12 8v5M12 16.5v.01M10.3 4.3 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z',
-  'arrow-left-right': 'M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4',
+  // Trades the two sides: the same open heads as the chevrons, on two lines that overlap but do not match in length.
+  swap: 'M4 8.5h14.5M15 5l3.5 3.5L15 12M20 15.5H5.5M9 12l-3.5 3.5L9 19',
   eye: 'M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
   // A small speaker: one wave at rest, two while it plays, a cross when it could not play.
   speaker: 'M3.5 9.5v5h4l4.5 4v-13l-4.5 4zM15.5 9.5a3.5 3.5 0 0 1 0 5',

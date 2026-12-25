@@ -1,19 +1,19 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
-import { identityKey } from '../src/core/identity';
-import { validateEntry } from '../src/core/validation';
+import { evaluateAnswer, meaningKeysOf, type AnswerWord } from '../src/core/practice/answers';
+import { exportBackupText, parseBackup, restoreBackup } from '../src/data/backup';
 import { openDatabase, type AppDatabase } from '../src/data/db';
 import { createCustomGroup } from '../src/data/groups';
 import { readLearningLanguage, readOnboarding } from '../src/data/learningMeta';
-import { addStarterCollection, completeOnboardingWith, isStarterCollection, STARTER_SIZE } from '../src/data/starter';
-import { A1_ESSENTIALS } from '../src/data/starterA1';
+import { addStarterCollection, completeOnboardingWith, isStarterCollection, loadStarter, STARTER_LEVELS, STARTER_MEANING_LANGUAGES, starterSize } from '../src/data/starter';
 import { addWord } from '../src/data/words';
 import { de } from '../src/i18n/de';
 import { en } from '../src/i18n/en';
-import { inEveryLocale } from '../src/i18n/strings';
 import { tr } from '../src/i18n/tr';
-import { realDictionary } from './support/dictionary';
+import { starterMeaningsFor } from '../src/ui/components/StarterDialog';
 import { T0, uniqueDbName } from './support/fixtures';
+
+const STARTER_SIZE = starterSize('de');
 
 const open: AppDatabase[] = [];
 async function fresh(): Promise<AppDatabase> {
@@ -25,62 +25,106 @@ afterEach(() => open.splice(0).forEach((db) => db.close()));
 
 const members = (db: AppDatabase, groupId: string) => db.groupMembers.where('groupId').equals(groupId).toArray();
 
-describe('A1 Essentials, the list itself', () => {
-  it('is a beginner-sized set, each word once', () => {
-    expect(A1_ESSENTIALS.length).toBeGreaterThanOrEqual(100);
-    expect(A1_ESSENTIALS.length).toBeLessThanOrEqual(220);
-    const keys = A1_ESSENTIALS.map((entry) => identityKey(entry.lemma, entry.article));
-    expect(new Set(keys).size).toBe(keys.length);
-  });
+it('are called the same in every interface language', () => {
+  expect([de, en, tr].map((strings) => strings.starter.names)).toEqual(Array(3).fill({ a1: 'A1 Essentials', a2: 'A2 Essentials', b1: 'B1 Essentials' }));
+});
 
-  it('gives every word English and Turkish meanings, and a plural only to nouns', () => {
-    for (const entry of A1_ESSENTIALS) {
-      expect(entry.en.length, entry.lemma).toBeGreaterThan(0);
-      expect(entry.tr.length, entry.lemma).toBeGreaterThan(0);
-      for (const text of [...entry.en, ...entry.tr]) expect(text.trim(), entry.lemma).toBe(text);
-      if (entry.plural) expect(entry.article, entry.lemma).not.toBeNull();
-    }
-  });
+it('open on the interface language where the set has it, and otherwise leave the choice open', () => {
+  expect((['en', 'tr', 'de'] as const).map((locale) => starterMeaningsFor('en', locale))).toEqual([null, 'tr', 'de']);
+  expect((['en', 'tr', 'de'] as const).map((locale) => starterMeaningsFor('de', locale))).toEqual(['en', 'tr', null]);
+  expect(STARTER_MEANING_LANGUAGES).toEqual({ de: ['tr', 'en'], en: ['tr', 'de'] });
+});
 
-  it('never gives two words the same meaning, so no practice answer is ambiguous', () => {
-    for (const language of ['en', 'tr'] as const) {
-      const seen = new Map<string, string>();
-      for (const entry of A1_ESSENTIALS) {
-        for (const meaning of entry[language]) {
-          const key = meaning.toLocaleLowerCase(language);
-          expect(seen.get(key), `${language} "${meaning}": ${seen.get(key)} and ${entry.lemma}`).toBeUndefined();
-          seen.set(key, entry.lemma);
-        }
+it('never marks a word wrong for a meaning it shares, and says which word was asked', async () => {
+  const library: AnswerWord[] = (await loadStarter('en', 'a1')).map(({ lemma, meanings }) => ({ id: lemma, language: 'en', lemma, article: null, meanings: meanings.tr!.map((text) => ({ text })) }));
+  const he = library.find((word) => word.lemma === 'he')!;
+  expect(evaluateAnswer(he, 'de_tr', 'o', { library }).result).toBe('correct');
+  expect(evaluateAnswer(he, 'tr_de', 'she', { library })).toMatchObject({ result: 'also_valid', correct: true, other: { lemma: 'she' } });
+  const [first, second] = ['he', 'she'].map((lemma) => meaningKeysOf(library.find((word) => word.lemma === lemma)!));
+  expect([...first!].some((key) => second!.has(key))).toBe(true);
+});
+
+describe('the three levels', () => {
+  it('are three ordinary lists, chosen in any order, with nothing in two of them', async () => {
+    for (const language of ['de', 'en'] as const) {
+      const db = await fresh();
+      for (const level of ['b1', 'a1', 'a2'] as const) {
+        const result = await addStarterCollection(db, language, en.starter.names[level], 'tr', T0, level);
+        expect(result).toMatchObject({ added: starterSize(language, level), linked: 0, group: { kind: 'custom', name: en.starter.names[level] } });
       }
+      expect(await db.words.count()).toBe(STARTER_LEVELS.reduce((sum, level) => sum + starterSize(language, level), 0));
+      expect(await db.cards.count()).toBe(0);
     }
   });
 
-  it('writes no meaning with a typographic apostrophe, which a learner could not type', () => {
-    for (const entry of A1_ESSENTIALS) for (const meaning of [...entry.en, ...entry.tr]) expect(meaning, entry.lemma).not.toMatch(/[‘’]/u);
+  it('leave an A1 Essentials from before exactly as it is, words, meanings, schedule and all', async () => {
+    const db = await fresh();
+    // As an earlier version added it: other words, and a meaning since corrected.
+    const old = await createCustomGroup(db, 'A1 Essentials', T0, 'de');
+    for (const draft of [{ lemma: 'Hunger', article: 'der' as const, meanings: ['hunger'], plural: null }, { lemma: 'Bier', article: 'das' as const, meanings: ['my beer'], plural: null }]) await addWord(db, draft, null, [old.id], T0, 'de');
+    const words = await db.words.toArray();
+    const linked = await members(db, old.id);
+    const { added, linked: joined } = await addStarterCollection(db, 'de', 'A2 Essentials', 'en', T0 + 1, 'a2');
+    expect({ added, joined }).toEqual({ added: starterSize('de', 'a2') - 1, joined: 1 });
+    expect(await db.words.bulkGet(words.map(({ id }) => id))).toEqual(words);
+    expect(await members(db, old.id)).toEqual(linked);
+    expect(isStarterCollection(old, ['A1 Essentials'])).toBe(true);
   });
 
-  it('passes the dictionary check with no warning, so Smart Review holds none of it back', () => {
-    const dictionary = realDictionary();
-    for (const entry of A1_ESSENTIALS) {
-      for (const meanings of [entry.en, entry.tr]) {
-        const validation = validateEntry(dictionary, entry.lemma, entry.article ?? '', meanings.join(', '));
-        expect(validation.issues, `${entry.article ?? ''} ${entry.lemma}`).toEqual([]);
-        expect(validation.status, `${entry.article ?? ''} ${entry.lemma}`).not.toBe('not_found');
-      }
-    }
+  it('come back from a backup as they were', async () => {
+    const db = await fresh();
+    await addStarterCollection(db, 'de', 'B1 Essentials', 'en', T0, 'b1');
+    const parsed = parseBackup(await exportBackupText(db, T0 + 1));
+    if (!parsed.ok) throw new Error('expected a valid backup');
+    const other = await fresh();
+    await restoreBackup(other, parsed.backup);
+    expect(await other.words.orderBy('id').toArray()).toEqual(await db.words.orderBy('id').toArray());
+    expect(await other.groupMembers.count()).toBe(starterSize('de', 'b1'));
+  });
+});
+
+describe('adding A1 Essentials for English', () => {
+  it('makes one ordinary English list, and leaves German words of the same spelling alone', async () => {
+    const db = await fresh();
+    const german = await addStarterCollection(db, 'de', en.starter.names.a1, 'en', T0);
+    const before = await db.words.where('language').equals('de').toArray();
+    const english = await addStarterCollection(db, 'en', en.starter.names.a1, 'de', T0 + 1);
+    expect(english.group).toMatchObject({ kind: 'custom', language: 'en', name: 'A1 Essentials' });
+    expect(english.group.id).not.toBe(german.group.id);
+    expect({ added: english.added, linked: english.linked }).toEqual({ added: starterSize('en'), linked: 0 });
+    expect(await members(db, english.group.id)).toHaveLength(starterSize('en'));
+    expect(await members(db, german.group.id)).toHaveLength(STARTER_SIZE);
+    expect(await db.words.where('language').equals('de').toArray()).toEqual(before);
+    const he = await db.words.where('language').equals('en').filter((word) => word.lemma === 'he').first();
+    expect(he).toMatchObject({ article: null, plural: null, meanings: [{ text: 'er', note: null }] });
+    expect(await db.cards.count()).toBe(0);
+    expect(await db.reviewLogs.count()).toBe(0);
   });
 
-  it('is called A1 Essentials in every interface language', () => {
-    expect(new Set(inEveryLocale((strings) => strings.starter.name))).toEqual(new Set(['A1 Essentials']));
-    expect([de, en, tr].map((strings) => strings.starter.name)).toEqual(['A1 Essentials', 'A1 Essentials', 'A1 Essentials']);
+  it('keeps notes with their meaning, and keeps a word the learner already has', async () => {
+    const db = await fresh();
+    const mine = await addWord(db, { lemma: 'apple', article: null, meanings: ['benim elmam'], plural: null }, null, [], T0, 'en');
+    if (mine.kind !== 'saved') throw new Error('expected a save');
+    const result = await addStarterCollection(db, 'en', en.starter.names.a1, 'tr', T0 + 1);
+    expect({ added: result.added, linked: result.linked }).toEqual({ added: starterSize('en') - 1, linked: 1 });
+    expect((await db.words.get(mine.word.id))?.meanings.map(({ text }) => text)).toEqual(['benim elmam']);
+    const she = await db.words.filter((word) => word.lemma === 'she').first();
+    expect(she?.meanings.map(({ text }) => text)).toEqual(['o (kadın)']);
+  });
+
+  it('adds nothing at all in a language it has no meanings for', async () => {
+    const db = await fresh();
+    await expect(addStarterCollection(db, 'en', en.starter.names.a1, 'en', T0)).rejects.toBeTruthy();
+    expect(await db.words.count()).toBe(0);
+    expect(await db.groups.count()).toBe(0);
   });
 });
 
 describe('adding A1 Essentials', () => {
   it('makes one ordinary list of new words with the chosen meanings and no history', async () => {
     const db = await fresh();
-    const { group, added, linked } = await addStarterCollection(db, en.starter.name, 'en', T0);
-    expect(group).toMatchObject({ kind: 'custom', language: 'de', name: 'A1 Essentials', sourceId: null });
+    const { group, added, linked } = await addStarterCollection(db, 'de', en.starter.names.a1, 'en', T0);
+    expect(group).toMatchObject({ kind: 'custom', name: 'A1 Essentials', sourceId: null });
     expect({ added, linked }).toEqual({ added: STARTER_SIZE, linked: 0 });
     expect(await members(db, group.id)).toHaveLength(STARTER_SIZE);
     const apple = await db.words.where('[language+identityKey]').equals(['de', 'Apfel|der']).first();
@@ -91,7 +135,7 @@ describe('adding A1 Essentials', () => {
 
   it('uses Turkish meanings when asked', async () => {
     const db = await fresh();
-    await addStarterCollection(db, tr.starter.name, 'tr', T0);
+    await addStarterCollection(db, 'de', tr.starter.names.a1, 'tr', T0);
     const woman = await db.words.where('[language+identityKey]').equals(['de', 'Frau|die']).first();
     expect(woman?.meanings.map((meaning) => meaning.text)).toEqual(['kadın', 'eş']);
   });
@@ -101,7 +145,7 @@ describe('adding A1 Essentials', () => {
     const saved = await addWord(db, { lemma: 'Apfel', article: 'der', meanings: ['my own meaning'], plural: null }, null, [], T0, 'de');
     if (saved.kind !== 'saved') throw new Error('expected a save');
     const before = await db.words.get(saved.word.id);
-    const { group, added, linked } = await addStarterCollection(db, en.starter.name, 'en', T0 + 1);
+    const { group, added, linked } = await addStarterCollection(db, 'de', en.starter.names.a1, 'en', T0 + 1);
     expect({ added, linked }).toEqual({ added: STARTER_SIZE - 1, linked: 1 });
     expect(await db.words.get(saved.word.id)).toEqual(before);
     expect((await members(db, group.id)).some((member) => member.wordId === saved.word.id)).toBe(true);
@@ -109,8 +153,8 @@ describe('adding A1 Essentials', () => {
 
   it('adding again fills the same list and duplicates nothing', async () => {
     const db = await fresh();
-    const first = await addStarterCollection(db, en.starter.name, 'en', T0);
-    const second = await addStarterCollection(db, en.starter.name, 'tr', T0 + 1);
+    const first = await addStarterCollection(db, 'de', en.starter.names.a1, 'en', T0);
+    const second = await addStarterCollection(db, 'de', en.starter.names.a1, 'tr', T0 + 1);
     expect(second.group.id).toBe(first.group.id);
     expect({ added: second.added, linked: second.linked }).toEqual({ added: 0, linked: STARTER_SIZE });
     expect(await db.words.count()).toBe(STARTER_SIZE);
@@ -120,37 +164,40 @@ describe('adding A1 Essentials', () => {
 
   it('leaves the English workspace alone, even with a list of the same name there', async () => {
     const db = await fresh();
-    const english = await createCustomGroup(db, en.starter.name, T0, 'en');
-    const { group } = await addStarterCollection(db, en.starter.name, 'en', T0);
+    const english = await createCustomGroup(db, en.starter.names.a1, T0, 'en');
+    const { group } = await addStarterCollection(db, 'de', en.starter.names.a1, 'en', T0);
     expect(group.id).not.toBe(english.id);
     expect(await db.words.where('language').equals('en').count()).toBe(0);
     expect(await members(db, english.id)).toHaveLength(0);
   });
 
-  it('recognizes the list by any of its names, in the German workspace only', () => {
-    const names = [de.starter.name, en.starter.name, tr.starter.name];
-    expect(isStarterCollection({ kind: 'custom', language: 'de', name: ' a1 essentials ' }, names)).toBe(true);
-    expect(isStarterCollection({ kind: 'custom', language: 'de', name: tr.starter.name }, names)).toBe(true);
-    expect(isStarterCollection({ kind: 'custom', language: 'en', name: en.starter.name }, names)).toBe(false);
-    expect(isStarterCollection({ kind: 'pdf', language: 'de', name: en.starter.name }, names)).toBe(false);
-    expect(isStarterCollection({ kind: 'custom', language: 'de', name: 'My words' }, names)).toBe(false);
+  it('recognizes the list by any of its names, and never an imported file', () => {
+    const names = [de.starter.names.a1, en.starter.names.a1, tr.starter.names.a1];
+    expect(isStarterCollection({ kind: 'custom', name: ' a1 essentials ' }, names)).toBe(true);
+    expect(isStarterCollection({ kind: 'custom', name: tr.starter.names.a1 }, names)).toBe(true);
+    expect(isStarterCollection({ kind: 'pdf', name: en.starter.names.a1 }, names)).toBe(false);
+    expect(isStarterCollection({ kind: 'custom', name: 'My words' }, names)).toBe(false);
   });
 });
 
 describe('finishing the first start', () => {
   it('saves the choice and the starter set together', async () => {
     const db = await fresh();
-    const result = await completeOnboardingWith(db, 'de', { name: en.starter.name, meanings: 'en' }, T0);
+    const result = await completeOnboardingWith(db, 'de', { name: en.starter.names.a1, meanings: 'en' }, T0);
     expect(result?.added).toBe(STARTER_SIZE);
     expect(await readOnboarding(db)).toEqual({ via: 'welcome', at: T0 });
     expect(await readLearningLanguage(db)).toBe('de');
   });
 
-  it('adds nothing without the starter set, or for another learning language', async () => {
+  it('adds the English set for an English learner, and nothing German', async () => {
     const db = await fresh();
-    expect(await completeOnboardingWith(db, 'en', { name: en.starter.name, meanings: 'en' }, T0)).toBeNull();
+    const result = await completeOnboardingWith(db, 'en', { name: en.starter.names.a1, meanings: 'tr' }, T0);
+    expect(result?.added).toBe(starterSize('en'));
     expect(await readLearningLanguage(db)).toBe('en');
-    expect(await db.words.count()).toBe(0);
+    expect(await db.words.where('language').equals('de').count()).toBe(0);
+  });
+
+  it('adds nothing without the starter set', async () => {
     const other = await fresh();
     expect(await completeOnboardingWith(other, 'de', null, T0)).toBeNull();
     expect(await other.words.count()).toBe(0);

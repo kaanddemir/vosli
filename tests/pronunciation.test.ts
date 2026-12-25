@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
-import { audioEntry, audioTags, authorFrom, cacheText, chooseAudio, creditTables, fileCode, licenseUrl, parseCache, type Confirmed, type SoundRecord } from '../scripts/dictionary-audio.mjs';
+import { audioEntry, audioTags, authorFrom, cacheText, chooseAudio, commonsCachePath, creditTables, fileCode, licenseUrl, parseCache, statedAuthors, type Confirmed, type SoundRecord } from '../scripts/dictionary-audio.mjs';
 import { canDictate, commonsUrls, createAudioIndex, parseAudioTags, parseCredits, recordingFor, saysLemma, spokenWord } from '../src/audio/audioIndex';
 import { md5 } from '../src/audio/md5';
 import { createPlayer, type AudioLike } from '../src/audio/pronunciation';
@@ -107,6 +108,16 @@ describe('choosing recordings at build time', () => {
     expect(recordingFor(word('Apfel', 'noun', 'der'), line)).toEqual({ title: 'De-Apfel.ogg', author: 1, license: 1 });
   });
 
+  it('credits the person a page says recorded it, not whoever uploaded or moved the file', () => {
+    expect(statedAuthors.size).toBeGreaterThan(0);
+    for (const language of ['de', 'en'] as const) {
+      for (const found of parseCache(readFileSync(commonsCachePath(language), 'utf8')).values()) {
+        if (found && statedAuthors.has(found.title)) expect(found.author, found.title).toBe(statedAuthors.get(found.title));
+      }
+    }
+    expect(statedAuthors.get('De-Zürich.ogg')).toBe('Gestumblindi');
+  });
+
   it('reads and writes the Commons cache, and names the uploader when the author field names no one', () => {
     const cache = new Map<string, Confirmed | false>([['De-Tür.OGG', ok('De-Tür.ogg')], ['De-Gone.ogg', false], ['De-Apfel.ogg', ok('De-Apfel.ogg')]]);
     expect(parseCache(cacheText(cache))).toEqual(cache);
@@ -114,8 +125,12 @@ describe('choosing recordings at build time', () => {
     expect(authorFrom('<a href="//commons.wikimedia.org/wiki/User:Jeuwre">Jeuwre</a>', 'Someone')).toBe('Jeuwre');
     expect(authorFrom('Own work', 'Uploader')).toBe('Uploader');
     expect(authorFrom('No machine-readable author provided. X assumed (based on copyright claims).', 'X')).toBe('X');
+    // Whoever moved or re-uploaded a file did not record it.
+    expect(authorFrom('No machine-readable author provided. <a href="//commons.wikimedia.org/wiki/User:Cyrotux">Cyrotux</a> assumed (based on copyright claims).', 'RubenKelevra')).toBe('Cyrotux');
     expect(licenseUrl('CC BY 3.0 us')).toBe('https://creativecommons.org/licenses/by/3.0/us/');
     expect(licenseUrl('CC0')).toBe('https://creativecommons.org/publicdomain/zero/1.0/');
+    expect(licenseUrl('GFDL')).toBe('https://www.gnu.org/copyleft/fdl.html');
+    expect(licenseUrl('FAL')).toBe('https://artlibre.org/licence/lal/en/');
     expect(licenseUrl('Public domain')).toBe('');
   });
 });

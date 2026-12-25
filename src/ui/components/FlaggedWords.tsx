@@ -39,7 +39,7 @@ export function FlaggedWords({ words, issuesOf, include, onInclude }: FlaggedWor
           <div class="dialog-list">
             <List>
               {words.map((word) => (
-                <Row key={word.id} lang="de" title={wordLabel(word)} detail={<span lang={interfaceLang()}>{issuesOf(word.id).map((item) => t.validation.issues[item.code]).join(' ')}</span>} href={hrefForWordEdit(word.id)} />
+                <Row key={word.id} lang={word.language} title={wordLabel(word)} detail={<span lang={interfaceLang()}>{issuesOf(word.id).map((item) => t.validation.issues[item.code]).join(' ')}</span>} href={hrefForWordEdit(word.id)} />
               ))}
             </List>
           </div>

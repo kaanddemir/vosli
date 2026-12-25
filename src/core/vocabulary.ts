@@ -1,4 +1,6 @@
 import { identityKey, normalizeText, type Article } from './identity';
+import type { LearningLanguage } from './learningLanguage';
+import { OTHER_COMMAS, OTHER_SEMICOLONS } from './neutral';
 import { foldForSearch } from './search';
 
 const LEMMA_MAX = 120;
@@ -47,15 +49,21 @@ export function splitArticle(text: string): { article: Article | null; lemma: st
 /** Compares meanings the Turkish way: kir (dirt) and kır (countryside) stay different. */
 export const meaningKey = (text: string): string => normalizeText(text).toLocaleLowerCase('tr');
 
+const MEANING_SEPARATORS = ',;';
+/** The Other workspace also reads the commas, semicolons and parentheses of other scripts. */
+const OTHER_SEPARATORS = OTHER_COMMAS + OTHER_SEMICOLONS;
+
 /** Commas and semicolons separate meanings, except inside parentheses: sabah (gün, vakit) is one. */
-export function splitMeanings(text: string): string[] {
+export function splitMeanings(text: string, language?: LearningLanguage): string[] {
+  const other = language === 'other';
+  const separators = other ? OTHER_SEPARATORS : MEANING_SEPARATORS;
   const parts: string[] = [];
   let depth = 0;
   let current = '';
   for (const char of text) {
-    if (char === '(') depth++;
-    if (char === ')') depth = Math.max(0, depth - 1);
-    if ((char === ',' || char === ';') && depth === 0) {
+    if (char === '(' || (other && char === '（')) depth++;
+    if (char === ')' || (other && char === '）')) depth = Math.max(0, depth - 1);
+    if (separators.includes(char) && depth === 0) {
       parts.push(current);
       current = '';
     } else {
@@ -119,11 +127,11 @@ export type DraftError = 'german_missing' | 'turkish_missing' | 'article_invalid
 const UNREADABLE = /[\u0000-\u0008\u000e-\u001f\u007f-\u009f\ue000-\uf8ff\ufffd]/u;
 export const hasUnreadableText = (text: string): boolean => UNREADABLE.test(text);
 
-export function validateFields(german: string, article: string, turkish: string, plural = ''): DraftError[] {
+export function validateFields(german: string, article: string, turkish: string, plural = '', language?: LearningLanguage): DraftError[] {
   const errors: DraftError[] = [];
   if (!normalizeText(german)) errors.push('german_missing');
   if (parseArticle(article) === undefined) errors.push('article_invalid');
-  if (splitMeanings(turkish).length === 0) errors.push('turkish_missing');
+  if (splitMeanings(turkish, language).length === 0) errors.push('turkish_missing');
   if (normalizeText(german).length > LEMMA_MAX || normalizeText(turkish).length > MEANING_MAX || normalizeText(plural).length > PLURAL_MAX) errors.push('too_long');
   if ([german, article, turkish, plural].some(hasUnreadableText)) errors.push('unreadable');
   return errors;

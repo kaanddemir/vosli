@@ -14,7 +14,7 @@ Vosli bir kelime öğrenme uygulamasıdır. Kelimeleri kendi anlamlarınla ekler
 
 Ayarlar’da birbirinden bağımsız iki seçim vardır:
 
-- **Öğrenilen dil:** Almanca veya İngilizce. Her biri kendi kelimeleri, koleksiyonları ve ilerlemesiyle ayrı bir çalışma alanıdır.
+- **Öğrenilen dil:** Almanca, İngilizce veya Diğer. Her biri kendi kelimeleri, koleksiyonları ve ilerlemesiyle ayrı bir çalışma alanıdır. Diğer, her dilden kelime alır; sözlük denetimi, telaffuz ve başlangıç seti içermez.
 - **Arayüz dili:** İngilizce (varsayılan), Türkçe veya Almanca. Yalnızca uygulamanın metinlerini değiştirir; kelimelere ve ilerlemeye dokunmaz.
 
 ## Neler Yapabilir?
@@ -23,9 +23,9 @@ Ayarlar’da birbirinden bağımsız iki seçim vardır:
 - Yapıştırılan metin, CSV ve metin katmanlı PDF dosyalarını önizlemeyle içe aktarır.
 - Serbest Pratik sunar: yazarak, dinleyerek, kartlarla veya kendi kelimelerinden oluşan çoktan seçmeli testle. Tekrar takvimini hiç değiştirmez.
 - Akıllı Tekrar'da FSRS-6 ile tekrar planlar.
-- Almancada çevrimdışı sözlükle yazımı ve artikelleri denetler, artikel (der, die, das) çalıştırır. İngilizce kelimeler denetlenmez.
+- Almanca ve İngilizcede yazımı çevrimdışı sözlükle denetler; denetim yalnızca öneride bulunur. Almancada artikelleri de denetler ve çalıştırır (der, die, das); İngilizcede Amerikan ve İngiliz yazımlarını aynı cevap olarak kabul eder.
 - Telaffuzu gerçek insan kayıtlarıyla dinletir: Almanca ile Amerikan veya İngiliz İngilizcesi.
-- İki dili de tek bir JSON dosyasına yedekler (eski, yalnızca Almanca yedekler de geri yüklenir) ve kurulabilir bir PWA olarak çevrimdışı çalışır.
+- Bütün çalışma alanlarını tek bir JSON dosyasına yedekler (eski, yalnızca Almanca yedekler de geri yüklenir) ve kurulabilir bir PWA olarak çevrimdışı çalışır.
 
 ## Nasıl Çalışır?
 
@@ -76,7 +76,7 @@ vosli/
 │   ├── ui/              # ekranlar ve bileşenler
 │   └── styles/          # tasarım değişkenleri ve stiller
 ├── public/
-│   ├── dictionary/de/   # Almanca sözlük (yazım ve artikel kontrolü)
+│   ├── dictionary/      # dile göre çevrimdışı sözlükler (de/, en/)
 │   └── pronunciation/   # dile göre telaffuz listeleri ve künyeler (de/, en/)
 ├── scripts/             # sözlük ve telaffuz verisi araçları
 ├── tests/               # birim testleri
@@ -85,15 +85,22 @@ vosli/
 
 ## Veri Kaynakları
 
-- **Sözlük ve telaffuz listeleri:** [Kaikki.org](https://kaikki.org/dewiktionary/rawdata.html) üzerinden Almanca Vikisözlük'ün 1 Kasım 2026 tarihli dökümünden üretilir.
+- **Almanca sözlük ve telaffuz listeleri:** [Kaikki.org](https://kaikki.org/dewiktionary/rawdata.html) üzerinden Almanca Vikisözlük'ün 1 Kasım 2026 tarihli dökümünden üretilir.
+- **İngilizce sözlük:** [English Speller Database](https://github.com/en-wl/wordlist) (ESDB, eski adıyla SCOWL) verisinin 3 Aralık 2026 sürümünden üretilir.
+- **A1, A2 ve B1 Essentials:** Almanca ve İngilizce için kelime seçimi ve anlamlar Vosli'ye aittir. Düzeyler yol göstericidir, resmî bir CEFR listesi değildir. Başvurulan kaynaklar:
+  - Düzeyler: *The CEFR-J Wordlist Version 1.6. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from https://www.cefr-j.org/download.html on 24/12/2026.*
+  - Almanca başlangıç kelimeleri: [TUFS Basic Vocabulary](https://malindo.aa-ken.jp/TUFSOpenLgResources.html) (CC BY 4.0), Kawaguchi 2007; Bond, Nomoto, Morgado da Costa & Bond 2020.
+  - Eksikler ve kelime sıklığı: orgtre'nin [google-books-ngram-frequency](https://github.com/orgtre/google-books-ngram-frequency) listesi (CC BY 3.0); verisi uygulamada yer almaz.
 - **Kayıtlar:** Almanca Vikisözlük'ün Almanca ve İngilizce maddelerine bağlı [Wikimedia Commons](https://commons.wikimedia.org/) dosyalarıdır. İngilizce kayıtlar yalnızca Commons onları Amerikan veya İngiliz İngilizcesi olarak sınıflandırıyorsa kullanılır.
 - **Gizlilik:** kayıtlar uygulamayla gelmez ve saklanmaz. Her biri hoparlöre dokunduğunda Commons'tan yüklenir; bu yüzden telaffuz internet gerektirir ve Wikimedia dinlenen kelimeyi görebilir.
 
-Güncelleme adımları [scripts/build-dictionary.mjs](scripts/build-dictionary.mjs), [scripts/sync-commons-audio.mjs](scripts/sync-commons-audio.mjs) (İngilizce için `--language en`) ve [scripts/build-english-audio.mjs](scripts/build-english-audio.mjs) dosyalarının başında anlatılır.
+Güncelleme adımları [scripts/build-dictionary.mjs](scripts/build-dictionary.mjs), [scripts/build-english-dictionary.mjs](scripts/build-english-dictionary.mjs), [scripts/sync-commons-audio.mjs](scripts/sync-commons-audio.mjs) (İngilizce için `--language en`) ve [scripts/build-english-audio.mjs](scripts/build-english-audio.mjs) dosyalarının başında anlatılır.
 
 ## Lisans
 
-Sözlük ve telaffuz listesi verileri [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) lisanslıdır; ayrıntılar [public/dictionary/de/LICENSE.txt](public/dictionary/de/LICENSE.txt), [public/pronunciation/de/LICENSE.txt](public/pronunciation/de/LICENSE.txt) ve [public/pronunciation/en/LICENSE.txt](public/pronunciation/en/LICENSE.txt) dosyalarındadır. Telaffuz kayıtlarının lisansı kayda göre değişir ve her kelimenin sayfasında gösterilir.
+Vosli'nin kendi kodu [MIT Lisansı](LICENSE) altındadır. Birlikte gelen yazı tipi ve kütüphaneler kendi lisanslarını korur; her derleme bunları `third-party-licenses.txt` dosyasında listeler, uygulama da **Ayarlar → Kaynaklar ve Lisanslar** sayfasında gösterir.
+
+Almanca sözlük ve telaffuz listesi verileri [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) lisanslıdır; ayrıntılar [public/dictionary/de/LICENSE.txt](public/dictionary/de/LICENSE.txt), [public/pronunciation/de/LICENSE.txt](public/pronunciation/de/LICENSE.txt) ve [public/pronunciation/en/LICENSE.txt](public/pronunciation/en/LICENSE.txt) dosyalarındadır. İngilizce sözlük verisi, her kopyada kalması gereken [public/dictionary/en/LICENSE.txt](public/dictionary/en/LICENSE.txt) bildirimlerini taşır. Telaffuz kayıtlarının lisansı kayda göre değişir ve her kelimenin sayfasında gösterilir.
 
 <div align="center">
   <p><a href="https://heykaan.dev">heykaan.dev</a> tarafından geliştirildi.</p>

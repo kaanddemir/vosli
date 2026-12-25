@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { LearningLanguage } from '../../core/learningLanguage';
+import { hasArticles, type LearningLanguage } from '../../core/learningLanguage';
 import { newId } from '../../core/id';
 import { createCardSession, currentCard, dropCard, moveCard, restartCards, reviveCardSession, type CardSession } from '../../core/practice/cards';
 import { evaluateAnswer, type AnswerWord } from '../../core/practice/answers';
@@ -7,8 +7,9 @@ import { buildQuestion, type TestQuestion } from '../../core/practice/choices';
 import { ALL_WORDS, buildRound, doubtFrom, shuffled, type RoundItem } from '../../core/practice/selection';
 import { createTest, currentQuestion, dropWord as dropTestWord, leaveBlank, nextTestQuestion, reviveTest, scoreTest, shownPick, submitPick, testHasProgress, type TestSession } from '../../core/practice/test';
 import { createSession, currentItem, doneCount, dropWord, isFinished, markHintUsed, nextQuestion, retriesWaiting, reviveSession, roundSize, skipQuestion, submitAnswer, summarize, type PracticeSettings, type Session } from '../../core/practice/session';
-import { validatorWithin } from '../../dictionary/loadDictionary';
-import { loadPracticeData, type PracticeData } from '../../data/practice';
+import type { Validate } from '../../core/validation';
+import { loadValidator, validatorWithin } from '../../dictionary/loadDictionary';
+import { loadPracticeData, variantsOf, type PracticeData } from '../../data/practice';
 import { getActiveWord, recordPracticeAttempt } from '../../data/repository';
 import { t } from '../../i18n/strings';
 import { CardStudy } from '../components/CardStudy';
@@ -39,7 +40,7 @@ function restoreSettings(data: PracticeData, language: LearningLanguage): Practi
   if (!saved || typeof saved !== 'object') return DEFAULT_SETTINGS;
   const known = new Set(data.groups.map((item) => item.group.id));
   // Article questions are German only.
-  const modes = language === 'de' ? (['tr_de', 'de_tr', 'article', 'mixed'] as const) : (['tr_de', 'de_tr', 'mixed'] as const);
+  const modes = hasArticles(language) ? (['tr_de', 'de_tr', 'article', 'mixed'] as const) : (['tr_de', 'de_tr', 'mixed'] as const);
   const mode = modes.find((item) => item === saved.mode) ?? DEFAULT_SETTINGS.mode;
   const count = saved.count === null || saved.count === 10 || saved.count === 20 || saved.count === 50 ? saved.count : DEFAULT_SETTINGS.count;
   const groupIds = Array.isArray(saved.scope?.groupIds) ? saved.scope.groupIds.filter((id) => known.has(id)) : [];
@@ -90,8 +91,7 @@ export function PracticeScreen() {
   }, [language]);
 
   const readData = useCallback(async () => {
-    // The dictionary is German. Another language's practice neither waits for it nor loads it.
-    return loadPracticeData(db, language === 'de' ? await validatorWithin(DICTIONARY_WAIT_MS) : null, language);
+    return loadPracticeData(db, await validatorWithin(language, DICTIONARY_WAIT_MS), language);
   }, [db, language]);
 
   const { state, reload } = useLoad(async () => {
@@ -114,6 +114,12 @@ export function PracticeScreen() {
   }, [readData, language]);
   const [fresh, setFresh] = useState<PracticeData | null>(null);
   const data = fresh ?? (state.status === 'ready' ? state.data : null);
+  // A dictionary that missed the wait above still helps answers once it is here: color for colour.
+  const lateValidator = useRef<Validate | null>(null);
+  const missed = data !== null && data.validate === null;
+  useEffect(() => {
+    if (missed) void loadValidator(language).then((validate) => (lateValidator.current = validate));
+  }, [missed, language]);
 
   const settings = useMemo(() => (data ? withKnownGroups(storedSettings, data) : storedSettings), [storedSettings, data]);
 
@@ -330,7 +336,7 @@ export function PracticeScreen() {
     const currentWord = currentEntry && words.get(currentEntry.wordId);
     if (!current || !currentEntry || !currentWord || current.answered) return;
     const clean = text.trim();
-    const evaluation = evaluateAnswer(currentWord, currentEntry.track, clean, { library, doubt: doubtFrom(data?.flagged.get(currentWord.id) ?? []) });
+    const evaluation = evaluateAnswer(currentWord, currentEntry.track, clean, { library, doubt: doubtFrom(data?.flagged.get(currentWord.id) ?? []), variants: variantsOf(currentWord, data?.validate ?? lateValidator.current) });
     const retry = currentEntry.attempts > 0;
     const next = submitAnswer(current, clean, evaluation);
     setSaveFailed(false);

@@ -186,7 +186,7 @@ test.describe('choosing the interface language', () => {
     expect(await page.evaluate((key) => localStorage.getItem(key), LOCALE_KEY)).toBeNull();
     await open(page, '#/settings');
     // Interface language, learning language, theme.
-    await expect(page.getByRole('main').getByRole('radio')).toHaveCount(3 + 2 + 3);
+    await expect(page.getByRole('main').getByRole('radio')).toHaveCount(3 + 3 + 3);
     await expect(languageRadio(page, 'English')).toBeChecked();
     await expect(languageRadio(page, 'Türkçe')).not.toBeChecked();
     await expect(languageRadio(page, 'Deutsch')).not.toBeChecked();
@@ -443,7 +443,7 @@ for (const locale of LOCALES) {
     });
 
     test('on every screen', async ({ page }) => {
-      for (const route of ['#/', '#/dictionary', '#/dictionary/apfel', '#/dictionary/apfel/edit', '#/dictionary/new', '#/collections', '#/collections/g1', '#/practice', '#/review', '#/import', '#/settings']) {
+      for (const route of ['#/', '#/dictionary', '#/dictionary/apfel', '#/dictionary/apfel/edit', '#/dictionary/new', '#/collections', '#/collections/g1', '#/practice', '#/review', '#/import', '#/settings', '#/settings/sources']) {
         await open(page, route);
         expect(await left(page), route).toEqual([]);
       }
@@ -612,7 +612,7 @@ for (const locale of LOCALES) {
           .map((el) => el.className || el.tagName);
       });
 
-    const ROUTES = ['#/', '#/dictionary', '#/dictionary/apfel', '#/collections', '#/collections/g1', '#/practice', '#/review', '#/import', '#/settings'];
+    const ROUTES = ['#/', '#/dictionary', '#/dictionary/apfel', '#/collections', '#/collections/g1', '#/practice', '#/review', '#/import', '#/settings', '#/settings/sources'];
 
     for (const [width, rootPx] of [[320, 16], [320, 32], [390, 32], [1280, 16]] as const) {
       test(`nothing overflows at ${width}px with ${rootPx}px text`, async ({ page }) => {

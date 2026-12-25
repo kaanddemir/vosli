@@ -88,7 +88,7 @@ export async function preparePdfImport(db: AppDatabase, language: LearningLangua
   const prepared = known ? await linkEarlierRows(db, known.id, drafts) : drafts;
   const stillLinked = known ? await db.importRows.where('sourceId').equals(known.id).filter((row) => row.wordId !== null).count() : 0;
   const ownGroup = known ? await db.groups.where('kind').equals('pdf').filter((group) => group.sourceId === known.id).count() : 0;
-  const missingWords = known ? tallyRows(reviewRows(prepared, (await listActiveWords(db, language)).map(knownEntryOf))).create : 0;
+  const missingWords = known ? tallyRows(reviewRows(prepared, (await listActiveWords(db, language)).map(knownEntryOf), language)).create : 0;
 
   return {
     source: { language, fileName, fileHash, pipelineVersion: PDF_PIPELINE_VERSION },

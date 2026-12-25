@@ -117,7 +117,7 @@ describe('upgrading to version 3', () => {
     expect((await listActiveWords(db, 'en')).map((word) => word.id)).toEqual(['en-apple']);
     expect((await db.words.get('w-spinat'))?.favoritedAt).toBe(T0);
     expect(await listGroupsOfWord(db, 'w-spinat')).toEqual([]);
-    expect(await countLibrary(db)).toEqual({ words: { de: 5, en: 1 }, groups: 2, reviewLogs: 2 });
+    expect(await countLibrary(db)).toEqual({ words: { de: 5, en: 1, other: 0 }, groups: 2, reviewLogs: 2 });
     // Practice and Smart Review still see them: no word depends on a collection to be studied.
     expect((await loadPracticeData(db, null, 'de')).words.map((word) => word.id)).toContain('w-spinat');
     expect((await loadReviewData(db, null, 'de')).cards.map((card) => card.wordId)).toContain('w-fuss');
@@ -253,7 +253,7 @@ describe('backups with lessons', () => {
     expect(parsed.backup.tables.groups).toEqual(lessonFree(original.tables).groups);
     expect(parsed.backup.tables.groupMembers).toEqual(lessonFree(original.tables).groupMembers);
     for (const table of ['words', 'cards', 'reviewLogs', 'sources', 'importRows'] as const) expect(parsed.backup.tables[table], table).toEqual(original.tables[table]);
-    expect(parsed.contents).toEqual({ words: { de: 5, en: 1 }, groups: 2, reviewLogs: 2, learningLanguage: 'de', legacy: false });
+    expect(parsed.contents).toEqual({ words: { de: 5, en: 1, other: 0 }, groups: 2, reviewLogs: 2, learningLanguage: 'de', legacy: false });
     expect(parsed.counts).toMatchObject({ groups: 2, groupMembers: 3, words: 6, cards: 4 });
   });
 
@@ -273,7 +273,7 @@ describe('backups with lessons', () => {
   it('converts a v1 backup to German without its lessons', async () => {
     const original = await version1Backup();
     const parsed = expectOk(parseBackup(JSON.stringify(original)));
-    expect(parsed.contents).toEqual({ words: { de: 5, en: 0 }, groups: 2, reviewLogs: 2, learningLanguage: 'de', legacy: true });
+    expect(parsed.contents).toEqual({ words: { de: 5, en: 0, other: 0 }, groups: 2, reviewLogs: 2, learningLanguage: 'de', legacy: true });
     expect(parsed.backup.tables.groups).toEqual(lessonFree(original.tables).groups.map((group) => ({ ...group, language: 'de' })));
     expect(parsed.backup.tables.groupMembers).toEqual(lessonFree(original.tables).groupMembers);
     expect(parsed.backup.tables.words).toEqual(original.tables.words.map((word) => ({ ...word, language: 'de' })));

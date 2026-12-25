@@ -44,7 +44,7 @@ export function DictionaryScreen() {
 
   const words = state.status === 'ready' ? state.data : null;
   const shown = useMemo(() => (filter === 'favorites' ? (words ?? []).filter((word) => word.favoritedAt !== null) : (words ?? [])), [words, filter]);
-  const results = useMemo(() => searchWords(shown, query), [shown, query]);
+  const results = useMemo(() => searchWords(shown, query, language), [shown, query, language]);
   const searching = query.trim() !== '';
   // A word deleted elsewhere is no longer chosen, so the counts stay exact.
   const selected = useMemo(() => chosen && new Set((words ?? []).filter((word) => chosen.has(word.id)).map((word) => word.id)), [chosen, words]);
@@ -104,7 +104,7 @@ export function DictionaryScreen() {
             data-testid="dictionary-direction"
             onClick={() => changeView({ direction: view.direction === 'tr_de' ? 'de_tr' : 'tr_de' })}
           >
-            <Icon name="arrow-left-right" />
+            <Icon name="swap" />
           </button>
           <button
             type="button"
@@ -177,15 +177,15 @@ export function DictionaryScreen() {
       {state.status === 'loading' && <LoadingState />}
       {state.status === 'error' && <LoadError onRetry={() => void reload()} />}
       {words && words.length === 0 && !searching && (
-        <EmptyState title={t.dictionary.emptyTitle} support={t.dictionary.emptySupport} art={<EmptyFox scene="book" />}>
+        <EmptyState title={t.dictionary.emptyTitle} support={t.dictionary.emptySupport} art={<EmptyFox scene="words" />}>
           <div class="empty-actions">
             <a class="btn btn-primary" href={hrefForNewWord()}>{t.dictionary.addWord}</a>
             <a class="btn" href={hrefFor('import')}>{t.nav.import}</a>
           </div>
         </EmptyState>
       )}
-      {words && searching && results.length === 0 && <EmptyState title={t.dictionary.noResults(query.trim())} />}
-      {words && words.length > 0 && !searching && results.length === 0 && <EmptyState title={t.dictionary.noFavorites} support={t.dictionary.noFavoritesSupport} art={<EmptyFox scene="heart" />} />}
+      {words && searching && results.length === 0 && <EmptyState title={t.dictionary.noResults(query.trim())} art={<EmptyFox scene="search" />} />}
+      {words && words.length > 0 && !searching && results.length === 0 && <EmptyState title={t.dictionary.noFavorites} support={t.dictionary.noFavoritesSupport} art={<EmptyFox scene="favorites" />} />}
       {/* Keyed by what is shown, so a new search or filter starts again from the first page. */}
       {results.length > 0 && (
         <WordList

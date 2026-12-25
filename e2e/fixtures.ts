@@ -1,4 +1,4 @@
-import { expect, test as base } from '@playwright/test';
+import { expect, test as base, type Page } from '@playwright/test';
 
 /**
  * Every spec runs as a learner who used Vosli before learning languages, in German, unless it asks otherwise: the
@@ -28,6 +28,13 @@ export const test = base.extend<{ existingLearner: boolean }>({
 
 export { expect };
 
+/**
+ * For the first thing on a screen that needs a dictionary, which is several megabytes. The app waits up to 15 seconds
+ * for the file (TIMEOUT_MS in src/dictionary/loadDictionary.ts) and shows nothing false meanwhile, so a busy test
+ * server is not a failure before then. Only the wait is longer: what is expected stays as exact.
+ */
+export const DICTIONARY_LOAD = { timeout: 15_000 };
+
 /** Opens the app once, makes English the saved learning language, and leaves the page to be navigated again. */
 export const learnEnglish = async (page: import('@playwright/test').Page) => {
   await page.goto('./');
@@ -48,3 +55,10 @@ export const learnEnglish = async (page: import('@playwright/test').Page) => {
       }),
   );
 };
+
+/** Opens a long word list to its end: it shows a hundred words at a time. */
+export async function showAll(page: Page, more: string): Promise<void> {
+  const button = page.getByRole('main').getByRole('button', { name: more, exact: true });
+  await expect(page.locator('h1')).toBeVisible();
+  while (await button.count()) await button.click();
+}

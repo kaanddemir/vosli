@@ -7,7 +7,7 @@ import { t } from '../../i18n/strings';
 import { Icon } from './Icon';
 import { List, Row } from './List';
 import { Screen } from './Screen';
-import { meaningLang, useLearningLanguage } from '../workspace';
+import { meaningLang, textIn, useLearningLanguage, wordLang } from '../workspace';
 
 /** Enough to see what went wrong at a glance. The rest waits for a tap, so a long test stays readable. */
 const FIRST_MISSED = 10;
@@ -15,17 +15,17 @@ const FIRST_MISSED = 10;
 function MissedRow({ question, pick }: { question: TestQuestion; pick: TestPick }) {
   const language = useLearningLanguage();
   const meaning = meaningLang(language);
-  const lang = question.kind === 'de_tr' ? meaning : language;
+  const lang = question.kind === 'de_tr' ? meaning : wordLang(language);
   const chosen = pick === 'blank' ? null : question.options[pick]!.text;
   return (
     <Row
-      lang={question.kind === 'tr_de' ? meaning : language}
+      lang={question.kind === 'tr_de' ? meaning : wordLang(language)}
       title={question.prompt}
       detail={
         <span class="test-answers" data-testid="test-missed">
-          {question.detail && <span class="test-answer" lang={meaning}>{question.detail}</span>}
-          <span class="test-answer">{t.practice.test.yourAnswer}: {chosen === null ? t.practice.test.blankAnswer : <span lang={lang}>{chosen}</span>}</span>
-          <span class="test-answer">{t.practice.test.rightAnswer}: <strong lang={lang}>{question.options[question.correct]!.text}</strong></span>
+          {question.detail && <span class="test-answer" {...textIn(meaning)}>{question.detail}</span>}
+          <span class="test-answer">{t.practice.test.yourAnswer}: {chosen === null ? t.practice.test.blankAnswer : <span {...textIn(lang)}>{chosen}</span>}</span>
+          <span class="test-answer">{t.practice.test.rightAnswer}: <strong {...textIn(lang)}>{question.options[question.correct]!.text}</strong></span>
         </span>
       }
     />

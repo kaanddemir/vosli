@@ -247,7 +247,7 @@ test.describe('reduced motion', () => {
 
 test.describe('layout', () => {
   const clearOfActions = async (page: Page) => {
-    const actions = await page.locator('.today > :not(.today-scene, .today-bunting)').evaluateAll((items) => Math.max(...items.map((item) => item.getBoundingClientRect().bottom)));
+    const actions = await page.locator('.today > :not(.today-scene)').evaluateAll((items) => Math.max(...items.map((item) => item.getBoundingClientRect().bottom)));
     const ears = await page.locator('.fox-ear-left').evaluate((ear) => ear.getBoundingClientRect().top);
     expect(ears).toBeGreaterThan(actions);
   };
@@ -269,10 +269,9 @@ test.describe('layout', () => {
   }
 
   for (const width of [1280, 1920, 2560, 3440]) {
-    test(`${width}×600 without a reminder keeps the garland, does not scroll and clears the actions`, async ({ page }) => {
+    test(`${width}×600 without a reminder does not scroll and clears the actions`, async ({ page }) => {
       await page.setViewportSize({ width, height: 600 });
       await open(page, winkingDay());
-      await expect(page.locator('.today-bunting')).toBeVisible();
       await clearOfActions(page);
       expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0);
     });

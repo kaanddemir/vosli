@@ -1,3 +1,6 @@
+import type { LearningLanguage } from './learningLanguage';
+import { neutralSearch } from './neutral';
+
 const FOLDS: Record<string, string> = { ß: 'ss', ı: 'i' };
 
 /**
@@ -27,7 +30,11 @@ interface Searchable {
 }
 
 /** 0 when the German word starts with the query, 1 for any other match, null for no match. */
-function searchRank(word: Searchable, foldedQuery: string): 0 | 1 | null {
+function searchRank(word: Searchable, foldedQuery: string, other: boolean): 0 | 1 | null {
+  if (other) {
+    const lemma = neutralSearch(word.lemma);
+    return lemma.startsWith(foldedQuery) ? 0 : lemma.includes(foldedQuery) || word.meanings.some((meaning) => neutralSearch(meaning.text).includes(foldedQuery)) ? 1 : null;
+  }
   const lemma = foldForSearch(word.lemma);
   if (lemma.startsWith(foldedQuery)) return 0;
   if (spelledOut(word.lemma).startsWith(foldedQuery)) return 0;
@@ -36,13 +43,14 @@ function searchRank(word: Searchable, foldedQuery: string): 0 | 1 | null {
 }
 
 /** Keeps matches in their existing order, with words that start with the query first. */
-export function searchWords<T extends Searchable>(words: readonly T[], query: string): readonly T[] {
-  const folded = foldForSearch(query);
+export function searchWords<T extends Searchable>(words: readonly T[], query: string, language?: LearningLanguage): readonly T[] {
+  const other = language === 'other';
+  const folded = other ? neutralSearch(query) : foldForSearch(query);
   if (!folded) return words;
   const first: T[] = [];
   const rest: T[] = [];
   for (const word of words) {
-    const rank = searchRank(word, folded);
+    const rank = searchRank(word, folded, other);
     if (rank === 0) first.push(word);
     else if (rank === 1) rest.push(word);
   }

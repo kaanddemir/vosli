@@ -6,7 +6,9 @@ import { SEPARATE } from '../../core/review';
 import { phaseOf } from '../../core/scheduling/fsrs';
 import { affectedTracks } from '../../core/scheduling/invalidation';
 import { dismissalKey, openIssues, UNCHECKED, type Suggestion, type Validation } from '../../core/issues';
+import { hasArticles, type LearningLanguage } from '../../core/learningLanguage';
 import type { Validate } from '../../core/validation';
+import { withoutDirectionMarks } from '../../core/neutral';
 import { ARTICLES, parseArticle, splitArticle, splitMeanings, validateFields, type DraftError, type WordDraft } from '../../core/vocabulary';
 import { addDismissals, readDismissals } from '../../data/dismissals';
 import { loadValidator } from '../../dictionary/loadDictionary';
@@ -22,7 +24,7 @@ import { meaningsOf, wordLabel } from '../components/WordList';
 import { useDb } from '../dbContext';
 import { hrefFor, hrefForGroup, hrefForWord } from '../router';
 import { useLoad } from '../useLoad';
-import { meaningLang, useBusy, useLearningLanguage } from '../workspace';
+import { meaningLang, textIn, useBusy, useLearningLanguage, wordLang } from '../workspace';
 
 const LETTERS = ['ä', 'ö', 'ü', 'ß'] as const;
 type ArticleChoice = Article | 'none';
@@ -52,17 +54,16 @@ interface WordFormProps {
 /** Waits for a pause in typing, because a half-typed word is not a mistake. */
 const CHECK_DELAY_MS = 350;
 
-/** The German dictionary's advice. Another learning language has no dictionary here, so nothing is checked. */
-function useWordCheck(german: string, article: string, turkish: string, enabled: boolean) {
+/** The learning language's dictionary, and only its advice. */
+function useWordCheck(german: string, article: string, turkish: string, language: LearningLanguage) {
   const db = useDb();
   const [validate, setValidate] = useState<Validate | null>(null);
   const [dismissed, setDismissed] = useState<ReadonlySet<string>>(new Set());
   const [validation, setValidation] = useState<Validation>(UNCHECKED);
 
   useEffect(() => {
-    if (!enabled) return;
     let live = true;
-    void Promise.all([loadValidator(), readDismissals(db)]).then(([validator, stored]) => {
+    void Promise.all([loadValidator(language), readDismissals(db)]).then(([validator, stored]) => {
       if (!live) return;
       setDismissed(stored);
       setValidate(() => validator);
@@ -70,7 +71,7 @@ function useWordCheck(german: string, article: string, turkish: string, enabled:
     return () => {
       live = false;
     };
-  }, [db, enabled]);
+  }, [db, language]);
 
   useEffect(() => {
     if (!validate) return;
@@ -78,9 +79,9 @@ function useWordCheck(german: string, article: string, turkish: string, enabled:
     return () => clearTimeout(timer);
   }, [validate, german, article, turkish]);
 
-  const issues = openIssues(validation, german, article, dismissed);
+  const issues = openIssues(validation, german, article, dismissed, language);
   const accept = () => {
-    const keys = issues.map((item) => dismissalKey(item.code, german, article));
+    const keys = issues.map((item) => dismissalKey(item.code, german, article, language));
     setDismissed(new Set([...dismissed, ...keys]));
     void addDismissals(db, keys);
   };
@@ -91,8 +92,8 @@ const placeForWord = (id: string, groupId?: string) => location.replace(hrefForW
 
 function WordForm({ initial, groups = [], initialGroups = [], cancelHref, noteFor, onSave }: WordFormProps) {
   const language = useLearningLanguage();
-  // Articles, their letters and the dictionary are German. A word of another language is only its text.
-  const german = language === 'de';
+  // Articles and their letters are German. A word of another language is only its text.
+  const german = hasArticles(language);
   const [values, setValues] = useState(initial);
   const [selected, setSelected] = useState<Set<string>>(() => new Set(initialGroups));
   const [errors, setErrors] = useState<readonly DraftError[]>([]);
@@ -103,14 +104,14 @@ function WordForm({ initial, groups = [], initialGroups = [], cancelHref, noteFo
   const turkishInput = useRef<HTMLInputElement>(null);
   const conflictPanel = useRef<HTMLDivElement>(null);
 
-  const check = useWordCheck(values.german, values.article === 'none' ? '' : values.article, values.turkish, german);
+  const check = useWordCheck(values.german, values.article === 'none' ? '' : values.article, values.turkish, language);
   // Typed but not saved: the workspace stays until it is saved or left.
   const dirty = values.german !== initial.german || values.article !== initial.article || values.turkish !== initial.turkish || values.plural !== initial.plural;
   useBusy(dirty && !saving);
   const typed = values.german.trim() !== '';
   const checkNote = typed && check.issues.length === 0 && check.validation.status !== 'verified' && check.validation.status !== 'unchecked' && check.validation.status !== 'mismatch' ? validationText(check.validation) : '';
 
-  const saveNote = noteFor?.({ lemma: values.german, article: values.article === 'none' ? null : values.article, meanings: splitMeanings(values.turkish), plural: null }) ?? null;
+  const saveNote = noteFor?.({ lemma: values.german, article: values.article === 'none' ? null : values.article, meanings: splitMeanings(values.turkish, language), plural: null }) ?? null;
 
   const change = (patch: Partial<FormValues>) => {
     setValues((current) => ({ ...current, ...patch }));
@@ -141,11 +142,14 @@ function WordForm({ initial, groups = [], initialGroups = [], cancelHref, noteFo
     if (conflict) conflictPanel.current?.focus();
   }, [conflict]);
 
+  /** Invisible direction marks, copied along with right-to-left text, are not part of a word. */
+  const plain = (text: string) => (language === 'other' ? withoutDirectionMarks(text) : text);
+
   const submit = async (choice: string | null) => {
     const current = adoptArticle(values);
     setValues(current);
     const article = current.article === 'none' ? '' : current.article;
-    const found = validateFields(current.german, article, current.turkish, current.plural);
+    const found = validateFields(current.german, article, current.turkish, current.plural, language);
     setErrors(found);
     if (found.includes('german_missing') || found.includes('too_long')) return germanInput.current?.focus();
     if (found.length) return turkishInput.current?.focus();
@@ -153,7 +157,7 @@ function WordForm({ initial, groups = [], initialGroups = [], cancelHref, noteFo
     setSaving(true);
     setFailed(false);
     try {
-      const draft: WordDraft = { lemma: current.german, article: parseArticle(article) ?? null, meanings: splitMeanings(current.turkish), plural: current.plural.trim() || null };
+      const draft: WordDraft = { lemma: plain(current.german), article: parseArticle(article) ?? null, meanings: splitMeanings(plain(current.turkish), language), plural: current.plural.trim() || null };
       setConflict((await onSave(draft, [...selected], choice)) ?? null);
     } catch (error) {
       console.error(error);
@@ -219,7 +223,7 @@ function WordForm({ initial, groups = [], initialGroups = [], cancelHref, noteFo
           id="word-german"
           class="field"
           type="text"
-          lang={language}
+          {...textIn(wordLang(language))}
           value={values.german}
           maxLength={140}
           autocomplete="off"
@@ -249,7 +253,7 @@ function WordForm({ initial, groups = [], initialGroups = [], cancelHref, noteFo
           id="word-turkish"
           class="field"
           type="text"
-          lang={meaningLang(language)}
+          {...textIn(meaningLang(language))}
           value={values.turkish}
           maxLength={320}
           autocomplete="off"
@@ -264,7 +268,7 @@ function WordForm({ initial, groups = [], initialGroups = [], cancelHref, noteFo
       {values.article !== 'none' && (
         <div class="form-field">
           <label class="form-label" for="word-plural">{t.wordForm.plural}</label>
-          <input id="word-plural" class="field" type="text" lang={language} value={values.plural} maxLength={120} autocomplete="off" autocapitalize="off" autocorrect={AUTOCORRECT_OFF} spellcheck={false} onInput={(event) => change({ plural: event.currentTarget.value })} />
+          <input id="word-plural" class="field" type="text" {...textIn(wordLang(language))} value={values.plural} maxLength={120} autocomplete="off" autocapitalize="off" autocorrect={AUTOCORRECT_OFF} spellcheck={false} onInput={(event) => change({ plural: event.currentTarget.value })} />
         </div>
       )}
 
@@ -300,7 +304,7 @@ function ConflictBody({ conflict, hasLists, saving, onChoose }: { conflict: Conf
     return (
       <>
         <p class="conflict-title">{t.wordForm.exists}</p>
-        <a class="conflict-word" lang={language} href={hrefForWord(conflict.duplicate.id)}>{wordLabel(conflict.duplicate)}</a>
+        <a class="conflict-word" {...textIn(wordLang(language))} href={hrefForWord(conflict.duplicate.id)}>{wordLabel(conflict.duplicate)}</a>
       </>
     );
   }
@@ -310,7 +314,7 @@ function ConflictBody({ conflict, hasLists, saving, onChoose }: { conflict: Conf
       <>
         <p class="conflict-title">{newMeanings.length ? t.wordForm.existsNewMeaning(newMeanings.join(', ')) : t.wordForm.exists}</p>
         <a class="conflict-word" href={hrefForWord(entry.ref)}>
-          <span lang={language}>{wordLabel(entry)}</span> <span class="muted" lang={meaning}>{entry.meanings.join(', ')}</span>
+          <span {...textIn(wordLang(language))}>{wordLabel(entry)}</span> <span class="muted" {...textIn(meaning)}>{entry.meanings.join(', ')}</span>
         </a>
         {newMeanings.length > 0 && <button type="button" class="btn btn-small" disabled={saving} onClick={() => onChoose(entry.ref)}>{t.wordForm.addMeaning}</button>}
         {newMeanings.length === 0 && hasLists && <button type="button" class="btn btn-small" disabled={saving} onClick={() => onChoose(entry.ref)}>{t.wordForm.addToLists}</button>}
@@ -324,7 +328,7 @@ function ConflictBody({ conflict, hasLists, saving, onChoose }: { conflict: Conf
         {conflict.candidates.map((entry) => (
           <li key={entry.ref} class="conflict-item">
             <a class="conflict-word" href={hrefForWord(entry.ref)}>
-              <span lang={language}>{wordLabel(entry)}</span> <span class="muted" lang={meaning}>{entry.meanings.join(', ')}</span>
+              <span {...textIn(wordLang(language))}>{wordLabel(entry)}</span> <span class="muted" {...textIn(meaning)}>{entry.meanings.join(', ')}</span>
             </a>
             <button type="button" class="btn btn-small" disabled={saving} onClick={() => onChoose(entry.ref)}>{t.wordForm.join}</button>
           </li>

@@ -286,7 +286,7 @@ describe('the database keeps learning languages apart', () => {
     expect(practice.members.map((member) => member.wordId)).toEqual(['en-apple']);
     expect(practice.history).toEqual([]);
 
-    expect(await countLibrary(db)).toEqual({ words: { de: 5, en: 2 }, groups: 3, reviewLogs: 2 });
+    expect(await countLibrary(db)).toEqual({ words: { de: 5, en: 2, other: 0 }, groups: 3, reviewLogs: 2 });
   });
 
   it('keeps the German rules for German words', async () => {

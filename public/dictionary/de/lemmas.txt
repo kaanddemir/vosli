@@ -8,7 +8,7 @@
 0190-Nummer	S gf
 0190-Rufnummer	S gf
 0190er-Nummer	S gf
-1	Z a=*:=De-eins.ogg#53.1
+1	Z a=*:=De-eins.ogg#52.1
 1 Chr	K
 1 Joh	K
 1 Kor	K
@@ -212,7 +212,7 @@
 2-Meter-Mann	S gm ~Zweimetermann
 2-Methyl-1-propanol	S gn
 2-Methyl-2-propanol	S gn
-2-Oxopropansäure	S gf c a=*:=LL-Q188_(deu)-Frank_C._Müller-2-Oxopropansäure.wav#40.0
+2-Oxopropansäure	S gf c a=*:=LL-Q188_(deu)-Frank_C._Müller-2-Oxopropansäure.wav#39.0
 2-Propanol	S gn
 2-Propen-1-ol	S gn
 2-Propenal	S gn
@@ -471,7 +471,7 @@
 50prozentiger	 x
 50prozentiges	 x
 55-Cent-Sondermarke	S gf
-59-Jähriger	S gm a=*:=LL-Q188_(deu)-Frank_C._Müller-59-Jähriger.wav#40.0
+59-Jähriger	S gm a=*:=LL-Q188_(deu)-Frank_C._Müller-59-Jähriger.wav#39.0
 59-jährig	A
 5G	K a=*:
 5G-Auktion	S gf
@@ -883,7 +883,7 @@ Aalderk	N
 Aaldorsch	S gm a=*:
 Aaleidechse	S gf a=*:
 Aaleisen	S gn ps a=*:
-Aalen	NS gn c a=*:#46.1
+Aalen	NS gn c a=*:#45.1
 Aalener	AS gm ps a=*:
 Aalenerin	S gf a=*:
 Aalenium	S gn c a=*:
@@ -936,7 +936,7 @@ Aar	NS gm? c a=*:#25.1
 Aarau	N c a=*:
 Aare	N c a=*:#25.1
 Aarestadt	S gf a=*:
-Aargau	N c a=*:#28.2
+Aargau	N c a=*:#27.2
 Aargauer	AS gm ps a=*:2
 Aargauerin	S gf a=*:
 Aarhus	N ~Århus
@@ -1371,7 +1371,7 @@ Abendglut	S gf a=*:
 Abendgold	S gn a=*:
 Abendgottesdienst	S gm c a=*:
 Abendgruß	S gm
-Abendgymnasium	S gn c a=*:#35.5
+Abendgymnasium	S gn c a=*:#34.5
 Abendhauch	S gm a=*:
 Abendhauptschule	S gf a=*:
 Abendherr	S gm?
@@ -1587,7 +1587,7 @@ Abenteurerromantik	S gf
 Abenteurertum	S gn
 Abentheuer	 x
 Abeokuta	N
-Aber	NS gn ps c a=*:#24.1
+Aber	NS gn ps c a=*:#21.1
 Aberacht	S gf
 Aberchen	S gn ps
 Aberdeen	N c a=*:
@@ -2832,10 +2832,10 @@ Abstand	S gm c a=*:
 Abstandhalten	S gn
 Abstandsgebot	S gn a=*:
 Abstandsprache	S gf
-Abstandsregel	S gf a=*:#84.8
+Abstandsregel	S gf a=*:#82.8
 Abstandsregelung	S gf
 Abstandssprache	S gf
-Abstatt	N c a=*:=De-Abstatt.oga#46.1
+Abstatt	N c a=*:=De-Abstatt.oga#45.1
 Abstauber	S gm ps c a=*:
 Abstauberin	S gf a=*:
 Abstaubertor	S gn a=*:
@@ -3080,7 +3080,7 @@ Abänderungsklage	S gf
 Abänderungsplan	S gm a=*:
 Abänderungsvorschlag	S gm a=*:
 Abätzung	S gf a=*:
-Abéché	N a=*:=LL-Q188_(deu)-Frank_C._Müller-Abéché.wav#40.0
+Abéché	N a=*:=LL-Q188_(deu)-Frank_C._Müller-Abéché.wav#39.0
 AcI	K gm
 Academie	 x
 Academy Award	S gm ~Academy-Award
@@ -3302,7 +3302,7 @@ Achtuhrvorstellung	S gf ~Acht-Uhr-Vorstellung ~8-Uhr-Vorstellung
 Achtuhrzug	S gm ~Acht-Uhr-Zug ~8-Uhr-Zug a=*:
 Achtundsechziger	S gm ps a=*:
 Achtundsechzigerin	S gf a=*:
-Achtung	NS gf c a=*:#73.1
+Achtung	NS gf c a=*:#71.1
 Achtung gebietend	P a=*:
 Achtung, fertig, los	O c a=*:
 Achtungsbezeigung	S gf
@@ -3443,7 +3443,7 @@ Acyl	S gn c a=*:
 Acylierung	S gf c a=*:
 Acylradikal	S gn a=*:
 Acylrest	S gm
-Ad-hoc-Bildung	S gf c a=*:=LL-Q188_(deu)-Frank_C._Müller-Ad-hoc-Bildung.wav#40.0
+Ad-hoc-Bildung	S gf c a=*:=LL-Q188_(deu)-Frank_C._Müller-Ad-hoc-Bildung.wav#39.0
 Ad-hoc-Formation	S gf
 Ad-hoc-Kompositum	S gn
 Ad-hoc-Stichprobe	S gf
@@ -3641,7 +3641,7 @@ Adjektivierung	S gf a=*:
 Adjektivphrase	S gf c a=*:
 Adjektivstamm	S gm a=*:
 Adjektivum	S gn
-Adjunkt	S gmn c a=*:=LL-Q188_(deu)-Frank_C._Müller-Adjunkt.wav#40.0
+Adjunkt	S gmn c a=*:=LL-Q188_(deu)-Frank_C._Müller-Adjunkt.wav#39.0
 Adjunktin	S gf a=*:
 Adjutant	S gm c a=*:
 Adjutantin	S gf c a=*:
@@ -3826,11 +3826,11 @@ Adventsgebäck	S gn
 Adventsgemüse	S gn ps
 Adventsgesteck	S gn a=*:
 Adventsingen	S gn
-Adventskalender	S gm ps c a=*:#34.1
+Adventskalender	S gm ps c a=*:#17.1
 Adventskalendertürchen	S gn ps
 Adventskerze	S gf c a=*:
 Adventskonzert	S gn a=*:
-Adventskranz	S gm c a=*:#34.1
+Adventskranz	S gm c a=*:#17.1
 Adventskranzkerze	S gf
 Adventslauf	S gm
 Adventsleuchter	S gm ps
@@ -3936,7 +3936,7 @@ AfVEL	K
 AfWirtschA	K
 AfaA	K
 Afar	S gnm ps
-Afar-Sprache	S gf a=*:=LL-Q188_(deu)-Frank_C._Müller-Afar-Sprache.wav#40.0
+Afar-Sprache	S gf a=*:=LL-Q188_(deu)-Frank_C._Müller-Afar-Sprache.wav#39.0
 Affaire	S gf ~Affäre
 Affaltrach	N
 Affe	S gm c a=*:#1.1
@@ -4003,9 +4003,9 @@ Affront	S gm c a=*:
 Affstätt	N
 Affäre	S gf c ~Affaire a=*:
 Afghan	N
-Afghane	S gm c a=*:#17.1
+Afghane	S gm c a=*:#18.1
 Afghani	S gm ps c a=*:
-Afghanin	S gf c a=*:#17.1
+Afghanin	S gf c a=*:#18.1
 Afghanistan	N c a=*:#10.1
 Afghanistanpolitik	S gf
 Aflatoxin	S gn c a=*:
@@ -4524,7 +4524,7 @@ Akkordstruktur	S gf
 Akkordzeit	S gf
 Akkreditierung	S gf c a=*:
 Akkreditierungskarte	S gf
-Akkretion	S gf c a=*:=LL-Q188_(deu)-Michael_Schoenitzer_(MichaelSchoenitzer)-Akkretion.wav#92.5
+Akkretion	S gf c a=*:=LL-Q188_(deu)-Michael_Schoenitzer_(MichaelSchoenitzer)-Akkretion.wav#91.5
 Akkretionsscheibe	S gf c a=*:
 Akku	S gm c a=*:
 Akkuanzeige	S gf a=*:
@@ -4982,7 +4982,7 @@ Alexa	N a=*:
 Alexander	N c a=*:2
 Alexander Lucas	S gf ps a=*:
 Alexander der Große	N c
-Alexanderplatz	N c a=*:#38.1
+Alexanderplatz	N c a=*:#37.1
 Alexanderreich	S gn
 Alexanderroman	S gm
 Alexandra	N c a=*:
@@ -5249,7 +5249,7 @@ Allenby-Brücke	S gf c
 Allendorf	N
 Allensbach	N
 Allensche Regel	P c a=*:
-Allenstein	N a=*:#39.1
+Allenstein	N a=*:#38.1
 Allentown	N
 Aller	N c a=*:=De-aller.ogg#2.1
 Allerborn	N
@@ -5327,7 +5327,7 @@ Allgöwer	N
 Allgütiger	S gm
 Allheilmittel	S gn ps c a=*:
 Allheit	S gf c a=*:
-Allianz	S gf c a=*:#38.1
+Allianz	S gf c a=*:#37.1
 Allianzwappen	S gn ps
 Allier	N c a=*:
 Alligator	S gm c a=*:
@@ -5417,7 +5417,7 @@ Almabtrieb	S gm a=*:
 Almanach	S gm c a=*:
 Almandin	S gm c a=*:
 Almar	N a=*:
-Almaty	N a=*:#63.5
+Almaty	N a=*:#62.5
 Almauftrieb	S gm a=*:
 Almbauer	S gm
 Almdudler	N a=*:
@@ -5527,7 +5527,7 @@ Alptraum	S gm ~Albtraum
 Alraune	S gf c a=*:
 Alrich	N
 Als	N
-Alsdorf	N c a=*:=Alsdorf.ogg#59.1
+Alsdorf	N c a=*:=Alsdorf.ogg#58.1
 Alsen	N a=*:
 Alsenborn	N
 Alsenz	N
@@ -5612,7 +5612,7 @@ Altenauquelle	S gf
 Altenbach	N c
 Altenberg	NS gm c a=*:
 Altenbeuthen	N c
-Altenburg	N c a=*:#107.1
+Altenburg	N c a=*:#106.1
 Altenburger Land	P a=*:
 Altenglisch	S gn c a=*:
 Altenhau	N
@@ -5951,7 +5951,7 @@ Alwanisch	S gn c a=*:
 Alwin	N c a=*:
 Alwis	N c a=*:
 Alz	N
-Alzenau	N c a=*:=Alzenau.ogg#59.1
+Alzenau	N c a=*:=Alzenau.ogg#58.1
 Alzerl	S gn ps
 Alzey	N
 Alzheimer	NS gm c a=*:
@@ -6306,7 +6306,7 @@ Amrei	N
 Amrichshausen	N
 Amrita	S gn a=*:
 Amritsar	N a=*:
-Amrum	N a=*:#17.4
+Amrum	N a=*:#18.4
 Amrumer Odde	P
 Amsel	NS gf c a=*:#6.2
 Amselfeld	N a=*:
@@ -6397,7 +6397,7 @@ Amtszimmer	S gn ps a=*:
 Amtsärztin	S gf a=*:
 Amtsübergabe	S gf
 Amtsübernahme	S gf
-Amudarja	N c a=*:#63.5
+Amudarja	N c a=*:#62.5
 Amulett	S gn c a=*:
 Amun	N a=*:
 Amundsen	N
@@ -6498,9 +6498,9 @@ Analphabetenrate	S gf
 Analphabetentum	S gn
 Analphabetin	S gf c a=*:
 Analphabetismus	S gm c a=*:#9.0
-Analsex	S gm c a=*:#57.2
+Analsex	S gm c a=*:#56.2
 Analszene	S gf a=*:
-Analverkehr	S gm c a=*:=De-Analverkehr_fcm.ogg#23.1
+Analverkehr	S gm c a=*:=De-Analverkehr_fcm.ogg#24.1
 Analysand	S gm
 Analysandin	S gf
 Analyse	S gf c a=*:
@@ -6660,7 +6660,7 @@ Andiroba	S gn
 Andockstelle	S gf a=*:
 Andon	N a=*:
 Andorn	S gm c a=*:
-Andorra	N c a=*:#17.4
+Andorra	N c a=*:#18.4
 Andorra la Vella	P c
 Andorraner	S gm ps c a=*:
 Andorranerin	S gf c a=*:
@@ -6776,7 +6776,7 @@ Anführungszeichen	S gn ps c a=*:
 Angabe	S gf c a=*:
 Angakok	S gm
 Angara	N
-Angarsk	N a=*:#63.5
+Angarsk	N a=*:#62.5
 Angeben	S gn a=*:
 Angeber	S gm ps c a=*:
 Angeberei	S gf c a=*:
@@ -6935,7 +6935,7 @@ Anglonormannisch	S gn a=*:
 Anglophilie	S gf
 Anglophobie	S gf
 Ango	S gm? a=*:
-Angola	N c a=*:#17.4
+Angola	N c a=*:#18.4
 Angolaner	S gm ps c a=*:
 Angolanerin	S gf c a=*:
 Angon	S gm
@@ -7047,7 +7047,7 @@ Animationsfilm	S gm
 Animationsserie	S gf a=*:
 Animator	S gm c a=*:
 Animatorin	S gf a=*:
-Anime	S gm ps c a=*:#54.1
+Anime	S gm ps c a=*:#53.1
 Animierdame	S gf a=*:
 Animierkellnerin	S gf
 Animiermädchen	S gn ps
@@ -7359,7 +7359,7 @@ Anschlagsserie	S gf
 Anschlagsziel	S gn
 Anschlagtafel	S gf a=*:
 Anschlagwinkel	S gm ps a=*:
-Anschluss	S gm c a=*:#38.1
+Anschluss	S gm c a=*:#37.1
 Anschlussbahn	S gf a=*:
 Anschlussdose	S gf c a=*:
 Anschlussstelle	S gf
@@ -7967,7 +7967,7 @@ Aperitif	S gm c ~Apéritif a=*:
 Apertognathie	S gf c a=*:
 Apertur	S gf c a=*:
 Apertura	S gf
-Aperçu	S gn a=*:#57.2
+Aperçu	S gn a=*:#56.2
 Apetlon	N a=*:
 Apex	S gm c a=*:
 Apfel	NS gm c a=*:#1.1
@@ -8030,7 +8030,7 @@ Apfelschnaps	S gm c a=*:
 Apfelschnitz	S gm? a=*:
 Apfelschnitztanz	S gm
 Apfelschorf	S gm c a=*:
-Apfelschorle	S gfn c a=*:#21.1
+Apfelschorle	S gfn c a=*:#22.1
 Apfelsine	S gf c a=*:
 Apfelsinenbaum	S gm c a=*:
 Apfelsinenkern	S gm a=*:
@@ -8320,7 +8320,7 @@ Arabische Halbinsel	P c a=*:
 Arabische Legion	P c a=*:
 Arabische Liga	P c a=*:
 Arabische Republik Syrien	P c a=*:
-Arabische Republik Ägypten	P c a=*:#17.4
+Arabische Republik Ägypten	P c a=*:#18.4
 Arabischer Frühling	S gm c a=*:
 Arabisches Meer	P c a=*:
 Arabischkenntnis	S gf
@@ -8344,7 +8344,7 @@ Arafat	N
 Arafurasee	N c a=*:
 Aragon	N c a=*:
 Aragonese	S gm
-Aragonesisch	S gn a=*:#57.2
+Aragonesisch	S gn a=*:#56.2
 Aragonien	N c a=*:
 Aragonier	S gm ps a=*:
 Aragonierin	S gf a=*:
@@ -8776,7 +8776,7 @@ Aremorika	N ~Aremorica
 Aren	S gn
 Arena	S gf c a=*:
 Arenberg	N
-Arendsee	N c a=*:=Arendsee.ogg#59.1
+Arendsee	N c a=*:=Arendsee.ogg#58.1
 Arendsen	N
 Arensmeier	N
 Arenth	N ~Ahrend
@@ -9315,7 +9315,7 @@ Asbirg	N
 Ascension	N c a=*:
 Ascetonym	S gn
 Asch	NS gm a=*:
-Aschaffenburg	N c a=*:=De-Aschaffenburg.oga#59.1
+Aschaffenburg	N c a=*:=De-Aschaffenburg.oga#58.1
 Aschanti	S gmf ps a=*:
 Aschantinuss	S gf
 Aschantinuß	 x
@@ -9942,7 +9942,7 @@ Attikaablauf	S gm
 Attila	S gf
 Attisch	S gn a=*:
 Attitude	S gf c a=*:
-Attitüde	S gf c ~Attitude a=*:#91.1
+Attitüde	S gf c ~Attitude a=*:#90.1
 Attock	N c
 Attometer	S gmn ps c a=*:
 Attosekunde	S gf a=*:
@@ -10377,7 +10377,7 @@ Aufzugsunternehmen	S gn ps a=*:
 Aufzählung	S gf c a=*:
 Aug.	K a=*:
 Augapfel	S gm c a=*:
-Auge	S gn c a=*:#22.1
+Auge	S gn c a=*:#23.1
 Auge um Auge	P c a=*:
 Auge um Auge, Zahn um Zahn	P c a=*:
 Auge-Hand-Koordination	S gf a=*:
@@ -10501,7 +10501,7 @@ Augustwetter	S gn
 Augustwind	S gm
 Augustwoche	S gf a=*:
 Auhagen	N
-Auktion	S gf c a=*:=De-Auktion.oga#58.1
+Auktion	S gf c a=*:=De-Auktion.oga#57.1
 Auktionator	S gm c a=*:
 Auktionatorin	S gf a=*:
 Auktionshaus	S gn a=*:
@@ -10957,7 +10957,7 @@ Aussehen	S gn c a=*:
 Aussenkehr	N
 Aussetzer	S gm ps c a=*:
 Aussi	S gm ~Aussie
-Aussicht	S gf c a=*:#36.1
+Aussicht	S gf c a=*:#35.1
 Aussichtslosigkeit	S gf c a=*:
 Aussichtsplattform	S gf
 Aussichtsplatz	S gm
@@ -11056,7 +11056,7 @@ Australian Football	S gm c a=*:
 Australian Open	S pl c a=*:
 Australide	S gf?m ps
 Australider	S gm?
-Australien	N c a=*:#17.1
+Australien	N c a=*:#18.1
 Australienreise	S gf
 Australienurlaub	S gm a=*:
 Australier	S gm ps c a=*:
@@ -11195,7 +11195,7 @@ Autoantonym	S gn a=*:
 Autoapotheke	S gf
 Autoatlas	S gm c a=*:
 Autoaufkleber	S gm ps a=*:
-Autobahn	S gf c a=*:#102.2
+Autobahn	S gf c a=*:#101.2
 Autobahn-Raststätte	S gf ~Autobahnraststätte a=*:=De-Autobahnraststätte.ogg
 Autobahnabfahrt	S gf c a=*:
 Autobahnanschluß	 x
@@ -11713,7 +11713,7 @@ Avantgardist	S gm c a=*:
 Avantgardistin	S gf a=*:
 Avanyu	S gf
 Avare	S gm? ~Aware
-Avatar	S gm c a=*:#123.1
+Avatar	S gm c a=*:#122.1
 Avatara	S gfm
 Ave	S gn ps a=*:
 Ave-Maria	S gn ps c a=*:
@@ -12064,7 +12064,7 @@ BMVBW	K
 BMVEL	K
 BMVRDJ	K
 BMVg	K
-BMW	KS gm ps a=*:#38.1
+BMW	KS gm ps a=*:#37.1
 BMWA	K
 BMWK	K
 BMWi	K
@@ -12294,7 +12294,7 @@ Bacchus	S gm ps c a=*:
 Bacchus huldigen	P
 Bacchusfeier	S gf
 Bacchusfest	S gn
-Bach	NS gm c a=*:#36.1
+Bach	NS gm c a=*:#35.1
 Bach-Blüten	N ~Bachblüten
 Bacharach	N a=*:2
 Bachbett	S gn a=*:
@@ -12357,7 +12357,7 @@ Backgammonspieler	S gm ps
 Backgeruch	S gm
 Backhaus	NS gn a=*:
 Backhefe	S gf a=*:
-Backhendl	S gn a=*:#35.0
+Backhendl	S gn a=*:#34.0
 Backherd	S gm a=*:
 Backhuhn	S gn
 Backhähnchen	S gn ps c
@@ -12500,7 +12500,7 @@ Bad Liebenstein	P a=*:
 Bad Liebenwerda	P c a=*:2
 Bad Liebenwerdaer	A
 Bad Liebenzell	P c a=*:
-Bad Lippspringe	P c a=*:#74.1
+Bad Lippspringe	P c a=*:#72.1
 Bad Lippspringer	A
 Bad Lobenstein	P
 Bad Mergentheim	P c a=*:
@@ -12558,7 +12558,7 @@ Bad Teinach	P a=*:
 Bad Teinach-Zavelstein	P
 Bad Tennstedt	P a=*:
 Bad Traunstein	P
-Bad Tölz	P c a=*:=LL-Q188_(deu)-Ionenlaser-Bad_Tölz.wav#137.5
+Bad Tölz	P c a=*:=LL-Q188_(deu)-Ionenlaser-Bad_Tölz.wav#136.5
 Bad Urach	P
 Bad Vilbel	P a=*:
 Bad Vöslau	P
@@ -13023,7 +13023,7 @@ Balkonreihe	S gf
 Balkontür	S gf a=*:
 Balkwill-Winkel	S gm ps a=*:
 Balkönchen	S gn ps a=*:
-Ball	NS gm c a=*:#24.1
+Ball	NS gm c a=*:#21.1
 Ballack	N
 Ballade	S gf c a=*:
 Balladendichter	S gm ps
@@ -13336,7 +13336,7 @@ Banjo	S gn c a=*:
 Banjospieler	S gm ps c a=*:
 Banjospielerin	S gf a=*:
 Banjul	N c a=*:
-Bank	S gf c a=*:#44.6
+Bank	S gf c a=*:#41.6
 Bank für Internationalen Zahlungsausgleich	P c a=*:
 Bankangestellter	S gm c a=*:
 Bankauszug	S gm a=*:
@@ -13791,8 +13791,8 @@ Basecap	S gfn ~Base-Cap
 Basedau	N
 Basejumping	S gn a=*:
 Basel	N c a=*:
-Basel-Landschaft	N c a=*:#28.2
-Basel-Stadt	N c a=*:#28.2
+Basel-Landschaft	N c a=*:#27.2
+Basel-Stadt	N c a=*:#27.2
 Baselbiet	S gn
 Baseler	AS gm ps
 Baselerin	S gf
@@ -13861,7 +13861,7 @@ Basketballwelt	S gf
 Basketballweltmeister	S gm ps
 Basketballweltmeisterschaft	S gf
 Baskin	S gf
-Baskisch	S gn c a=*:#44.6
+Baskisch	S gn c a=*:#41.6
 Basküle	S gf a=*:
 Basküleverschluß	 x
 Basler	S gm ps c a=*:
@@ -14032,7 +14032,7 @@ Bauchhöhlenschwangerschaft	S gf
 Bauchi	N
 Bauchklatscher	S gm ps c a=*:
 Bauchkrampf	S gm
-Bauchladen	S gm a=*:#37.0
+Bauchladen	S gm a=*:#36.0
 Bauchlandung	S gf c a=*:
 Bauchle	N
 Bauchmensch	S gm
@@ -14075,7 +14075,7 @@ Baude	S gf a=*:
 Baudenkmal	S gn a=*:
 Bauder	N
 Baudezernent	S gm
-Bauelement	S gn c a=*:#57.2
+Bauelement	S gn c a=*:#56.2
 Bauen	S gn a=*:
 Bauer	NS gmn ps c tm=çiftçi|köylü|odun|piyon|inşaatçı a=*:#1.1
 Bauerin	S gf a=*:
@@ -14445,7 +14445,7 @@ BayVGH	K
 Bayelsa	N
 Bayer	NS gm c a=*:
 Bayerin	S gf c a=*:
-Bayerischer Wald	P c ~Bayrischer Wald a=*:#38.1
+Bayerischer Wald	P c ~Bayrischer Wald a=*:#37.1
 Bayerland	S gn
 Bayerle	N ~Baierle ~Beierle ~Beyerle
 Bayern	N c a=*:
@@ -14463,7 +14463,7 @@ Bayreutherin	S gf
 Bayrhammer	N
 Bayrin	S gf
 Bayrisch	S gn a=*:
-Bayrischer Wald	P ~Bayerischer Wald a=*:=De-Bayerischer_Wald.ogg#38.1
+Bayrischer Wald	P ~Bayerischer Wald a=*:=De-Bayerischer_Wald.ogg#37.1
 Bayswater	N
 Bayview	N
 BazBV	K
@@ -14541,7 +14541,7 @@ Beam	S gm a=*:
 Beamer	S gm ps c a=*:
 BeamtStG	K
 BeamtVG	K
-Beamte	S gf?m ps c a=*:#47.1
+Beamte	S gf?m ps c a=*:#46.1
 Beamtenapparat	S gm
 Beamtenbeleidigung	S gf
 Beamtenbestechung	S gf
@@ -15004,7 +15004,7 @@ Behindertensport	S gm a=*:
 Behindertentoilette	S gf a=*:
 Behindertenwerkstatt	S gf a=*:
 Behindertenwerkstätte	S gf
-Behinderter	S gm c a=*:#17.4
+Behinderter	S gm c a=*:#18.4
 Behinderung	S gf c a=*:
 Behistun-Inschrift	S gf c a=*:
 Behnisch	N
@@ -15047,8 +15047,8 @@ Beibehaltung	S gf c a=*:
 Beiblatt	S gn
 Beiboot	S gn a=*:
 Beibringung	S gf
-Beichte	S gf c a=*:#18.1
-Beichtgeheimnis	S gn c a=*:#18.1
+Beichte	S gf c a=*:#17.1
+Beichtgeheimnis	S gn c a=*:#17.1
 Beichtiger	S gm? ps c a=*:
 Beichtmutter	S gf a=*:
 Beichtspiegel	S gm ps a=*:
@@ -15057,7 +15057,7 @@ Beichtvater	S gm c a=*:
 Beidenhänder	S gm ps
 Beidhänder	S gm ps c a=*:
 Beidhänderin	S gf a=*:
-Beidl	S gm ps a=*:#142.0
+Beidl	S gm ps a=*:#141.0
 Beidweiler	N
 Beierle	N ~Baierle ~Bayerle ~Beyerle
 Beierlein	N
@@ -15303,7 +15303,7 @@ Belehnung	S gf
 Belehrung	S gf? c a=*:
 Beleibtheit	S gf a=*:
 Beleidigtsein	S gn
-Beleidigung	S gf c a=*:#22.1
+Beleidigung	S gf c a=*:#23.1
 Beleidigungsprozeß	 x
 Belemmern	 x
 Belemnit	S gm c a=*:
@@ -15670,7 +15670,7 @@ Beresina	N c a=*:
 Beresniki	N
 Beretta	S gf
 Beretta-Pistole	S gf
-Berg	NS gm c a=*:#36.1
+Berg	NS gm c a=*:#35.1
 Berg-und-Tal-Fahrt	S gf
 BergPDV	K
 BergPG	K
@@ -15735,7 +15735,7 @@ Bergem	N
 Bergemann	N
 Bergen	N a=*:
 Bergen op Zoom	N
-Bergen-Belsen	N a=*:#38.1
+Bergen-Belsen	N a=*:#37.1
 Bergenia	S gf
 Bergenie	S gf a=*:
 Bergente	S gf a=*:
@@ -15791,7 +15791,7 @@ Berghotel	S gn
 Berghänfling	S gm c a=*:
 Berghütte	S gf
 Bergie	S gm
-Bergisch Gladbach	P a=*:#38.1
+Bergisch Gladbach	P a=*:#37.1
 Bergisches Land	P
 Bergius	N
 Bergius-Pier-Verfahren	S gn
@@ -15946,7 +15946,7 @@ Berkshire Mountains	N
 Berl	N
 Berleburg	N
 Berlichingen	N
-Berlin	N c a=*:#67.1
+Berlin	N c a=*:#86.1
 Berlin-Marathon	S gm c a=*:
 BerlinFG	K
 Berlinale	S gf
@@ -15958,7 +15958,7 @@ Berliner Mauer	P c a=*:
 Berliner Straße	N
 Berliner Weisse	S gf ~Berliner Weiße
 Berliner Weiße	S gf ~Berliner Weisse
-Berlinerin	S gf c a=*:#17.1
+Berlinerin	S gf c a=*:#18.1
 Berlinerisch	S gn a=*:
 Berling	N
 Berlinisch	S gn a=*:
@@ -15971,7 +15971,7 @@ Bermuda-Dreieck	S gn ~Bermudadreieck
 Bermudadreieck	S gn ~Bermuda-Dreieck a=*:
 Bermudas	S pl c a=*:
 Bermudashorts	S pl a=*:
-Bern	N c a=*:#28.2
+Bern	N c a=*:#27.2
 Bernardi	N a=*:
 Bernau	N
 Bernbach	N
@@ -16229,7 +16229,7 @@ Beschneidungsfest	S gn a=*:
 Beschneiung	S gf
 Beschneiungsanlage	S gf c a=*:
 Beschreibstoff	S gm a=*:
-Beschreibung	S gf c a=*:#22.1
+Beschreibung	S gf c a=*:#23.1
 Beschreibungsadäquatheit	S gf a=*:
 Beschreibungssprache	S gf
 Beschrieb	S gm c a=*:
@@ -16359,7 +16359,7 @@ Besprechungsraum	S gm c a=*:
 Besprechungsteilnehmer	S gm ps c a=*:
 Besprechungstisch	S gm a=*:
 Besprechungszimmer	S gn ps c a=*:
-Bessarabien	N c a=*:#35.0
+Bessarabien	N c a=*:#34.0
 Bessel	N
 Bessen	N
 Besser	N
@@ -17286,7 +17286,7 @@ Bibliophober	S gm
 Bibliophobie	S gf c a=*:
 Bibliosophie	S gf
 Bibliotaph	S gm a=*:
-Bibliothek	S gf c a=*:#27.1
+Bibliothek	S gf c a=*:#28.1
 Bibliothek von Alexandria	S gf c a=*:
 Bibliothekar	S gm c a=*:
 Bibliothekarin	S gf c a=*:
@@ -17346,7 +17346,7 @@ Biegungsfestigkeit	S gf
 Biehler	N
 Biel	N a=*:
 Biela	N
-Bielefeld	N a=*:=De-Bielefeld-2.oga#143.2
+Bielefeld	N a=*:=De-Bielefeld-2.oga#142.2
 Bielefelder	S gm ps
 Bielefelderin	S gf
 Bielenstein	N a=*:
@@ -17398,7 +17398,7 @@ Biennale	S gf c a=*:
 Bienne	S gf
 Biennium	S gn
 Bienzle	N
-Bier	NS gn c a=*:#61.2
+Bier	NS gn c a=*:#21.2
 BierStG	K
 Bierabend	S gm
 Bierarsch	S gm
@@ -18268,7 +18268,7 @@ Bisamstrauch	S gm c a=*:
 Bisbee	N
 Biscayne Bay	N
 Bischkek	N c a=*:
-Bischof	S gm c a=*:#18.1
+Bischof	S gm c a=*:#17.1
 Bischoff	N ~Bischof
 Bischofsheim	N
 Bischofshofen	N
@@ -18907,7 +18907,7 @@ Blinzeln	S gn
 Bliss	N
 Blister	S gm ps c a=*:
 Blisterpackung	S gf
-Blitz	S gm c a=*:#36.1
+Blitz	S gm c a=*:#35.1
 Blitzableiter	S gm ps c a=*:
 Blitzbesuch	S gm a=*:
 Blitzeinbruch	S gm
@@ -18920,7 +18920,7 @@ Blitzgerät	S gn a=*:
 Blitzgeschwindigkeit	S gf
 Blitzgneißer	S gm ps
 Blitzkarriere	S gf
-Blitzkrieg	S gm c a=*:=De-blitzkrieg.ogg#94.1
+Blitzkrieg	S gm c a=*:=De-blitzkrieg.ogg#93.1
 Blitzlicht	S gn c a=*:
 Blitzlichtgewitter	S gn ps a=*:
 Blitzmarathon	S gm
@@ -19506,7 +19506,7 @@ Bodies	 x
 Bodmerei	S gf c a=*:
 Bodmereibrief	S gm a=*:
 Bodo	N
-Body	S gm c a=*:#24.1
+Body	S gm c a=*:#21.1
 Body-Mass-Index	S gm c a=*:
 Body-Shaming	S gn ~Bodyshaming
 Body-Styling	S gn ~Bodystyling
@@ -19978,7 +19978,7 @@ Bornavirus	S gn
 Bornemann	N
 Borneo	N c a=*:
 Bornhauser	N a=*:
-Bornheim	N c a=*:=LL-Q188_(deu)-Frank_C._Müller-Bornheim.wav#40.0
+Bornheim	N c a=*:=LL-Q188_(deu)-Frank_C._Müller-Bornheim.wav#39.0
 Bornholm	N a=*:
 Bornholmer Becken	N
 Bornhäuser	N
@@ -20092,7 +20092,7 @@ Bottich	S gm c a=*:
 Bottine	S gf
 Bottlerei	S gf a=*:
 Bottnischer Meerbusen	P c a=*:
-Bottrop	N a=*:#38.1
+Bottrop	N a=*:#37.1
 Bottwar	N
 Bottwartal	N
 Botulinumtoxin	S gn a=*:
@@ -20111,7 +20111,7 @@ Bouillabaisse	S gf a=*:
 Bouillon	S gf c a=*:2
 Boulangerie	S gf
 Boulder	N
-Boule	S gfn a=*:#55.2
+Boule	S gfn a=*:#54.2
 Boulette	S gf ~Bulette
 Boulevard	S gm c a=*:
 Boulevardblatt	S gn c a=*:2
@@ -20447,7 +20447,7 @@ Brasilianischer Mandelegerling	P
 Brasilianisches Bergland	N
 Brasilien	N c a=*:
 Brass	S gm
-Brasse	NS gf c a=*:#80.5
+Brasse	NS gf c a=*:#78.5
 Brassen	S gm ps
 Brasserie	S gf a=*:
 Brassicaceae	S
@@ -20468,7 +20468,7 @@ Bratenwender	S gm ps
 Bratfett	S gn
 Bratfisch	NS gm a=*:
 Bratgeruch	S gm
-Brathendl	S gn c a=*:#35.0
+Brathendl	S gn c a=*:#34.0
 Brathering	NS gm c a=*:
 Brathuhn	S gn c a=*:
 Brathähnchen	S gn ps c a=*:
@@ -20486,7 +20486,7 @@ Bratschist	S gm c a=*:
 Bratschistin	S gf c a=*:
 Bratsk	N
 Bratwa	S gf
-Bratwurst	S gf c a=*:#21.1
+Bratwurst	S gf c a=*:#22.1
 Bratwurstduft	S gm
 Bratwürstchen	S gn ps
 Bratze	S gf a=*:
@@ -20684,7 +20684,7 @@ Brellochs	N
 Brembate di Sopra	N
 Brembo	N
 Breme	S gf?
-Bremen	N c a=*:#27.1
+Bremen	N c a=*:#28.1
 Bremer	ANS gm ps a=*:#5.1
 Bremerhaven	N a=*:#26.0
 Bremerin	S gf a=*:
@@ -20781,7 +20781,7 @@ Bresch	N
 Bresche	S gf c a=*:
 Breschnew-Doktrin	S gf c a=*:
 Brescia	N c a=*:
-Breslau	N c a=*:#47.1
+Breslau	N c a=*:#46.1
 Brest	N c a=*:
 Brestling	S gm ~Prestling
 Bretagne	N c a=*:
@@ -21470,7 +21470,7 @@ Brügge	N c a=*:
 Brüggemann	N
 Brügger	N
 Brühe	S gf c a=*:#11.0
-Brühl	NS gm c a=*:=Brühl.ogg#46.1
+Brühl	NS gm c a=*:=Brühl.ogg#45.1
 Brühlborn	N
 Brühstück	S gn
 Brühwürfel	S gm ps c a=*:
@@ -21593,7 +21593,7 @@ Buchform	S gf a=*:
 Buchformat	S gn
 Buchfragment	S gn
 Buchführung	S gf c a=*:
-Buchgeld	S gn c a=*:#87.1
+Buchgeld	S gn c a=*:#85.1
 Buchgemeinschaft	S gf a=*:
 Buchgeschäft	S gn c a=*:
 Buchhalter	S gm ps c a=*:
@@ -21657,9 +21657,9 @@ Buchstabenwort	S gn a=*:
 Buchstabierwettbewerb	S gm a=*:
 Buchstapler	S gm ps a=*:
 Buchstütze	S gf a=*:
-Bucht	S gf c a=*:#36.1
+Bucht	S gf c a=*:#35.1
 Bucht von Benin	P c
-Buchtel	S gf c a=*:#35.0
+Buchtel	S gf c a=*:#34.0
 Buchter	S gm ps
 Buchterin	S gf
 Buchtipp	S gm
@@ -21729,7 +21729,7 @@ Buddhistin	S gf a=*:
 Buddy	S gm
 Bude	S gf c a=*:
 Budel	S gf c
-Budelhupfer	S gm? ps a=*:=AUD-20250305-WA0000.ogg#125.0
+Budelhupfer	S gm? ps a=*:=AUD-20250305-WA0000.ogg#124.0
 Budget	S gn c a=*:#16.0
 Budgetaufstockung	S gf
 Budgetentwurf	S gm
@@ -21960,7 +21960,7 @@ Bundespost	S gf?
 Bundespresseamt	S gn a=*:
 Bundespresseball	S gm
 Bundespressekonferenz	S gf a=*:
-Bundespräsident	S gm c a=*:#27.1
+Bundespräsident	S gm c a=*:#28.1
 Bundespräsidentenstichwahlwiederholungsverschiebung	S gf a=*:
 Bundespräsidentenwahl	S gf a=*:
 Bundespräsidentin	S gf a=*:
@@ -21975,7 +21975,7 @@ Bundesrecht	S gn a=*:
 Bundesrechtsanwaltskammer	S gf
 Bundesregierung	S gf c a=*:
 Bundesrepublik	S gf c a=*:
-Bundesrepublik Deutschland	P c a=*:#122.2
+Bundesrepublik Deutschland	P c a=*:#20.2
 Bundesrepublik Nigeria	P c a=*:
 Bundesrätin	S gf a=*:
 Bundesschatzbrief	S gm a=*:
@@ -21985,7 +21985,7 @@ Bundesstadt	S gf c a=*:
 Bundessteuer	S gf a=*:
 Bundesstraße	S gf c a=*:
 Bundesstützpunkt	S gm
-Bundestag	S gm c a=*:#27.1
+Bundestag	S gm c a=*:#28.1
 Bundestagsabgeordnete	S gfm ps a=*:
 Bundestagsabgeordneter	S gm a=*:
 Bundestagsabstimmung	S gf a=*:
@@ -22511,7 +22511,7 @@ Bänkerin	S gf a=*:
 Bänkler	S gm ps a=*:
 Bänklerin	S gf
 Bäppche	N
-Bär	S gm c a=*:#47.1
+Bär	S gm c a=*:#46.1
 Bärbel	N
 Bäre	S gf
 Bärenangriff	S gm c a=*:
@@ -22607,7 +22607,7 @@ Böhler	N
 Böhm	N
 Böhmann	N
 Böhme	NS gm c ~Boehme a=*:
-Böhmen	N c a=*:#39.1
+Böhmen	N c a=*:#38.1
 Böhmenkönig	S gm?
 Böhmermann	N
 Böhmerwald	N a=*:
@@ -23088,7 +23088,7 @@ CD-Rohling	S gm
 CD-Sammlung	S gf
 CD-Spieler	S gm ps c a=*:
 CD-Ständer	S gm ps a=*:
-CDU	K a=*:#70.1
+CDU	K a=*:#68.1
 CDU-Fraktionschef	S gm
 CDU-Mitglied	S gn a=*:
 CDU-Plakat	S gn a=*:
@@ -23220,7 +23220,7 @@ CRP	K c a=*:
 CRPS	S gn ps
 CSIS	S gm
 CSP	K
-CSU	K a=*:#38.1
+CSU	K a=*:#37.1
 CSU-Mitglied	S gn a=*:
 CSU-Politiker	S gm ps a=*:
 CSU-Politikerin	S gf a=*:
@@ -23739,7 +23739,7 @@ Cawnpore	N
 Cayenne	N c a=*:
 Cayennepfeffer	S gm a=*:
 Cb.	K
-Cebuano	S gn c a=*:=De-Cebuano_fcm.ogg#23.1
+Cebuano	S gn c a=*:=De-Cebuano_fcm.ogg#24.1
 Cecidologie	S gf
 Cedar Rapids	N
 Cedi	S gm ps
@@ -24381,7 +24381,7 @@ Chlausjagen	S gn?
 Chleuh	S gn
 Chlodoald	N
 Chlodwig	N
-Chlor	S gn c a=*:#27.1
+Chlor	S gn c a=*:#28.1
 Chloralhydrat	S gn a=*:
 Chloralkan	S gn a=*:
 Chloramphenicol	S gn
@@ -24559,7 +24559,7 @@ Christsoziale	S gfm ps
 Christsozialer	S gm
 Christstollen	S gm ps c a=*:
 Christtag	S gm a=*:
-Christus	N c a=*:#34.1
+Christus	N c a=*:#17.1
 Christusbild	S gn
 Christusfigur	S gf
 Christuskapelle	S gf
@@ -24569,7 +24569,7 @@ Christusmonogramm	S gn
 Christusstatue	S gf a=*:
 Christvesper	S gf a=*:
 Christwein	S gm
-Chrom	S gn c a=*:#91.1
+Chrom	S gn c a=*:#90.1
 Chromarmatur	S gf
 Chromatid	S gn c a=*:
 Chromatin	S gn c a=*:
@@ -24614,7 +24614,7 @@ Chrysophyta	S
 Chrysostomus	N
 Chthonismus	S gm
 Chtoura	N
-Chuchichäschtli	S gn a=*:=Chuchichaeschtli.ogg#68.1
+Chuchichäschtli	S gn a=*:=Chuchichaeschtli.ogg#66.1
 Chukarhuhn	S gn c
 Chula Vista	N
 Chunk	S gm a=*:
@@ -24627,7 +24627,7 @@ Churfürstenthum	 x
 Churmark	 x
 Churrätien	N
 Chutney	S gn c a=*:#11.0
-Chuzpe	S gf c a=*:=De-Chuzpe_fcm.ogg#23.1
+Chuzpe	S gf c a=*:=De-Chuzpe_fcm.ogg#24.1
 Chytridiomycetes	S
 Château	S gn ~Chateau
 Châtelperronien	S gn
@@ -25152,7 +25152,7 @@ Computersimulation	S gf
 Computerspezialist	S gm
 Computerspezialistin	S gf
 Computerspiel	S gn c a=*:
-Computerspielfigur	S gf a=*:#95.8
+Computerspielfigur	S gf a=*:#94.8
 Computersprache	S gf c a=*:
 Computerstimme	S gf a=*:
 Computersucht	S gf
@@ -25548,7 +25548,7 @@ Courtage	S gf c ~Kurtage a=*:
 Courtoisie	S gf c a=*:
 Couscous	S gmn ps c ~Kuskus a=*:
 Couscousière	S gf
-Cousin	S gm c a=*:#17.1
+Cousin	S gm c a=*:#18.1
 Cousine	S gf c ~Kusine a=*:#1.1
 Coutts Inlet	N
 Couture	S gf a=*:
@@ -26113,7 +26113,7 @@ Dab	S gm c a=*:
 Dabelstein	N
 Dabergotz	N
 Dabisch	N
-Dach	NS gn c a=*:#47.1
+Dach	NS gn c a=*:#46.1
 Dachantenne	S gf c a=*:
 Dachau	N a=*:
 Dachaufsatz	S gm a=*:
@@ -26420,7 +26420,7 @@ Dampfschiffahrten	 x
 Dampfschiffahrtsgesellschaft	 x
 Dampfschiffahrtsgesellschaften	 x
 Dampfschiffente	S gf a=*:
-Dampfschifffahrt	S gf a=*:#90.0
+Dampfschifffahrt	S gf a=*:#89.0
 Dampfschifffahrtsgesellschaft	S gf a=*:
 Dampfschwade	S gf a=*:
 Dampfstrahl	S gm
@@ -26482,7 +26482,7 @@ Danville	N
 Dany	N
 Danz	N
 Danzer	N
-Danzig	N c a=*:#39.1
+Danzig	N c a=*:#38.1
 Danziger	AS gm ps a=*:
 Dao	S gn ~Tao
 Daoismus	S gm c ~Taoismus a=*:
@@ -26594,7 +26594,7 @@ Data-Mining	S gn a=*:
 Dataismus	S gm
 Datamining	S gn
 Dataset	S gmn a=*:
-Date	S gn c a=*:#24.1
+Date	S gn c a=*:#21.1
 Datei	S gf c a=*:#4.1
 Dateiformat	S gn c a=*:
 Dateiname	S gm c a=*:
@@ -27271,7 +27271,7 @@ Demokratur	S gf c a=*:
 Demolition Derby	S gn
 Demonstrant	S gm c a=*:
 Demonstrantin	S gf c a=*:
-Demonstration	S gf c a=*:=DE-Demonstration.ogg#48.1
+Demonstration	S gf c a=*:=DE-Demonstration.ogg#47.1
 Demonstrationsbrett	S gn
 Demonstrationsfreiheit	S gf
 Demonstrationsschachbrett	S gn
@@ -27713,7 +27713,7 @@ Deutung	S gf c a=*:
 Deutungshoheit	S gf a=*:
 Deutungsversuch	S gm
 Deutzeichen	S gn ps a=*:
-Devanagari	S gf c ~Devanāgarī ~Dewanagari a=*:=LL-Q188_(deu)-Wkrętarka-Devanagari.wav#140.8
+Devanagari	S gf c ~Devanāgarī ~Dewanagari a=*:=LL-Q188_(deu)-Wkrętarka-Devanagari.wav#139.8
 Devanthey	N
 Devanāgarī	S gf ~Devanagari ~Dewanagari
 Deverbativ	S gn a=*:
@@ -27824,7 +27824,7 @@ Diagonalpass	S gm a=*:
 Diagramm	S gn c a=*:
 Diagrammatik	S gf c
 Diakinese	S gf a=*:
-Diakon	S gm c a=*:#18.1
+Diakon	S gm c a=*:#17.1
 Diakonat	S gmn a=*:
 Diakonenweihe	S gf
 Diakonie	S gf a=*:
@@ -28727,7 +28727,7 @@ Diözesan	S gm
 Diözesanklerus	S gm
 Diözesanpriester	S gm ps a=*:
 Diözesansynode	S gf
-Diözese	S gf c a=*:#18.1
+Diözese	S gf c a=*:#17.1
 Djamila	N c ~Jamila a=*:
 Djihad	S gm
 Djoser	N c
@@ -28799,7 +28799,7 @@ Doge	S gm c a=*:
 Dogenpalast	S gm a=*:
 Dogge	S gf a=*:
 Doggerland	N a=*:
-Dogma	S gn c a=*:#18.1
+Dogma	S gn c a=*:#17.1
 Dogmatik	S gf a=*:
 Dogmatiker	S gm ps
 Dogmatikerin	S gf
@@ -28858,7 +28858,7 @@ Dolchklinge	S gf a=*:
 Dolchspitze	S gf a=*:
 Dolchstich	S gm
 Dolchstoß	S gm a=*:
-Dolchstoßlegende	S gf c a=*:#21.1
+Dolchstoßlegende	S gf c a=*:#22.1
 Dolde	S gf c a=*:
 Doldenblütler	S gm ps a=*:
 Doldenblütlerartige	S pl
@@ -29018,7 +29018,7 @@ Donkey Kong	N c
 Donkie	S gm
 Donna	S gf
 Donnbronn	N
-Donner	NS gm ps c a=*:#36.1
+Donner	NS gm ps c a=*:#35.1
 Donnerbalken	S gm ps
 Donnerbüchse	S gf
 Donnergott	S gm c a=*:
@@ -29105,7 +29105,7 @@ Doppelfunktion	S gf
 Doppelgarage	S gf
 Doppelgrab	S gn a=*:
 Doppelgravis	S gm ps a=*:
-Doppelgänger	S gm ps c a=*:#48.1
+Doppelgänger	S gm ps c a=*:#47.1
 Doppelgängerin	S gf a=*:
 Doppelhaus	S gn c a=*:
 Doppelhaushälfte	S gf a=*:
@@ -29316,7 +29316,7 @@ Dornschließe	S gf
 Dornseiff	N
 Dornstetten	N
 Dorothea	N a=*:#8.0
-Dorpat	N c a=*:#39.1
+Dorpat	N c a=*:#38.1
 Dorsallaut	S gm
 Dorsch	NS gm c a=*:
 Dorscheid	N
@@ -30358,7 +30358,7 @@ Dunkelfeld	S gn
 Dunkelflaute	S gf a=*:
 Dunkelhaarige	S gfm ps
 Dunkelhaariger	S gm
-Dunkelheit	S gf c a=*:#36.1
+Dunkelheit	S gf c a=*:#35.1
 Dunkelhäutiger	S gm
 Dunkelkammer	S gf c a=*:
 Dunkelkeimer	S gm ps
@@ -31547,7 +31547,7 @@ Ebeling	N
 Ebenberger	N
 Ebenbild	S gn c a=*:
 Ebenbürtigkeit	S gf
-Ebene	S gf c a=*:#36.1
+Ebene	S gf c a=*:#35.1
 Ebenholz	S gn c a=*:
 Ebenholzbaum	S gm a=*:
 Ebenholzgriff	S gm
@@ -31647,7 +31647,7 @@ Eckensteherin	S gf
 Ecker	S gf a=*:
 Eckerle	N
 Eckerlkäse	S gm ps
-Eckernförde	N c a=*:#17.4
+Eckernförde	N c a=*:#18.4
 Eckert	N
 Eckes	N
 Eckfahne	S gf c a=*:
@@ -31758,7 +31758,7 @@ Edikt	S gn c a=*:
 Edinburgh	N c a=*:
 Edinburgh Castle	S gn
 Edinburgher	AS gm ps c
-Edingen	N a=*:=LL-Q188_(deu)-Frank_C._Müller-Edingen.wav#40.0
+Edingen	N a=*:=LL-Q188_(deu)-Frank_C._Müller-Edingen.wav#39.0
 Edingen-Neckarhausen	N a=*:
 Edith	N c a=*:
 Edition	S gf a=*:
@@ -31826,7 +31826,7 @@ Egbringhoff	N
 Egel	S gm ps c a=*:
 Egele	N
 Egeln	N
-Eger	N c a=*:#39.1
+Eger	N c a=*:#38.1
 Egerland	N a=*:
 Egerling	S gm? c a=*:
 Egert	N
@@ -31846,7 +31846,7 @@ Eglantine	N c a=*:
 Eglosheim	N
 Ego	S gn c a=*:
 Ego-Googeln	S gn
-Ego-Shooter	S gm ps ~Egoshooter a=*:#54.1
+Ego-Shooter	S gm ps ~Egoshooter a=*:#53.1
 Egoismus	S gm c a=*:
 Egoist	S gm c a=*:
 Egoistin	S gf c a=*:
@@ -31855,7 +31855,7 @@ Egomane	S gm a=*:
 Egomanie	S gf
 Egomanin	S gf
 Egon	N
-Egoshooter	S gm ps ~Ego-Shooter a=*:=De-Ego-Shooter.ogg#54.1
+Egoshooter	S gm ps ~Ego-Shooter a=*:=De-Ego-Shooter.ogg#53.1
 Egotismus	S gm a=*:
 Egotist	S gm
 Egotrip	S gm a=*:
@@ -32113,7 +32113,7 @@ Eichhammer	N
 Eichhase	S gm a=*:
 Eichhoff	N
 Eichhorn	S gn a=*:
-Eichhörnchen	S gn ps c a=*:#108.2
+Eichhörnchen	S gn ps c a=*:#107.2
 Eichhörnchenjäger	S gm ps a=*:
 Eichhörnchenkopf	S gm a=*:
 Eichhörnchenschwanz	S gm a=*:
@@ -33077,7 +33077,7 @@ Eisaufguss	S gm
 Eisbahn	S gf c a=*:
 Eisbank	S gf a=*:
 Eisbecher	S gm ps c a=*:
-Eisbein	S gn c a=*:#21.1
+Eisbein	S gn c a=*:#22.1
 Eisberg	S gm c a=*:
 Eisbergsalat	S gm c a=*:
 Eisbeutel	S gm ps a=*:
@@ -33776,7 +33776,7 @@ Elektrotechnikerin	S gf
 Elektrothermie	S gf a=*:
 Elektrowerkzeug	S gn a=*:
 Elektrozaun	S gm c a=*:
-Element	S gn c a=*:#24.1
+Element	S gn c a=*:#21.1
 Elementarbuch	S gn? a=*:
 Elementarereignis	S gn
 Elementargeist	S gm c a=*:
@@ -33894,7 +33894,7 @@ Elk	S gm a=*:
 Elkan	N
 Elke	N
 Ell	N
-Ella	N c a=*:#17.1
+Ella	N c a=*:#18.1
 Ellagsäure	S gf
 Ellbogen	S gm ps c a=*:
 Ellbogengelenk	S gn c a=*:
@@ -34193,7 +34193,7 @@ Endbuchstabe	S gm a=*:
 Enddarm	S gm a=*:
 Enddreißiger	S gm ps
 Enddreißigerin	S gf
-Ende	S gn c a=*:#47.1
+Ende	S gn c a=*:#46.1
 Ende der Welt	P c a=*:
 Ende gut, alles gut	P c a=*:
 Ende-zu-Ende-Verschlüsselung	S gf a=*:
@@ -35326,7 +35326,7 @@ Ereigniß	 x
 Erektion	S gf c a=*:
 Erektionsproblem	S gn
 Erektionsstörung	S gf
-Eremit	S gm c a=*:#18.1
+Eremit	S gm c a=*:#17.1
 Eremitage	S gf a=*:
 Eremitenhöhle	S gf
 Eremitenleben	S gn ps
@@ -35472,7 +35472,7 @@ Erhängter	S gm
 Erhöhung	S gf c a=*:
 Erhöhungszeichen	S gn ps
 Erica	S gf a=*:
-Erich	N a=*:#17.1
+Erich	N a=*:#18.1
 Eridu	N c
 Erie	N
 Eriesee	N c a=*:
@@ -35591,7 +35591,7 @@ Ermahnung	S gf c a=*:
 Ermangelung	S gf ~Ermanglung
 Ermanglung	S gf ~Ermangelung
 Ermelo	N
-Ermessen	S gn c a=*:#52.1
+Ermessen	S gn c a=*:#51.1
 Ermessensentscheidung	S gf c a=*:
 Ermessensspielraum	S gm
 Ermita	N
@@ -36010,7 +36010,7 @@ Erzabbau	S gm a=*:
 Erzader	S gf a=*:
 Erzamt	S gn c a=*:
 Erzb.	K
-Erzbischof	S gm c a=*:#18.1
+Erzbischof	S gm c a=*:#17.1
 Erzbischöfin	S gf a=*:
 Erzbistum	S gn c a=*:
 Erzdiebstahl	S gm
@@ -36242,7 +36242,7 @@ Essbarkeit	S gf a=*:
 Essbesteck	S gn c a=*:
 Esse	S gfn c a=*:
 Essecke	S gf a=*:
-Essen	NS gn ps c a=*:#49.1
+Essen	NS gn ps c a=*:#48.1
 Essen und Trinken hält Leib und Seele zusammen	P a=*:
 Essenausgabe	S gf a=*:
 Essenbestellung	S gf
@@ -36290,7 +36290,7 @@ Essigkrug	S gm
 Essiglösung	S gf a=*:
 Essigreiniger	S gm ps
 Essigsorte	S gf
-Essigsäure	S gf c a=*:#22.1
+Essigsäure	S gf c a=*:#23.1
 Essigsäureester	S gm ps
 Essigwasser	S gn a=*:
 Essiv	S gm c a=*:
@@ -36339,7 +36339,7 @@ Eszett	S gn ps c a=*:
 Eta	S gnm? ps c a=*:
 Etablierung	S gf a=*:
 Etablissement	S gn c a=*:2
-Etage	S gf c a=*:#22.1
+Etage	S gf c a=*:#23.1
 Etagenbad	S gn a=*:
 Etagenbett	S gn
 Etagenbildstock	S gm
@@ -38192,7 +38192,7 @@ Farnwedel	S gm ps
 Faro	N
 Farre	S gm? a=*:
 Farschweiler	N c
-Farsi	S gn c a=*:=De-Farsi_fcm.ogg#23.1
+Farsi	S gn c a=*:=De-Farsi_fcm.ogg#24.1
 Farthing	S gmn
 Faryab	N c
 Fasan	S gm c a=*:
@@ -39448,7 +39448,7 @@ Feudalität	S gf
 Feudalwirtschaft	S gf
 Feudel	S gm ps c a=*:
 Feudingen	N a=*:
-Feuer	S gn ps c a=*:#24.1
+Feuer	S gn ps c a=*:#21.1
 Feuer fangen	P c a=*:
 Feuer frei	O a=*:
 Feuer und Flamme sein	P c a=*:
@@ -40117,7 +40117,7 @@ Firmkatechese	S gf
 Firmling	S gm a=*:
 Firmpate	S gm
 Firmpatin	S gf
-Firmung	S gf c a=*:#18.1
+Firmung	S gf c a=*:#17.1
 Firmware	S gf c a=*:
 Firn	S gm c a=*:
 Firne	S gf
@@ -40497,7 +40497,7 @@ Flankenstoß	S gm
 Flankerl	S gn ps
 Flankierung	S gf a=*:
 Flanking	S gn
-Flansch	S gm c a=*:#27.1
+Flansch	S gm c a=*:#28.1
 Flaps	S gm a=*:
 Flare	S gn a=*:
 Flasche	S gf c a=*:
@@ -41231,7 +41231,7 @@ Flunkerei	S gf c a=*:
 Flunkerkies	S gm
 Flunkyball	S gm a=*:
 Flunsch	S gfm c a=*:
-Fluor	S gnm c tn=flor a=*:#35.0
+Fluor	S gnm c tn=flor a=*:#34.0
 Fluoratom	S gn
 Fluorchlorkohlenwasserstoff	S gm c a=*:
 Fluoressigsäure	S gf a=*:
@@ -42284,7 +42284,7 @@ Fraktionsmitglied	S gn
 Fraktionsvorsitzende	S gfm ps a=*:
 Fraktionsvorsitzender	S gm a=*:
 Fraktionszwang	S gm
-Fraktur	S gf c a=*:#21.1
+Fraktur	S gf c a=*:#22.1
 Frakturschrift	S gf c a=*:
 Frambösie	S gf c a=*:
 Frame	S gmnf
@@ -42608,7 +42608,7 @@ Freibeuterin	S gf
 Freibier	S gn c a=*:
 Freibrief	S gm a=*:
 Freibrüter	S gm ps
-Freiburg	N c a=*:#28.2
+Freiburg	N c a=*:#27.2
 Freiburg im Breisgau	P
 Freiburger	S gm ps a=*:
 Freiburger Münster	S gn a=*:
@@ -42667,7 +42667,7 @@ Freiheitskämpfer	S gm ps c a=*:
 Freiheitskämpferin	S gf a=*:
 Freiheitsliebe	S gf c a=*:
 Freiheitsmedaille	S gf c a=*:
-Freiheitsrecht	S gn a=*:#52.1
+Freiheitsrecht	S gn a=*:#51.1
 Freiheitsstatue	S gf c a=*:
 Freiheitsstrafe	S gf c a=*:
 Freiheitstrieb	S gm a=*:
@@ -43822,7 +43822,7 @@ Furchtsamkeit	S gf
 Furie	S gf a=*:
 Furier	S gm ~Fourier a=*:
 Furkajoch	N
-Furlanisch	S gn c a=*:=De-furlanisch_fcm.ogg#23.1
+Furlanisch	S gn c a=*:=De-furlanisch_fcm.ogg#24.1
 Furmint	S gm
 Furnier	S gfn c a=*:
 Furor	S gm a=*:
@@ -43967,7 +43967,7 @@ Fußauftritt	S gm a=*:
 Fußball	S gm c a=*:#1.1
 Fußball-Bundesliga	S gf ~Fußballbundesliga
 Fußball-EM	K gf a=*:
-Fußball-Europameisterschaft	S gf c ~Fußballeuropameisterschaft a=*:#61.1
+Fußball-Europameisterschaft	S gf c ~Fußballeuropameisterschaft a=*:#129.1
 Fußball-Lehrer	S gm ps ~Fußballlehrer
 Fußball-Lehrerin	S gm ~Fußballlehrerin
 Fußball-WM	S gf a=*:
@@ -44245,7 +44245,7 @@ Färingisch	S gn?
 Färse	S gf c a=*:
 Färöer	NS gm ps c a=*:
 Färöerin	S gf a=*:
-Färöisch	S gn c a=*:=De-färöisch_fcm.ogg#23.1
+Färöisch	S gn c a=*:=De-färöisch_fcm.ogg#24.1
 Fäserchen	S gn ps
 Fässchen	S gn ps c a=*:
 Fäule	S gf c a=*:
@@ -44359,7 +44359,7 @@ Führerhauptquartier	S gn
 Führerhaus	S gn a=*:
 Führerin	S gf c a=*:
 Führerkult	S gm
-Führerprinzip	S gn a=*:#21.1
+Führerprinzip	S gn a=*:#22.1
 Führerschein	S gm c a=*:
 Führerscheinentzug	S gm a=*:
 Führerscheinkontrolle	S gf a=*:
@@ -44515,7 +44515,7 @@ Fürsprache	S gf a=*:
 Fürsprech	S gm
 Fürsprecher	S gm ps c a=*:
 Fürsprecherin	S gf a=*:
-Fürst	S gm c a=*:#21.1
+Fürst	S gm c a=*:#22.1
 Fürst der Finsternis	P c a=*:
 Fürst-Pless-Horn	S gn a=*:
 Fürstbischof	S gm c a=*:
@@ -44772,7 +44772,7 @@ Galeerensklavin	S gf
 Galeerensträfling	S gm a=*:
 Galenit	S gm c a=*:
 Galeone	S gf c a=*:
-Galerie	S gf c a=*:#75.2
+Galerie	S gf c a=*:#73.2
 Galerieausstellung	S gf
 Galeriebesitzer	S gm ps a=*:
 Galeriebesuch	S gm
@@ -45273,7 +45273,7 @@ Gassperre	S gf a=*:
 Gast	NS gm c a=*:#1.1
 GastG	K
 Gastank	S gm a=*:
-Gastarbeiter	S gm ps c a=*:#21.1
+Gastarbeiter	S gm ps c a=*:#22.1
 Gastarbeiterdeutsch	S gn a=*:
 Gastarbeiterin	S gf a=*:
 Gastarbeiterkind	S gn a=*:
@@ -46958,7 +46958,7 @@ Gemischtwarenhandlung	S gf a=*:
 Gemischtwarenladen	S gm a=*:
 Gemme	S gf c a=*:
 Gemmenabdruck	S gm
-Gemmingen	N c a=*:=Gemmingen.ogg#46.1
+Gemmingen	N c a=*:=Gemmingen.ogg#45.1
 Gemmologie	S gf c a=*:
 Gemmrig	N
 Gemmrigheim	N c a=*:
@@ -47030,7 +47030,7 @@ Gemüther	 x
 Gemüthern	 x
 Gemüthes	 x
 Gemüths	 x
-Gemütlichkeit	S gf c a=*:=De-gemuetlichkeit.ogg#94.1
+Gemütlichkeit	S gf c a=*:=De-gemuetlichkeit.ogg#93.1
 Gemütsart	S gf
 Gemütslage	S gf
 Gemütsmensch	S gm a=*:
@@ -47181,7 +47181,7 @@ Genevienne	S gf
 Genexperiment	S gn
 Genexpression	S gf
 Genezareth	S gm
-Genf	N c a=*:#28.2
+Genf	N c a=*:#27.2
 Genfer	S gm ps c a=*:
 Genfer Flüchtlingskonvention	P a=*:
 Genfer Konvention	P c a=*:
@@ -47217,7 +47217,7 @@ Genitalhygiene	S gf a=*:
 Genitalverstümmelung	S gf c a=*:
 Genitalwarze	S gf c a=*:
 Genitiv	S gm c a=*:#4.1
-Genitiv-s	S gn ps a=*:#70.1
+Genitiv-s	S gn ps a=*:#68.1
 Genitivattribut	S gn a=*:
 Genitivform	S gf
 Genitivobjekt	S gn a=*:
@@ -47279,7 +47279,7 @@ Genuese	S gm a=*:
 Genueser	A a=*:
 Genuesin	S gf a=*:
 Genugtuung	S gf c a=*:
-Genus	S gn c a=*:1#24.1
+Genus	S gn c a=*:1#21.1
 Genus Verbi	S gn c a=*:
 Genus verbi	 x
 Genuschel	S gn
@@ -47355,7 +47355,7 @@ Geophysik	S gf c a=*:
 Geophysiker	S gm ps c a=*:
 Geophysikerin	S gf c a=*:
 Geopolitik	S gf c a=*:
-Georg	N c a=*:#17.1
+Georg	N c a=*:#18.1
 George	N
 Georgetown	N c a=*:
 Georgette	S gm
@@ -47543,7 +47543,7 @@ Geriss	S gn
 Gerlich	N a=*:
 Gerlinde	N
 Gerlingen	N
-Germ	S gfm c a=*:#35.0
+Germ	S gfm c a=*:#34.0
 German	S gn a=*:
 Germana	N a=*:
 Germane	S gm c a=*:
@@ -48375,7 +48375,7 @@ Gestaltungswunsch	S gm
 Gestaltwandler	S gm ps c a=*:
 Gestammel	S gn a=*:=LL-Q188_(deu)-Jeuwre-Gestammel.wav
 Gestank	S gm c a=*:
-Gestapo	S gf c a=*:#106.1
+Gestapo	S gf c a=*:#105.1
 Gestapo-Akte	S gf
 Gestapo-Gebäude	S gn ps a=*:
 Gestapo-Hauptquartier	S gn
@@ -49241,7 +49241,7 @@ Glanzparade	S gf a=*:
 Glanzpunkt	S gm a=*:
 Glanzstück	S gn
 Glanzzeit	S gf
-Glarus	N c a=*:#28.2
+Glarus	N c a=*:#27.2
 Glas	NS gn c ~Glaß ~Glass a=*:#1.1
 Glasaal	S gm c a=*:
 Glasampulle	S gf a=*:
@@ -49454,7 +49454,7 @@ Gleichheit	S gf c a=*:
 Gleichheit vor dem Gesetz	P c a=*:
 Gleichheitsgedanke	S gm
 Gleichheitsprinzip	S gn
-Gleichheitsrecht	S gn c a=*:#52.1
+Gleichheitsrecht	S gn c a=*:#51.1
 Gleichheitszeichen	S gn ps c a=*:
 Gleichmacherei	S gf? a=*:
 Gleichmaß	S gn
@@ -49667,7 +49667,7 @@ Glut	S gf c a=*:
 Glutamin	S gn c a=*:
 Glutaminsäure	S gf c a=*:
 Glutarsäure	S gf c a=*:
-Gluten	S gn c a=*:=De-Gluten.oga#58.1
+Gluten	S gn c a=*:=De-Gluten.oga#57.1
 Gluthitze	S gf a=*:
 Gluthölle	S gf
 Glutin	S gn
@@ -49680,7 +49680,7 @@ Glycol	S gn ~Glykol
 Glycolsäure	S gf a=*:
 Glykokoll	S gn c a=*:
 Glykol	S gn c ~Glycol a=*:
-Glykolyse	S gf c a=*:#96.2
+Glykolyse	S gf c a=*:#95.2
 Glykoneus	S gm
 Glykosurie	S gf
 Glyoxalsäure	S gf
@@ -50156,7 +50156,7 @@ Goodie	S gn ~Goody a=*:
 Goodwood	N
 Goody	S gn ~Goodie
 Goofy	N c a=*:
-Google	N c a=*:#48.1
+Google	N c a=*:#47.1
 Googol	S gn c a=*:
 Googolplex	S gmn a=*:=LL-Q188_(deu)-Jeuwre-Googolplex.wav
 Gopalganj	N
@@ -50210,7 +50210,7 @@ Gothlands	 x
 Gotik	S gf c a=*:
 Gotisch	S gn c a=*:
 Gotland	N c a=*:
-Gott	S gm c a=*:#47.1
+Gott	S gm c a=*:#46.1
 Gott hab ihn selig	P c a=*:=De-Gott_hab_ihn_seelig.ogg
 Gott hab sie selig	P c a=*:=De-Gott_hab_sie_seelig.ogg
 Gott sei Dank	P c a=*:=LL-Q188_(deu)-Jeuwre-Gott_sei_Dank.wav
@@ -50471,7 +50471,7 @@ Grammophonplatte	S gf
 Grammy	N
 Grammy Award	N
 Grampian Mountains	N
-Gran	S gn c a=*:#151.1
+Gran	S gn c a=*:#150.1
 Gran Canaria	N c a=*:=LL-Q188_(deu)-Jeuwre-Gran_Canaria.wav
 Gran Paradiso	P
 Granada	N c a=*:
@@ -50796,7 +50796,7 @@ Greenwicher Zeit	S gf a=*:
 Greese	N
 Gregarine	S gf a=*:
 Greger	N
-Gregor	N c a=*:#17.4
+Gregor	N c a=*:#18.4
 Gregorek	N
 Gregori	N
 Gregorianik	S gf
@@ -51117,7 +51117,7 @@ Groh	N
 Grohe	N
 Groikerl	S gn
 Groitzsch	N
-Groll	NS gm c a=*:#22.1
+Groll	NS gm c a=*:#23.1
 Grollen	S gn a=*:
 Grombach	N
 Gronau	N
@@ -51201,7 +51201,7 @@ Großblittersdorf	N
 Großbottwar	N
 Großbrand	S gm a=*:
 Großbreitenbach	N
-Großbritannien	N c a=*:#17.4
+Großbritannien	N c a=*:#18.4
 Großbritannier	S gm ps a=*:
 Großbuchstabe	S gm c a=*:
 Großbäckerei	S gf
@@ -51944,7 +51944,7 @@ Gudscharatisch	S gn?
 Guelfe	S gm? c a=*:
 Guelph	N c
 Gueridon	S gm a=*:
-Guerilla	S gfm c a=*:#48.1
+Guerilla	S gfm c a=*:#47.1
 Guerillaarmee	S gf
 Guerillaattacke	S gf
 Guerillabewegung	S gf
@@ -52006,8 +52006,8 @@ Guiuan	N
 Guiyang	N
 Guizhou	N c
 Gujarat	N
-Gujarati	S gn c ~Gudscharati a=*:=De-Gujarati_fcm.ogg#23.1
-Gujjar	S gm ps a=*:=LL-Q188_(deu)-Mighty_Wire-Gujjar.wav#93.5
+Gujarati	S gn c ~Gudscharati a=*:=De-Gujarati_fcm.ogg#24.1
+Gujjar	S gm ps a=*:=LL-Q188_(deu)-Mighty_Wire-Gujjar.wav#92.5
 Gujranwala	N c
 Gujrat	N c
 Gukurahundi	S gm?
@@ -52040,8 +52040,8 @@ Gummiband	S gn a=*:
 Gummibaum	S gm c a=*:
 Gummibelag	S gm
 Gummiboot	S gn c a=*:
-Gummibär	S gm c a=*:#21.1
-Gummibärchen	S gn ps c a=*:#21.1
+Gummibär	S gm c a=*:#22.1
+Gummibärchen	S gn ps c a=*:#22.1
 Gummibärchengeschmack	S gm
 Gummidichtung	S gf
 Gummidildo	S gm
@@ -52365,7 +52365,7 @@ Gämse	S gf c a=*:
 Gämshorn	S gn c a=*:
 Gängelband	S gn a=*:
 Gängelei	S gf a=*:
-Gänseblümchen	S gn ps c a=*:#22.1
+Gänseblümchen	S gn ps c a=*:#23.1
 Gänsebraten	S gm ps a=*:
 Gänseei	S gn a=*:
 Gänsefarm	S gf
@@ -53436,7 +53436,7 @@ Hamasführer	S gm ps
 Hambacher Forst	N a=*:
 Hamberger	N
 Hambrecht	N
-Hamburg	N c a=*:#27.1
+Hamburg	N c a=*:#28.1
 Hamburg-Bahrenfeld	N
 Hamburg-Mühlenberg	N
 Hamburger	AS gm ps c a=*:
@@ -53878,7 +53878,7 @@ Handzeichen	S gn ps c a=*:
 Handzettel	S gm ps
 Hane	N
 Hanebuth	N
-Hanf	S gm c a=*:#49.1
+Hanf	S gm c a=*:#48.1
 Hanfgarn	S gn
 Hanfgeruch	S gm
 Hanfhemd	S gn
@@ -54170,7 +54170,7 @@ Haryana	N a=*:
 Harz	NS gn c a=*:
 Harzduft	S gm
 Harzer	ANS gm ps
-Harzer Roller	S gm ps c a=*:=De-Harzer_Roller.oga#127.5
+Harzer Roller	S gm ps c a=*:=De-Harzer_Roller.oga#126.5
 Harzer Rotvieh	S gn a=*:
 Harzerin	S gf
 Harzfackel	S gf a=*:
@@ -55031,7 +55031,7 @@ Havelsee	N
 Havelufer	S gn ps
 Haverei	S gf
 Hawaianisch	S gn
-Hawaii	N c a=*:#27.1
+Hawaii	N c a=*:#28.1
 Hawaii-Insel	S gf a=*:
 Hawaii-Inseln	N a=*:
 Hawaiianisch	S gn c ~Hawaianisch a=*:
@@ -55298,7 +55298,7 @@ Hehlwort	S gn a=*:
 Hehn	N
 Heia	S gf ps a=*:
 Heibl	N
-Heide	NS gmf c tm=kâfir|pagan|payen a=*:#27.1
+Heide	NS gmf c tm=kâfir|pagan|payen a=*:#28.1
 Heideboden	NS gm
 Heideck	N
 Heidedorf	S gn
@@ -56138,7 +56138,7 @@ Hermelin	S gnm c tn=kakım a=*:
 Hermelinfell	S gn a=*:
 Hermelinkragen	S gm ps
 Hermelinmantel	S gm
-Hermeneutik	S gf c a=*:#34.1
+Hermeneutik	S gf c a=*:#61.1
 Hermes Trismegistos	S gm c a=*:
 Hermesdorf	N
 Hermesdorff	N ~Hermesdorf
@@ -56476,7 +56476,7 @@ Hesperingen	N
 Hesperos	S gm
 Hesse	NS gmf c a=*:
 Hesselberg	N
-Hessen	N c a=*:#27.1
+Hessen	N c a=*:#28.1
 Hessigheim	N c a=*:
 Hessin	S gf
 Hessisch	S gn c a=*:
@@ -56720,7 +56720,7 @@ Hiefe	S gf?
 Hiefel	S gm ps
 Hiekel	N
 Hier und Jetzt	P
-Hierarchie	S gf c a=*:#35.0
+Hierarchie	S gf c a=*:#34.0
 Hierarchieleiter	S gf
 Hierarchisierung	S gf
 Hiermeier	N
@@ -56811,7 +56811,7 @@ Hilfslehrer	S gm ps
 Hilfslehrerin	S gf
 Hilfslieferung	S gf
 Hilfsmannschaft	S gf
-Hilfsmittel	S gn ps c a=*:#62.1
+Hilfsmittel	S gn ps c a=*:#60.1
 Hilfsmotor	S gm
 Hilfsorganisation	S gf c a=*:
 Hilfspaket	S gn c a=*:
@@ -56985,7 +56985,7 @@ Hinterbänkler	S gm ps
 Hinterbänklerin	S gf
 Hinterbühne	S gf
 Hinterdeck	S gn
-Hintereingang	S gm a=*:#37.0
+Hintereingang	S gm a=*:#36.0
 Hinterflosse	S gf
 Hinterfotzigkeit	S gf a=*:
 Hinterfront	S gf c a=*:#3.1
@@ -57940,7 +57940,7 @@ Holundersuppe	S gf a=*:
 Holundertee	S gm c a=*:
 Holyrood Palace	S gm
 Holywood	N
-Holz	NS gn c a=*:#71.0
+Holz	NS gn c a=*:#69.0
 Holz in den Wald tragen	P a=*:
 Holz vor der Hütte haben	P a=*:
 Holzabfall	S gm
@@ -59449,7 +59449,7 @@ Hypozentrum	S gn c a=*:
 Hypsiphobie	S gf a=*:
 Hypsometrie	S gf
 Hypästhesie	S gf c a=*:
-Hysterektomie	S gf c a=*:#35.0
+Hysterektomie	S gf c a=*:#34.0
 Hysterie	S gf c a=*:
 Hysteroptose	S gf
 Hysterosalpingografie	S gf a=*:
@@ -59485,7 +59485,7 @@ Hägele	N ~Hegele
 Hägeli	N
 Hägle	N ~Hegle
 Häher	S gm ps c a=*:
-Hähnchen	S gn ps c a=*:#27.1
+Hähnchen	S gn ps c a=*:#28.1
 Hähnchenbrust	S gf c a=*:
 Hähnchenfilet	S gn
 Hähnchenflügel	S gm ps c a=*:
@@ -59498,7 +59498,7 @@ Häkeldeckchen	S gn ps
 Häkeldecke	S gf a=*:
 Häkelnadel	S gf c a=*:
 Hälden	N
-Hälfte	S gf c a=*:#27.1
+Hälfte	S gf c a=*:#28.1
 Hälmchen	S gn ps
 Hälmle	N ~Helmle
 Hälterung	S gf
@@ -60305,7 +60305,7 @@ Idiomatisierung	S gf
 Idiomatizität	S gf
 Idiosynkrasie	S gf c a=*:
 Idiosynkrasiekredit	S gm
-Idiot	S gm c a=*:#22.1
+Idiot	S gm c a=*:#23.1
 Idiotenapostroph	S gm a=*:
 Idiotenarbeit	S gf?
 Idiotenhügel	S gm ps a=*:
@@ -60696,7 +60696,7 @@ Impfsurveillance	S gf
 Impftermin	S gm a=*:
 Impftiter	S gm ps
 Impftourismus	S gm a=*:
-Impfung	S gf c a=*:#48.1
+Impfung	S gf c a=*:#47.1
 Impfverweigerer	S gm ps
 Impfverweigerin	S gf
 Impfwilliger	S gm
@@ -61130,7 +61130,7 @@ Informationssystem	S gn a=*:
 Informationstafel	S gf c a=*:
 Informationstechnik	S gf a=*:
 Informationstechnikunternehmen	S gn ps
-Informationstechnologie	S gf c a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Informationstechnologie.wav#45.5
+Informationstechnologie	S gf c a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Informationstechnologie.wav#44.5
 Informationstext	S gm a=*:
 Informationstheorie	S gf c a=*:
 Informationstresen	S gm ps
@@ -61414,7 +61414,7 @@ Innerste	N
 Innichen	N
 Inning	NS gn a=*:
 Innkraftwerk	S gn
-Innovation	S gf c a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Innovation.wav#45.5
+Innovation	S gf c a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Innovation.wav#44.5
 Innovationsallianz	S gf a=*:
 Innovationsfeindlichkeit	S gf
 Innovationsmethodik	S gf
@@ -61438,7 +61438,7 @@ InsO	K
 InsVV	K
 Insasse	S gm c a=*:
 Insassin	S gf
-Inschrift	S gf c a=*:=LL-Q188_(deu)-Lucas_Werkmeister-Inschrift.wav#138.5
+Inschrift	S gf c a=*:=LL-Q188_(deu)-Lucas_Werkmeister-Inschrift.wav#137.5
 Inschriftensammlung	S gf
 Inschuschinak	S gm
 Insekt	S gn c a=*:
@@ -62394,7 +62394,7 @@ Isotop	S gn c a=*:
 Isotopenanalyse	S gf c a=*:
 Isotopie	S gf
 Isotropie	S gf
-Israel	N c a=*:#17.4
+Israel	N c a=*:#18.4
 Israel-Libanon-Konflikt	S gm c a=*:
 Israelflagge	S gf
 Israeli	S gmf ps c tm=İsrailli a=*:
@@ -62676,7 +62676,7 @@ Jagur	N
 Jahn	N
 Jahnel	N
 Jahnke	N
-Jahr	S gn c a=*:#61.2
+Jahr	S gn c a=*:#21.2
 Jahrbuch	S gn c a=*:
 Jahresabo	S gn
 Jahresabonnement	S gn a=*:
@@ -62871,7 +62871,7 @@ Jamrud	N
 Jamsession	S gf c ~Jam-Session a=*:
 Jamswurzel	S gf
 Jamui	N
-Jan	N c a=*:#17.1
+Jan	N c a=*:#18.1
 Jan Mayen	N c a=*:
 Jan.	K c a=*:
 Jana	N c ~Yana a=*:
@@ -63160,14 +63160,14 @@ Jesuitenschule	S gf a=*:
 Jesuitenschüler	S gm ps
 Jesuitenstil	S gm?
 Jesuitenzögling	S gm
-Jesus	NO c a=*:#34.1
+Jesus	NO c a=*:#17.1
 Jesus Christus	N c a=*:
 Jesusfigur	S gf
 Jesusgebet	S gn a=*:
 Jesuskind	S gn a=*:
 Jesuskirche	S gf
 Jesusmonogramm	S gn
-Jet	S gm c a=*:=LL-Q188_(deu)-Michael_Schoenitzer_(MichaelSchoenitzer)-Jet.wav#92.5
+Jet	S gm c a=*:=LL-Q188_(deu)-Michael_Schoenitzer_(MichaelSchoenitzer)-Jet.wav#91.5
 Jetboot	S gn
 Jethro	N
 Jetlag	S gm c a=*:
@@ -63250,7 +63250,7 @@ Jiu Jitsu	S gn c ~Jiu-Jitsu ~Ju-Jitsu ~Jujutsu ~Ju-Jutsu a=*:
 Jiu-Jitsu	S gn ~Jiu Jitsu ~Ju-Jitsu ~Jujutsu ~Ju-Jutsu
 Jiu-Jitsu-Griff	S gm
 Jive	S gm a=*:
-Jo-Jo	S gn c ~Yo-Yo a=*:#111.5
+Jo-Jo	S gn c ~Yo-Yo a=*:#110.5
 Jo-Jo-Effekt	S gm ~Jojo-Effekt a=*:
 Joachim	N c a=*:
 Joachimsthal	N
@@ -63388,7 +63388,7 @@ Jom Kippur	S gm ps c a=*:
 Jom-Kippur-Krieg	S gm? c a=*:
 Jon	N a=*:
 Jonah	N
-Jonas	N c a=*:#66.5
+Jonas	N c a=*:#65.5
 Jonathan	NS gm ps c a=*:
 Jonessund	N
 Jonestown	N
@@ -63658,7 +63658,7 @@ Julchen	N
 Jule	N
 Julei	S gm
 Julfest	S gn c a=*:
-Juli	S gm c a=*:#44.6
+Juli	S gm c a=*:#41.6
 Juli-Ausgabe	S gf
 Julia	N c a=*:
 Juliabend	S gm
@@ -63791,7 +63791,7 @@ Jungwein	S gm
 Jungwähler	S gm ps c a=*:
 Jungwählerin	S gf
 Jungzwiebel	S gfm
-Juni	S gm c a=*:#44.6
+Juni	S gm c a=*:#41.6
 Juniabend	S gm
 Juniausgabe	S gf
 Junidekade	S gf
@@ -63834,7 +63834,7 @@ Jupiterlampe	S gf
 Jupitermond	S gm a=*:
 Jupiterring	S gm
 Jupon	S gm
-Jura	NS gmn ps c a=*:#28.2
+Jura	NS gmn ps c a=*:#27.2
 Jura-Studium	S gn ~Jurastudium
 Juraexamen	S gn ps
 Juraprofessor	S gm
@@ -64423,13 +64423,13 @@ Kaiserreich	S gn c a=*:
 Kaisers	N
 Kaisersbach	N c a=*:
 Kaiserschmarren	S gm ps c a=*:
-Kaiserschmarrn	S gm ps c a=*:#35.0
+Kaiserschmarrn	S gm ps c a=*:#34.0
 Kaiserschnitt	S gm c a=*:
 Kaiserschnittnarbe	S gf
 Kaiserschnurrbarttamarin	S gm c a=*:
 Kaisersemmel	S gf
 Kaisersesch	N
-Kaiserslautern	N a=*:#67.1
+Kaiserslautern	N a=*:#86.1
 Kaisersohn	S gm
 Kaiserstaat	S gm
 Kaiserthron	S gm
@@ -65496,7 +65496,7 @@ Kardeel	S gn a=*:
 Karden	N a=*:
 Kardenartige	S pl
 Kardiakum	S gn
-Kardinal	S gm c a=*:#18.1
+Kardinal	S gm c a=*:#17.1
 Kardinalat	S gn? a=*:
 Kardinaldekan	S gm a=*:
 Kardinale	S gn a=*:
@@ -65507,7 +65507,7 @@ Kardinallösung	S gf
 Kardinalprotodiakon	S gm
 Kardinalsernennung	S gf
 Kardinalsklasse	S gf a=*:
-Kardinalskollegium	S gn c a=*:#18.1
+Kardinalskollegium	S gn c a=*:#17.1
 Kardinaltugend	S gf a=*:
 Kardinalvikar	S gm a=*:
 Kardinalzahl	S gf c a=*:
@@ -65848,7 +65848,7 @@ Karäerin	S gf
 Kas	S gm
 Kasache	S gm c a=*:
 Kasachin	S gf c a=*:
-Kasachisch	S gn c a=*:=De-kasachisch_fcm.ogg#23.1
+Kasachisch	S gn c a=*:=De-kasachisch_fcm.ogg#24.1
 Kasachstan	N c a=*:2
 Kasack	NS gm
 Kasan	NS gm c a=*:
@@ -66810,7 +66810,7 @@ Kernkonflikt	S gm
 Kernkraft	S gf c a=*:
 Kernkraftgegner	S gm ps
 Kernkraftgegnerin	S gf
-Kernkraftwerk	S gn c a=*:#27.1
+Kernkraftwerk	S gn c a=*:#28.1
 Kernkraftwerker	S gm ps
 Kernladungszahl	S gf c a=*:
 Kernland	S gn
@@ -67145,7 +67145,7 @@ Kieferorthopäde	S gm c a=*:
 Kieferorthopädin	S gf
 Kieferpartie	S gf
 Kiekser	S gm ps
-Kiel	NS gm c a=*:#79.1
+Kiel	NS gm c a=*:#77.1
 Kielboot	S gn c a=*:
 Kieler	AS gm ps
 Kielerin	S gf
@@ -69414,7 +69414,7 @@ Kohortativ	S gm a=*:
 Kohorte	S gf c a=*:
 Kohte	S gf
 Kohyponym	S gn c a=*:
-Kohärenz	S gf c a=*:#83.2
+Kohärenz	S gf c a=*:#81.2
 Kohäsion	S gf c a=*:
 Koi	S gm c a=*:#3.1
 Koine	S gf c a=*:
@@ -69755,7 +69755,7 @@ Kombizange	S gf
 Kombucha	S gmnf a=*:
 Kombüse	S gf c a=*:
 Komedo	S gm c a=*:
-Komet	S gm c a=*:#18.1
+Komet	S gm c a=*:#17.1
 Kometenforschung	S gf
 Kometenschauer	S gm ps
 Kometenschweif	S gm
@@ -69871,7 +69871,7 @@ Kommunard	S gm
 Kommunarde	S gm a=*:
 Kommunardin	S gf
 Kommune	S gf c a=*:
-Kommunikation	S gf c a=*:#22.1
+Kommunikation	S gf c a=*:#23.1
 Kommunikationsbereitschaft	S gf
 Kommunikationsethik	S gf
 Kommunikationsfluss	S gm
@@ -70794,7 +70794,7 @@ Kopfnuß	 x
 Kopfplatzwunde	S gf
 Kopfpolster	S gmn ps a=*:
 Kopfprämie	S gf
-Kopfrechnen	S gn c a=*:#87.1
+Kopfrechnen	S gn c a=*:#85.1
 Kopfsalat	S gm c a=*:
 Kopfschmerz	S gm c a=*:
 Kopfschmerzattacke	S gf
@@ -71890,7 +71890,7 @@ Kreuzgang	S gm c a=*:
 Kreuzgewölbe	S gn ps a=*:
 Kreuzgratgewölbe	S gn ps c a=*:
 Kreuzheben	S gn a=*:
-Kreuzigung	S gf c a=*:#131.1
+Kreuzigung	S gf c a=*:#17.1
 Kreuzimpfung	S gf
 Kreuzkap	N a=*:
 Kreuzknoten	S gm ps c a=*:
@@ -72238,7 +72238,7 @@ Kriminalität	S gf c a=*:
 Kriminalitätsbericht	S gm
 Kriminalitätsrate	S gf a=*:
 Kriminalitätsstatistik	S gf
-Kriminalpolizei	S gf a=*:#21.1
+Kriminalpolizei	S gf a=*:#22.1
 Kriminalpolizeidirektion	S gf
 Kriminalprozeß	 x
 Kriminalpsychologe	S gm
@@ -72401,7 +72401,7 @@ Kronanwalt	S gm c a=*:
 Kronberg	N
 Kronberg im Taunus	P
 Kronblatt	S gn a=*:
-Krone	S gf c a=*:#22.1
+Krone	S gf c a=*:#23.1
 Krone der Schöpfung	P
 Kronenbetrag	S gm
 Kronenkorken	S gm ps
@@ -72780,7 +72780,7 @@ Kulinarik	S gf c a=*:
 Kulisse	S gf c a=*:
 Kulka	N
 Kuller	S gfmn ps c
-Kulm	N a=*:#39.1
+Kulm	N a=*:#38.1
 Kulmbach	N
 Kulmerland	N a=*:
 Kulminationspunkt	S gm a=*:
@@ -72869,7 +72869,7 @@ Kulturjournalist	S gm
 Kulturjournalistin	S gf a=*:
 Kulturjude	S gm
 Kulturjüdin	S gf
-Kulturkampf	S gm c a=*:#21.1
+Kulturkampf	S gm c a=*:#22.1
 Kulturkonferenz	S gf
 Kulturkontakt	S gm a=*:
 Kulturkontext	S gm
@@ -73938,7 +73938,7 @@ Kölsch	NS gnm c a=*:
 Kömmling	S gm?
 Könen	N
 Köngeter	N
-König	NS gm c a=*:#24.1
+König	NS gm c a=*:#21.1
 Königheim	N c a=*:2
 Königin	S gf c a=*:
 Königin-Engelfisch	S gm c
@@ -73948,7 +73948,7 @@ Königinnenkammer	N
 Königreich	S gn c a=*:
 Königreich Albanien	N c
 Königreich Bahrain	P c a=*:
-Königreich Belgien	P c a=*:#17.4
+Königreich Belgien	P c a=*:#18.4
 Königreich Bhutan	P c a=*:
 Königreich Dänemark	P c a=*:
 Königreich Eswatini	P c a=*:
@@ -73973,7 +73973,7 @@ Königs Wusterhausen	N
 Königs-Lilie	S gf
 Königsallee	N
 Königsbauer	S gm a=*:
-Königsberg	N c a=*:#39.1
+Königsberg	N c a=*:#38.1
 Königsberger Klops	P
 Königsblau	S gn
 Königsbrunn	N
@@ -74293,7 +74293,7 @@ Kühnengruß	S gm
 Kühner	N
 Kühnert	N
 Kühnheit	S gf c a=*:
-Küken	S gn ps c a=*:#133.2
+Küken	S gn ps c a=*:#132.2
 Külbel	S gn ps a=*:
 Küll	N
 Külsheim	N
@@ -74575,7 +74575,7 @@ La-Ola-Welle	S gf a=*:
 La-Tène-Kultur	S gf a=*:=De-Latène-Kultur.ogg
 La-Tène-Zeit	S gf ~Latènezeit a=*:=De-Latènezeit.ogg
 LaGuardia	N
-LaTeX	S c a=*:#52.1
+LaTeX	S c a=*:#51.1
 Laa	N
 Laab	N a=*:
 Laab im Walde	N c a=*:
@@ -75056,7 +75056,7 @@ Lanameter	S gn ps a=*:
 Lanao-See	N
 Lancashire	N c a=*:
 Lancastersund	N c
-Land	S gn c a=*:#24.1
+Land	S gn c a=*:#21.1
 Land Grabbing	S gn?
 Land Rover	P
 Land der Morgenröte	P
@@ -75418,7 +75418,7 @@ Langenzersdorf	N
 Langeoog	N
 Langer	N
 Langer Marsch	P c a=*:
-Langeweile	S gf c a=*:#76.0
+Langeweile	S gf c a=*:#74.0
 Langewiesen	N
 Langfinger	S gm ps c a=*:
 Langhaardackel	S gm ps a=*:
@@ -75551,7 +75551,7 @@ Laptop	S gmn c a=*:#15.1
 Laptopbildschirm	S gm
 Laptoptasche	S gf a=*:
 Lar	S gm
-Lara	N c a=*:#17.1
+Lara	N c a=*:#18.1
 Laramidia	N
 Laredo	N
 Larifari	S gn c a=*:
@@ -76281,7 +76281,7 @@ Lebensplan	S gm
 Lebensplanung	S gf
 Lebensprozeß	 x
 Lebensqualität	S gf c a=*:
-Lebensraum	S gm c a=*:#21.1
+Lebensraum	S gm c a=*:#22.1
 Lebensrealität	S gf
 Lebensrecht	S gn
 Lebensretter	S gm ps c a=*:
@@ -76344,7 +76344,7 @@ Leberknödel	S gm ps c a=*:
 Leberknödelsuppe	S gf
 Leberkrebs	S gm c a=*:
 Leberkäs	S gm
-Leberkäse	S gm c a=*:#21.1
+Leberkäse	S gm c a=*:#22.1
 Leberkässemmel	S gf
 Leberleiden	S gn ps
 Lebermoos	S gn
@@ -76939,7 +76939,7 @@ Leihverkehrsbibliothek	S gf?
 Leihwagen	S gm ps a=*:
 Leikauf	S gm a=*:
 Leilach	S gn c a=*:
-Leim	S gm c a=*:#62.1
+Leim	S gm c a=*:#60.1
 Leimbach	N
 Leimen	N c a=*:
 Leimert Park	N
@@ -77667,7 +77667,7 @@ Lidschlag	S gm c a=*:
 Lidstrich	S gm
 Lieb	N
 Liebchen	S gn ps c a=*:
-Liebe	NS gf c a=*:#24.1
+Liebe	NS gf c a=*:#21.1
 Liebe auf den ersten Blick	P c a=*:
 Liebe geht durch den Magen	P c a=*:
 Liebe machen	P c a=*:
@@ -78037,7 +78037,7 @@ Liebschaft	S gf c a=*:
 Liebscher	N
 Liebstadt	N
 Liebstöckel	S gmn ps
-Liechtenstein	N c a=*:#17.4
+Liechtenstein	N c a=*:#18.4
 Liechtensteiner	AS gm ps c a=*:#5.1
 Liechtensteinerin	S gf c a=*:
 Lied	S gn c a=*:
@@ -78564,14 +78564,14 @@ Liveticker	S gm ps
 Liveübertragung	S gf c a=*:
 Livin	S gf
 Livingston	N
-Livisch	S gn c a=*:=De-livisch_fcm.ogg#23.1
+Livisch	S gn c a=*:=De-livisch_fcm.ogg#24.1
 Livland	N c a=*:
 Livonia	N
 Livorno	N c a=*:
 Livree	S gf c a=*:
 Liwanze	S gf a=*:
 Lix	N
-Lizenz	S gf c a=*:#24.1
+Lizenz	S gf c a=*:#21.1
 Lizenzentzug	S gm a=*:
 Lizenzgeber	S gm ps
 Lizenzgeberin	S gf
@@ -79106,7 +79106,7 @@ Ludwigsstadt	N
 Ludy	N
 Lues	S gf
 Lufkin	N
-Luft	NS gfm c tf=hava|rüzgâr|nefes a=*:#21.1
+Luft	NS gfm c tf=hava|rüzgâr|nefes a=*:#22.1
 Luft holen	P a=*:
 Luft-Boden-Rakete	S gf c a=*:
 Luft-Luft-Rakete	S gf c a=*:
@@ -79528,7 +79528,7 @@ Luxuswein	S gm
 Luxuswohnanlage	S gf
 Luxuswohnung	S gf a=*:
 Luxuszug	S gm c a=*:
-Luzern	N c a=*:#28.2
+Luzern	N c a=*:#27.2
 Luzerne	S gf c a=*:
 Luzerne-Pellet	S gm a=*:
 Luzernenfeld	S gn
@@ -79587,7 +79587,7 @@ Lynchmob	S gm a=*:
 Lynchmord	S gm
 Lynn	N a=*:
 Lynwood	N
-Lyon	N c a=*:#55.2
+Lyon	N c a=*:#54.2
 Lyoner	AS gmf? ps a=*:
 Lyonerin	S gf
 Lyra	S gf c a=*:
@@ -79610,7 +79610,7 @@ Lyzeistin	S gf
 Lyzeum	S gn c a=*:
 Lz.	K
 LÜ	K
-Láadan	S gn a=*:=LL-Q35757_(ldn)-Arlo_Barnes-Láadan.wav#135.5
+Láadan	S gn a=*:=LL-Q35757_(ldn)-Arlo_Barnes-Láadan.wav#134.5
 Lächeln	S gn ps c a=*:
 Lächerlichkeit	S gf c a=*:
 Lädchen	S gn ps
@@ -79833,7 +79833,7 @@ Lübbecke	N
 Lübben	N a=*:
 Lübbenau	N
 Lübbert	N
-Lübeck	N c a=*:#89.9
+Lübeck	N c a=*:#88.9
 Lübecker	S gm ps
 Lübecker Hütchen	S gn ps c a=*:
 Lübeckerin	S gf
@@ -80310,7 +80310,7 @@ Machtverschiebung	S gf
 Machtvollkommenheit	S gf a=*:
 Machtwechsel	S gm ps
 Machtwille	S gm
-Machtwort	S gn c a=*:#153.0
+Machtwort	S gn c a=*:#152.0
 Machtzentrale	S gf
 Machtzentrum	S gn
 Machtzuwachs	S gm
@@ -80498,7 +80498,7 @@ Maggi	N
 Maggikraut	S gn
 Maghreb	N c a=*:
 Magic Mushroom	S gm c
-Magie	S gf c a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Magie.wav#45.5
+Magie	S gf c a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Magie.wav#44.5
 Magier	S gm ps c a=*:
 Magierin	S gf c a=*:
 Magiker	S gm ps a=*:
@@ -80928,7 +80928,7 @@ Malesien	N c a=*:
 Malfarbe	S gf
 Malfeld	S gn
 Malheur	S gn c a=*:
-Mali	N c a=*:#17.4
+Mali	N c a=*:#18.4
 Malibu	N
 Malier	S gm ps a=*:
 Malierin	S gf a=*:
@@ -81095,7 +81095,7 @@ Mandel	NS gf ps c ~Mandl a=*:
 Mandelbaum	S gm c a=*:
 Mandelblüte	S gf a=*:
 Mandelbrot	S gn a=*:
-Mandelbrotmenge	S gf c a=*:=De-Mandelbrot-Menge_07072019.ogg#50.0
+Mandelbrotmenge	S gf c a=*:=De-Mandelbrot-Menge_07072019.ogg#49.0
 Mandelcreme	S gf ~Mandelcrème a=*:
 Mandelcrème	S ~Mandelcreme
 Mandelentzündung	S gf c a=*:
@@ -81828,7 +81828,7 @@ Marret	N
 Marrin	N
 Marruciner	S gm ps
 Marrukinisch	S gn
-Mars	NS gfm c a=*:#18.1
+Mars	NS gfm c a=*:#17.1
 Marsala	NS gm a=*:
 Marsalek	N
 Marsatmosphäre	S gf
@@ -81864,7 +81864,7 @@ Marschtempo	S gn
 Marschverpflegung	S gf
 Marschziel	S gn
 Marseillaise	S gf c a=*:
-Marseille	N c a=*:=De-Marseille-pronunciation.ogg#55.2
+Marseille	N c a=*:=De-Marseille-pronunciation.ogg#54.2
 Marser	S gm ps
 Marsfeld	N
 Marsflug	S gm
@@ -81873,7 +81873,7 @@ Marsgestein	S gn
 Marshall	N a=*:
 Marshaller	S gm ps
 Marshallerin	S gf
-Marshallesisch	S gn a=*:=De-marshallesisch_fcm.ogg#23.1
+Marshallesisch	S gn a=*:=De-marshallesisch_fcm.ogg#24.1
 Marshallinseln	N c a=*:
 Marshallplan	S gm c a=*:
 Marshmallow	S gn c a=*:
@@ -82237,7 +82237,7 @@ Masturbieren	S gn
 Mastvieh	S gn
 Mastwurf	S gm a=*:
 Masure	S gm c a=*:
-Masuren	N c a=*:#39.1
+Masuren	N c a=*:#38.1
 Masurin	S gf
 Masurka	 x
 Masurkas	 x
@@ -82450,7 +82450,7 @@ Maulkorbpflicht	S gf
 Maulpferd	S gn
 Maulschelle	S gf a=*:
 Maulschlüssel	S gm ps c a=*:
-Maultasche	S gf c a=*:#21.1
+Maultasche	S gf c a=*:#22.1
 Maultaschensuppe	S gf
 Maultascherl	S gn ps
 Maulthier	 x
@@ -82488,7 +82488,7 @@ Maurerin	S gf c a=*:
 Maurerkelle	S gf c a=*:
 Maurerlehrling	S gm
 Maurerzunft	S gf
-Mauretanien	N c a=*:#17.4
+Mauretanien	N c a=*:#18.4
 Mauretanier	S gm ps c a=*:
 Mauretanierin	S gf a=*:
 Mauritier	S gm ps a=*:
@@ -82781,7 +82781,7 @@ Mediterraneum	N
 Meditierender	S gm
 Medium	S gn c a=*:
 Medium coeli	 x
-Medizin	S gf c a=*:#24.1
+Medizin	S gf c a=*:#21.1
 Medizinalhanf	S gm
 Medizinball	S gm c a=*:
 Mediziner	S gm ps c a=*:
@@ -83176,7 +83176,7 @@ Mekongdelta	N
 Mekonium	S gn c a=*:
 Melamin	S gn c a=*:
 Melancholei	S gf?
-Melancholie	S gf c a=*:#24.1
+Melancholie	S gf c a=*:#21.1
 Melancholiker	S gm ps c a=*:
 Melancholikerin	S gf c a=*:
 Melanesien	N c a=*:
@@ -83337,7 +83337,7 @@ Mendig	N
 Mendikant	S gm
 Mendocino	N
 Menestrel	S gm
-Menetekel	S gn ps c a=*:=De-Menetekel_10072019.ogg#50.0
+Menetekel	S gn ps c a=*:=De-Menetekel_10072019.ogg#49.0
 Menge	S gf c a=*:
 Mengen	N
 Mengenangabe	S gf
@@ -83362,7 +83362,7 @@ Menorquiner	S gm ps
 Menorquinerin	S gf
 Mensa	S gf c a=*:
 Mensa academica	S gf
-Mensch	OS gmn? c tm=insan|kişi a=*:#44.6
+Mensch	OS gmn? c tm=insan|kişi a=*:#41.6
 Mensch Meier	O a=*:
 Mensch-Maschine-Schnittstelle	S gf a=*:
 Mensch-Maschine-System	S gn a=*:
@@ -83565,7 +83565,7 @@ Merkmalopposition	S gf
 Merkmalsausprägung	S gf a=*:
 Merksatz	S gm
 Merkspruch	S gm
-Merkur	N c a=*:#18.1
+Merkur	N c a=*:#17.1
 Merkurialismus	S gm
 Merkurtransit	S gm a=*:
 Merkvers	S gm
@@ -85024,7 +85024,7 @@ Ministerpräsidentin	S gf a=*:
 Ministerrat	S gm c a=*:
 Ministerratssitzung	S gf
 Ministertreffen	S gn ps a=*:
-Ministrant	S gm c a=*:#18.1
+Ministrant	S gm c a=*:#17.1
 Ministrantin	S gf
 Minitrupp	S gm
 Minna	NS gf?
@@ -85369,7 +85369,7 @@ Mitosegift	S gn
 Mitpassagier	S gm
 Mitpatient	S gm
 Mitpatientin	S gf
-Mitra	S gf c a=*:#18.1
+Mitra	S gf c a=*:#17.1
 Mitrailleuse	S gf
 Mitralklappe	S gf a=*:
 Mitreisender	S gm
@@ -88209,7 +88209,7 @@ Mörtelsorte	S gf
 Mörtelstaub	S gm
 Mörtelstein	N
 Mörtelwand	S gf
-Möse	S gf c a=*:=De-moese.ogg#147.1
+Möse	S gf c a=*:=De-moese.ogg#146.1
 Mösenbart	S gm
 Möser	N
 Mössingen	N
@@ -88372,7 +88372,7 @@ Mümmelmann	S gm
 Münch	N
 Münchberg	N
 Müncheberg	N
-München	N c a=*:#89.9
+München	N c a=*:#88.9
 Münchenbernsdorf	N
 Münchendorf	N a=*:
 Münchener	S gm ps ~Münchner
@@ -88463,7 +88463,7 @@ Mürbteig	S gm
 Müritz	N
 Mürz	N a=*:
 Müschen	N
-Müsli	S gnmf ps c tn=müsli a=*:#21.1
+Müsli	S gnmf ps c tn=müsli a=*:#22.1
 Müslipackung	S gf
 Müsliriegel	S gm ps c a=*:
 Müslischale	S gf
@@ -88901,7 +88901,7 @@ Nachsprechtest	S gm
 Nachstar	S gm a=*:
 Nachstellerin	S gf? a=*:
 Nacht	S gf c a=*:#1.1
-Nacht der langen Messer	P c a=*:#21.1
+Nacht der langen Messer	P c a=*:#22.1
 Nacht-und-Nebel-Aktion	S gf c a=*:
 Nachtangelverbot	S gn
 Nachtarbeit	S gf c a=*:
@@ -89305,7 +89305,7 @@ Namensschwester	S gf
 Namensstatistik	S gf
 Namensstempel	S gm ps
 Namenstabu	S gn
-Namenstag	S gm c a=*:#18.1
+Namenstag	S gm c a=*:#17.1
 Namenstagsfeier	S gf
 Namenstagskind	S gn
 Namensteil	S gm
@@ -89651,7 +89651,7 @@ Nationalrätin	S gf
 Nationalsozialismus	S gm c a=*:
 Nationalsozialist	S gm c a=*:
 Nationalsozialistin	S gf
-Nationalsozialistische Deutsche Arbeiterpartei	P c a=*:#21.1
+Nationalsozialistische Deutsche Arbeiterpartei	P c a=*:#22.1
 Nationalsozialistischer Untergrund	P c a=*:
 Nationalspieler	S gm ps
 Nationalspielerin	S gf a=*:
@@ -89810,7 +89810,7 @@ Naumburger Dom	S gm
 Naundorf	N
 Naunhof	N
 Naurath	N c
-Nauru	N c a=*:=De-Nauru_fcm.ogg#23.1
+Nauru	N c a=*:=De-Nauru_fcm.ogg#24.1
 Nauruer	S gm ps a=*:
 Nauruerin	S gf a=*:
 Nauruisch	S gn c a=*:
@@ -89818,7 +89818,7 @@ Nausea	S gf a=*:
 Nautik	S gf c a=*:
 Nautilus	S gm ps c a=*:
 Navaho	S gnm ps ~Navajo
-Navajo	S gnmf ps c ~Navaho a=*:=De-Navajo_fcm.ogg#23.1
+Navajo	S gnmf ps c ~Navaho a=*:=De-Navajo_fcm.ogg#24.1
 Navalismus	S gm
 Navaratri	S gn c
 Navarra	N c a=*:
@@ -90138,7 +90138,7 @@ Negativwachstum	S gn
 Negativzins	S gm
 Negatron	S gn c a=*:
 Negba	N
-Neger	NS gm ps c a=*:=De-Neger_fcm.ogg#23.1
+Neger	NS gm ps c a=*:=De-Neger_fcm.ogg#24.1
 Negerant	S gm a=*:
 Negerantin	S gf a=*:
 Negerarbeit	S gf?
@@ -90350,7 +90350,7 @@ Nepp	S gm c a=*:
 Nepper	S gm ps a=*:
 Nepperin	S gf?
 Nepplokal	S gn
-Neptun	S gm c a=*:#18.1
+Neptun	S gm c a=*:#17.1
 Neptunatmosphäre	S gf
 Neptunfest	S gn
 Neptunismus	S gm a=*:
@@ -90823,7 +90823,7 @@ Neusprachler	S gm ps
 Neusprech	S gmn c a=*:
 Neuss	N
 Neustadt	NS gf
-Neustadt am Rübenberge	P c a=*:=LL-Q188_(deu)-PetiteTrolline-Neustadt_am_Rübenberge.wav#139.0
+Neustadt am Rübenberge	P c a=*:=LL-Q188_(deu)-PetiteTrolline-Neustadt_am_Rübenberge.wav#138.0
 Neustart	S gm c a=*:
 Neustett	N
 Neustraßburg	N
@@ -91264,11 +91264,11 @@ Niflheim	N a=*:
 Niger	N c a=*:
 Niger-Kongo-Sprache	S gf c a=*:
 Nigerdelta	N c a=*:
-Nigeria	N c a=*:#17.4
+Nigeria	N c a=*:#18.4
 Nigerianer	S gm ps c a=*:
 Nigerianerin	S gf c a=*:
 Niggemeier	N
-Nigger	S gm? ps a=*:=De-Nigger.oga#82.0
+Nigger	S gm? ps a=*:=De-Nigger.oga#80.0
 Nightclub	S gm
 Nightmute	N
 Nigl	N
@@ -91294,7 +91294,7 @@ Nikolai	N
 Nikolaikirche	S gf c a=*:
 Nikolait	S gm a=*:
 Nikolas	N
-Nikolaus	NS gm c ~Nicolaus a=*:#34.1
+Nikolaus	NS gm c ~Nicolaus a=*:#17.1
 Nikolausabend	S gm
 Nikolausball	S gm
 Nikolausbrauch	S gm
@@ -91664,7 +91664,7 @@ Norden	NS gm c a=*:#1.1
 Nordende	S gn
 Nordengland	N
 Nordenham	N
-Norderney	N c a=*:#109.1
+Norderney	N c a=*:#108.1
 Norderstedt	N
 Norderstraße	N a=*:
 Nordeurasien	S gn
@@ -91768,7 +91768,7 @@ Nordpolexpedition	S gf
 Nordportugal	N a=*:
 Nordrand	S gm
 Nordrhein-Westfale	S gm
-Nordrhein-Westfalen	N c a=*:#49.1
+Nordrhein-Westfalen	N c a=*:#48.1
 Nordrhein-Westfälin	S gf
 Nordrhodesien	N
 Nordroute	S gf
@@ -92079,7 +92079,7 @@ Novellensammlung	S gf
 Novellierung	S gf
 Novellist	S gm c a=*:
 Novellistin	S gf
-November	S gm ps c a=*:#44.6
+November	S gm ps c a=*:#41.6
 Novemberabend	S gm
 Novemberausgabe	S gf
 Novemberheft	S gn
@@ -92638,7 +92638,7 @@ OVG	K
 OW	K
 OWVO	K
 OWiG	K a=*:
-Oachkatzlschwoaf	S gm c a=*:=De-Oachkatzlschowaf.ogg#145.2
+Oachkatzlschwoaf	S gm c a=*:=De-Oachkatzlschowaf.ogg#144.2
 Oahu	N c ~Oʻahu a=*:
 Oak Bluffs	N
 Oak Park	N
@@ -93468,7 +93468,7 @@ Oktett	S gn c a=*:
 Oktidi	S gm? ~Octidi
 Oktilliarde	S gf a=*:
 Oktillion	S gf a=*:
-Oktober	S gm ps c a=*:#44.6
+Oktober	S gm ps c a=*:#41.6
 Oktoberabend	S gm
 Oktoberausgabe	S gf
 Oktoberdrittel	S gmn ps
@@ -93540,7 +93540,7 @@ Olfaktorius	S gn a=*:
 Olfaktus	S gm c a=*:
 Olfen	N
 Olfert	N
-Olga	N a=*:#17.1
+Olga	N a=*:#18.1
 Oligarch	S gm c a=*:
 Oligarchie	S gf c a=*:
 Oligarchin	S gf a=*:
@@ -93557,7 +93557,7 @@ Olivengeruch	S gm
 Olivenhain	S gm
 Olivenholz	S gn c a=*:
 Olivenzweig	S gm c a=*:
-Olivenöl	S gn c a=*:#27.1
+Olivenöl	S gn c a=*:#28.1
 Olivenölflasche	S gf
 Oliver	N c a=*:
 Olivin	S gmn c a=*:
@@ -93578,7 +93578,7 @@ Olpe	N
 Olsberg	N
 Olsdorf	N
 Oluf	N
-Olymp	N c a=*:#27.1
+Olymp	N c a=*:#28.1
 Olympia	NS gn c a=*:
 Olympiade	S gf c a=*:
 Olympiadorf	S gn c a=*:
@@ -94456,7 +94456,7 @@ Oscarverleihung	S gf
 Osch.	K
 Oschatz	N c a=*:
 Oschersleben	N
-Oschi	S gm a=*:=De-Oschi_11062019.ogg#50.0
+Oschi	S gm a=*:=De-Oschi_11062019.ogg#49.0
 Oschmann	N
 Oser	N
 Oshakati	N c
@@ -94751,7 +94751,7 @@ Ostpazifischer Delfin	P c a=*:
 Ostpolen	N
 Ostpommern	N a=*:
 Ostpreuße	S gm
-Ostpreußen	N c a=*:#21.1
+Ostpreußen	N c a=*:#22.1
 Ostpreußenreise	S gf
 Ostpreußin	S gf
 Ostprovinz	S gf c a=*:
@@ -95001,7 +95001,7 @@ Oxytonon	S gn c a=*:
 Oxytozin	S gn ~Oxytocin
 Oxyure	S gf
 Oxyuriasis	S gf
-Oybin	NS gm c a=*:=Oybin.mp3#69.5
+Oybin	NS gm c a=*:=Oybin.mp3#67.5
 Oyo	N
 Oz.	K
 Ozalid	S gn
@@ -95133,7 +95133,7 @@ PLGZ	K
 PLO	S gf c a=*:
 PLURV	K
 PLW	K
-PLZ	K c a=*:=LL-Q188_(deu)-Djknusper-PLZ.wav#136.0
+PLZ	K c a=*:=LL-Q188_(deu)-Djknusper-PLZ.wav#135.0
 PMMA	K c a=*:
 PMS	K a=*:
 PMTCT	K
@@ -95263,7 +95263,7 @@ Paddelboot	S gn c a=*:
 Paddington	N c
 Paddy	S gm? a=*:
 Padel	S gn c a=*:
-Paderborn	N a=*:=De-Paderborn-2.oga#74.1
+Paderborn	N a=*:=De-Paderborn-2.oga#72.1
 Paderborner	AS gnm ps
 Paderno Dugnano	N
 Padparadscha	S gm
@@ -95444,7 +95444,7 @@ Palmitinsäure	S gf c a=*:
 Palmitoleinsäure	S gf c a=*:
 Palmkern	S gm
 Palmprozession	S gf a=*:
-Palmsonntag	S gm c a=*:#34.1
+Palmsonntag	S gm c a=*:#61.1
 Palmsonntagsbrauch	S gm
 Palmsonntagsgottesdienst	S gm
 Palmsonntagskonzert	S gn
@@ -95549,7 +95549,7 @@ Pandemieskeptiker	S gm ps
 Pandemiewelle	S gf a=*:
 Pandharpur	N c
 Pandit	S gm c
-Pandschabi	S gn c ~Panjabi a=*:=De-Pandschabi_fcm.ogg#23.1
+Pandschabi	S gn c ~Panjabi a=*:=De-Pandschabi_fcm.ogg#24.1
 Pandämonium	S gn
 Paneel	S gn c a=*:
 Panegyrik	S gf? ~Panegyrikus ~Panegyrikos a=*:
@@ -95589,7 +95589,7 @@ Panislamismus	S gm
 Panjabi	S gn ~Pandschabi
 Panjepferd	S gn
 Panjewagen	S gm ps a=*:
-Panke	N a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Panke.wav#45.5
+Panke	N a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Panke.wav#44.5
 Pankow	N c a=*:
 Pankratius	N c a=*:
 Pankreas	S gn c a=*:
@@ -95940,7 +95940,7 @@ Paradeissuppe	S gf
 Parademarsch	S gm
 Paraderolle	S gf
 Paradeuniform	S gf
-Paradies	S gn c a=*:#24.1
+Paradies	S gn c a=*:#21.1
 Paradiesfeige	S gf?
 Paradiesgarten	S gm c a=*:
 Paradiesvogel	S gm c a=*:
@@ -95969,7 +95969,7 @@ Paragraphenhengst	S gm ~Paragrafenhengst a=*:
 Paraguay	N c a=*:
 Paraguayer	S gm ps c a=*:
 Paraguayerin	S gf c a=*:
-Paraklausithyron	S gn a=*:=De-Paraklausithyron_06062019.ogg#50.0
+Paraklausithyron	S gn a=*:=De-Paraklausithyron_06062019.ogg#49.0
 Paraklet	S gm a=*:
 Paraldehyd	S gmn
 Paralinguistik	S gf a=*:
@@ -96213,7 +96213,7 @@ Parsberg	N
 Parsdorf	N
 Parse	S gm c a=*:
 Parsec	S gn ps c a=*:
-Parser	S gm ps c a=*:#37.0
+Parser	S gm ps c a=*:#36.0
 Parsin	S gf
 Part.	K
 PartG	K
@@ -97500,7 +97500,7 @@ Petameter	S gmn ps
 Petarde	S gf c a=*:
 Petent	S gm a=*:
 Petentin	S gf
-Peter	N c a=*:=De-Peter3.oga#51.2
+Peter	N c a=*:=De-Peter3.oga#50.2
 Peter-I.-Insel	N
 Peter-Prinzip	S gn a=*:
 Peter-und-Paul-Kirche	S gf
@@ -97627,7 +97627,7 @@ Pfandautomat	S gm
 Pfandbesteller	S gm ps a=*:
 Pfandbrief	S gm c a=*:
 Pfander	N
-Pfandflasche	S gf c a=*:#56.1
+Pfandflasche	S gf c a=*:#55.1
 Pfandflaschensammler	S gm ps
 Pfandgläubiger	S gm ps a=*:
 Pfandhaus	S gn c a=*:
@@ -97662,7 +97662,7 @@ Pfarrbibliothek	S gf
 Pfarrdorf	NS gn c
 Pfarre	S gf a=*:
 Pfarrei	S gf c a=*:
-Pfarrer	S gm ps c a=*:#18.1
+Pfarrer	S gm ps c a=*:#17.1
 Pfarrer-Initiative	S gf
 Pfarrerin	S gf c a=*:
 Pfarrersfamilie	S gf
@@ -97670,7 +97670,7 @@ Pfarrersfrau	S gf
 Pfarrfrau	S gf
 Pfarrgarten	S gm
 Pfarrgebühr	S gf
-Pfarrgemeinde	S gf a=*:#18.1
+Pfarrgemeinde	S gf a=*:#17.1
 Pfarrgemeinderat	S gm
 Pfarrhaus	S gn c a=*:
 Pfarrhaustür	S gf
@@ -98331,7 +98331,7 @@ Phlox	S gfm
 Phm	K
 Phnom Penh	N c a=*:
 Pho	S gf ps
-Phobie	S gf c a=*:#24.1
+Phobie	S gf c a=*:#21.1
 Phobiker	S gm ps a=*:
 Phobikerin	S gf a=*:
 Phobos	N c a=*:
@@ -98619,7 +98619,7 @@ Pikas	 x
 Pikass	S gn c a=*:
 Pikbube	S gm a=*:
 Pikdame	S gf
-Pike	NS gf? c a=nf:#150.5|o:3
+Pike	NS gf? c a=nf:#149.5|o:3
 Pikenier	S gm? c a=*:
 Pikett	S gn
 Pikettspiel	S gn
@@ -99042,7 +99042,7 @@ Planenstoff	S gm a=*:
 Planer	S gm ps c a=*:
 Planerin	S gf
 Planespotter	S gm ps
-Planet	S gm c a=*:#18.1
+Planet	S gm c a=*:#17.1
 Planetarium	S gn c a=*:
 Planetenbahn	S gf a=*:
 Planetenbildung	S gf
@@ -99283,7 +99283,7 @@ Platon	N c a=*:
 Platonismus	S gm c a=*:
 Platschen	S gn
 Platt	S gn c a=*:
-Plattdeutsch	S gn c a=*:=De-Plattdeutsch.oga#58.1
+Plattdeutsch	S gn c a=*:=De-Plattdeutsch.oga#57.1
 Plattdeutschunterricht	S gm
 Plattdänisch	S gn
 Platte	S gf c a=*:
@@ -99490,7 +99490,7 @@ Pluralmorphem	S gn
 Pluralstamm	S gm
 Pluralwort	S gn a=*:
 Pluridimensionalität	S gf
-Plurinationaler Staat Bolivien	P c a=*:#17.4
+Plurinationaler Staat Bolivien	P c a=*:#18.4
 Plurivalenz	S gf
 Plurizentrik	S gf a=*:
 Plus	S gn ps a=*:
@@ -99727,7 +99727,7 @@ Polemarch	S gm c a=*:
 Polemik	S gf c a=*:
 Polemiker	S gm ps c a=*:
 Polemikerin	S gf c a=*:
-Polen	N c a=*:#17.4
+Polen	N c a=*:#18.4
 Polenböller	S gm ps
 Polenfeldzug	S gm
 Polenfreund	S gm
@@ -99774,7 +99774,7 @@ Politikprofessor	S gm
 Politikreporter	S gm ps
 Politikszene	S gf
 Politikum	S gn
-Politikverdrossenheit	S gf c a=*:#56.1
+Politikverdrossenheit	S gf c a=*:#55.1
 Politikverständnis	S gn
 Politikwechsel	S gm ps
 Politikwissenschaft	S gf c a=*:
@@ -100023,7 +100023,7 @@ Polstertür	S gf
 Polsterung	S gf a=*:
 Poltawa	N c a=*:
 Polterabend	S gm c a=*:
-Poltergeist	S gm c a=*:#146.0
+Poltergeist	S gm c a=*:#145.0
 Poltern	S gn
 Poltrock	N
 Polyamid	S gn c a=*:
@@ -100170,7 +100170,7 @@ Pop-Gruppe	S gf
 Pop-up	S gn a=*:
 Pop-up-Restaurant	S gn
 Pop-up-Store	S gm a=*:
-Popanz	S gm a=*:#75.2
+Popanz	S gm a=*:#73.2
 Popayán	N
 Popcorn	S gn c a=*:
 Popcornkrümel	S gm ps
@@ -100970,7 +100970,7 @@ Prettin	N
 Pretzsch	N
 Preuß	N
 Preuße	S gm c a=*:
-Preußen	N c a=*:#21.1
+Preußen	N c a=*:#22.1
 Preußenkönig	S gm?
 Preußenzeit	S gn
 Preußin	S gf a=*:
@@ -102240,7 +102240,7 @@ Prüfer	NS gm ps a=*:
 Prüferin	S gf
 Prüfling	S gm c a=*:
 Prüfröhrchen	S gn ps c a=*:
-Prüfstand	S gm a=*:#76.0
+Prüfstand	S gm a=*:#74.0
 Prüfstein	S gm c a=*:
 Prüfsumme	S gf a=*:
 Prüfung	S gf c a=*:
@@ -102787,7 +102787,7 @@ Python	S gfmn c a=nm:|nf:|nn:2
 Pythonschlange	S gf ~Python ~Schlange
 Pyurie	S gf
 Pyxis	S gf a=*:
-Pyämie	S gf c a=*:=LL-Q188_(deu)-Mighty_Wire-Pyämie.wav#93.5
+Pyämie	S gf c a=*:=LL-Q188_(deu)-Mighty_Wire-Pyämie.wav#92.5
 PzBtl	K
 PzFu	K
 PzGren	K
@@ -103116,7 +103116,7 @@ Quarantänepflicht	S gf
 Quarantänestation	S gf
 Quarantänezimmer	S gn ps
 Quargel	S gfmn ps a=*:
-Quark	S gmn c tm=kesmik tn=kuark a=nm:#22.1|nn:2
+Quark	S gmn c tm=kesmik tn=kuark a=nm:#23.1|nn:2
 Quark mit Soße	P a=*:
 Quark-Gluon-Plasma	S gn c a=*:
 Quarkerei	S gf
@@ -103155,7 +103155,7 @@ Quartier	S gn c a=*:
 Quartier Latin	N c a=*:
 Quartierschein	S gm
 Quartär	S gn c a=*:
-Quarz	S gm c a=*:#21.1
+Quarz	S gm c a=*:#22.1
 Quarzfenster	S gn ps
 Quarzlampe	S gf
 Quarzsplitter	S gm ps
@@ -105350,7 +105350,7 @@ Regenrinne	S gf c a=*:
 Regenrohr	S gn
 Regenrückhaltebecken	S gn ps a=*:
 Regens	S gm
-Regensburg	N c a=*:#44.6
+Regensburg	N c a=*:#41.6
 Regensburger	AS gmf ps
 Regensburgerin	S gf
 Regenschatten	S pl
@@ -105831,7 +105831,7 @@ Reinhardsachsen	N
 Reinhardswald	N
 Reinheim	N
 Reinheit	S gf c a=*:
-Reinheitsgebot	S gn a=*:#21.1
+Reinheitsgebot	S gn a=*:#22.1
 Reinheitsgrad	S gm
 Reinhold	N
 Reinholz	N
@@ -106261,7 +106261,7 @@ Reliefdarstellung	S gf
 Reliefenergie	S gf a=*:
 Reliefpfeiler	S gm ps
 Reliefprägung	S gf a=*:
-Religion	S gf c a=*:#18.1
+Religion	S gf c a=*:#17.1
 Religionsangelegenheit	S gf
 Religionsausübung	S gf
 Religionsfreiheit	S gf c a=*:
@@ -106353,7 +106353,7 @@ Renaissancestil	S gm
 Renate	N a=*:
 Renaturierung	S gf c a=*:
 Renaturierungsmaßnahme	S gf
-Renault	N c a=*:=De-Renault-pronunciation.ogg#55.2
+Renault	N c a=*:=De-Renault-pronunciation.ogg#54.2
 Renazifizierung	S gf
 Renchen	N
 Rendantur	S gf?
@@ -107809,7 +107809,7 @@ Rionegro	N
 Riposte	S gf a=*:
 Rippberg	N
 Rippchen	S gn ps c a=*:
-Rippe	S gf c a=*:#112.0
+Rippe	S gf c a=*:#111.0
 Rippenbruch	S gm
 Rippenfell	S gn a=*:
 Rippenfellentzündung	S gf a=*:
@@ -107942,7 +107942,7 @@ Riveris	N c
 Rivers	N
 Riverside	N
 Riverside Park	N
-Rivier	S gn a=*:=Aussprache_Rivier.ogg#85.0
+Rivier	S gn a=*:=Aussprache_Rivier.ogg#83.0
 Riviera	N
 Riyadh	N
 Riyal	S gm c a=*:
@@ -108213,7 +108213,7 @@ Rohöl	S gn c a=*:
 Rohölleitung	S gf
 Rohölverbrauch	S gm
 Roibuschtee	S gm
-Roigheim	N c a=*:=Roigheim.ogg#46.1
+Roigheim	N c a=*:=Roigheim.ogg#45.1
 Rojer	S gm ps
 Rokoko	S gn c a=*:
 Rokokokirche	S gf
@@ -108441,7 +108441,7 @@ Rosenholz	S gn
 Rosenholztisch	S gm
 Rosenknospe	S gf a=*:
 Rosenkohl	S gm c a=*:
-Rosenkranz	NS gm c a=*:#18.1
+Rosenkranz	NS gm c a=*:#17.1
 Rosenkranzgebet	S gn a=*:
 Rosenkreuzer	S gm ps
 Rosenkrieg	S gm a=*:#1.1
@@ -109997,7 +109997,7 @@ Sachsen-Anhalterin	S gf
 Sachsen-Anhaltiner	S gm ps
 Sachsen-Anhaltinerin	S gf
 Sachsenhagen	N
-Sachsenhausen	N a=*:=LL-Q188_(deu)-Frank_C._Müller-Sachsenhausen.wav#40.0
+Sachsenhausen	N a=*:=LL-Q188_(deu)-Frank_C._Müller-Sachsenhausen.wav#39.0
 Sachsenhauser	N
 Sachsenheim	N
 Sachsenring	N
@@ -110199,7 +110199,7 @@ Sakrileg	S gn c a=*:
 Sakrilegium	S gn
 Sakristan	S gm a=*:
 Sakristanin	S gf
-Sakristei	S gf c a=*:#18.1
+Sakristei	S gf c a=*:#17.1
 Sal-Weide	S gf a=*:=De-Salweide.ogg
 Saladin	N c
 Salafismus	S gm c a=*:
@@ -110395,7 +110395,7 @@ Salzmeer	N
 Salzmenge	S gf
 Salzmine	S gf c a=*:
 Salzmonopol	S gn
-Salzmühle	S gf a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Salzmühle.wav#45.5
+Salzmühle	S gf a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Salzmühle.wav#44.5
 Salznapf	S gm a=*:
 Salzpreis	S gm
 Salzproduktion	S gf
@@ -110686,7 +110686,7 @@ Sandkastenfreund	S gm
 Sandkastenfreundin	S gf
 Sandkastenliebe	S gf
 Sandkastensand	S gm
-Sandkiste	S gf c a=*:#77.0
+Sandkiste	S gf c a=*:#75.0
 Sandklumpen	S gm ps
 Sandkorn	S gn c a=*:
 Sandkuchen	S gm ps
@@ -111059,7 +111059,7 @@ Sattlerin	S gf
 Sattlerlehrling	S gm
 Sattlermeister	S gm ps
 Sattlermeisterin	S gf
-Saturn	S gm c a=*:#18.1
+Saturn	S gm c a=*:#17.1
 Saturnalien	S gf ps a=*:
 Saturnmond	S gm
 Saturnring	S gm a=*:
@@ -111484,7 +111484,7 @@ Schaffenskrise	S gf
 Schaffenspause	S gf
 Schaffensperiode	S gf
 Schaffensprozeß	 x
-Schaffhausen	N c a=*:#28.2
+Schaffhausen	N c a=*:#27.2
 Schaffleisch	S gn c a=*:
 Schaffner	S gm ps c a=*:
 Schaffnerin	S gf a=*:
@@ -112682,7 +112682,7 @@ Schikorees	 x
 Schikurs	S gm ~Skikurs
 Schilager	S gn ps ~Skilager
 Schilcher	S gm ps
-Schild	S gmn c a=*:#22.1
+Schild	S gmn c a=*:#23.1
 Schildau	N a=*:
 Schildbogen	S gm ps
 Schildbuckel	S gm ps
@@ -112837,7 +112837,7 @@ Schirrmacher	N
 Schirrmeister	S gm ps
 Schischa	S gf ~Shisha a=*:
 Schischkoff	N
-Schisma	S gn c a=*:=De-Schisma_17062019.ogg#50.0
+Schisma	S gn c a=*:=De-Schisma_17062019.ogg#49.0
 Schismatiker	S gm ps
 Schismatikerin	S gf
 Schismogenese	S gf
@@ -112971,7 +112971,7 @@ Schlafstube	S gf c a=*:
 Schlafstätte	S gf
 Schlafstörung	S gf c a=*:
 Schlafsucht	S gf
-Schlaftablette	S gf c a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Schlaftablette.wav#45.5
+Schlaftablette	S gf c a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Schlaftablette.wav#44.5
 Schlaftrunk	S gm
 Schlaftrunkenheit	S gf
 Schlafveranda	S gf
@@ -113027,7 +113027,7 @@ Schlaglicht	S gn a=*:
 Schlagloch	S gn c a=*:
 Schlaglochpiste	S gf
 Schlagmann	S gm c a=*:
-Schlagobers	S gn c a=*:=LL-Q188_(deu)-AndiPersti-Schlagobers.wav#134.5
+Schlagobers	S gn c a=*:=LL-Q188_(deu)-AndiPersti-Schlagobers.wav#133.5
 Schlagrahm	S gm c a=*:
 Schlagring	S gm c a=*:
 Schlagsahne	S gf c a=*:
@@ -113810,7 +113810,7 @@ Schmach	S gf c a=*:
 Schmacht	S gm c a=*:
 Schmachtfetzen	S gm ps
 Schmackes	S gm a=*:#3.1
-Schmackofatz	S gm?n? c a=*:#88.8
+Schmackofatz	S gm?n? c a=*:#87.8
 Schmackostern	S gn? c
 Schmafu	S gm
 Schmalbandfilter	S gn ps c a=*:
@@ -114130,7 +114130,7 @@ Schnappschloß	 x
 Schnappschuss	S gm c a=*:
 Schnappschuß	 x
 Schnappverschluss	S gm
-Schnaps	S gm c a=*:#21.1
+Schnaps	S gm c a=*:#22.1
 Schnapsatem	S gm
 Schnapsbrenner	S gm ps a=*:
 Schnapsbrennerei	S gf a=*:
@@ -114207,7 +114207,7 @@ Schneckenzange	S gf
 Schneckenzüchter	S gm ps
 Schneckerl	S gn
 Schnecklein	S gn ps a=*:
-Schnee	NS gm c a=*:#68.2
+Schnee	NS gm c a=*:#66.2
 Schnee von gestern	P c a=*:
 Schnee-Eifel	N
 Schneeammer	S gf c a=*:
@@ -114421,7 +114421,7 @@ Schnodder	S gm?
 Schnodderdeutsch	S gn
 Schnodderigkeit	S gf a=*:
 Schnoddrigkeit	S gf
-Schnorchel	S gm ps c a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Schnorchel.wav#45.5
+Schnorchel	S gm ps c a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Schnorchel.wav#44.5
 Schnorchler	S gm ps
 Schnorchlerin	S gf
 Schnorrer	S gm? ps c a=*:
@@ -115945,7 +115945,7 @@ Schweigsamkeit	S gf c a=*:
 Schweikhart	N
 Schweiler	N
 Schwein	S gn c a=*:#1.1
-Schwein haben	P c a=*:#103.10
+Schwein haben	P c a=*:#102.10
 Schweinchen	S gn ps c a=*:
 Schweine-Latein	S gn
 Schweinearbeit	S gf a=*:
@@ -116046,7 +116046,7 @@ Schweinswal	S gm c a=*:
 Schweinswürstchen	S gn ps
 Schweinszunge	S gf
 Schweinsäuglein	S gn ps
-Schweiz	N c a=*:#17.4
+Schweiz	N c a=*:#18.4
 Schweizer	ANS gm ps c a=*:#5.1
 Schweizer Alpen	N
 Schweizer Franken	S gm ps c a=*:
@@ -116331,7 +116331,7 @@ Schwitzhütte	S gf c a=*:
 Schwitzkasten	S gm ps a=*:
 Schwof	S gm a=*:
 Schwp.	K
-Schwuchtel	S gf? c a=*:=De-Schwuchtel.oga#82.0
+Schwuchtel	S gf? c a=*:=De-Schwuchtel.oga#80.0
 Schwulenbar	S gf a=*:
 Schwulenehe	S gf
 Schwulenhasser	S gm ps a=*:
@@ -116363,7 +116363,7 @@ Schwurgericht	S gn
 Schwurgerichtsprozeß	 x
 Schwurgerichtsverhandlung	S gf
 Schwurwort	S gn
-Schwyz	N c a=*:#28.2
+Schwyz	N c a=*:#27.2
 Schwyzer	S gm ps
 Schwyzerdütsch	S gn a=*:
 Schwyzertütsch	S gn
@@ -116563,7 +116563,7 @@ Schöpfkelle	S gf c a=*:
 Schöpfle	N
 Schöpflöffel	S gm ps a=*:
 Schöpfrad	S gn c a=*:
-Schöpfung	S gf c a=*:#22.1
+Schöpfung	S gf c a=*:#23.1
 Schöpfungsgeschichte	S gf
 Schöpfungshöhe	S gf a=*:
 Schöpfungslehre	S gf
@@ -117805,7 +117805,7 @@ Senegalesin	S gf c a=*:
 Senekal	N
 Seneschall	S gm c a=*:
 Seneszenz	S gf
-Senf	NS gm c a=*:#49.1
+Senf	NS gm c a=*:#48.1
 Senfblüte	S gf
 Senfbutter	S gf
 Senfdose	S gf
@@ -117967,7 +117967,7 @@ Sequoia	S gf c a=*:
 Ser	K
 Serail	S gn c a=*:
 Serapeum	S gn
-Seraph	S gm c a=*:#60.0
+Seraph	S gm c a=*:#59.0
 Seraphina	N c a=*:
 Serapis	S gm
 Serbe	S gm c a=*:
@@ -118952,7 +118952,7 @@ Silvaner	S gm ps ~Sylvaner a=*:
 Silver Goal	S gn a=*:
 Silver Spring	N
 Silverton	N
-Silvester	NS gmn ps c a=*:#22.1
+Silvester	NS gmn ps c a=*:#23.1
 Silvesterabend	S gm c a=*:
 Silvesteransprache	S gf
 Silvesterball	S gm
@@ -119235,7 +119235,7 @@ Situationstäter	S gm ps
 Situierungsadverb	S gn
 Situs	S gm ps c a=*:
 Situs inversus	S gm
-Sitz	S gm c a=*:#22.1
+Sitz	S gm c a=*:#23.1
 Sitzbadewanne	S gf
 Sitzbank	S gf c a=*:
 Sitzbein	S gn c a=*:
@@ -119963,7 +119963,7 @@ Solonetz	S gm
 Solontschak	S gm a=*:
 Solosonate	S gf
 Solotanz	S gm
-Solothurn	N c a=*:#28.2
+Solothurn	N c a=*:#27.2
 Solotänzer	S gm ps
 Solotänzerin	S gf
 Solstitium	S gn c a=*:
@@ -120245,7 +120245,7 @@ Sonnabendveranstaltung	S gf
 Sonnabendvormittag	S gm
 Sonndag	N ~Sondag
 Sonndich	S gm ps
-Sonne	S gf c a=*:#18.1
+Sonne	S gf c a=*:#112.1
 Sonneberg	N
 Sonnenaktivität	S gf a=*:
 Sonnenanbetung	S gf c a=*:
@@ -120718,7 +120718,7 @@ Spamfilter	S gm ps
 Spammail	S gfn ~Spam-Mail
 Spamordner	S gm ps
 Span	S gm c a=*:
-Spandau	N c a=*:#24.1
+Spandau	N c a=*:#21.1
 Spanen	S gn
 Spanferkel	S gn ps c a=*:
 Spangdahlem	N a=*:
@@ -121682,7 +121682,7 @@ Spirantisierung	S gf c a=*:
 Spiritismus	S gm a=*:2
 Spiritist	S gm
 Spiritistin	S gf
-Spiritualität	S gf c a=*:#60.0
+Spiritualität	S gf c a=*:#59.0
 Spirituose	S gf c a=*:
 Spirituosenflasche	S gf
 Spirituosenhandel	S gm
@@ -121853,7 +121853,7 @@ Spore	S gf c a=*:
 Sporn	S gm c a=*:
 Spornradflugzeug	S gn
 Sporophyt	S gm a=*:
-Sport	S gm c a=*:#22.1
+Sport	S gm c a=*:#23.1
 Sport ist Mord	P
 Sport-BH	S gm c a=*:
 Sport-Top	S gn
@@ -122037,7 +122037,7 @@ Sprachdiskurs	S gm
 Sprachdokument	S gn
 Sprachdokumentation	S gf
 Sprachdummheit	S gf
-Sprache	S gf c a=*:#22.1
+Sprache	S gf c a=*:#23.1
 Sprachebene	S gf
 Spracheigenheit	S gf a=*:
 Spracheinstellung	S gf
@@ -122363,7 +122363,7 @@ Sprengstoffattentäter	S gm ps
 Sprengstoffeinsatz	S gm
 Sprengstoffexperte	S gm
 Sprengstofffabrik	S gf
-Sprengstoffgürtel	S gm ps c a=*:#37.0
+Sprengstoffgürtel	S gm ps c a=*:#36.0
 Sprengstoffherstellung	S gf
 Sprengstofflager	S gn ps
 Sprengstoffmenge	S gf
@@ -122603,7 +122603,7 @@ Spätwintersonne	S gf
 Spätwintertag	S gm
 Spätzeit	S gf
 Spätzin	S gf?
-Spätzle	S pl a=*:#21.1
+Spätzle	S pl a=*:#22.1
 Spätzlehobel	S gm ps
 Spätzlemaschine	S gf
 Spätzlepresse	S gf a=*:
@@ -124719,7 +124719,7 @@ Stinkfuß	S gm?
 Stinkkäse	S gm ps a=*:
 Stinknase	S gf
 Stinkstiefel	S gm ps
-Stinktier	S gn c a=*:#22.1
+Stinktier	S gn c a=*:#23.1
 Stinktiergeruch	S gm
 Stinkwacholder	S gm ps
 Stinkwut	S gf
@@ -125809,7 +125809,7 @@ Stubentür	S gf
 Stubenälteste	S gfm ps
 Stuber	N
 Stubner	N
-Stuck	NS gm c a=*:#66.5
+Stuck	NS gm c a=*:#65.5
 Stuckateur	S gm c a=*:=De-Stuckateur.oga
 Stuckateurin	S gf a=*:
 Stuckdecke	S gf a=*:
@@ -126152,7 +126152,7 @@ Stöpsel	S gm ps c a=*:
 Stör	NS gm c ~Stöhr a=*:
 Störchin	S gf
 Störchle	N
-Störenfried	S gm c a=*:#37.0
+Störenfried	S gm c a=*:#36.0
 Störer	S gm ps
 Störerin	S gf
 Störfaktor	S gm
@@ -126605,7 +126605,7 @@ Superjumbo	S gm a=*:
 Superkolonie	S gf a=*:
 Superkontinent	S gm a=*:
 Superkraft	S gf c
-Superlativ	S gm c a=*:=De-Superlativ.wav#41.0
+Superlativ	S gm c a=*:=De-Superlativ.wav#40.0
 Supermacht	S gf a=*:
 Supermachtstatus	S gm ps
 Superman	N c a=*:
@@ -127670,7 +127670,7 @@ Tabellenzweiter	S gm
 Tabellenzwölfter	S gm
 Tabelliermaschine	S gf
 Taben-Rodt	N
-Tabernakel	S gmn ps c a=*:#18.1
+Tabernakel	S gmn ps c a=*:#17.1
 Tabernakelbildstock	S gm
 Tabernakelpfeiler	S gm ps
 Tabgha	N c a=*:
@@ -127763,7 +127763,7 @@ Tadschi	N c
 Tadschike	S gm c a=*:
 Tadschikin	S gf
 Tadschikisch	S gn c a=*:
-Tadschikistan	N c a=*:#17.4
+Tadschikistan	N c a=*:#18.4
 Taebaek-Gebirge	N c
 Taedong	N c
 Taegu	 x
@@ -127794,7 +127794,7 @@ Taferlklaßlern	 x
 Taferlklaßlers	 x
 Taft	S gm c a=*:
 Taftkleid	S gn a=*:
-Tag	S gmn c tm=gündüz|ruz_(Literatur,_Religion)|gün a=nn:=De-Tag(en).ogg#24.1 a!
+Tag	S gmn c tm=gündüz|ruz_(Literatur,_Religion)|gün a=nn:=De-Tag(en).ogg#21.1 a!
 Tag der Arbeit	N c a=*:
 Tag der Deutschen Einheit	N c a=*:
 Tag der Slawenapostel Kyrill und Method	N
@@ -128615,9 +128615,9 @@ Tauende	S gn
 Tauern	N
 Tauernbahn	S gf
 Tauernexpreß	 x
-Taufbecken	S gn ps c a=*:#18.1
+Taufbecken	S gn ps c a=*:#17.1
 Taufbrunnen	S gm ps
-Taufe	S gf c a=*:#18.1
+Taufe	S gf c a=*:#17.1
 Taufkapelle	S gf
 Taufkleid	S gn
 Taufmatrikel	S gf
@@ -128693,7 +128693,7 @@ Taxator	S gm
 Taxatorin	S gf a=*:
 Taxco	N
 Taxe	S gf c a=*:
-Taxi	S gmn c a=*:#24.1
+Taxi	S gmn c a=*:#21.1
 Taxicab-Zahl	S gf
 Taxichauffeur	S gm a=*:
 Taxichauffeurin	S gf a=*:
@@ -128737,7 +128737,7 @@ Tb-krank	A
 Tbc-krank	A
 Tbilissi	S gn
 Te Deum	P
-TeX	S a=*:#52.1
+TeX	S a=*:#51.1
 Teach-in	S gn
 Teak	S gn c a=*:
 Teakbaum	S gm a=*:
@@ -129019,7 +129019,7 @@ Teilzeitbeschäftigung	S gf a=*:
 Teilzeitstelle	S gf
 Tein	S gn ~Thein
 Teinach	N c
-Teint	S gm c a=*:=De-Teint_fcm.ogg#23.1
+Teint	S gm c a=*:=De-Teint_fcm.ogg#24.1
 Teinturier du Cher	S gm
 Teitelbach	N
 Teitelbaum	N
@@ -129379,7 +129379,7 @@ Temposünderin	S gf
 Tempoverschärfung	S gf
 Tempranillo	S gm
 Tempura	S gn ps a=*:
-Tempus	S gn c a=*:#22.1
+Tempus	S gn c a=*:#23.1
 Tempusfolge	S gf
 Tempusform	S gf
 Temulin	S gn
@@ -129564,7 +129564,7 @@ Terrier	S gm ps c a=*:
 Terrine	S gf c a=*:
 Territorialität	S gf
 Territorialstaat	S gm c a=*:
-Territorium	S gn c a=*:#17.1
+Territorium	S gn c a=*:#18.1
 Terroir	S gn
 Terror	S gm c a=*:
 Terrorabwehr	S gf c a=*:
@@ -129619,7 +129619,7 @@ Tesla	S gn ps a=*:
 Tessen	N
 Tessendorf	N
 Tesserakt	S gm a=*:
-Tessin	N c a=*:#28.2
+Tessin	N c a=*:#27.2
 Tessiner	S gm ps a=*:
 Tessinerin	S gf
 Tessitur	S gf c
@@ -130232,7 +130232,7 @@ Thorid	N
 Thorium	S gn c a=*:
 Thorlich	N
 Thormann	N ~Tormann
-Thorn	NS gn a=*:#39.1
+Thorn	NS gn a=*:#38.1
 Thornton	N
 Thorpe-le-Soken	N
 Thorsten	N c a=*:
@@ -130305,7 +130305,7 @@ Thunfischsalat	S gm a=*:
 Thunfischsandwich	S gn c ~Thunfisch-Sandwich a=*:
 Thuns	 x
 Thure	N
-Thurgau	N a=*:#28.2
+Thurgau	N a=*:#27.2
 Thuribulum	S gn ~Turibulum a=*:
 Thurm	 x
 Thurme	 x
@@ -130355,7 +130355,7 @@ Ti.	K
 Tiamat	S gfm c
 Tianjin	N
 Tiaong	N
-Tiara	S gf c a=*:#18.1
+Tiara	S gf c a=*:#17.1
 Tiber	N c a=*:
 Tiberbrücke	S gf
 Tiberias	N c a=*:
@@ -130459,7 +130459,7 @@ Tiefstwert	S gm
 Tiefwasserhafen	S gm a=*:
 Tiegel	S gm ps c a=*:
 Tiemann	N ~Thiemann
-Tier	S gn c a=*:#24.1
+Tier	S gn c a=*:#21.1
 TierKBG	K
 TierSchG	K
 Tieraffe	S gm?
@@ -130852,7 +130852,7 @@ Titoismus	S gm c a=*:
 Titoist	S gm a=*:
 Titoistin	S gf
 Titration	S gf a=*:
-Titte	S gf? c a=*:#100.1
+Titte	S gf? c a=*:#99.1
 Tittelbach	N
 Tittenfick	S gm a=*:
 Tittenmagazin	S gn?
@@ -131013,7 +131013,7 @@ Tofupudding	S gm
 Tofusuppe	S gf
 Toga	S gf c a=*:
 Toggenburg	N
-Togo	N c a=*:#17.4
+Togo	N c a=*:#18.4
 Togoer	S gm ps a=*:
 Togoerin	S gf a=*:
 Togoland	N
@@ -131402,7 +131402,7 @@ Torres Vedras	N
 Torreón	N c a=*:
 Torrichter	S gm ps
 Torrichterin	S gf
-Torschlusspanik	S gf a=*:#41.0
+Torschlusspanik	S gf a=*:#40.0
 Torschluß	 x
 Torschlußpanik	 x
 Torschlußpaniken	 x
@@ -132107,7 +132107,7 @@ Traufel	S gf c a=*:
 Trauffer	N
 Traufseite	S gf
 Traum	S gm c a=*:#15.1
-Trauma	S gn c a=*:#24.1
+Trauma	S gn c a=*:#21.1
 Traumabindung	S gf c a=*:
 Traumatherapeut	S gm
 Traumatherapie	S gf
@@ -132805,7 +132805,7 @@ Tropfstein	S gm c a=*:
 Tropfsteinhöhle	S gf a=*:
 Tropfwein	S gm
 Trophozoit	S gm
-Trophäe	S gf c a=*:#17.1
+Trophäe	S gf c a=*:#18.1
 Tropismus	S gm
 Tropologie	S gf a=*:
 Troposphäre	S gf c a=*:
@@ -132978,7 +132978,7 @@ Trägheit	S gf c a=*:
 Trägheitsmoment	S gn c a=*:#14.0
 Trägheitstropfenabscheider	S gm ps
 Tränchen	S gn ps
-Träne	S gf c a=*:#154.1
+Träne	S gf c a=*:#153.1
 Tränen lachen	P
 Tränen vergießen	P c a=*:
 Tränenausbruch	S gm
@@ -133335,7 +133335,7 @@ Turkey	S gm a=*:
 Turkmene	S gm c a=*:
 Turkmenin	S gf a=*:
 Turkmenisch	S gn c a=*:
-Turkmenistan	N c a=*:#17.4
+Turkmenistan	N c a=*:#18.4
 Turko	S gm
 Turkologie	S gf a=*:
 Turksprache	S gf c a=*:
@@ -135483,7 +135483,7 @@ Uranpreis	S gm
 Uranproduktion	S gf
 Uranspaltung	S gf
 Urantransport	S gm
-Uranus	S gm c a=*:#18.1
+Uranus	S gm c a=*:#17.1
 Uranusmond	S gm
 Uranverarbeitung	S gf
 Uranvorkommen	S gn ps
@@ -135513,7 +135513,7 @@ Urchristentum	S gn
 Urchristin	S gf
 Urd	S gfm
 Urdarm	S gm a=*:
-Urdu	S gn c a=*:=De-Urdu_fcm.ogg#23.1
+Urdu	S gn c a=*:=De-Urdu_fcm.ogg#24.1
 Urdu-Dichtung	S gf
 Urdu-Sprecher	S gm ps
 Urdu-Wort	S gn
@@ -135563,7 +135563,7 @@ Urheberrechtsverstoß	S gm a=*:
 Urheberschaft	S gf a=*:
 Urheimat	S gf a=*:
 Urhorde	S gf
-Uri	N c a=*:#28.2
+Uri	N c a=*:#27.2
 Uriasbrief	S gm
 Urich	N ~Urig
 Uriel	N c a=*:
@@ -135932,7 +135932,7 @@ Vagantendichtung	S gf
 Vagantin	S gf?
 Vagheit	S gf c a=*:
 Vagilität	S gf
-Vagina	S gf c a=*:#97.0
+Vagina	S gf c a=*:#96.0
 Vaginalabstrich	S gm a=*:
 Vaginalbereich	S gm
 Vaginalschleimhaut	S gf
@@ -136289,7 +136289,7 @@ Ventriloquist	S gm c a=*:
 Ventriloquistin	S gf a=*:
 Ventura	N
 Venturikanal	S gm
-Venus	S gfm c a=*:#18.1
+Venus	S gfm c a=*:#17.1
 Venusberg	S gm a=*:
 Venusfliegenfalle	S gf c a=*:
 Venushaar	S gn c a=*:
@@ -136636,13 +136636,13 @@ Vereinbarkeit	S gf c a=*:
 Vereinbarung	S gf c a=*:
 Vereinfachung	S gf c a=*:
 Vereinheitlichung	S gf a=*:
-Vereinigte Arabische Emirate	P c a=*:#17.4
+Vereinigte Arabische Emirate	P c a=*:#18.4
 Vereinigte Arabische Republik	P c a=*:
 Vereinigte Mexikanische Staaten	P c
 Vereinigte Mulde	N
 Vereinigte Republik Tansania	N c a=*:
 Vereinigte Staaten	N c a=*:=De-VereinigteStaaten.ogg#1.1
-Vereinigte Staaten von Amerika	P c a=*:#17.4
+Vereinigte Staaten von Amerika	P c a=*:#18.4
 Vereinigtes Königreich	P c a=*:2
 Vereinigtes Königreich Großbritannien und Nordirland	P c a=*:2
 Vereinigung	S gf c a=*:
@@ -137388,7 +137388,7 @@ Vernehmungsraum	S gm
 Verneigung	S gf a=*:
 Verneinung	S gf c a=*:
 Vernichter	S gm ps
-Vernichtung	S gf c a=*:=De-Vernichtung.oga#60.0
+Vernichtung	S gf c a=*:=De-Vernichtung.oga#59.0
 Vernichtungsaktion	S gf
 Vernichtungsangriff	S gm
 Vernichtungsbefehl	S gm
@@ -138217,7 +138217,7 @@ Videoschiedsrichterin	S gf
 Videoschnitt	S gm c a=*:
 Videospiel	S gn c a=*:
 Videospielbranche	S gf
-Videospielfigur	S gf c a=*:#95.8
+Videospielfigur	S gf c a=*:#94.8
 Videospielfirma	S gf c a=*:
 Videospielsucht	S gf c a=*:
 Videosprechstunde	S gf
@@ -138985,7 +138985,7 @@ Volksmehr	S gn
 Volksmenge	S gf
 Volksmiliz	S gf
 Volksmudschahedin	S pl c
-Volksmund	S gm c a=*:#51.2
+Volksmund	S gm c a=*:#50.2
 Volksmusik	S gf c a=*:
 Volksmusikant	S gm
 Volksmusiker	S gm ps
@@ -139036,7 +139036,7 @@ Volksvertreter	S gm ps
 Volksvertreterin	S gf
 Volksvertretung	S gf
 Volkswagen	S gm ps
-Volksweisheit	S gf c a=*:#51.1
+Volksweisheit	S gf c a=*:#50.1
 Volkswille	S gm
 Volkswirtschaft	S gf c a=*:
 Volkswirtschaftslehre	S gf c a=*:
@@ -139961,7 +139961,7 @@ WZG	K
 Wa	NS pl
 Wa.	K
 WaStrG	K
-Waadt	N c a=*:#28.2
+Waadt	N c a=*:#27.2
 Waadtland	N
 Waadtländer	AS gm ps
 Waadtländerin	S gf
@@ -140545,7 +140545,7 @@ Waldfläche	S gf c a=*:
 Waldfreundrübling	S gm
 Waldfrucht	S gf
 Waldgarten	S gm
-Waldgebiet	S gn a=*:#77.0
+Waldgebiet	S gn a=*:#75.0
 Waldgebirge	S gn ps
 Waldgeist	S gm c a=*:
 Waldgelände	S gn ps
@@ -140735,7 +140735,7 @@ Walmagen	S gm
 Walmdach	S gn c a=*:
 Walmdachhaus	S gn
 Walmgewölbe	S gn ps
-Walnuss	S gf c a=*:=De-Walnuss_fcm.ogg#23.1
+Walnuss	S gf c a=*:=De-Walnuss_fcm.ogg#24.1
 Walnussbaum	S gm c a=*:
 Walnusshain	S gm
 Walnussholz	S gn c a=*:
@@ -140867,7 +140867,7 @@ Wanderparkplatz	S gm
 Wanderpokal	S gm
 Wanderprediger	S gm ps a=*:
 Wanderpredigerin	S gf
-Wanderratte	S gf c a=*:#99.0
+Wanderratte	S gf c a=*:#98.0
 Wanderschaft	S gf c a=*:
 Wanderschuh	S gm c a=*:
 Wandersleute	S pl
@@ -141193,7 +141193,7 @@ Washingtonerin	S gf
 Washprimer	S gn ps
 Wasilewski	N
 Wassenberg	N
-Wasser	S gn ps c a=*:#148.1
+Wasser	S gn ps c a=*:#147.1
 Wasser auf jemandes Mühle leiten	P a=*:
 Wasser hat keine Balken	P
 Wasser hat keinen Balken	P
@@ -141596,7 +141596,7 @@ Webseminar	S gn ~Web-Seminar
 Webserver	S gm ps a=*:
 Webservice	S gmn ~Web-Service
 Webshop	S gm c a=*:
-Website	S gf c a=*:=De-Website.oga#58.1
+Website	S gf c a=*:=De-Website.oga#57.1
 Websoap	S gf
 Webspace	S gm a=*:
 Webspinne	S gf c a=*:
@@ -141906,7 +141906,7 @@ Weihenbronn	N
 Weiher	S gm ps c a=*:
 Weihinschrift	S gf
 Weihnacht	NS gf c ~Weinacht a=*:
-Weihnachten	S gn ps c a=*:#34.1
+Weihnachten	S gn ps c a=*:#61.1
 Weihnachtsabend	S gm c a=*:
 Weihnachtsamnestie	S gf a=*:
 Weihnachtsangebot	S gn
@@ -141919,7 +141919,7 @@ Weihnachtsbaum	S gm c a=*:2
 Weihnachtsbaumkerze	S gf c a=*:
 Weihnachtsbaumkugel	S gf c a=*:
 Weihnachtsbaumschmuck	S gm a=*:
-Weihnachtsbaumwurm	S gm c a=*:=De-Weihnachtsbaumwurm.oga#37.0
+Weihnachtsbaumwurm	S gm c a=*:=De-Weihnachtsbaumwurm.oga#36.0
 Weihnachtsbazar	S gm ~Weihnachtsbasar
 Weihnachtsbeleuchtung	S gf
 Weihnachtsbescherung	S gf a=*:
@@ -141952,7 +141952,7 @@ Weihnachtsgans	S gf c a=*:
 Weihnachtsgebäck	S gn c a=*:
 Weihnachtsgedicht	S gn a=*:
 Weihnachtsgeld	S gn c a=*:
-Weihnachtsgeschenk	S gn c a=*:#34.1
+Weihnachtsgeschenk	S gn c a=*:#17.1
 Weihnachtsgeschichte	S gf c a=*:
 Weihnachtsgeschäft	S gn a=*:
 Weihnachtsgewinnspiel	S gn
@@ -141974,7 +141974,7 @@ Weihnachtskärtchen	S gn ps
 Weihnachtslied	S gn c a=*:
 Weihnachtslikör	S gm
 Weihnachtslotterie	S gf
-Weihnachtsmann	S gm c a=*:#34.1
+Weihnachtsmann	S gm c a=*:#17.1
 Weihnachtsmannkostüm	S gn
 Weihnachtsmannmütze	S gf
 Weihnachtsmarke	S gf
@@ -142054,7 +142054,7 @@ Weihrauchstraße	S gf
 Weihrauchstäbchen	S gn ps
 Weihrauchwolke	S gf
 Weihrauchzeder	S gf
-Weihwasser	S gn ps c a=*:#18.1
+Weihwasser	S gn ps c a=*:#17.1
 Weihwasserbecken	S gn ps c a=*:
 Weihwasserkessel	S gm ps
 Weihwasserwedel	S gm ps a=*:
@@ -142084,7 +142084,7 @@ Weimarerin	S gf
 Weimberl	S gn
 Weimerskirch	N
 Weimutskiefer	S gf ~Weymouthskiefer
-Wein	S gm c a=*:#24.1
+Wein	S gm c a=*:#21.1
 WeinG	K
 Weinabend	S gm
 Weinabfüller	S gm ps
@@ -142505,7 +142505,7 @@ Weißweinflasche	S gf a=*:
 Weißweinglas	S gn a=*:
 Weißweinschorle	S gf a=*:
 Weißweinsoße	S gf a=*:
-Weißwurst	S gf a=*:#21.1
+Weißwurst	S gf a=*:#22.1
 Weißwurstessen	S gn ps
 Weißwurstäquator	S gm
 Welbat	N
@@ -142560,7 +142560,7 @@ Wellness	S gf a=*:
 Wellnessbereich	S gm
 Wellnessurlaub	S gm
 Wellpappe	S gf
-Welpe	S gm c a=*:#56.1
+Welpe	S gm c a=*:#55.1
 Welpenschutz	S gm
 Wels	NS gm c a=*:#6.1
 Welsch-Riesling	S gm
@@ -142581,7 +142581,7 @@ Welt	NS gf c a=*:#8.0
 Weltall	S gn c a=*:
 Weltallbedingung	S gf
 Weltalter	S gn ps a=*:
-Weltanschauung	S gf c a=*:#21.1
+Weltanschauung	S gf c a=*:#22.1
 Weltanschauungsgemeinschaft	S gf c a=*:
 Weltarchiv	S gn
 Weltatlas	S gm
@@ -143253,7 +143253,7 @@ Westpakistan	N c a=*:
 Westpazifik	N
 Westpommern	N
 Westpreuße	S gm
-Westpreußen	N a=*:#39.1
+Westpreußen	N a=*:#38.1
 Westpreußin	S gf
 Westrand	S gm
 Westrumänische Karpaten	N
@@ -143832,7 +143832,7 @@ Wildreichthum	 x
 Wildreichtum	S gm
 Wildreis	S gm
 Wildreservat	S gn c a=*:
-Wildrose	S gf c a=*:#126.0
+Wildrose	S gf c a=*:#125.0
 Wildsammlung	S gf
 Wildsau	S gf c a=*:=LL-Q188_(deu)-Jeuwre-Wildsau.wav
 Wildschaden	S gm
@@ -144010,7 +144010,7 @@ Windharfe	S gf a=*:
 Windhauch	S gm a=*:
 Windhausen	N
 Windhose	S gf c a=*:
-Windhuk	N c a=*:=De-Windhoek.oga#85.0
+Windhuk	N c a=*:=De-Windhoek.oga#83.0
 Windhund	S gm c a=*:
 Windhundprinzip	S gn
 Windhundrennen	S gn ps
@@ -144304,7 +144304,7 @@ Wirkungsgeschichte	S gf
 Wirkungsgrad	S gm c a=*:
 Wirkungskraft	S gf c a=*:
 Wirkungsmächtigkeit	S gf
-Wirkungsquantum	S gn c a=*:#27.1
+Wirkungsquantum	S gn c a=*:#28.1
 Wirkungsstätte	S gf
 Wirkungsweise	S gf
 Wirkwiderstand	S gm c a=*:
@@ -144316,7 +144316,7 @@ Wirrung	S gf
 Wirrwarr	S gfmn c a=*:
 Wirsing	S gm c a=*:
 Wirsingkohl	S gm c a=*:
-Wirt	NS gm c a=nm:#22.1|o:2
+Wirt	NS gm c a=nm:#23.1|o:2
 Wirth	NS gm
 Wirthe	 x
 Wirthen	 x
@@ -144437,7 +144437,7 @@ Wirtschaftsweise	S gfm ps
 Wirtschaftswissenschaft	S gf c a=*:
 Wirtschaftswissenschaftler	S gm ps a=*:
 Wirtschaftswissenschaftlerin	S gf a=*:
-Wirtschaftswunder	S gn ps c a=*:#21.1
+Wirtschaftswunder	S gn ps c a=*:#22.1
 Wirtschaftszeitschrift	S gf
 Wirtschaftszentrum	S gn
 Wirtschaftszweig	S gm c a=*:
@@ -145273,7 +145273,7 @@ Wunderheilerin	S gf
 Wunderheilmittel	S gn ps
 Wunderkammer	S gf
 Wunderkerze	S gf c a=*:
-Wunderkind	S gn c a=*:=De-Wunderkind.oga#141.2
+Wunderkind	S gn c a=*:=De-Wunderkind.oga#140.2
 Wunderlampe	S gf c a=*:
 Wunderlich	N
 Wundermittel	S gn ps
@@ -146662,7 +146662,7 @@ Zehenspitze	S gf c a=*:
 Zehenzwischenraum	S gm
 Zehetmeier	N
 Zehle	N
-Zehn	S gf c a=*:=De-zehn.ogg#53.1
+Zehn	S gf c a=*:=De-zehn.ogg#52.1
 Zehn Gebote	P c a=*:
 Zehn-Cent-Münze	S gf
 Zehn-Cent-Stück	S gn
@@ -147019,7 +147019,7 @@ Zellgift	S gn
 Zellingen	N a=*:
 Zellkern	S gm c a=*:
 Zellkultur	S gf
-Zellmembran	S gf c a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Zellmembran.wav#45.5
+Zellmembran	S gf c a=*:=LL-Q188_(deu)-Sebastian_Wallroth-Zellmembran.wav#44.5
 Zellmund	S gm
 Zellophan	S gn c ~Cellophan a=*:
 Zellophanbeutel	S gm ps
@@ -147126,7 +147126,7 @@ Zentralafghanistan	N
 Zentralafrika	N a=*:
 Zentralafrikaner	S gm ps
 Zentralafrikanerin	S gf
-Zentralafrikanische Republik	P c a=*:#17.4
+Zentralafrikanische Republik	P c a=*:#18.4
 Zentralamerika	N c a=*:
 Zentralanatolien	N c a=*:
 Zentralarchiv	S gn c a=*:
@@ -148113,7 +148113,7 @@ Zollwächter	S gm ps
 Zoloft	S gn
 Zolpidem	S gn
 Zolwer	N
-Zombie	S gm c a=*:#54.1
+Zombie	S gm c a=*:#53.1
 Zombie-Biene	S gf
 Zombieapokalypse	S gf c a=*:
 Zombiefilm	S gm a=*:
@@ -148361,7 +148361,7 @@ Zufuhr	S gf a=*:
 Zufälligkeit	S gf
 Zufügung	S gf
 Zuführung	S gf
-Zug	NS gm c a=*:=De-Rötz-Zug.oga#51.2
+Zug	NS gm c a=*:=De-Rötz-Zug.oga#50.2
 Zugabe	S gf c a=*:
 Zugabteil	S gn
 Zugang	S gm c a=*:
@@ -149260,7 +149260,7 @@ Zynikerin	S gf c a=*:
 Zynismus	S gm c a=*:
 Zypergras	S gn a=*:
 Zyperkatze	S gf
-Zypern	N c ~Cypern a=*:#17.4
+Zypern	N c ~Cypern a=*:#18.4
 Zyperwein	S gm
 Zyprer	S gm ps c a=*:
 Zyprerin	S gf c a=*:
@@ -149437,7 +149437,7 @@ Zünglein	S gn ps c a=*:
 Zürcher	ANS gm ps c a=*:#5.1
 Zürcherin	S gf
 Zürgelbaum	S gm c a=*:
-Zürich	N c a=*:#67.2
+Zürich	N c a=*:#27.2
 Züricher	AS gm ps c a=*:
 Züricherin	S gf c a=*:
 Zürichsee	N c a=*:
@@ -149650,7 +149650,7 @@ abbüßen	V c a=*:
 abcashen	V
 abchangieren	V
 abchas.	K
-abchasisch	A c a=*:=De-abchasisch_fcm.ogg#23.1
+abchasisch	A c a=*:=De-abchasisch_fcm.ogg#24.1
 abchecken	V c a=*:
 abchillen	V
 abchoppen	V c a=*:
@@ -150025,7 +150025,7 @@ abkargen	V
 abkarten	V a=*:
 abkassieren	V a=*:
 abkauen	V c a=*:
-abkaufen	V c a=*:#24.1
+abkaufen	V c a=*:#21.1
 abkindern	V
 abklappern	V
 abklatschen	V c a=*:
@@ -150045,7 +150045,7 @@ abkonterfeien	V a=*:
 abkoppeln	V c a=*:
 abkratzen	V c a=*:
 abkrüppeln	V
-abkupfern	V c a=*:#41.0
+abkupfern	V c a=*:#40.0
 abkämpfen	V
 abkömmlich	A c a=*:#5.1
 abkönnen	V a=*:
@@ -150072,7 +150072,7 @@ ablecken	V c a=*:
 ablegen	V c a=*:
 ablehnen	V c a=*:#2.1
 ableisten	V c a=*:
-ableiten	V c a=*:#129.1
+ableiten	V c a=*:#128.1
 ablenken	V c a=*:#2.1
 ablesen	V c a=*:
 ableugnen	V c a=*:
@@ -150194,7 +150194,7 @@ abregen	V
 abreiben	V c a=*:
 abreichen	V a=*:
 abreichern	V
-abreisen	V c a=*:#24.1
+abreisen	V c a=*:#21.1
 abreiten	V c a=*:
 abreißen	V c a=*:
 abrennen	V c a=*:
@@ -150259,7 +150259,7 @@ abschmirgeln	V c a=*:
 abschmiß	 x
 abschmißt	 x
 abschmücken	V
-abschneiden	V c a=*:=De-abschneiden.wav#41.0
+abschneiden	V c a=*:=De-abschneiden.wav#40.0
 abschnittsweise	A
 abschnüren	V c a=*:
 abschotten	V c a=*:
@@ -150478,7 +150478,7 @@ abwerfen	V c a=*:
 abwert.	K ~abw.
 abwerten	V c a=*:
 abwertend	A c a=*:#5.1
-abwesend	A c a=*:#24.1
+abwesend	A c a=*:#21.1
 abwetzen	V
 abwickeln	V c a=*:#2.1
 abwiegeln	V a=*:
@@ -150954,7 +150954,7 @@ allbereits	D
 allda	D
 alldem	O
 alldieweil	DO a=*:
-alle	D c a=*:#90.0
+alle	D c a=*:#89.0
 alle Achtung	O
 alle Brücken hinter sich abbrechen	P c a=*:=De-alle_Brücken_hinter_sich_abbrechen.oga
 alle Hebel in Bewegung setzen	P a=*:
@@ -151280,7 +151280,7 @@ amerikanisieren	V c a=*:
 amethysten	A
 amethystfarben	A
 amhar.	K
-amharisch	A c a=*:=De-amharisch_fcm.ogg#23.1
+amharisch	A c a=*:=De-amharisch_fcm.ogg#24.1
 amikal	A
 amisch	A a=*:
 amitotisch	A a=*:
@@ -152533,7 +152533,7 @@ armieren	V a=*:
 armlang	A c a=*:#12.1
 armlos	A a=*:
 armmachen	V
-armselig	A c a=*:=De-armselig.wav#41.0
+armselig	A c a=*:=De-armselig.wav#40.0
 armutsgefährdet	A
 armähnlich	A
 aro	A
@@ -152661,7 +152661,7 @@ atemlos	A a=*:
 atemraubend	A
 atheistisch	A c a=*:
 athenisch	A c a=*:
-athermisch	A a=*:#56.1
+athermisch	A a=*:#55.1
 athletisch	A c a=*:
 athmen	 x
 atlantisch	A c a=*:
@@ -152745,7 +152745,7 @@ auf Seiten	P ~aufseiten
 auf Spitz und Knopf stehen	P
 auf Teufel komm raus	P c a=*:
 auf Vordermann bringen	P c a=*:
-auf Wiedersehen	P c a=*:=De-auf_Wiedersehen.oga#64.2
+auf Wiedersehen	P c a=*:=De-auf_Wiedersehen.oga#63.2
 auf Wolke sieben schweben	P c a=*:
 auf Zack bringen	P
 auf Zack sein	P c a=*:
@@ -153219,7 +153219,7 @@ aufreizend	A a=*:
 aufreißen	V c a=*:
 aufribbeln	V
 aufrichten	V c a=*:#9.0
-aufrichtig	A c a=*:=De-aufrichtig.wav#41.0
+aufrichtig	A c a=*:=De-aufrichtig.wav#40.0
 aufriegeln	V
 aufriggern	V
 aufringen	V c a=*:
@@ -154012,7 +154012,7 @@ austanzen	V
 austarieren	V c a=*:
 austauschbar	A
 austauschen	V c a=*:#2.1
-austeilen	V c a=*:#101.0
+austeilen	V c a=*:#100.0
 austherapiert	A
 austicken	V a=*:
 austilgbar	A
@@ -154821,7 +154821,7 @@ begehrt	A c a=*:
 begeifern	V
 begeistern	V c a=*:
 begeistert	A c a=*:
-begeisterungsfähig	A c a=*:#98.0
+begeisterungsfähig	A c a=*:#97.0
 begeisterungsvoll	A
 begeißelt	A
 begichten	V
@@ -155941,7 +155941,7 @@ beugbar	A c a=*:
 beugen	V c a=*:#2.1
 beugsam	A
 beulen	V
-beunruhigen	V c a=*:=De-beunruhigen.wav#41.0
+beunruhigen	V c a=*:=De-beunruhigen.wav#40.0
 beunruhigend	A c a=*:
 beurbaren	V
 beurkunden	V
@@ -156312,7 +156312,7 @@ bissig	A c a=*:
 bistabil	A c a=*:
 biste	K
 bisweilen	D c a=*:
-bitte	O c a=*:=De-bitte-2.ogg#64.2
+bitte	O c a=*:=De-bitte-2.ogg#63.2
 bitte schön	P
 bitten	V c a=*:#1.1
 bitten und betteln	P a=*:
@@ -156581,7 +156581,7 @@ blumengeschmückt	A
 blumengesäumt	A
 blumenähnlich	A
 blumenübersät	A a=*:
-blumig	A c a=*:#84.8
+blumig	A c a=*:#82.8
 blunzen	A
 blutarm	A c
 blutartig	A
@@ -157651,7 +157651,7 @@ danieder	D
 daniederliegen	V
 dank	O c a=*:
 dankbar	A c a=*:
-danke	O c a=*:=De-Danke.ogg#34.1
+danke	O c a=*:=De-Danke.ogg#17.1
 danke für die Blumen	P
 danke schön	P a=*:#33.7
 danken	V c a=*:#1.1
@@ -158195,7 +158195,7 @@ denkmalgeschützt	A a=*:
 denkmalwert	A
 denkmalwürdig	A
 denkwürdig	A c a=*:
-denn	DO c a=*:#65.3
+denn	DO c a=*:#64.3
 denn man tau	O
 dennoch	D c a=*:
 denominal	A
@@ -160456,7 +160456,7 @@ einhäusig	A
 einhören	V
 einhüllen	V c a=*:
 einhüten	V
-einig	A c a=*:#22.1
+einig	A c a=*:#23.1
 einige	Z c a=*:
 einigeln	V c a=*:
 einigemal	 x
@@ -160658,7 +160658,7 @@ einräumen	V c a=*:
 einrücken	V c a=*:
 einrühren	V
 einrüsten	V
-eins	Z c a=*:#53.1
+eins	Z c a=*:#52.1
 eins a	P a=*:
 eins auf den Pelz brennen	P
 eins hinter die Löffel geben	P a=*:
@@ -161577,7 +161577,7 @@ entstaatlichen	V c a=*:
 entstalinisieren	V
 entstammen	V c a=*:
 entstauben	V
-entstehen	V c a=*:#72.3
+entstehen	V c a=*:#70.3
 entsteigen	V
 entsteinen	V a=*:
 entsteint	A c a=*:
@@ -163327,7 +163327,7 @@ fibrös	A c a=*:
 fichten	A a=*:
 fichtenbestanden	A
 fick dich	P c
-ficken	V c a=*:=DE-ficken.ogg#124.2
+ficken	V c a=*:=DE-ficken.ogg#123.2
 fickenderweise	D
 fickerig	A a=*:
 fickrig	A ~fickerig
@@ -163347,7 +163347,7 @@ fiebrisch	A
 fiedeln	V a=*:
 fiederförmig	A
 fiedern	V
-fiepen	V a=*:=De-Fiepen_16062019.ogg#50.0
+fiepen	V a=*:=De-Fiepen_16062019.ogg#49.0
 fiepsen	V
 fiepsig	A
 fieren	V c a=*:
@@ -164059,7 +164059,7 @@ freudig	A c a=*:
 freudlos	A c a=*:
 freuen	V c a=*:#1.1
 freund	A
-freundlich	A c a=*:#71.1
+freundlich	A c a=*:#69.1
 freundlicherweise	D
 freundschaftlich	A c a=*:
 frevel	A
@@ -164190,8 +164190,8 @@ frißt weiter	 x
 frnhd.	K
 froh	A c a=*:#1.1
 frohe Ostern	P c a=*:
-frohe Weihnachten	P c a=*:=De-Frohe_Weihnachten_und_ein_glückliches_neues_Jahr.ogg#34.1
-frohe Weihnachten und ein glückliches neues Jahr	P c a=*:=De-Frohe_Weihnachten_und_ein_glückliches_Neues_Jahr.ogg#34.1
+frohe Weihnachten	P c a=*:=De-Frohe_Weihnachten_und_ein_glückliches_neues_Jahr.ogg#17.1
+frohe Weihnachten und ein glückliches neues Jahr	P c a=*:=De-Frohe_Weihnachten_und_ein_glückliches_Neues_Jahr.ogg#61.1
 frohe Weihnachten und ein gutes neues Jahr	P c a=*:=De-Frohe_Weihnachten_und_ein_gutes_neues_Jahr.ogg
 frohes Schaffen	P a=*:
 frohes neues Jahr	P c a=*:
@@ -164385,7 +164385,7 @@ färben	V c a=*:#2.1
 färbig	A
 färingisch	A
 färö.	K
-färöisch	A c a=*:=De-färöisch_fcm.ogg#23.1
+färöisch	A c a=*:=De-färöisch_fcm.ogg#24.1
 fässerweise	D
 fäulnisartig	A
 föderal	A c a=*:
@@ -164763,7 +164763,7 @@ gedämmt	A a=*:
 gedämpft	A c a=*:
 gedörrt	A
 geehrt	A c a=*:
-geeignet	A c a=*:#72.3
+geeignet	A c a=*:#70.3
 gef.	K
 gefahrenreich	A a=*:
 gefahrenträchtig	A
@@ -164827,7 +164827,7 @@ gefälscht	A a=*:
 gefärbt	A c a=*:
 gefäßverengend	A
 gefönt	 x
-gefügig	A c a=*:#37.0
+gefügig	A c a=*:#36.0
 gefühllos	A c a=*:
 gefühlsarm	A a=*:
 gefühlsbetont	A a=*:
@@ -164930,7 +164930,7 @@ geheimnisvoll	A c a=*:
 geheimnisvollerweise	D
 geheimtun	V
 gehemmt	A a=*:
-gehen	V c a=*:#78.4
+gehen	V c a=*:#76.4
 gehenkelt	A a=*:
 geheuer	A a=*:
 gehißt	 x
@@ -165055,7 +165055,7 @@ geliebt	A c a=*:#42.6
 geliefert sein	P a=*:
 gelieren	V a=*:
 gelind	A
-gelinde	A c a=*:#17.1
+gelinde	A c a=*:#18.1
 gelingen	V c a=*:
 gell	AO c a=*:
 gelle	O
@@ -165434,7 +165434,7 @@ gerötet	A c a=*:
 gerüchteweise	D
 ges.	K
 ges. gesch.	K c
-gesagt, getan	P c a=*:#37.0
+gesagt, getan	P c a=*:#36.0
 gesalzen	A c a=*:
 gesamt	A c a=*:
 gesamtdeutsch	A
@@ -165828,7 +165828,7 @@ glatzköpfig	A c a=*:
 glauben	V c a=*:#1.1
 glaubhaft	A c a=*:
 glaubhafte Abstreitbarkeit	P c
-glaubwürdig	A c a=*:=De-glaubwürdig.wav#41.0
+glaubwürdig	A c a=*:=De-glaubwürdig.wav#40.0
 glauk	A
 glazial	A c a=*:
 glazigen	A
@@ -166481,7 +166481,7 @@ guten Morgen	P c a=*:=De-Guten_Morgen.oga#33.7
 guten Mutes sein	P c a=*:
 guten Rutsch	P
 guten Rutsch ins neue Jahr	P c a=*:
-guten Tag	P c a=*:=De-Guten_Tag.oga#104.2
+guten Tag	P c a=*:=De-Guten_Tag.oga#103.2
 guter Dinge	P c a=*:
 guter Hoffnung sein	P a=*:
 guter Wille	P
@@ -166855,7 +166855,7 @@ hasenfüßig	A a=*:
 hasenherzig	A
 hasenrein	A
 haspeln	V c a=*:
-hassen	V c a=*:#24.1
+hassen	V c a=*:#21.1
 hassenswert	A
 hasserfüllt	A c a=*:
 haste	K
@@ -166864,7 +166864,7 @@ hastig	A c a=*:
 hatschen	V
 hatschi	O c a=*:
 hau	O c
-hau ruck	O c a=*:#60.0
+hau ruck	O c a=*:#59.0
 haubar	A a=*:
 hauben	V
 haubenartig	A c
@@ -167099,7 +167099,7 @@ henotheistisch	A
 hepatisch	A c a=*:
 hepatotoxisch	A a=*:
 her	D c a=*:
-herab	D c a=*:#17.1
+herab	D c a=*:#18.1
 herabbaumeln	V
 herabblicken	V c a=*:
 herabfallen	V c a=*:
@@ -168182,7 +168182,7 @@ hinreiten	V
 hinreißen	V c a=*:#2.1
 hinreißend	A c a=*:
 hinrennen	V
-hinrichten	V c a=*:=DE-hinrichten.ogg#63.4
+hinrichten	V c a=*:=DE-hinrichten.ogg#62.4
 hinriß	 x
 hinrißt	 x
 hinrollen	V
@@ -169081,7 +169081,7 @@ hüsteln	V a=*:
 hüten	V c a=*:
 hüttenähnlich	A
 i	KO gn ps a=*:
-i wo	P c a=*:=Iwo!.ogg#86.2
+i wo	P c a=*:=Iwo!.ogg#84.2
 i-Dötzchen	S gn ps
 i-Propanol	S gn
 i-Punkt	S gm a=*:
@@ -169193,7 +169193,7 @@ igitt	O c a=*:
 ignobel	A c a=*:
 ignorant	A c a=*:
 ignorieren	V c a=*:
-ihm	O c a=*:#105.1
+ihm	O c a=*:#104.1
 ihn	O c a=*:#4.1
 ihnen	O c a=*:#4.1
 ihr	O c ~Ihr a=*:#4.1
@@ -170060,7 +170060,7 @@ investigieren	V c a=*:
 investiv	A
 involvieren	V c a=*:
 inwendig	D c a=*:
-inwiefern	O c a=*:#22.1
+inwiefern	O c a=*:#23.1
 inwieweit	D c a=*:#29.0
 inwärts	D
 inzendieren	V
@@ -171096,7 +171096,7 @@ kartographisch	A ~kartografisch a=*:
 karzinogen	A c ~carcinogen a=*:
 karzinomatös	A
 karzinös	A a=*:
-kasachisch	A c a=*:=De-kasachisch_fcm.ogg#23.1
+kasachisch	A c a=*:=De-kasachisch_fcm.ogg#24.1
 kaschen	V
 kaschieren	V c a=*:
 kaschubisch	A c a=*:
@@ -172875,7 +172875,7 @@ labiodental	A a=*:
 laborieren	V a=*:
 labyrinthartig	A c a=*:
 labyrinthisch	A a=*:
-lachen	V c a=*:#78.1
+lachen	V c a=*:#76.1
 lachs	A
 lachsfarben	A a=*:
 lachsrosa	A a=*:
@@ -173055,7 +173055,7 @@ lauern	V c a=*:
 laufarm	A a=*:
 laufbedingt	A a=*:
 laufbezogen	A a=*:
-laufen	V c a=*:#56.1
+laufen	V c a=*:#55.1
 laufend	A c a=*:
 laufender Meter	P a=*:
 lauffrei	A a=*:
@@ -173459,7 +173459,7 @@ lieben lernen	P
 liebend	A
 liebenlernen	 x
 liebenswert	A c a=*:
-liebenswürdig	A c a=*:=De-liebenswürdig_fcm.ogg#23.1
+liebenswürdig	A c a=*:=De-liebenswürdig_fcm.ogg#24.1
 lieber	D c a=*:
 lieber den Magen verrenken als dem Wirt was schenken	P
 lieber den Magen verrenkt als dem Wirt was geschenkt	P
@@ -173590,7 +173590,7 @@ liturgisch	A c a=*:
 live	A c a=*:
 livid	A
 livide	A a=*:
-livisch	A a=*:=De-livisch_fcm.ogg#23.1
+livisch	A a=*:=De-livisch_fcm.ogg#24.1
 lizenzieren	V c a=*:#2.1
 lizenziert	A a=*:
 lizitieren	V
@@ -174927,7 +174927,7 @@ mit und mit	P
 mit verdeckten Karten spielen	P a=*:
 mit von der Partie sein	P
 mit wehenden Fahnen	P a=*:
-mit zweierlei Maß messen	P c a=*:#37.0
+mit zweierlei Maß messen	P c a=*:#36.0
 mitangeben	V
 mitansehen	V
 mitarbeiten	V c a=*:
@@ -175768,7 +175768,7 @@ monosexuell	A
 monosyllabisch	A a=*:
 monotheistisch	A c a=*:
 monothematisch	A a=*:
-monoton	A c a=*:#65.3
+monoton	A c a=*:#64.3
 monovalent	A
 monsterartig	A
 monströs	A c a=*:
@@ -176633,7 +176633,7 @@ natürliche Zahl	P c a=*:
 natürlicher Logarithmus	P c a=*:
 natürlicher Tod	P c a=*:
 naua	A c
-nauruisch	A c a=*:=De-nauruisch_fcm.ogg#23.1
+nauruisch	A c a=*:=De-nauruisch_fcm.ogg#24.1
 nautisch	A c a=*:
 navigieren	V c a=*:
 nazifrei	A
@@ -176788,7 +176788,7 @@ neidlos	A
 neidvoll	A c a=*:
 neidzerfressen	A
 neigen	V c a=*:#1.1
-nein	DO c a=d:=CPIDL_German_-_Nein.ogg#64.2|o:#3.1
+nein	DO c a=d:=CPIDL_German_-_Nein.ogg#63.2|o:#3.1
 neinen	V
 nekromantisch	A a=*:
 nekrophil	A
@@ -177384,7 +177384,7 @@ notärztlich	A
 novellieren	V
 novemberlich	A
 ntw.	K
-nu	DO c a=d:|o:=Nu.ogg#69.5
+nu	DO c a=d:|o:=Nu.ogg#67.5
 nu wor	O
 nuancieren	V c a=*:
 nubbeln	V
@@ -177432,7 +177432,7 @@ nun schlägts dreizehn	P
 nunmehr	D c a=*:
 nunmehrig	A c a=*:
 nuptial	A
-nur	O c a=*:=De-nur_fcm.ogg#23.1
+nur	O c a=*:=De-nur_fcm.ogg#24.1
 nur Bahnhof verstehen	P c a=*:
 nur Bares ist Wahres	P a=*:
 nur die Spitze des Eisbergs sein	P c a=*:=De-nur_die_Spitze_des_Eisbergs.ogg
@@ -177440,7 +177440,7 @@ nur mehr	O ~nurmehr a=*:
 nur mit dem Finger schnippen müssen	P ~nur mit dem Finger schnipsen müssen a=*:
 nur mit dem Finger schnipsen müssen	P ~nur mit dem Finger schnippen müssen
 nur noch ein Schatten seiner selbst sein	P a=*:
-nur über meine Leiche	P c a=*:=De-Nur_über_meine_Leiche.ogg#24.1
+nur über meine Leiche	P c a=*:=De-Nur_über_meine_Leiche.ogg#21.1
 nurmehr	O ~nur mehr
 nuscheln	V c a=*:
 nussbraun	A
@@ -177675,7 +177675,7 @@ oft	D c a=*:
 oftmals	D c a=*:
 ogygisch	A c a=*:
 oh	O c a=*:
-oh ja	O a=*:=De-Oh_ja!.oga#86.2
+oh ja	O a=*:=De-Oh_ja!.oga#84.2
 oha	O a=*:
 ohmsch	A
 ohmsches Gesetz	P ~Ohm’sches Gesetz a=*:
@@ -177724,7 +177724,7 @@ oktroyiert	A a=*:
 okular	A c a=*:
 okulieren	V c a=*:
 okzipital	A a=*:
-okzitanisch	A c a=*:=De-okzitanisch_fcm.ogg#23.1
+okzitanisch	A c a=*:=De-okzitanisch_fcm.ogg#24.1
 oldenburgisch	A a=*:
 oldschool	A
 olf	S gn ps ~Olf
@@ -178492,7 +178492,7 @@ perseverieren	V a=*:
 persiflieren	V c a=*:
 persisch	A c a=*:
 persischsprachig	A
-persistent	A c a=*:#83.2
+persistent	A c a=*:#81.2
 persistieren	V a=*:
 personal	A c a=*:
 personalisieren	V c a=*:
@@ -180570,7 +180570,7 @@ reinbeißen	V
 reinbitten	V
 reinbiß	 x
 reinbißt	 x
-reinbuttern	V c a=*:=De-reinbuttern2.oga#128.0
+reinbuttern	V c a=*:=De-reinbuttern2.oga#127.0
 reinchecken	V
 reinerbig	A
 reinfallen	V c a=*:
@@ -180702,7 +180702,7 @@ rennen	V c a=*:#2.1
 rennentscheidend	A
 renommieren	V c a=*:#0.1
 renommiert	A c a=*:=De-renommiert.oga
-renovieren	V c a=*:#22.1
+renovieren	V c a=*:#23.1
 renovierungsbedürftig	A
 rentabel	A c a=*:
 renten	V
@@ -181699,7 +181699,7 @@ saudumm	A
 sauen	V c a=*:#2.1
 sauer	A c a=*:#1.1
 sauern	V
-sauerstoffarm	A c a=*:=De-Sauerstoffarm.oga#149.0
+sauerstoffarm	A c a=*:=De-Sauerstoffarm.oga#148.0
 sauerstoffhaltig	A
 sauerstofflos	A
 sauerstoffreich	A a=*:
@@ -182232,7 +182232,7 @@ schlüget rad	 x
 schlügst rad	 x
 schlügt rad	 x
 schlüpfen	V c a=*:
-schlüpfrig	A c a=*:=De-schlüpfrig.wav#41.0
+schlüpfrig	A c a=*:=De-schlüpfrig.wav#40.0
 schlürfen	V c a=*:
 schlüsselfertig	A c a=*:
 schlüsseln	V c a=*:
@@ -183448,7 +183448,7 @@ serpens	A a=*:
 sers	O
 servieren	V c a=*:#2.1
 servil	A c a=*:
-servus	O c a=*:#132.2
+servus	O c a=*:#131.2
 serös	A
 sesshaft	A c a=*:
 sessil	A c a=*:
@@ -184881,7 +184881,7 @@ stocksteif	A
 stocktaub	A c a=*:
 stofflich	A c a=*:
 stoffumhüllt	A
-stoisch	A c a=*:=De-stoisch_fcm.ogg#23.1
+stoisch	A c a=*:=De-stoisch_fcm.ogg#24.1
 stolpern	V c a=*:
 stolz	A c a=*:#1.1
 stolz wie Oskar sein	P a=*:
@@ -188665,7 +188665,7 @@ unvors.	K
 unvorschriftsmäßig	A
 unvorsichtig	A a=*:
 unvorsichtigerweise	D a=*:
-unvorstellbar	A c a=*:#37.0
+unvorstellbar	A c a=*:#36.0
 unvorteilhaft	A c a=*:
 unwahr	A c a=*:
 unwahrscheinlich	A c a=*:
@@ -190017,7 +190017,7 @@ versauern	V a=*:
 versaufen	V a=*:
 versaut	A a=*:
 verschachern	V a=*:
-verschachteln	V c a=*:#110.1
+verschachteln	V c a=*:#109.1
 verschaffen	V c a=*:
 verschalen	V
 verschalken	V
@@ -190193,7 +190193,7 @@ versenkbar	A
 versenken	V c a=*:
 versessen	A c a=*:
 versetzbar	A
-versetzen	V c a=*:#48.1
+versetzen	V c a=*:#47.1
 verseuchen	V c a=*:
 verseucht	A a=*:
 verseßner	 x
@@ -190632,7 +190632,7 @@ vice versa	D c a=*:
 videografieren	V ~videographieren
 videographieren	V ~videografieren
 videoüberwachen	V
-videoüberwacht	A c a=*:#22.1
+videoüberwacht	A c a=*:#23.1
 vidieren	V
 viehisch	A a=*:
 viel	D c ~Viel a=*:#1.1
@@ -190752,7 +190752,7 @@ vierundzwanzigstündig	A
 vierwertig	A
 vierwöchentlich	A
 vierwöchig	A ~4-wöchig
-vierzehn	Z c a=*:#53.1
+vierzehn	Z c a=*:#52.1
 vierzehneinhalb	Z
 vierzehnhundert	Z
 vierzehnjährig	A
@@ -191058,7 +191058,7 @@ von vornherein	P c a=*:
 von wannen	P a=*:
 voneinander	D c a=*:
 vong	O
-vonnöten	A c a=*:#22.1
+vonnöten	A c a=*:#23.1
 vonnöthen	 x
 vonseiten	O
 vonstatten	D
@@ -192521,7 +192521,7 @@ wichten	V
 wichtig	A c a=*:
 wichtigmachen	V
 wichtigtuerisch	A a=*:
-wickeln	V c a=*:=DE-wickeln.ogg#51.1
+wickeln	V c a=*:=DE-wickeln.ogg#50.1
 wider	O c a=*:
 wider Erwarten	P a=*:
 widerborstig	A a=*:
@@ -192634,7 +192634,7 @@ wie man in den Wald hineinruft, so schallt es heraus	P c a=*:
 wie mit Eimern gießen	P a=*:
 wie spät ist es	P c a=*:
 wie vernagelt sein	P
-wie viel	D c a=*:=De-wie_viel.oga#64.2
+wie viel	D c a=*:=De-wie_viel.oga#63.2
 wie viele	P c
 wie vom Donner gerührt	P a=*:
 wie vom Erdboden verschluckt	P c a=*:
@@ -193009,7 +193009,7 @@ woselbst	D
 wovon	D c a=*:
 wovor	D
 wow	O c a=*:
-wozu	D c a=*:#152.0
+wozu	D c a=*:#151.0
 wo’s	K
 wpm	K
 wrachtach	D c a=*:
@@ -193305,7 +193305,7 @@ zecken	V c a=*:
 zedern	A
 zedernartig	A
 zedieren	V a=*:
-zehn	Z c a=*:#53.1
+zehn	Z c a=*:#52.1
 zehne	Z
 zehneckig	A a=*:
 zehneinhalb	Z
@@ -193345,7 +193345,7 @@ zehnwöchentlich	A
 zehnwöchig	A ~10-wöchig
 zehren	V c a=*:
 zeichentrickartig	A
-zeichnen	V c a=*:#22.1
+zeichnen	V c a=*:#23.1
 zeichnerisch	A
 zeigen	V c a=*:#1.1
 zeigen, wo Barthel den Most holt	P
@@ -193423,7 +193423,7 @@ zerbeult	A
 zerbiß	 x
 zerbißt	 x
 zerbomben	V
-zerbrechen	V c a=*:#62.1
+zerbrechen	V c a=*:#60.1
 zerbrechlich	A c a=*:
 zerbrochen	A c a=*:
 zerbröckeln	V
@@ -193532,7 +193532,7 @@ zerrupfen	V
 zerrühren	V
 zerrütten	V a=*:
 zerrüttet	A
-zerschellen	V c a=*:#62.1
+zerschellen	V c a=*:#60.1
 zerscherben	V
 zerscherbt	A
 zerschießen	V a=*:
@@ -193608,7 +193608,7 @@ zgst.	K
 zgw.	K
 zichten	V
 zichtigen	V
-zickeln	V a=*:#144.2
+zickeln	V a=*:#143.2
 zicken	V
 zickig	A c a=*:
 zickzackförmig	A
@@ -194941,7 +194941,7 @@ zwilchen	A
 zwingen	V c a=*:=De-zwingen.oga
 zwinkern	V c a=*:
 zwirbeln	V c a=*:
-zwirnen	AV c a=*:#81.1
+zwirnen	AV c a=*:#79.1
 zwischen	O c a=*:#1.1
 zwischen Baum und Borke stehen	P c a=*:
 zwischen Skylla und Charybdis sein	P c a=*:
@@ -195059,7 +195059,7 @@ züchtigen	V c a=*:
 zücken	V c a=*:
 zügellos	A c a=*:
 zügeln	V c a=*:
-zügig	A c a=*:#37.0
+zügig	A c a=*:#36.0
 zündeln	V c a=*:#2.1
 zünden	V c a=*:
 zündfähig	A a=*:
@@ -195090,7 +195090,7 @@ zürnen	V c a=*:
 Äginetenlächeln	S gn
 Ägypten	NS gn c a=*:#10.1
 Ägyptenreise	S gf
-Ägypter	S gm ps c a=*:#17.1
+Ägypter	S gm ps c a=*:#18.1
 Ägypterin	S gf c a=*:
 Ägyptisch	S gn c a=*:
 Ägyptisch-Arabisch	S gn a=*:
@@ -195233,7 +195233,7 @@ zürnen	V c a=*:
 Äußeres	S gn a=*:
 Äußerlichkeit	S gf a=*:
 Äußern	S gn
-Äußerung	S gf c a=*:#48.1
+Äußerung	S gf c a=*:#47.1
 Äußerungsakt	S gm a=*:
 Äußerungsform	S gf
 Å	K
@@ -195575,7 +195575,7 @@ zürnen	V c a=*:
 Übereignung	S gf
 Übereinkommen	S gn ps c a=*:
 Übereinkunft	S gf c a=*:
-Übereinstimmung	S gf c a=*:=De-Uebereinstimmung.ogg#54.1
+Übereinstimmung	S gf c a=*:=De-Uebereinstimmung.ogg#53.1
 Übereisenbach	N c
 Übererfüllung	S gf
 Überfahrt	S gf c a=*:
@@ -196167,7 +196167,7 @@ zürnen	V c a=*:
 überflüssig	A c a=*:
 überflüssig wie ein Kropf sein	P
 überflüssigerweise	D
-überfordern	V c a=*:#70.1
+überfordern	V c a=*:#68.1
 überfrachten	V
 überfragen	V c a=*:
 überfrankieren	V

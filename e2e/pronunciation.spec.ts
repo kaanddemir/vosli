@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Locator, type Page } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { DICTIONARY_LOAD, expect, test } from './fixtures';
 import { commonsUrls } from '../src/audio/audioIndex';
 import { t } from '../src/i18n/strings';
 
@@ -131,7 +131,7 @@ test.describe('with stand-in audio', () => {
     const wikimedia: string[] = [];
     page.on('request', (request) => request.url().includes('wikimedia.org') && wikimedia.push(request.url()));
     await page.goto('./#/dictionary');
-    await expect(speaker(row(page, 'Apfel'))).toBeVisible();
+    await expect(speaker(row(page, 'Apfel'))).toBeVisible(DICTIONARY_LOAD);
     await expect(speaker(row(page, 'Haus'))).toBeVisible();
     // No reliable recording: no speaker, rather than a wrong one.
     await expect(speaker(row(page, 'Hochzeit'))).toHaveCount(0);
@@ -400,10 +400,10 @@ test.describe('with stand-in audio', () => {
     });
   }
 
-  test('Settings says where the audio comes from and what a tap sends', async ({ page }) => {
-    await page.goto('./#/settings');
-    await expect(page.getByTestId('pronunciation-privacy')).toHaveText(t.settings.pronunciationPrivacy);
-    await expect(page.getByRole('link', { name: t.settings.pronunciationSource })).toHaveAttribute('href', 'https://commons.wikimedia.org/');
+  test('Sources & Licenses says where the audio comes from and what a tap sends', async ({ page }) => {
+    await page.goto('./#/settings/sources');
+    await expect(page.getByTestId('pronunciation-privacy')).toHaveText(t.sources.recordingsUse);
+    await expect(page.getByRole('link', { name: 'Wikimedia Commons' })).toHaveAttribute('href', 'https://commons.wikimedia.org/');
   });
 
   for (const theme of ['light', 'dark'] as const) {

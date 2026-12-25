@@ -3,6 +3,7 @@ import type { PlaybackStatus } from '../../audio/pronunciation';
 import { t } from '../../i18n/strings';
 import type { Word } from '../../data/types';
 import { AUTOCORRECT_OFF } from '../inputProps';
+import { textIn } from '../workspace';
 import { Icon } from './Icon';
 import { PopoverButton } from './PopoverButton';
 import { SPEAKER_ICONS, SpeakerButton } from './SpeakerButton';
@@ -179,7 +180,7 @@ export function PracticeView({ done, total, retries = 0, cue, tag = null, questi
             )}
           </>
         ) : (
-          <p id="practice-prompt" class={question.length > LONG_QUESTION ? 'question question-long' : 'question'} lang={questionLang} data-testid="practice-question">{question}</p>
+          <p id="practice-prompt" class={question.length > LONG_QUESTION ? 'question question-long' : 'question'} {...textIn(questionLang)} data-testid="practice-question">{question}</p>
         )}
         {detail && <p class="question-detail" lang="tr" data-testid="practice-detail">{detail}</p>}
         {/*
@@ -200,7 +201,7 @@ export function PracticeView({ done, total, retries = 0, cue, tag = null, questi
             id="practice-answer"
             class={`field field-answer ${feedback ? `field-${feedback.kind}` : ''}`}
             type="text"
-            lang={answerLang}
+            {...textIn(answerLang)}
             value={answer}
             readOnly={feedback !== null}
             placeholder={feedback ? '' : t.practice.answerPlaceholder}
@@ -223,13 +224,13 @@ export function PracticeView({ done, total, retries = 0, cue, tag = null, questi
                 <span>{feedback.title}</span>
               </span>
               {feedback.answer && (
-                <p class="feedback-answer" data-testid="practice-answer-shown">{t.practice.answerWas}: <strong lang={feedback.answer.lang}>{feedback.answer.word ? <GermanWord word={feedback.answer.word} quiet={false} /> : feedback.answer.text}</strong></p>
+                <p class="feedback-answer" data-testid="practice-answer-shown">{t.practice.answerWas}: <strong {...textIn(feedback.answer.lang)}>{feedback.answer.word ? <GermanWord word={feedback.answer.word} quiet={false} /> : feedback.answer.text}</strong></p>
               )}
               {feedback.lines?.map((line) =>
                 line.label ? (
-                  <p key={`${line.label.text}:${line.text}`} class="feedback-note"><span lang={line.label.lang}>{line.label.text}</span>: <span lang={line.lang}>{line.text}</span></p>
+                  <p key={`${line.label.text}:${line.text}`} class="feedback-note"><span {...textIn(line.label.lang)}>{line.label.text}</span>: <span {...textIn(line.lang)}>{line.text}</span></p>
                 ) : (
-                  <p key={line.text} class="feedback-note" lang={line.lang}>{line.text}</p>
+                  <p key={line.text} class="feedback-note" {...textIn(line.lang)}>{line.text}</p>
                 ),
               )}
               {saveMessage && <p class="feedback-note" role="alert" data-testid="practice-save-message">{saveMessage}</p>}

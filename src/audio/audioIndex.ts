@@ -1,5 +1,5 @@
 import { SortedLines } from '../core/dictionary';
-import type { LearningLanguage } from '../core/learningLanguage';
+import type { LearningLanguage, ResourceLanguage } from '../core/learningLanguage';
 import type { Word } from '../data/types';
 import { md5 } from './md5';
 
@@ -24,7 +24,7 @@ export interface Recording {
 
 export interface PronunciationSource extends Recording {
   /** The learning language the recording is in. */
-  language: LearningLanguage;
+  language: ResourceLanguage;
   /** Tells recordings apart, so the same one tapped again restarts rather than starts over. Holds the language. */
   key: string;
   /** Commons' MP3 copy, which every browser plays. */
@@ -39,7 +39,7 @@ export interface PronunciationSource extends Recording {
 /** A word as the index needs it. One that says its language is only found in that language's index. */
 type WordForm = Pick<Word, 'lemma' | 'article' | 'pos'> & { language?: LearningLanguage };
 /** The paths the app reads each language's recordings and credits from. */
-export const AUDIO_FILES: Readonly<Record<LearningLanguage, { recordings: string; credits: string }>> = {
+export const AUDIO_FILES: Readonly<Record<ResourceLanguage, { recordings: string; credits: string }>> = {
   de: { recordings: 'dictionary/de/lemmas.txt', credits: 'pronunciation/de/credits.txt' },
   en: { recordings: 'pronunciation/en/recordings.txt', credits: 'pronunciation/en/credits.txt' },
 };
@@ -66,7 +66,7 @@ export function commonsUrls(title: string): Pick<PronunciationSource, 'mp3' | 'o
 const VARIETY_OF: Readonly<Record<string, Variety>> = { u: 'us', b: 'uk' };
 const ENGLISH_PREFIX: Readonly<Record<Variety, string>> = { us: 'En-us-', uk: 'En-uk-' };
 
-function decodeFile(lemma: string, value: string, language: LearningLanguage): Recording | null {
+function decodeFile(lemma: string, value: string, language: ResourceLanguage): Recording | null {
   const [code = '', credit = ''] = value.split('#');
   const [author = '0', license = '0'] = credit ? credit.split('.') : [];
   const credits = { author: Number(author), license: Number(license) };
@@ -83,7 +83,7 @@ function decodeFile(lemma: string, value: string, language: LearningLanguage): R
 }
 
 /** The recordings of one line, by key, or null when it has none. lemma is the line's own word. */
-export function parseAudioTags(lemma: string, line: string, language: LearningLanguage = 'de'): { recordings: Map<string, Recording>; ambiguous: boolean } | null {
+export function parseAudioTags(lemma: string, line: string, language: ResourceLanguage = 'de'): { recordings: Map<string, Recording>; ambiguous: boolean } | null {
   let tag: string | undefined;
   let ambiguous = false;
   for (const part of line.split(' ')) {
@@ -105,7 +105,7 @@ export function parseAudioTags(lemma: string, line: string, language: LearningLa
  * comes first. When that key is absent, a recording still fits if every key of the word shares it,
  * since then the spelling is said one way whatever it means.
  */
-export function recordingFor(word: WordForm, line: string, language: LearningLanguage = 'de', lineWord = word.lemma): Recording | null {
+export function recordingFor(word: WordForm, line: string, language: ResourceLanguage = 'de', lineWord = word.lemma): Recording | null {
   const parsed = parseAudioTags(lineWord, line, language);
   if (!parsed) return null;
   const { recordings, ambiguous } = parsed;
@@ -123,7 +123,7 @@ export function recordingFor(word: WordForm, line: string, language: LearningLan
  * LL-Q188 (deu)-Speaker-Apfel.wav all say Apfel. Null for a title in any other shape, which is then
  * not trusted to match anything.
  */
-export function spokenWord(title: string, language: LearningLanguage = 'de'): string | null {
+export function spokenWord(title: string, language: ResourceLanguage = 'de'): string | null {
   const name = title.replace(/\.[a-z0-9]+$/iu, '');
   const word =
     language === 'en'
@@ -140,7 +140,7 @@ const english = (text: string) => text.normalize('NFC').trim().replace(/[’ʼ]/
  * what is heard can be right. Ein-Zimmer-Wohnung recorded as Einzimmerwohnung is not, nor is Slovenisch
  * recorded as Slowenisch. danke recorded as Danke is: the sound and the letters are the same.
  */
-export function saysLemma(recording: Pick<Recording, 'title'>, lemma: string, language: LearningLanguage = 'de'): boolean {
+export function saysLemma(recording: Pick<Recording, 'title'>, lemma: string, language: ResourceLanguage = 'de'): boolean {
   const said = spokenWord(recording.title, language);
   if (said === null) return false;
   if (language === 'en') return english(said) === english(lemma);
@@ -149,7 +149,7 @@ export function saysLemma(recording: Pick<Recording, 'title'>, lemma: string, la
 
 export interface AudioIndex {
   /** The learning language every recording of this index is in. */
-  readonly language: LearningLanguage;
+  readonly language: ResourceLanguage;
   sourceFor(word: WordForm): PronunciationSource | null;
   /** A word that can be asked by ear. On the index itself, so callers need not load this module up front. */
   canDictate(word: WordForm): boolean;
@@ -160,7 +160,7 @@ export interface AudioIndex {
  * saved, with a straight apostrophe, then in lower case and with a capital first letter, so monday finds Monday;
  * a spelling English tells apart by case alone, Polish and polish, still finds its own line first.
  */
-function lineFor(lines: SortedLines, lemma: string, language: LearningLanguage): { word: string; line: string } | null {
+function lineFor(lines: SortedLines, lemma: string, language: ResourceLanguage): { word: string; line: string } | null {
   if (language !== 'en') {
     const line = lines.get(lemma);
     return line === null ? null : { word: lemma, line };
@@ -174,7 +174,7 @@ function lineFor(lines: SortedLines, lemma: string, language: LearningLanguage):
   return null;
 }
 
-export function createAudioIndex(text: string, language: LearningLanguage = 'de'): AudioIndex {
+export function createAudioIndex(text: string, language: ResourceLanguage = 'de'): AudioIndex {
   const lines = new SortedLines(text);
   const index: AudioIndex = {
     language,

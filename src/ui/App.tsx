@@ -10,10 +10,10 @@ import { reloadWhenResetElsewhere } from '../data/reset';
 import { requestPersistence } from '../storage';
 import { Shell } from './components/Shell';
 import { DbContext } from './dbContext';
-import { starterMeaningsFor } from './components/StarterDialog';
 import { WelcomeDialog, type WelcomeChoice } from './components/WelcomeDialog';
 import { hrefFor, hrefForGroup, usePlace, type Place } from './router';
 import { announceWorkspaceChange, isBusy, onBusyChange, onWorkspaceChangeElsewhere, useBusy, WorkspaceContext } from './workspace';
+import { LoadingState, Screen } from './components/Screen';
 import { CollectionsScreen, GroupScreen } from './screens/CollectionsScreen';
 import { DictionaryScreen } from './screens/DictionaryScreen';
 import { HomeScreen } from './screens/HomeScreen';
@@ -21,6 +21,7 @@ import { ImportScreen } from './screens/ImportScreen';
 import { PracticeScreen } from './screens/PracticeScreen';
 import { ReviewScreen } from './screens/ReviewScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
+import { SourcesScreen } from './screens/SourcesScreen';
 import { WordEditScreen, WordNewScreen } from './screens/WordFormScreen';
 import { WordScreen } from './screens/WordScreen';
 
@@ -67,6 +68,8 @@ function CurrentScreen({ place }: { place: Place }) {
       return <ImportScreen />;
     case 'settings':
       return <SettingsScreen />;
+    case 'sources':
+      return <SourcesScreen />;
     default:
       return <HomeScreen />;
   }
@@ -157,8 +160,8 @@ export function App() {
 
   const finishWelcome = async (choice: WelcomeChoice) => {
     if (!db) return;
-    // The interface language was applied while it was tried, so the new list is named in it, and its meanings follow it.
-    const starter = choice.start === 'starter' ? { name: t.starter.name, meanings: starterMeaningsFor(choice.locale) } : null;
+    // The interface language was applied while it was tried, so the new list is named in it.
+    const starter = choice.start === 'starter' && choice.meanings ? { name: t.starter.names.a1, meanings: choice.meanings } : null;
     const added = await completeOnboardingWith(db, choice.language, starter, Date.now());
     // The interface language is saved only once the welcome is: until then it was tried, not chosen.
     saveLocale(choice.locale);
@@ -168,7 +171,7 @@ export function App() {
     apply(await readWorkspace(db));
   };
 
-  if (state.status === 'opening') return <p class="loading muted" role="status">{t.appName}</p>;
+  if (state.status === 'opening') return <main class="app-main app-main-alone"><Screen title={null}><LoadingState /></Screen></main>;
 
   if (state.status === 'error') {
     return (

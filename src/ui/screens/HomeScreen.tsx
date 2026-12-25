@@ -5,7 +5,6 @@ import { takeResetNotice } from '../../data/reset';
 import { loadReviewData, overviewOf, type ReviewOverview } from '../../data/smartReview';
 import { formatDay } from '../../i18n/format';
 import { t } from '../../i18n/strings';
-import { STARTER_LANGUAGE } from '../../data/starter';
 import { StarterDialog } from '../components/StarterDialog';
 import { ReviewPlanDialog } from '../components/ReviewPlanDialog';
 import { HomeScene } from '../components/HomeScene';
@@ -13,6 +12,7 @@ import { Icon } from '../components/Icon';
 import { Screen } from '../components/Screen';
 import { useDb } from '../dbContext';
 import { hrefFor, hrefForGroup } from '../router';
+import { hasResources } from '../../core/learningLanguage';
 import { useLearningLanguage } from '../workspace';
 
 interface Summary extends ReviewOverview {
@@ -34,8 +34,6 @@ const DICTIONARY_PRELOAD_MS = 2000;
 export function HomeScreen() {
   const db = useDb();
   const language = useLearningLanguage();
-  // The dictionary is German: another language's overview neither waits for it nor loads it.
-  const german = language === 'de';
   const [summary, setSummary] = useState<Summary | null>(null);
   const [now] = useState(() => Date.now());
   const [resetNotice] = useState(takeResetNotice);
@@ -48,7 +46,7 @@ export function HomeScreen() {
     void (async () => {
       const [lastBackupAt, library] = await Promise.all([getLastBackupAt(db), countLibrary(db)]);
       // A backup holds every language, so the reminder counts them all.
-      const allWords = library.words.de + library.words.en;
+      const allWords = Object.values(library.words).reduce((sum, count) => sum + count, 0);
       const show = (overview: ReviewOverview, checking: boolean) => {
         if (active) setSummary({ ...overview, checking, backupDue: isBackupDue(allWords, lastBackupAt, now) });
       };
@@ -58,20 +56,20 @@ export function HomeScreen() {
         const overview = overviewOf(stored, now);
         show(overview, false);
         // So that opening a session does not have to wait for it. Parsing takes a moment, so not while the screen is settling.
-        if (german && overview.due + overview.fresh > 0) preload = window.setTimeout(() => void loadValidator(), DICTIONARY_PRELOAD_MS);
+        if (overview.due + overview.fresh > 0) preload = window.setTimeout(() => void loadValidator(language), DICTIONARY_PRELOAD_MS);
         return;
       }
-      const quick = await peekValidator(DICTIONARY_PEEK_MS);
+      const quick = await peekValidator(language, DICTIONARY_PEEK_MS);
       if (quick === undefined) show(overviewOf(stored, now), true);
       // Null means the dictionary could not load. A session then holds nothing back either, so the numbers still match it.
-      const validate = quick === undefined ? await loadValidator() : quick;
+      const validate = quick === undefined ? await loadValidator(language) : quick;
       if (active) show(overviewOf(await loadReviewData(db, validate, language), now), false);
     })();
     return () => {
       active = false;
       clearTimeout(preload);
     };
-  }, [db, now, language, german]);
+  }, [db, now, language]);
 
   const settings = (
     <a class="icon-btn only-compact" href={hrefFor('settings')} aria-label={t.nav.settings} title={t.nav.settings}>
@@ -86,7 +84,7 @@ export function HomeScreen() {
         <div class="today">
           <p class="eyebrow">{formatDay(now)}</p>
           <h1 class="today-title">{t.home.title}</h1>
-          {/* The open workspace's words; its city and bunting say which language it is. */}
+          {/* The open workspace's words; its city says which language it is. */}
           <p class="today-support" data-testid="home-workspace">{t.home.workspace(summary.words)}</p>
           {summary.words === 0 ? (
             // Both need words. They are shown, but only Import can be pressed, so only it carries the accent.
@@ -106,8 +104,8 @@ export function HomeScreen() {
               </div>
             </div>
           )}
-          {/* An empty German workspace can still start with the starter set, if the welcome was left for later. */}
-          {summary.words === 0 && language === STARTER_LANGUAGE && (
+          {/* An empty workspace can still start with the starter set, if the welcome was left for later. */}
+          {summary.words === 0 && hasResources(language) && (
             <button type="button" class="today-reminder" onClick={() => setOffering(true)}>
               <span>{t.starter.homeOffer}</span>
               <Icon name="forward" />
@@ -138,7 +136,7 @@ export function HomeScreen() {
         </div>
       )}
       {planOpen && summary && <ReviewPlanDialog plan={summary.plan} flagged={summary.flagged} studied={summary.studied} onClose={() => setPlanOpen(false)} />}
-      {offering && <StarterDialog onClose={() => setOffering(false)} onAdded={({ group }) => (location.hash = hrefForGroup(group.id))} />}
+      {offering && hasResources(language) && <StarterDialog language={language} onClose={() => setOffering(false)} onAdded={({ group }) => (location.hash = hrefForGroup(group.id))} />}
     </Screen>
   );
 }

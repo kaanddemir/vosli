@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, 
 import { hostname } from 'node:os';
 import { dirname } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { authorFrom, cacheText, chooseAudio, parseCache, plainText } from './dictionary-audio.mjs';
+import { authorFrom, cacheText, chooseAudio, parseCache, plainText, statedAuthors } from './dictionary-audio.mjs';
 
 const API = 'https://commons.wikimedia.org/w/api.php';
 
@@ -217,7 +217,8 @@ export async function syncCommons({
         // Missing, or without a license to follow: either way not a recording to use.
         if (page.missing !== undefined || page.invalid !== undefined || !info || !license) cache.set(name, false);
         else {
-          const found = { title: page.title.replace(/^File:/u, ''), license, author: authorFrom(info.extmetadata?.Artist?.value, info.user) };
+          const title = page.title.replace(/^File:/u, '');
+          const found = { title, license, author: statedAuthors.get(title) ?? authorFrom(info.extmetadata?.Artist?.value, info.user) };
           // Where the language matters, what Commons files the recording under is kept beside it.
           cache.set(name, categorize ? { ...found, kind: categorize(info.extmetadata?.Categories?.value ?? '') } : found);
         }

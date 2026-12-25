@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { loadArticleColors, saveArticleColors } from '../../articleColors';
-import { LEARNING_LANGUAGES, type LearningLanguage } from '../../core/learningLanguage';
+import { hasArticles, LEARNING_LANGUAGES, type LearningLanguage } from '../../core/learningLanguage';
 import { exportBackupText, parseBackup, restoreBackup, type BackupContents, type BackupError, type BackupFile } from '../../data/backup';
 import { countLibrary, getLastBackupAt, type LanguageCounts } from '../../data/repository';
 import { afterDataReplaced, resetAllData, saveResetNotice } from '../../data/reset';
@@ -48,7 +48,8 @@ const emptiedBy = ({ contents, current }: Pending): LearningLanguage[] => LEARNI
 export function SettingsScreen() {
   const db = useDb();
   // Article colors are about der, die and das, so only a German workspace offers them. The choice is kept either way.
-  const german = useLearningLanguage() === 'de';
+  const language = useLearningLanguage();
+  const german = hasArticles(language);
   const [theme, setTheme] = useState(loadThemePreference);
   const [articleColors, setArticleColors] = useState(loadArticleColors);
   const locale = currentLocale();
@@ -254,35 +255,8 @@ export function SettingsScreen() {
         <Row action icon="trash" title={t.settings.reset} onClick={() => setResetDialog(true)} />
       </List>
 
-      {/* The same two rows in both workspaces. Both come from the same German Wiktionary dump: for German, the
-          dictionary that checks words and the recording each one plays; for English, which has no dictionary, only
-          the recording list. The recordings themselves are on Wikimedia Commons, under their own licenses. */}
-      <List label={t.settings.sources}>
-        <li class="list-item">
-          <div class="row source-credit">
-            <span class="row-text">
-              <span class="row-title">{german ? t.settings.dictionaryData : t.settings.recordingList}</span>
-              <span class="row-detail">
-                <a href="https://de.wiktionary.org/" target="_blank" rel="noopener noreferrer">{t.settings.dictionarySource}</a>
-                {' · '}
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">{t.settings.dictionaryLicense}</a>
-              </span>
-            </span>
-          </div>
-        </li>
-        <li class="list-item">
-          <div class="row source-credit">
-            <span class="row-text">
-              <span class="row-title">{t.settings.pronunciationData}</span>
-              <span class="row-detail">
-                <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">{t.settings.pronunciationSource}</a>
-                {' · '}
-                {t.settings.pronunciationLicenses}
-              </span>
-              <span class="row-detail" data-testid="pronunciation-privacy">{t.settings.pronunciationPrivacy}</span>
-            </span>
-          </div>
-        </li>
+      <List label={t.settings.about}>
+        <Row title={t.settings.sources} href={hrefFor('sources')} />
       </List>
 
       <dialog
@@ -324,6 +298,8 @@ export function SettingsScreen() {
                   [
                     [t.restore.germanWords, pending.current.words.de, pending.contents.words.de],
                     [t.restore.englishWords, pending.current.words.en, pending.contents.words.en],
+                    // Only for a learner with such words: most have none, and the row would say nothing.
+                    ...(pending.current.words.other + pending.contents.words.other > 0 ? [[t.restore.otherWords, pending.current.words.other, pending.contents.words.other] as const] : []),
                     [t.restore.groups, pending.current.groups, pending.contents.groups],
                     [t.restore.logs, pending.current.reviewLogs, pending.contents.reviewLogs],
                   ] as const

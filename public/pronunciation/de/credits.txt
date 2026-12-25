@@ -5,7 +5,7 @@ L	3	CC BY 3.0 us	https://creativecommons.org/licenses/by/3.0/us/
 L	4	CC BY 3.0	https://creativecommons.org/licenses/by/3.0/
 L	5	CC0	https://creativecommons.org/publicdomain/zero/1.0/
 L	6	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5/
-L	7	GFDL	
+L	7	GFDL	https://www.gnu.org/copyleft/fdl.html
 L	8	CC BY 4.0	https://creativecommons.org/licenses/by/4.0/
 L	9	CC BY 2.0 de	https://creativecommons.org/licenses/by/2.0/de/
 L	10	CC BY 2.5	https://creativecommons.org/licenses/by/2.5/
@@ -27,102 +27,102 @@ A	13	Frank C. Müller , Frankfurt am Main
 A	14	Balû
 A	15	User:Tosca
 A	16	Holunder Gabriel
-A	17	Hedwig von Ebbel
-A	18	GerardM
+A	17	SabineCretella
+A	18	Hedwig von Ebbel
 A	19	Anhezu
 A	20	Longbow4u
-A	21	Sebastian Negraszus
-A	22	Edward Montgomery Harrington
-A	23	Frank C. Müller
-A	24	Pill
+A	21	Pill
+A	22	Sebastian Negraszus
+A	23	Edward Montgomery Harrington
+A	24	Frank C. Müller
 A	25	Arnim Faryn
 A	26	German words
-A	27	Fojhtirf
-A	28	Gestumblindi
+A	27	Gestumblindi
+A	28	Fojhtirf
 A	29	Diako1971
 A	30	Ännz Rainy
 A	31	Ralf Lotys (Sicherlich)
 A	32	Sandro Wittassek
 A	33	Erkan Yilmaz
-A	34	SabineWanner
-A	35	Er.du
-A	36	Hans-Joachim Fröde; alias Acf; native speaker
-A	37	Kronf
-A	38	Manecke
-A	39	Olessi
-A	40	Speaker: Frank C. Müller Recorder: Frank C. Müller
-A	41	Jberkel
+A	34	Er.du
+A	35	Hans-Joachim Fröde; alias Acf; native speaker
+A	36	Kronf
+A	37	Manecke
+A	38	Olessi
+A	39	Speaker: Frank C. Müller Recorder: Frank C. Müller
+A	40	Jberkel
+A	41	Cyrotux
 A	42	Leni Berlin
 A	43	Netzize~commonswiki
-A	44	RubenKelevra
-A	45	Speaker: Sebastian Wallroth Recorder: Sebastian Wallroth
-A	46	Julian Freyer
-A	47	Sicherlich
-A	48	Thegurke
-A	49	Achim Raschka ( talk )
-A	50	PantheraLeo1359531
-A	51	Redlinux
-A	52	Aschmidt
-A	53	Joni~commonswiki
-A	54	Sebastian Kamper
-A	55	Stefan Noack
-A	56	Torsten-P
-A	57	Abani79
-A	58	GeoTrinity
-A	59	Max1260
-A	60	Ozelot911
-A	61	Pajz
-A	62	Pogomeister
-A	63	Sebastian Wallroth
-A	64	Timwi at English Wikipedia
-A	65	Association Shtooka, Katrin Boxberger
-A	66	Ja Siggi
-A	67	Peter Isotalo
-A	68	S.~commonswiki
-A	69	Ubahnverleih
-A	70	User:Pill
-A	71	jeuwre
-A	72	Association Shtooka, Bernadette Perrin-Riou
-A	73	Church of emacs
-A	74	DaBroMfld
-A	75	Der Abendrotbaum
-A	76	DerWambo
-A	77	Diggle12
-A	78	Hschier
-A	79	IGEL
-A	80	Infovarius
-A	81	Joterr
-A	82	Kappardor
-A	83	Lukehrm
-A	84	Michael Brandtner
-A	85	Olga Ernst
-A	86	Pascal Auricht~commonswiki
-A	87	Patneu
-A	88	Qubodup
-A	89	Ralf Lotys (Sicherlich) with: Audacity 1.2.2
-A	90	Reinsberg
-A	91	Sowndi
-A	92	Speaker: Michael Schoenitzer Recorder: MichaelSchoenitzer
-A	93	Speaker: Mighty Wire Recorder: Mighty Wire
-A	94	Zylinder~commonswiki
-A	95	qubodup
-A	96	3of8
-A	97	ADarkHero
-A	98	ARMAN1997
-A	99	Achim Raschka
-A	100	Adrian
-A	101	Atcap
-A	102	Avraham
-A	103	Bangin
-A	104	Beagle Beck
-A	105	Created by joni
-A	106	Dschwen
-A	107	Dundak
-A	108	Eichhornleib
-A	109	Elvaube
-A	110	Fischeumel
-A	111	FreeMediaKid!
-A	112	Freyli
+A	44	Speaker: Sebastian Wallroth Recorder: Sebastian Wallroth
+A	45	Julian Freyer
+A	46	Sicherlich
+A	47	Thegurke
+A	48	Achim Raschka ( talk )
+A	49	PantheraLeo1359531
+A	50	Redlinux
+A	51	Aschmidt
+A	52	Joni~commonswiki
+A	53	Sebastian Kamper
+A	54	Stefan Noack
+A	55	Torsten-P
+A	56	Abani79
+A	57	GeoTrinity
+A	58	Max1260
+A	59	Ozelot911
+A	60	Pogomeister
+A	61	SabineWanner
+A	62	Sebastian Wallroth
+A	63	Timwi at English Wikipedia
+A	64	Association Shtooka, Katrin Boxberger
+A	65	Ja Siggi
+A	66	S.~commonswiki
+A	67	Ubahnverleih
+A	68	User:Pill
+A	69	jeuwre
+A	70	Association Shtooka, Bernadette Perrin-Riou
+A	71	Church of emacs
+A	72	DaBroMfld
+A	73	Der Abendrotbaum
+A	74	DerWambo
+A	75	Diggle12
+A	76	Hschier
+A	77	IGEL
+A	78	Infovarius
+A	79	Joterr
+A	80	Kappardor
+A	81	Lukehrm
+A	82	Michael Brandtner
+A	83	Olga Ernst
+A	84	Pascal Auricht~commonswiki
+A	85	Patneu
+A	86	Peter Isotalo
+A	87	Qubodup
+A	88	Ralf Lotys (Sicherlich) with: Audacity 1.2.2
+A	89	Reinsberg
+A	90	Sowndi
+A	91	Speaker: Michael Schoenitzer Recorder: MichaelSchoenitzer
+A	92	Speaker: Mighty Wire Recorder: Mighty Wire
+A	93	Zylinder~commonswiki
+A	94	qubodup
+A	95	3of8
+A	96	ADarkHero
+A	97	ARMAN1997
+A	98	Achim Raschka
+A	99	Adrian
+A	100	Atcap
+A	101	Avraham
+A	102	Bangin
+A	103	Beagle Beck
+A	104	Created by joni
+A	105	Dschwen
+A	106	Dundak
+A	107	Eichhornleib
+A	108	Elvaube
+A	109	Fischeumel
+A	110	FreeMediaKid!
+A	111	Freyli
+A	112	GerardM
 A	113	Gilberd.gisbert
 A	114	Halibutt
 A	115	J. Lunau
@@ -132,36 +132,35 @@ A	118	Joergws
 A	119	Joni
 A	120	Kompjuta
 A	121	LardAlemagne01
-A	122	Ludger1961
-A	123	MSh
-A	124	Mosesmal
-A	125	My melody 111
-A	126	Nimmerwelk
-A	127	Ogmios
-A	128	OmniPraesent
-A	129	PKHG
+A	122	MSh
+A	123	Mosesmal
+A	124	My melody 111
+A	125	Nimmerwelk
+A	126	Ogmios
+A	127	OmniPraesent
+A	128	PKHG
+A	129	Pajz
 A	130	Roman Leskau
-A	131	SabineCretella
-A	132	Servus heinz
-A	133	Singpferd
-A	134	Speaker: AndiPersti Recorder: AndiPersti
-A	135	Speaker: Arlo Barnes Recorder: Arlo Barnes
-A	136	Speaker: Djknusper Recorder: Djknusper
-A	137	Speaker: Ionenlaser Recorder: Ionenlaser
-A	138	Speaker: Lucas Werkmeister Recorder: Lucas Werkmeister
-A	139	Speaker: PetiteTrolline Recorder: PetiteTrolline
-A	140	Speaker: Wkrętarka Recorder: Wkrętarka
-A	141	Starvinmarvin at English Wikipedia
-A	142	Stoa
-A	143	TUBS
-A	144	Text to Speach
-A	145	Tincian1990
-A	146	Tino no
-A	147	Tofu
-A	148	Tosca
-A	149	Treuwre
-A	150	Umoenks
-A	151	Villy
-A	152	Yeti
-A	153	dubseb
-A	154	uploader, user:pill
+A	131	Servus heinz
+A	132	Singpferd
+A	133	Speaker: AndiPersti Recorder: AndiPersti
+A	134	Speaker: Arlo Barnes Recorder: Arlo Barnes
+A	135	Speaker: Djknusper Recorder: Djknusper
+A	136	Speaker: Ionenlaser Recorder: Ionenlaser
+A	137	Speaker: Lucas Werkmeister Recorder: Lucas Werkmeister
+A	138	Speaker: PetiteTrolline Recorder: PetiteTrolline
+A	139	Speaker: Wkrętarka Recorder: Wkrętarka
+A	140	Starvinmarvin at English Wikipedia
+A	141	Stoa
+A	142	TUBS
+A	143	Text to Speach
+A	144	Tincian1990
+A	145	Tino no
+A	146	Tofu
+A	147	Tosca
+A	148	Treuwre
+A	149	Umoenks
+A	150	Villy
+A	151	Yeti
+A	152	dubseb
+A	153	uploader, user:pill

@@ -1,21 +1,21 @@
 A-bomb	a=*:u
 ABC	a=*:u
 AD	a=*:u
-ASCII	a=*:u#30.2
-Aachen	a=*:u#17.1
+ASCII	a=*:u#29.2
+Aachen	a=*:u#16.1
 Abenaki	a=*:b=LL-Q1860_(eng)-Vealhurl-Abenaki.wav#1.1
 Aberdeen	a=*:b=LL-Q1860_(eng)-Vealhurl-Aberdeen.wav#1.1
 Abidjan	a=*:b=LL-Q1860_(eng)-Vealhurl-Abidjan.wav#1.1
-Abigail	a=*:u=En-us-Abigail.mp3#37.2
+Abigail	a=*:u=En-us-Abigail.mp3#36.2
 Accra	a=*:b=LL-Q1860_(eng)-Vealhurl-Accra.wav#1.1
 Ada	a=*:b=LL-Q1860_(eng)-Vealhurl-Ada.wav#1.1
 Albuquerque	a=*:u
 Algiers	a=*:b=LL-Q1860_(eng)-Vealhurl-Algiers.wav#1.1
 Alice	a=*:u
-Amanda	a=*:b=LL-Q1860_(eng)-Back_ache-Amanda.wav#72.1
+Amanda	a=*:b=LL-Q1860_(eng)-Back_ache-Amanda.wav#69.1
 Amazon	a=*:u#6.0
-America	a=*:u#120.1
-American	a=*:b#61.3
+America	a=*:u#115.1
+American	a=*:b#59.3
 Americas	a=*:b=LL-Q1860_(eng)-Vealhurl-Americas.wav#1.1
 Andalusia	a=*:b=LL-Q1860_(eng)-Vealhurl-Andalusia.wav#1.1
 Ankara	a=*:b=LL-Q1860_(eng)-Vealhurl-Ankara.wav#1.1
@@ -29,7 +29,7 @@ Armenian	a=*:u
 Asia	a=*:u
 Asmara	a=*:b=LL-Q1860_(eng)-Vealhurl-Asmara.wav#1.1
 Asunción	a=*:b=LL-Q1860_(eng)-Vealhurl-Asunción.wav#1.1
-Atlanta	a=*:u=En-us-Atlanta.oga#116.0
+Atlanta	a=*:u=En-us-Atlanta.oga#111.0
 August	a=*:u
 Avril	a=*:b=LL-Q1860_(eng)-Vealhurl-Avril.wav#1.1
 Baku	a=*:b=LL-Q1860_(eng)-Vealhurl-Baku.wav#1.1
@@ -37,23 +37,23 @@ Baltic Sea	a=*:u=LL-Q1860_(eng)-Wodencafe-Baltic_Sea.wav#3.2
 Bangkok	a=*:b=LL-Q1860_(eng)-Vealhurl-Bangkok.wav#1.1
 Bangui	a=*:b=LL-Q1860_(eng)-Vealhurl-Bangui.wav#1.1
 Barry	a=*:b=LL-Q1860_(eng)-Vealhurl-Barry.wav#1.1
-Bavaria	a=*:u#63.2
+Bavaria	a=*:u#61.2
 Beatrice	a=*:b=LL-Q1860_(eng)-Vealhurl-Beatrice.wav#1.1
-Beijing	a=*:u#31.3
+Beijing	a=*:u#30.3
 Belfast	a=*:b=LL-Q1860_(eng)-Vealhurl-Belfast.wav#1.1
 Bethlehem	a=*:b=LL-Q1860_(eng)-Vealhurl-Bethlehem.wav#1.1
 Betty	a=*:b=LL-Q1860_(eng)-Vealhurl-Betty.wav#1.1
-Birmingham	a=*:b#47.3
+Birmingham	a=*:b#46.3
 Bombay	a=*:b=LL-Q1860_(eng)-Vealhurl-Bombay.wav#1.1
 Boolean	a=*:u
 Bosnia and Herzegovina	a=*:u#6.0
-Bosnian	a=*:u#16.3
+Bosnian	a=*:u#11.3
 Botswana	a=*:u=LL-Q1860_(eng)-Wodencafe-Botswana.wav#3.2
 Bridget	a=*:b=LL-Q1860_(eng)-Vealhurl-Bridget.wav#1.1
-Britain	a=*:b#34.1
+Britain	a=*:b#33.1
 Britannia	a=*:b=LL-Q1860_(eng)-Vealhurl-Britannia.wav#1.1
-British	a=*:b#34.1
-Broadway	a=*:u#31.3
+British	a=*:b#33.1
+Broadway	a=*:u#30.3
 Brooke	a=*:b=LL-Q1860_(eng)-Vealhurl-Brooke.wav#1.1
 Brussels	a=*:b=LL-Q1860_(eng)-Vealhurl-Brussels.wav#1.1
 Bucharest	a=*:b=LL-Q1860_(eng)-Vealhurl-Bucharest.wav#1.1
@@ -89,7 +89,7 @@ DNA	a=*:b=LL-Q1860_(eng)-Vealhurl-DNA.wav#1.1
 Damian	a=*:b=LL-Q1860_(eng)-Vealhurl-Damian.wav#1.1
 Dane	a=*:b=LL-Q1860_(eng)-Vealhurl-Dane.wav#1.1
 Dani	a=*:b=LL-Q1860_(eng)-Vealhurl-Dani.wav#1.1
-Danish	a=*:b#43.0
+Danish	a=*:b#42.0
 Danube	a=*:b=LL-Q1860_(eng)-Vealhurl-Danube.wav#1.1
 Darwinism	a=*:b=LL-Q1860_(eng)-Vealhurl-Darwinism.wav#1.1
 David	a=*:u
@@ -99,13 +99,13 @@ Delhi	a=*:b=LL-Q1860_(eng)-Vealhurl-Delhi.wav#1.1
 Dhaka	a=*:b=LL-Q1860_(eng)-Vealhurl-Dhaka.wav#1.1
 Donegal	a=*:b=LL-Q1860_(eng)-Vealhurl-Donegal.wav#1.1
 Dublin	a=*:u#7.1
-Dutch	a=*:u#16.3
+Dutch	a=*:u#83.3
 Dutchman	a=*:b=LL-Q1860_(eng)-Vealhurl-Dutchman.wav#1.1
 Easter	a=*:b=LL-Q1860_(eng)-Vealhurl-Easter.wav#1.1
 Edna	a=*:b=LL-Q1860_(eng)-Vealhurl-Edna.wav#1.1
 Egyptologist	a=*:u#15.0
 Ellen	a=*:b=LL-Q1860_(eng)-Vealhurl-Ellen.wav#1.1
-England	a=*:b#34.1
+England	a=*:b#33.1
 English	a=*:u#11.3
 Englishman	a=*:b=LL-Q1860_(eng)-Vealhurl-Englishman.wav#1.1
 Equatorial Guinea	a=*:b=LL-Q1860_(eng)-Vealhurl-Equatorial_Guinea.wav#1.1
@@ -124,14 +124,14 @@ Frenchwomen	a=*:u=LL-Q1860_(eng)-Wodencafe-Frenchwomen.wav#3.2
 Friday	a=*:u
 Frisian	a=*:b=LL-Q1860_(eng)-Vealhurl-Frisian.wav#1.1
 Fritz	a=*:b=LL-Q1860_(eng)-Vealhurl-Fritz.wav#1.1
-GDP	a=*:u#17.1
+GDP	a=*:u#16.1
 GUI	a=*:u
 Gabon	a=*:b=LL-Q1860_(eng)-Vealhurl-Gabon.wav#1.1
 Galway	a=*:b=LL-Q1860_(eng)-Vealhurl-Galway.wav#1.1
 Gaul	a=*:b=LL-Q1860_(eng)-Vealhurl-Gaul.wav#1.1
 Gaza Strip	a=*:b=LL-Q1860_(eng)-Vealhurl-Gaza_Strip.wav#1.1
 German	a=*:u#11.3
-Germany	a=*:b#98.3
+Germany	a=*:b#23.3
 Gloria	a=*:b=LL-Q1860_(eng)-Vealhurl-Gloria.wav#1.1
 God	a=*:b#13.4
 Gordon	a=*:b=LL-Q1860_(eng)-Vealhurl-Gordon.wav#1.1
@@ -141,19 +141,19 @@ Greenland	a=*:u#5.1
 Greenwich	a=*:u#6.0
 Guangzhou	a=*:b=LL-Q1860_(eng)-Vealhurl-Guangzhou.wav#1.1
 Halifax	a=*:b=LL-Q1860_(eng)-Vealhurl-Halifax.wav#1.1
-Halloween	a=*:u#18.2
+Halloween	a=*:u#17.2
 Harris	a=*:b=LL-Q1860_(eng)-Vealhurl-Harris.wav#1.1
 Hebrew	a=*:u
 Helsinki	a=*:u#5.1
 Hercules	a=*:b#14.3
 Honolulu	a=*:b=LL-Q1860_(eng)-Vealhurl-Honolulu.wav#1.1
-Houston	a=*:u#30.2
+Houston	a=*:u#29.2
 I	a=*:u#11.3
 I'd	a=*:u
 I'm	a=*:u
 I've	a=*:u
 ICAO	a=*:b=LL-Q1860_(eng)-Vealhurl-ICAO.wav#1.1
-IPA	a=*:u#17.1
+IPA	a=*:u#16.1
 Icelandic	a=*:u
 Indonesian	a=*:u
 Internet	a=*:b#13.4
@@ -172,8 +172,8 @@ Java	a=*:b=LL-Q1860_(eng)-Vealhurl-Java.wav#1.1
 Jess	a=*:b=LL-Q1860_(eng)-Vealhurl-Jess.wav#1.1
 Jessica	a=*:b=LL-Q1860_(eng)-Vealhurl-Jessica.wav#1.1
 Jesus	a=*:u#9.2
-Jesus Christ	a=*:u#38.1
-Jew	a=*:u=En-us-Jew.oga#33.2
+Jesus Christ	a=*:u#37.1
+Jew	a=*:u=En-us-Jew.oga#32.2
 Jordan	a=*:u#6.0
 Juliet	a=*:b=LL-Q1860_(eng)-Vealhurl-Juliet.wav#1.1
 July	a=*:u
@@ -183,7 +183,7 @@ Jupiter	a=*:u#6.0
 Kabul	a=*:b=LL-Q1860_(eng)-Vealhurl-Kabul.wav#1.1
 Kenya	a=*:u=LL-Q1860_(eng)-Wodencafe-Kenya.wav#3.2
 Kerry	a=*:b=LL-Q1860_(eng)-Vealhurl-Kerry.wav#1.1
-Korean	a=*:u#16.3
+Korean	a=*:u#11.3
 Kosovo	a=*:b=LL-Q1860_(eng)-Vealhurl-Kosovo.wav#1.1
 La Paz	a=*:b=LL-Q1860_(eng)-Vealhurl-La_Paz.wav#1.1
 Lagos	a=*:b=LL-Q1860_(eng)-Vealhurl-Lagos.wav#1.1
@@ -194,7 +194,7 @@ Limerick	a=*:u=En-us-Limerick.oga#7.2
 Lisa	a=*:b=LL-Q1860_(eng)-Vealhurl-Lisa.wav#1.1
 Lisbon	a=*:b=LL-Q1860_(eng)-Vealhurl-Lisbon.wav#1.1
 Lloyd	a=*:b=LL-Q1860_(eng)-Vealhurl-Lloyd.wav#1.1
-London	a=*:b#47.3
+London	a=*:b#46.3
 Los Angeles	a=*:u
 Lucas	a=*:b=LL-Q1860_(eng)-Vealhurl-Lucas.wav#1.1
 Lucy	a=*:u
@@ -223,7 +223,7 @@ Mrs.	a=*:u=En-us-Mrs..oga
 Ms	a=*:u=LL-Q1860_(eng)-Wodencafe-Ms.wav#3.2
 Muhammad	a=*:u#9.2
 Mumbai	a=*:b=LL-Q1860_(eng)-Vealhurl-Mumbai.wav#1.1
-NASA	a=*:u=En-us-NASA.oga#151.1
+NASA	a=*:u=En-us-NASA.oga#146.1
 NATO	a=*:b=LL-Q1860_(eng)-Vealhurl-NATO.wav#1.1
 NOAA	a=*:u#7.1
 Nebraska	a=*:u#6.0
@@ -256,7 +256,7 @@ Phoenix	a=*:u
 Pluto	a=*:u#6.0
 Pokémon	a=*:b#14.3
 Polish	a=*:u#11.3
-Portuguese	a=*:u#11.3
+Portuguese	a=*:u#144.3
 Prague	a=*:b=LL-Q1860_(eng)-Vealhurl-Prague.wav#1.1
 Pretoria	a=*:b=LL-Q1860_(eng)-Vealhurl-Pretoria.wav#1.1
 Punjabi	a=*:u#11.3
@@ -266,8 +266,8 @@ Rhine	a=*:u#6.0
 Richmond	a=*:b=LL-Q1860_(eng)-Vealhurl-Richmond.wav#1.1
 Russian	a=*:u#11.3
 Rwanda	a=*:b=LL-Q1860_(eng)-Vealhurl-Rwanda.wav#1.1
-SOAP	a=*:u=En-us-soap.ogg#80.0
-SQL	a=*:u#30.2
+SOAP	a=*:u=En-us-soap.ogg#77.0
+SQL	a=*:u#29.2
 SWAT	a=*:u=En-us-swat.ogg
 Sacramento	a=*:b=LL-Q1860_(eng)-Vealhurl-Sacramento.wav#1.1
 Salvador	a=*:b=LL-Q1860_(eng)-Vealhurl-Salvador.wav#1.1
@@ -301,9 +301,9 @@ Suzanne	a=*:b=LL-Q1860_(eng)-Vealhurl-Suzanne.wav#1.1
 Svalbard	a=*:b=LL-Q1860_(eng)-Vealhurl-Svalbard.wav#1.1
 Swahili	a=*:b=LL-Q1860_(eng)-Vealhurl-Swahili.wav#1.1
 Swansea	a=*:b=LL-Q1860_(eng)-Vealhurl-Swansea.wav#1.1
-Sweden	a=*:b#34.1
-Swedish	a=*:b#34.1
-TV	a=*:u#17.1
+Sweden	a=*:b#33.1
+Swedish	a=*:b#33.1
+TV	a=*:u#16.1
 Tara	a=*:b=LL-Q1860_(eng)-Vealhurl-Tara.wav#1.1
 Taylor	a=*:b=LL-Q1860_(eng)-Vealhurl-Taylor.wav#1.1
 Teresa	a=*:b=LL-Q1860_(eng)-Vealhurl-Teresa.wav#1.1
@@ -318,18 +318,18 @@ Tuscany	a=*:b=LL-Q1860_(eng)-Vealhurl-Tuscany.wav#1.1
 UK	a=*:b=LL-Q1860_(eng)-Vealhurl-UK.wav#1.1
 UKIP	a=*:b=LL-Q1860_(eng)-Vealhurl-UKIP.wav#1.1
 URL	a=*:u=LL-Q1860_(eng)-Wodencafe-URL.wav#3.2
-USSR	a=*:u#33.2
+USSR	a=*:u#32.2
 Uganda	a=*:u=LL-Q1860_(eng)-Wodencafe-Uganda.wav#3.2
 United Nations	a=*:u=LL-Q1860_(eng)-Wodencafe-United_Nations.wav#3.2
 Val	a=*:b=LL-Q1860_(eng)-Vealhurl-Val.wav#1.1
-Valkyrie	a=*:u#27.1
+Valkyrie	a=*:u#26.1
 Venus	a=*:u#6.0
 Vietnamese	a=*:u#11.3
 Virginia	a=*:u#6.0
-WWW	a=*:b#82.9
-WYSIWYG	a=*:u=En-us-WYSIWYG.oga#50.0
-Walsall	a=*:b#47.3
-Warsaw	a=*:b#83.1
+WWW	a=*:b#79.9
+WYSIWYG	a=*:u=En-us-WYSIWYG.oga#49.0
+Walsall	a=*:b#46.3
+Warsaw	a=*:b#80.1
 Warwickshire	a=*:b=LL-Q1860_(eng)-Vealhurl-Warwickshire.wav#1.1
 Washington	a=*:u#6.0
 Wednesday	a=*:u
@@ -338,27 +338,27 @@ Wiktionary	a=*:u#0.3
 William	a=*:b=LL-Q1860_(eng)-Vealhurl-William.wav#1.1
 Wimbledon	a=*:b=LL-Q1860_(eng)-Vealhurl-Wimbledon.wav#1.1
 Winchester	a=*:b=LL-Q1860_(eng)-Vealhurl-Winchester.wav#1.1
-Wisconsin	a=*:u#94.0
+Wisconsin	a=*:u#92.0
 Wolf	a=*:u=En-us-wolf.ogg
-Wolverhampton	a=*:b#47.3
-Worcester	a=*:u#30.2
+Wolverhampton	a=*:b#46.3
+Worcester	a=*:u#29.2
 X	a=*:u#5.1
 X-ray	a=*:u
 Xmas	a=*:b=LL-Q1860_(eng)-Vealhurl-Xmas.wav#1.1
-Y	a=*:u=En-us-y.ogg#141.0
+Y	a=*:u=En-us-y.ogg#135.0
 Yorkshire	a=*:b=LL-Q1860_(eng)-Vealhurl-Yorkshire.wav#1.1
 Zurich	a=*:b=LL-Q1860_(eng)-Vealhurl-Zurich.wav#1.1
-a	a=*:u#78.3
+a	a=*:u#75.3
 a.m.	a=*:u
 aah	a=*:u=LL-Q1860_(eng)-Wodencafe-aah.wav#3.2
 aardvark	a=*:u#5.1
 aardwolf	a=*:b=LL-Q1860_(eng)-Vealhurl-aardwolf.wav#1.1
 ab	a=*:b=LL-Q1860_(eng)-Vealhurl-ab.wav#1.1
 abaci	a=*:b=LL-Q1860_(eng)-Vealhurl-abaci.wav#1.1
-abacinate	a=*:b#49.3
-abacinated	a=*:b#49.3
-abacinates	a=*:b#49.3
-abacist	a=*:u#17.1
+abacinate	a=*:b#48.3
+abacinated	a=*:b#48.3
+abacinates	a=*:b#48.3
+abacist	a=*:u#16.1
 abacus	a=*:u
 abaft	a=*:u
 abalienate	a=*:b=LL-Q1860_(eng)-Vealhurl-abalienate.wav#1.1
@@ -367,30 +367,30 @@ aband	a=*:b=LL-Q1860_(eng)-Vealhurl-aband.wav#1.1
 abandon	a=*:u
 abandoned	a=*:u
 abandonment	a=*:u
-abandonware	a=*:b#48.3
+abandonware	a=*:b#47.3
 abase	a=*:u
 abash	a=*:u
-abate	a=*:u#25.3
+abate	a=*:u#24.3
 abattoir	a=*:u#6.0
 abbess	a=*:u
 abbey	a=*:u#2.0
 abbot	a=*:u
 abbreviate	a=*:u
-abbreviated	a=*:u#17.1
+abbreviated	a=*:u#16.1
 abbreviation	a=*:b=LL-Q1860_(eng)-Vealhurl-abbreviation.wav#1.1
-abdicate	a=*:u#25.3
+abdicate	a=*:u#24.3
 abdication	a=*:u
 abdomen	a=*:u
 abduce	a=*:b=LL-Q1860_(eng)-Vealhurl-abduce.wav#1.1
-abduct	a=*:u#25.3
+abduct	a=*:u#24.3
 abduction	a=*:b=LL-Q1860_(eng)-Vealhurl-abduction.wav#1.1
 abear	a=*:b=LL-Q1860_(eng)-Vealhurl-abear.wav#1.1
-abearing	a=*:u#17.1
-aberr	a=*:u#17.1
+abearing	a=*:u#16.1
+aberr	a=*:u#16.1
 aberrate	a=*:b=LL-Q1860_(eng)-Vealhurl-aberrate.wav#1.1
 aberuncate	a=*:b=LL-Q1860_(eng)-Vealhurl-aberuncate.wav#1.1
-abet	a=*:u#25.3
-abetting	a=*:u#25.3
+abet	a=*:u#24.3
+abetting	a=*:u#24.3
 abhorrence	a=*:u
 abhorrer	a=*:u#0.3
 abide	a=*:u
@@ -449,7 +449,7 @@ acceleration	a=*:u
 accelerator	a=*:u
 accentuate	a=*:u
 accept	a=*:u
-acceptance	a=*:u#22.0
+acceptance	a=*:u#21.0
 accepted	a=*:u
 accepting	a=*:u
 accepts	a=*:u#2.0
@@ -489,7 +489,7 @@ accuse	a=*:u
 accused	a=*:u
 acerbate	a=*:b=LL-Q1860_(eng)-Vealhurl-acerbate.wav#1.1
 acervate	a=*:b=LL-Q1860_(eng)-Vealhurl-acervate.wav#1.1
-acetone	a=*:u#17.1
+acetone	a=*:u#16.1
 acetylene	a=*:u
 ache	a=*:u#0.3
 achieve	a=*:u
@@ -518,7 +518,7 @@ activities	a=*:u#2.0
 activity	a=*:u
 actor	a=*:u
 actors	a=*:u#2.0
-actress	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-actress.wav#28.2
+actress	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-actress.wav#27.2
 acts	a=*:u
 actual	a=*:u
 actually	a=*:u
@@ -548,7 +548,7 @@ adjust	a=*:b=LL-Q1860_(eng)-Vealhurl-adjust.wav#1.1
 adjustment	a=*:u
 administration	a=*:u
 admiral	a=*:u#2.0
-admiralty	a=*:u#38.1
+admiralty	a=*:u#37.1
 admiration	a=*:u
 admire	a=*:u
 admired	a=*:u
@@ -557,7 +557,7 @@ admit	a=*:u
 admitted	a=*:u
 admittedly	a=*:u
 admonish	a=*:b=LL-Q1860_(eng)-Vealhurl-admonish.wav#1.1
-adobe	a=*:u#18.2
+adobe	a=*:u#17.2
 adobes	a=*:u=LL-Q1860_(eng)-Wodencafe-adobes.wav#3.2
 adopt	a=*:u
 adopted	a=*:u
@@ -582,7 +582,7 @@ advantages	a=*:u
 adventure	a=*:u
 adventures	a=*:u
 adverb	a=*:u
-adversity	a=*:u#27.0
+adversity	a=*:u#26.0
 advertise	a=*:b=LL-Q1860_(eng)-Vealhurl-advertise.wav#1.1
 advertisement	a=*:u
 advertisements	a=*:u=LL-Q1860_(eng)-Wodencafe-advertisements.wav#3.2
@@ -604,7 +604,7 @@ affections	a=*:u#2.0
 affiant	a=*:b=LL-Q1860_(eng)-Vealhurl-affiant.wav#1.1
 affiliated	a=*:u
 affinity	a=*:b=LL-Q1860_(eng)-Vealhurl-affinity.wav#1.1
-afflict	a=*:u#25.3
+afflict	a=*:u#24.3
 affliction	a=*:u#2.0
 afford	a=*:u#0.3
 afforded	a=*:u
@@ -635,7 +635,7 @@ agog	a=*:u
 agony	a=*:u
 agree	a=*:u
 agreed	a=*:u
-agreement	a=*:u#20.0
+agreement	a=*:u#19.0
 agreements	a=*:u=LL-Q1860_(eng)-Wodencafe-agreements.wav#3.2
 agricultural	a=*:u#2.0
 agriculture	a=*:u#2.0
@@ -683,12 +683,12 @@ allow	a=*:u
 allowance	a=*:u
 allowed	a=*:u
 allowing	a=*:u#2.0
-allude	a=*:b#23.1
+allude	a=*:b#22.1
 alluded	a=*:u#2.0
 allusion	a=*:u=En-us-allusion.oga#7.1
 allusions	a=*:u#2.0
 almond	a=*:u
-almost	a=*:u#50.0
+almost	a=*:u#49.0
 alone	a=*:u
 along	a=*:u
 alongside	a=*:u#2.0
@@ -703,11 +703,11 @@ although	a=*:u
 altogether	a=*:u
 altruism	a=*:b=LL-Q1860_(eng)-Vealhurl-altruism.wav#1.1
 altruist	a=*:b=LL-Q1860_(eng)-Vealhurl-altruist.wav#1.1
-aluminium	a=*:u#26.0
+aluminium	a=*:u#25.0
 always	a=*:u
 am	a=*:u
 amaretto	a=*:u=LL-Q1860_(eng)-Wodencafe-amaretto.wav#3.2
-amaze	a=*:u#25.3
+amaze	a=*:u#24.3
 amazement	a=*:b=LL-Q1860_(eng)-Vealhurl-amazement.wav#1.1
 amazing	a=*:u
 ambiguity	a=*:u#5.1
@@ -726,7 +726,7 @@ amicable	a=*:u
 amid	a=*:u
 amidst	a=*:u#2.0
 ammonia	a=*:b=LL-Q1860_(eng)-Vealhurl-ammonia.wav#1.1
-amniocentesis	a=*:u#104.2
+amniocentesis	a=*:u#101.2
 among	a=*:u
 amongst	a=*:u
 amount	a=*:u
@@ -743,15 +743,15 @@ amusing	a=*:u#2.0
 an	a=*:u
 anaerobes	a=*:u=LL-Q1860_(eng)-Wodencafe-anaerobes.wav#3.2
 anal	a=*:b=LL-Q1860_(eng)-Vealhurl-anal.wav#1.1
-analyses	a=*:u#39.0
+analyses	a=*:u#38.0
 analysis	a=*:u#5.1
-analyze	a=*:u#25.3
+analyze	a=*:u#24.3
 analyzing	a=*:u=En-us-analyzing.oga#7.1
 anatomist	a=*:u=LL-Q1860_(eng)-Vininn126-anatomist.wav#4.1
 anatomy	a=*:u
 anchor	a=*:u
 ancient	a=*:u
-ancillary	a=*:u#50.0
+ancillary	a=*:u#49.0
 and	a=*:u
 anemia	a=*:b=LL-Q1860_(eng)-Vealhurl-anemia.wav#1.1
 angel	a=*:u
@@ -760,7 +760,7 @@ anger	a=*:u
 angle	a=*:u
 angles	a=*:u#2.0
 angry	a=*:u
-angsts	a=*:u#45.1
+angsts	a=*:u#44.1
 anguish	a=*:u
 animal	a=*:u
 animals	a=*:u
@@ -809,14 +809,14 @@ anything	a=*:u
 anyway	a=*:u
 apartment	a=*:u
 apartments	a=*:u#2.0
-apastron	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-apastron.wav#19.2
+apastron	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-apastron.wav#18.2
 ape	a=*:u#5.1
 aperture	a=*:b=LL-Q1860_(eng)-Vealhurl-aperture.wav#1.1
 aphelion	a=*:b=LL-Q1860_(eng)-Vealhurl-aphelion.wav#1.1
 aphid	a=*:u=LL-Q1860_(eng)-Wodencafe-aphid.wav#3.2
 aphids	a=*:u=LL-Q1860_(eng)-Wodencafe-aphids.wav#3.2
 aphorism	a=*:b=LL-Q1860_(eng)-Vealhurl-aphorism.wav#1.1
-apologize	a=*:u#25.3
+apologize	a=*:u#24.3
 apology	a=*:u#2.0
 appalling	a=*:u=LL-Q1860_(eng)-Wodencafe-appalling.wav#3.2
 apparatus	a=*:u
@@ -841,7 +841,7 @@ apple pie	a=*:b=LL-Q1860_(eng)-Vealhurl-apple_pie.wav#1.1
 appliance	a=*:u#5.1
 application	a=*:u
 applied	a=*:u
-applies	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-applies.wav#28.2
+applies	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-applies.wav#27.2
 apply	a=*:u
 applying	a=*:u#2.0
 appointed	a=*:u
@@ -879,7 +879,7 @@ area	a=*:u
 areas	a=*:u#2.0
 aren't	a=*:u
 arena	a=*:b=LL-Q1860_(eng)-Vealhurl-arena.wav#1.1
-argon	a=*:u#35.0
+argon	a=*:u#34.0
 argue	a=*:u
 arguing	a=*:b=LL-Q1860_(eng)-Vealhurl-arguing.wav#1.1
 argument	a=*:u
@@ -912,8 +912,8 @@ arrogant	a=*:u
 arrogate	a=*:b=LL-Q1860_(eng)-Vealhurl-arrogate.wav#1.1
 arrow	a=*:u
 arsenic	a=*:u
-arson	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-arson.wav#28.2
-arsonist	a=*:u=LL-Q1860_(eng)-VCcortex-arsonist.wav#76.1
+arson	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-arson.wav#27.2
+arsonist	a=*:u=LL-Q1860_(eng)-VCcortex-arsonist.wav#73.1
 art	a=*:u
 artery	a=*:u
 arthropod	a=*:u=LL-Q1860_(eng)-Vininn126-arthropod.wav#4.1
@@ -940,11 +940,11 @@ asked	a=*:u
 asking	a=*:u
 asks	a=*:u#8.0
 asparagus	a=*:u
-asperse	a=*:u#25.3
+asperse	a=*:u#24.3
 aspirations	a=*:u=LL-Q1860_(eng)-Wodencafe-aspirations.wav#3.2
 aspire	a=*:u
 ass	a=*:u
-assassin	a=*:b=En-uk-assassin.oga#43.0
+assassin	a=*:b=En-uk-assassin.oga#42.0
 assassinate	a=*:u
 assassination	a=*:u=LL-Q1860_(eng)-Wodencafe-assassination.wav#3.2
 assassinations	a=*:u=LL-Q1860_(eng)-Wodencafe-assassinations.wav#3.2
@@ -976,7 +976,7 @@ assured	a=*:u
 assuring	a=*:u#2.0
 astatine	a=*:u#11.3
 astir	a=*:b=LL-Q1860_(eng)-Vealhurl-astir.wav#1.1
-astonish	a=*:u#25.3
+astonish	a=*:u#24.3
 astonished	a=*:u
 astonishing	a=*:u#9.2
 astonishment	a=*:u
@@ -1009,7 +1009,7 @@ attain	a=*:u
 attained	a=*:u
 attempt	a=*:u
 attempted	a=*:u
-attempting	a=*:u#16.0
+attempting	a=*:u
 attempts	a=*:u
 attended	a=*:u
 attending	a=*:u
@@ -1027,7 +1027,7 @@ attractive	a=*:u#2.0
 attracts	a=*:u
 attributes	a=*:u#2.0
 aubergine	a=*:b=LL-Q1860_(eng)-Vealhurl-aubergine.wav#1.1
-auditors	a=*:u#138.0
+auditors	a=*:u#132.0
 augment	a=*:u
 augmentation	a=*:u=LL-Q1860_(eng)-Vininn126-augmentation.wav#4.1
 aunt	a=*:u
@@ -1039,7 +1039,7 @@ authority	a=*:u
 authors	a=*:u
 autobiography	a=*:u
 automated teller machine	a=*:b=LL-Q1860_(eng)-Vealhurl-automated_teller_machine.wav#1.1
-automatic	a=*:u#20.0
+automatic	a=*:u#19.0
 automobiles	a=*:u
 autopsy	a=*:b=LL-Q1860_(eng)-Vealhurl-autopsy.wav#1.1
 autumn	a=*:u#11.3
@@ -1073,10 +1073,10 @@ axolotls	a=*:u=LL-Q1860_(eng)-Wodencafe-axolotls.wav#3.2
 aye	a=*:u=LL-Q1860_(eng)-Wodencafe-aye.wav#3.2
 azalea	a=*:u=LL-Q1860_(eng)-Vininn126-azalea.wav#4.1
 azure	a=*:u
-baa	a=*:u#31.3
+baa	a=*:u#30.3
 babble	a=*:u
 babe	a=*:u
-babes	a=*:u#38.1
+babes	a=*:u#37.1
 baboon	a=*:u
 baboons	a=*:u=LL-Q1860_(eng)-Wodencafe-baboons.wav#3.2
 baby	a=*:u
@@ -1164,7 +1164,7 @@ basal	a=*:b=LL-Q1860_(eng)-Vealhurl-basal.wav#1.1
 base	a=*:u
 baseball	a=*:u
 based	a=*:u
-basement	a=*:u#93.0
+basement	a=*:u#91.0
 baseness	a=*:b=LL-Q1860_(eng)-Vealhurl-baseness.wav#1.1
 bashes	a=*:u=LL-Q1860_(eng)-Wodencafe-bashes.wav#3.2
 basically	a=*:u
@@ -1181,7 +1181,7 @@ bathe	a=*:u
 bathes	a=*:u=LL-Q1860_(eng)-Wodencafe-bathes.wav#3.2
 bathing	a=*:u#2.0
 bathroom	a=*:u
-baths	a=*:b#24.3
+baths	a=*:b#23.3
 bathtub	a=*:u=LL-Q1860_(eng)-Vininn126-bathtub.wav#4.1
 bating	a=*:u=LL-Q1860_(eng)-Wodencafe-bating.wav#3.2
 batter	a=*:u#5.1
@@ -1237,7 +1237,7 @@ befallen	a=*:u=LL-Q1860_(eng)-Wodencafe-befallen.wav#3.2
 befell	a=*:u=LL-Q1860_(eng)-Wodencafe-befell.wav#3.2
 befool	a=*:b=LL-Q1860_(eng)-Vealhurl-befool.wav#1.1
 before	a=*:u#0.3
-befriend	a=*:u=LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-befriend.wav#56.1
+befriend	a=*:u=LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-befriend.wav#54.1
 beg	a=*:u
 began	a=*:u
 begat	a=*:b=LL-Q1860_(eng)-Vealhurl-begat.wav#1.1
@@ -1291,7 +1291,7 @@ berate	a=*:b=LL-Q1860_(eng)-Vealhurl-berate.wav#1.1
 bereft	a=*:u
 berkelium	a=*:b=LL-Q1860_(eng)-Vealhurl-berkelium.wav#1.1
 berry	a=*:u
-beryllium	a=*:u#35.0
+beryllium	a=*:u#34.0
 beside	a=*:u
 besieging	a=*:u=LL-Q1860_(eng)-Wodencafe-besieging.wav#3.2
 bespoke	a=*:u=LL-Q1860_(eng)-Wodencafe-bespoke.wav#3.2
@@ -1314,10 +1314,10 @@ beyond	a=*:u
 bicycle	a=*:u
 bicycling	a=*:u#12.3
 bide	a=*:u#6.0
-bidet	a=*:u#30.2
+bidet	a=*:u#29.2
 bier	a=*:b=LL-Q1860_(eng)-Vealhurl-bier.wav#1.1
 big	a=*:u
-bigamy	a=*:u=En-us-bigamy.mp3#37.2
+bigamy	a=*:u=En-us-bigamy.mp3#36.2
 bike	a=*:u
 bikini	a=*:u
 bile	a=*:b=LL-Q1860_(eng)-Vealhurl-bile.wav#1.1
@@ -1327,15 +1327,15 @@ billion	a=*:u#15.0
 billows	a=*:u#2.0
 bills	a=*:u#8.0
 billy	a=*:u
-billy goat	a=*:b=LL-Q1860_(eng)-Pink_Bee-billy_goat.wav#129.2
-billy-goat	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-billy-goat.wav#55.2
+billy goat	a=*:b=LL-Q1860_(eng)-Pink_Bee-billy_goat.wav#123.2
+billy-goat	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-billy-goat.wav#53.2
 bimbo	a=*:u#0.3
 bin	a=*:u#11.3
 binding	a=*:u#2.0
-biography	a=*:u#53.0
+biography	a=*:u#51.0
 biological	a=*:b=LL-Q1860_(eng)-Vealhurl-biological.wav#1.1
 biologist	a=*:b=LL-Q1860_(eng)-Vealhurl-biologist.wav#1.1
-biology	a=*:u#29.2
+biology	a=*:u#28.2
 biome	a=*:b=LL-Q1860_(eng)-Vealhurl-biome.wav#1.1
 biotechnology	a=*:u=LL-Q1860_(eng)-Wodencafe-biotechnology.wav#3.2
 birch	a=*:u
@@ -1358,9 +1358,9 @@ bite	a=*:u
 bitter	a=*:u
 bitterly	a=*:u
 bivouac	a=*:u#6.0
-bizarre	a=*:u#44.0
+bizarre	a=*:u#43.0
 blabber	a=*:u
-black	a=*:b#70.3
+black	a=*:b#14.3
 blackbird	a=*:u
 blackboard	a=*:u
 blackened	a=*:u#2.0
@@ -1389,14 +1389,14 @@ blitzkrieg	a=*:b=LL-Q1860_(eng)-Vealhurl-blitzkrieg.wav#1.1
 blockhead	a=*:u=LL-Q1860_(eng)-Vininn126-blockhead.wav#4.1
 blocks	a=*:u#2.0
 blog	a=*:u
-bloke	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-bloke.wav#19.2
+bloke	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-bloke.wav#18.2
 blood	a=*:u
 blood pressure	a=*:b=LL-Q1860_(eng)-Vealhurl-blood_pressure.wav#1.1
 bloodshed	a=*:u#2.0
 bloodsheds	a=*:u=LL-Q1860_(eng)-Wodencafe-bloodsheds.wav#3.2
 bloom	a=*:u#2.0
 blooming	a=*:u
-blossom	a=*:u#18.2
+blossom	a=*:u#17.2
 blossoming	a=*:u=LL-Q1860_(eng)-Wodencafe-blossoming.wav#3.2
 blossoms	a=*:u#2.0
 blow	a=*:u
@@ -1426,13 +1426,13 @@ bog	a=*:u
 bogarting	a=*:u=En-us-bogarting.oga#7.2
 boiling	a=*:u
 boisterous	a=*:u#5.1
-bollocks	a=*:b#23.1
+bollocks	a=*:b#22.1
 bolt	a=*:u
 bolted	a=*:u#2.0
 bomb	a=*:u
 bon appétit	a=*:b=LL-Q1860_(eng)-Vealhurl-bon_appétit.wav#1.1
 bond	a=*:u
-bondage	a=*:u#38.1
+bondage	a=*:u#37.1
 bonding	a=*:b=LL-Q1860_(eng)-Vealhurl-bonding.wav#1.1
 bonds	a=*:u#2.0
 bone	a=*:u
@@ -1461,7 +1461,7 @@ bordered	a=*:u#2.0
 bore	a=*:u
 boredom	a=*:b=LL-Q1860_(eng)-Vealhurl-boredom.wav#1.1
 boring	a=*:u
-boron	a=*:u#35.0
+boron	a=*:u#34.0
 boroughs	a=*:u=LL-Q1860_(eng)-Wodencafe-boroughs.wav#3.2
 borrow	a=*:u
 borrowed	a=*:u#2.0
@@ -1588,11 +1588,11 @@ bulb	a=*:u
 bulge	a=*:u=LL-Q1860_(eng)-Wodencafe-bulge.wav#3.2
 bulges	a=*:u=LL-Q1860_(eng)-Wodencafe-bulges.wav#3.2
 bulldozer	a=*:b=LL-Q1860_(eng)-Vealhurl-bulldozer.wav#1.1
-bullet	a=*:u#16.0
+bullet	a=*:u
 bulletin	a=*:b=LL-Q1860_(eng)-Vealhurl-bulletin.wav#1.1
 bullets	a=*:u#0.3
 bullock	a=*:b=LL-Q1860_(eng)-Vealhurl-bullock.wav#1.1
-bulwark	a=*:u#51.0
+bulwark	a=*:u#50.0
 bumble	a=*:u
 bumblebee	a=*:u
 bunch	a=*:u
@@ -1609,10 +1609,10 @@ bureaucracy	a=*:b=LL-Q1860_(eng)-Vealhurl-bureaucracy.wav#1.1
 bureaucrat	a=*:b=LL-Q1860_(eng)-Vealhurl-bureaucrat.wav#1.1
 burgeoning	a=*:u=En-us-burgeoning.oga#7.1
 burglar	a=*:b=LL-Q1860_(eng)-Vealhurl-burglar.wav#1.1
-burglarize	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-burglarize.wav#55.2
+burglarize	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-burglarize.wav#53.2
 burglary	a=*:b=LL-Q1860_(eng)-Vealhurl-burglary.wav#1.1
 burgle	a=*:b=LL-Q1860_(eng)-Vealhurl-burgle.wav#1.1
-burial	a=*:u#18.2
+burial	a=*:u#17.2
 burials	a=*:u=LL-Q1860_(eng)-Wodencafe-burials.wav#3.2
 buried	a=*:u
 burn	a=*:u
@@ -1707,7 +1707,7 @@ candelabrum	a=*:u=LL-Q1860_(eng)-Wodencafe-candelabrum.wav#3.2
 candelabrums	a=*:u=LL-Q1860_(eng)-Wodencafe-candelabrums.wav#3.2
 candied	a=*:u#12.3
 candle	a=*:u
-candour	a=*:u=LL-Q1860_(eng)-VCcortex-candour.wav#76.1
+candour	a=*:u=LL-Q1860_(eng)-VCcortex-candour.wav#73.1
 candy	a=*:u
 cankers	a=*:u=LL-Q1860_(eng)-Wodencafe-cankers.wav#3.2
 cannibal	a=*:b=LL-Q1860_(eng)-Vealhurl-cannibal.wav#1.1
@@ -1723,18 +1723,18 @@ capability	a=*:b=LL-Q1860_(eng)-Vealhurl-capability.wav#1.1
 capacitor	a=*:u=LL-Q1860_(eng)-Vininn126-capacitor.wav#4.1
 capital	a=*:u
 capitalism	a=*:b=LL-Q1860_(eng)-Vealhurl-capitalism.wav#1.1
-capped	a=*:u#21.5
-capping	a=*:u#21.5
+capped	a=*:u#20.5
+capping	a=*:u#20.5
 cappuccino	a=*:u=LL-Q1860_(eng)-Wodencafe-cappuccino.wav#3.2
 cappuccinos	a=*:u=LL-Q1860_(eng)-Wodencafe-cappuccinos.wav#3.2
-caps	a=*:u#21.5
+caps	a=*:u#20.5
 capsize	a=*:b=LL-Q1860_(eng)-Vealhurl-capsize.wav#1.1
 capsizing	a=*:u=LL-Q1860_(eng)-Wodencafe-capsizing.wav#3.2
 captain	a=*:u
 captains	a=*:u#2.0
 captivating	a=*:u#10.1
 car	a=*:u
-caramel	a=*:u#137.1
+caramel	a=*:u#131.1
 caravan	a=*:u#2.0
 caraway	a=*:b=LL-Q1860_(eng)-Vealhurl-caraway.wav#1.1
 carb	a=*:u#7.2
@@ -1834,11 +1834,11 @@ cello	a=*:u#12.3
 cellphone	a=*:b=LL-Q1860_(eng)-Vealhurl-cellphone.wav#1.1
 cement	a=*:u
 cemetery	a=*:u
-censor	a=*:u=En-us-censor.wav#18.2
-censored	a=*:u#18.2
+censor	a=*:u=En-us-censor.wav#17.2
+censored	a=*:u#17.2
 cent	a=*:u
 center	a=*:u
-cents	a=*:u=En-us-cents.oga#33.2
+cents	a=*:u=En-us-cents.oga#32.2
 centuries	a=*:u
 century	a=*:u
 cerium	a=*:b=LL-Q1860_(eng)-Vealhurl-cerium.wav#1.1
@@ -1864,12 +1864,12 @@ challenging	a=*:b=LL-Q1860_(eng)-Vealhurl-challenging.wav#1.1
 chambermaid	a=*:b=LL-Q1860_(eng)-Vealhurl-chambermaid.wav#1.1
 chambers	a=*:u=LL-Q1860_(eng)-Wodencafe-chambers.wav#3.2
 champion	a=*:u
-championship	a=*:u#17.1
-championships	a=*:u#17.1
+championship	a=*:u#16.1
+championships	a=*:u#16.1
 chance	a=*:u
 chances	a=*:u
 change	a=*:u
-changeling	a=*:u=En-us-changeling.oga#111.0
+changeling	a=*:u=En-us-changeling.oga#107.0
 changes	a=*:u
 chaos	a=*:u#0.3
 chaotic	a=*:b=LL-Q1860_(eng)-Vealhurl-chaotic.wav#1.1
@@ -1885,7 +1885,7 @@ charmed	a=*:u#2.0
 charming	a=*:u
 charms	a=*:u#2.0
 chars	a=*:u=LL-Q1860_(eng)-Wodencafe-chars.wav#3.2
-chary	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-chary.wav#19.1
+chary	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-chary.wav#18.1
 chase	a=*:u
 chastisement	a=*:u=LL-Q1860_(eng)-Wodencafe-chastisement.wav#3.2
 chastisements	a=*:u=LL-Q1860_(eng)-Wodencafe-chastisements.wav#3.2
@@ -1913,7 +1913,7 @@ chemistry	a=*:u
 cherish	a=*:u
 cherry	a=*:u
 cherry tree	a=*:u#9.2
-cherub	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-cherub.wav#19.1
+cherub	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-cherub.wav#18.1
 chess	a=*:u#10.1
 chest	a=*:u
 chestnut	a=*:u
@@ -1964,7 +1964,7 @@ churches	a=*:u
 chutney	a=*:b=LL-Q1860_(eng)-Vealhurl-chutney.wav#1.1
 cicatrices	a=*:u=LL-Q1860_(eng)-Wodencafe-cicatrices.wav#3.2
 cigarette	a=*:u
-cinches	a=*:u#32.1
+cinches	a=*:u#31.1
 cinder	a=*:b=LL-Q1860_(eng)-Vealhurl-cinder.wav#1.1
 cinema	a=*:u
 cinematography	a=*:u=LL-Q1860_(eng)-Wodencafe-cinematography.wav#3.2
@@ -2058,7 +2058,7 @@ clothesline	a=*:b=LL-Q1860_(eng)-Vealhurl-clothesline.wav#1.1
 clothing	a=*:u
 cloths	a=*:u=LL-Q1860_(eng)-Wodencafe-cloths.wav#3.2
 cloud	a=*:u
-cloudless	a=*:u#22.0
+cloudless	a=*:u#21.0
 clouds	a=*:u
 cloudy	a=*:u#5.1
 clout	a=*:b=LL-Q1860_(eng)-Vealhurl-clout.wav#1.1
@@ -2075,13 +2075,13 @@ clumsy	a=*:u#0.3
 clung	a=*:u#8.0
 cluster	a=*:b=LL-Q1860_(eng)-Vealhurl-cluster.wav#1.1
 clutch	a=*:u#0.3
-clutching	a=*:u#65.1
+clutching	a=*:u#63.1
 coach	a=*:u
 coal	a=*:u
 coat	a=*:u
 coats	a=*:u#2.0
 coauthor	a=*:u#9.2
-cobalt	a=*:u#117.3
+cobalt	a=*:u#112.3
 cobble	a=*:u#5.1
 cobblestone	a=*:u#5.1
 cobra	a=*:b=LL-Q1860_(eng)-Vealhurl-cobra.wav#1.1
@@ -2118,7 +2118,7 @@ collect	a=*:u#2.0
 collected	a=*:u
 collecting	a=*:u#2.0
 collection	a=*:u
-collide	a=*:u#44.0
+collide	a=*:u#43.0
 colonel	a=*:u
 colonies	a=*:u#2.0
 colonoscopies	a=*:u=LL-Q1860_(eng)-Wodencafe-colonoscopies.wav#3.2
@@ -2135,7 +2135,7 @@ columns	a=*:u
 coma	a=*:b=LL-Q1860_(eng)-Vealhurl-coma.wav#1.1
 combination	a=*:u
 combined	a=*:u
-combustion	a=*:u#68.3
+combustion	a=*:u#66.3
 come	a=*:u
 comedian	a=*:b=LL-Q1860_(eng)-Vealhurl-comedian.wav#1.1
 comedies	a=*:u=LL-Q1860_(eng)-Wodencafe-comedies.wav#3.2
@@ -2213,7 +2213,7 @@ complicates	a=*:b=LL-Q1860_(eng)-Vealhurl-complicates.wav#1.1
 complying	a=*:u
 compose	a=*:u
 composed	a=*:u
-composer	a=*:u#152.1
+composer	a=*:u#147.1
 composers	a=*:u=LL-Q1860_(eng)-Wodencafe-composers.wav#3.2
 composing	a=*:u#2.0
 composite	a=*:u#6.0
@@ -2227,7 +2227,7 @@ compromise	a=*:u#8.0
 compulsive	a=*:b=LL-Q1860_(eng)-Vealhurl-compulsive.wav#1.1
 compulsory	a=*:b=LL-Q1860_(eng)-Vealhurl-compulsory.wav#1.1
 computation	a=*:b=LL-Q1860_(eng)-Vealhurl-computation.wav#1.1
-computational linguistics	a=*:u#96.2
+computational linguistics	a=*:u#94.2
 compute	a=*:b=LL-Q1860_(eng)-Vealhurl-compute.wav#1.1
 computer	a=*:u
 computers	a=*:u#8.0
@@ -2244,7 +2244,7 @@ concept	a=*:b=LL-Q1860_(eng)-Vealhurl-concept.wav#1.1
 concern	a=*:u
 concerned	a=*:u
 concerning	a=*:u
-concerns	a=*:u#16.0
+concerns	a=*:u
 concession	a=*:b=LL-Q1860_(eng)-Vealhurl-concession.wav#1.1
 concise	a=*:u#5.1
 conclave	a=*:b=LL-Q1860_(eng)-Vealhurl-conclave.wav#1.1
@@ -2257,9 +2257,9 @@ concussion	a=*:u#7.1
 condemn	a=*:u#2.0
 condemnation	a=*:b=LL-Q1860_(eng)-Vealhurl-condemnation.wav#1.1
 condemned	a=*:u
-condensed	a=*:u#22.0
-condenses	a=*:u#22.0
-condensing	a=*:u#22.0
+condensed	a=*:u#21.0
+condenses	a=*:u#21.0
+condensing	a=*:u#21.0
 condescending	a=*:u#12.3
 conditioning	a=*:u=LL-Q1860_(eng)-Wodencafe-conditioning.wav#3.2
 conditions	a=*:u
@@ -2296,7 +2296,7 @@ connection	a=*:u
 connections	a=*:u#2.0
 connoisseur	a=*:b=LL-Q1860_(eng)-Vealhurl-connoisseur.wav#1.1
 conquered	a=*:u
-cons	a=*:u#32.1
+cons	a=*:u#31.1
 conscious	a=*:u
 conscription	a=*:u=LL-Q1860_(eng)-Vininn126-conscription.wav#4.1
 conscripts	a=*:u=LL-Q1860_(eng)-Wodencafe-conscripts.wav#3.2
@@ -2319,7 +2319,7 @@ consistently	a=*:b=LL-Q1860_(eng)-Vealhurl-consistently.wav#1.1
 consists	a=*:u
 consoles	a=*:u=LL-Q1860_(eng)-Wodencafe-consoles.wav#3.2
 consolidated	a=*:u#0.3
-consonant	a=*:u#53.0
+consonant	a=*:u#51.0
 conspicuous	a=*:u#8.0
 constable	a=*:b=LL-Q1860_(eng)-Vealhurl-constable.wav#1.1
 consternation	a=*:u
@@ -2343,7 +2343,7 @@ contentment	a=*:u=LL-Q1860_(eng)-Vininn126-contentment.wav#4.1
 contents	a=*:u
 contest	a=*:u
 contestant	a=*:u#10.1
-contiguous	a=*:u#31.3
+contiguous	a=*:u#30.3
 contingency	a=*:b=LL-Q1860_(eng)-Vealhurl-contingency.wav#1.1
 continual	a=*:u#2.0
 continually	a=*:u
@@ -2352,7 +2352,7 @@ continue	a=*:u
 continued	a=*:u
 continues	a=*:u=LL-Q1860_(eng)-Wodencafe-continues.wav#3.2
 continuing	a=*:u#2.0
-contract	a=*:b#24.3
+contract	a=*:b#23.3
 contracted	a=*:u#2.0
 contractor	a=*:b=LL-Q1860_(eng)-Vealhurl-contractor.wav#1.1
 contracts	a=*:b#14.3
@@ -2382,7 +2382,7 @@ convinced	a=*:u
 convincing	a=*:b=LL-Q1860_(eng)-Vealhurl-convincing.wav#1.1
 convulse	a=*:b=LL-Q1860_(eng)-Vealhurl-convulse.wav#1.1
 cook	a=*:u
-cooked	a=*:u#16.0
+cooked	a=*:u
 cooking	a=*:b=LL-Q1860_(eng)-Vealhurl-cooking.wav#1.1
 coolness	a=*:u=LL-Q1860_(eng)-Vininn126-coolness.wav#4.1
 coordination	a=*:b=LL-Q1860_(eng)-Vealhurl-coordination.wav#1.1
@@ -2407,14 +2407,14 @@ coroners	a=*:u=LL-Q1860_(eng)-Wodencafe-coroners.wav#3.2
 corpse	a=*:u
 correct	a=*:u
 corrected	a=*:u#2.0
-corresponded	a=*:u#22.0
+corresponded	a=*:u#21.0
 correspondence	a=*:u
 corresponding	a=*:u#8.0
-corresponds	a=*:u#22.0
+corresponds	a=*:u#21.0
 corroborate	a=*:u
 corroborates	a=*:u
 corrupt	a=*:u
-corruption	a=*:u#67.1
+corruption	a=*:u#65.1
 cortege	a=*:u=LL-Q1860_(eng)-Wodencafe-cortege.wav#3.2
 corteges	a=*:u=LL-Q1860_(eng)-Wodencafe-corteges.wav#3.2
 corvette	a=*:b=LL-Q1860_(eng)-Vealhurl-corvette.wav#1.1
@@ -2467,7 +2467,7 @@ covers	a=*:u
 coves	a=*:b=LL-Q1860_(eng)-Vealhurl-coves.wav#1.1
 covet	a=*:b=LL-Q1860_(eng)-Vealhurl-covet.wav#1.1
 cow	a=*:u
-coward	a=*:u=En-US-coward.wav#125.1
+coward	a=*:u=En-US-coward.wav#120.1
 cowards	a=*:u=LL-Q1860_(eng)-Wodencafe-cowards.wav#3.2
 cowbell	a=*:b=LL-Q1860_(eng)-Vealhurl-cowbell.wav#1.1
 cowhide	a=*:u=LL-Q1860_(eng)-Wodencafe-cowhide.wav#3.2
@@ -2485,7 +2485,7 @@ craniums	a=*:u=LL-Q1860_(eng)-Wodencafe-craniums.wav#3.2
 crankle	a=*:b=LL-Q1860_(eng)-Vealhurl-crankle.wav#1.1
 crate	a=*:u#5.1
 crater	a=*:b=LL-Q1860_(eng)-Vealhurl-crater.wav#1.1
-crave	a=*:u#18.2
+crave	a=*:u#17.2
 craw	a=*:b=LL-Q1860_(eng)-Vealhurl-craw.wav#1.1
 crayon	a=*:u#7.1
 crazed	a=*:u#5.1
@@ -2499,7 +2499,7 @@ creatures	a=*:u
 credential	a=*:b=LL-Q1860_(eng)-Vealhurl-credential.wav#1.1
 credit	a=*:u
 creeds	a=*:b=LL-Q1860_(eng)-Vealhurl-creeds.wav#1.1
-creek	a=*:u#103.0
+creek	a=*:u#100.0
 creeping	a=*:u#2.0
 creepy	a=*:b=LL-Q1860_(eng)-Vealhurl-creepy.wav#1.1
 crept	a=*:u
@@ -2521,7 +2521,7 @@ croaking	a=*:u=LL-Q1860_(eng)-Wodencafe-croaking.wav#3.2
 crochet	a=*:u=LL-Q1860_(eng)-Vininn126-crochet.wav#4.1
 crocodile	a=*:b=LL-Q1860_(eng)-Vealhurl-crocodile.wav#1.1
 crony	a=*:b=LL-Q1860_(eng)-Vealhurl-crony.wav#1.1
-crooked	a=*:b#24.3
+crooked	a=*:b#23.3
 crop	a=*:u#5.1
 crop top	a=*:u=En-us-crop_top.oga#7.2
 crops	a=*:u#2.0
@@ -2559,8 +2559,8 @@ cull	a=*:u
 culprit	a=*:u
 cultivated	a=*:u
 cultivates	a=*:u
-cultural	a=*:u#32.1
-cunt	a=*:u=En-us-cunt.flac#41.1
+cultural	a=*:u#31.1
+cunt	a=*:u=En-us-cunt.flac#40.1
 cup	a=*:u
 cupboard	a=*:u#6.0
 cupboards	a=*:u=LL-Q1860_(eng)-Wodencafe-cupboards.wav#3.2
@@ -2588,13 +2588,13 @@ curtain	a=*:u
 curtains	a=*:u#2.0
 curvature	a=*:u#10.1
 curve	a=*:u
-curves	a=*:u#32.1
+curves	a=*:u#31.1
 cushion	a=*:u
 custodian	a=*:b=LL-Q1860_(eng)-Vealhurl-custodian.wav#1.1
 custody	a=*:b=LL-Q1860_(eng)-Vealhurl-custody.wav#1.1
 custom	a=*:u
 customer	a=*:b=LL-Q1860_(eng)-Vealhurl-customer.wav#1.1
-customize	a=*:b=LL-Q1860_(eng)-Usmaan_(Middle_river_exports)-customize.wav#134.2
+customize	a=*:b=LL-Q1860_(eng)-Usmaan_(Middle_river_exports)-customize.wav#128.2
 customs	a=*:u
 cut	a=*:u
 cutting	a=*:u
@@ -2602,7 +2602,7 @@ cycling	a=*:u#12.3
 cylinder	a=*:u
 cynicisms	a=*:u=LL-Q1860_(eng)-Wodencafe-cynicisms.wav#3.2
 cystidia	a=*:u=LL-Q1860_(eng)-Wodencafe-cystidia.wav#3.2
-cysts	a=*:u#32.1
+cysts	a=*:u#31.1
 cytochromes	a=*:u=LL-Q1860_(eng)-Wodencafe-cytochromes.wav#3.2
 cytoplasms	a=*:u=LL-Q1860_(eng)-Wodencafe-cytoplasms.wav#3.2
 cytosines	a=*:u=LL-Q1860_(eng)-Wodencafe-cytosines.wav#3.2
@@ -2677,7 +2677,7 @@ debuts	a=*:u=LL-Q1860_(eng)-Wodencafe-debuts.wav#3.2
 deca-	a=*:b=LL-Q1860_(eng)-Vealhurl-deca-.wav#1.1
 decade	a=*:u
 decadence	a=*:b=LL-Q1860_(eng)-Vealhurl-decadence.wav#1.1
-decapitation	a=*:u#77.1
+decapitation	a=*:u#74.1
 deceive	a=*:u#10.1
 deceived	a=*:u
 deceives	a=*:u#10.1
@@ -2686,7 +2686,7 @@ deception	a=*:u#2.0
 deci-	a=*:b=LL-Q1860_(eng)-Vealhurl-deci-.wav#1.1
 decide	a=*:u
 decided	a=*:u
-deciding	a=*:u#32.1
+deciding	a=*:u#31.1
 deciduous	a=*:u
 decimal	a=*:u
 decimate	a=*:b=LL-Q1860_(eng)-Vealhurl-decimate.wav#1.1
@@ -2722,8 +2722,8 @@ deepen	a=*:b=LL-Q1860_(eng)-Vealhurl-deepen.wav#1.1
 deer	a=*:u
 defame	a=*:b=LL-Q1860_(eng)-Vealhurl-defame.wav#1.1
 defeat	a=*:u
-defeated	a=*:u#22.0
-defeats	a=*:u#22.0
+defeated	a=*:u#21.0
+defeats	a=*:u#21.0
 defence	a=*:u
 defend	a=*:u
 defiance	a=*:u#2.0
@@ -2742,8 +2742,8 @@ defy	a=*:u#2.0
 degeneration	a=*:b=LL-Q1860_(eng)-Vealhurl-degeneration.wav#1.1
 degree	a=*:u
 degrees	a=*:u
-deism	a=*:b#58.2
-deity	a=*:b=En-uk-deity1.ogg#81.3
+deism	a=*:b#56.2
+deity	a=*:b=En-uk-deity1.ogg#78.3
 delay	a=*:u
 delete	a=*:u
 deliberately	a=*:u#8.0
@@ -2796,7 +2796,7 @@ deposit	a=*:u
 depravation	a=*:b=LL-Q1860_(eng)-Vealhurl-depravation.wav#1.1
 depravities	a=*:u=LL-Q1860_(eng)-Wodencafe-depravities.wav#3.2
 depravity	a=*:u=LL-Q1860_(eng)-Vininn126-depravity.wav#4.1
-depressant	a=*:u#17.1
+depressant	a=*:u#16.1
 depressants	a=*:u=LL-Q1860_(eng)-Wodencafe-depressants.wav#3.2
 deprivation	a=*:b=LL-Q1860_(eng)-Vealhurl-deprivation.wav#1.1
 deprive	a=*:b=LL-Q1860_(eng)-Vealhurl-deprive.wav#1.1
@@ -2826,7 +2826,7 @@ desk	a=*:u
 desolate	a=*:u#2.0
 desolation	a=*:u#2.0
 despair	a=*:u
-despairingly	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-despairingly.wav#55.2
+despairingly	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-despairingly.wav#53.2
 despise	a=*:u
 despite	a=*:u
 dessert	a=*:u#0.3
@@ -2910,8 +2910,8 @@ directions	a=*:u
 directory	a=*:b=LL-Q1860_(eng)-Vealhurl-directory.wav#1.1
 dirty	a=*:u
 dirtying	a=*:u=LL-Q1860_(eng)-Wodencafe-dirtying.wav#3.2
-disable	a=*:b#24.3
-disablement	a=*:b#24.3
+disable	a=*:b#23.3
+disablement	a=*:b#23.3
 disadvantage	a=*:b=LL-Q1860_(eng)-Vealhurl-disadvantage.wav#1.1
 disagree	a=*:b=LL-Q1860_(eng)-Vealhurl-disagree.wav#1.1
 disagreement	a=*:u
@@ -2926,13 +2926,13 @@ disapprove	a=*:b=LL-Q1860_(eng)-Vealhurl-disapprove.wav#1.1
 disarming	a=*:u=LL-Q1860_(eng)-Wodencafe-disarming.wav#3.2
 disaster	a=*:u
 disc	a=*:u
-discern	a=*:u#31.3
+discern	a=*:u#30.3
 discerned	a=*:u#0.3
 discerning	a=*:b=LL-Q1860_(eng)-Vealhurl-discerning.wav#1.1
 discharge	a=*:u#2.0
 discharged	a=*:u#2.0
 disclose	a=*:u
-discomfiting	a=*:u=En-us-discomfiting.mp3#37.2
+discomfiting	a=*:u=En-us-discomfiting.mp3#36.2
 discomfort	a=*:b=LL-Q1860_(eng)-Vealhurl-discomfort.wav#1.1
 disconnect	a=*:b=LL-Q1860_(eng)-Vealhurl-disconnect.wav#1.1
 disconsolate	a=*:b=LL-Q1860_(eng)-Vealhurl-disconsolate.wav#1.1
@@ -2960,7 +2960,7 @@ disgrace	a=*:u
 disgust	a=*:u#8.0
 disgusting	a=*:u#2.0
 dishes	a=*:u#2.0
-dishwasher	a=*:u=En-us-dishwasher.oga#33.2
+dishwasher	a=*:u=En-us-dishwasher.oga#32.2
 dishwashers	a=*:u=LL-Q1860_(eng)-Wodencafe-dishwashers.wav#3.2
 disinfect	a=*:b=LL-Q1860_(eng)-Vealhurl-disinfect.wav#1.1
 disingenuous	a=*:u#0.1
@@ -2968,7 +2968,7 @@ disjoin	a=*:b=LL-Q1860_(eng)-Vealhurl-disjoin.wav#1.1
 dislodge	a=*:b=LL-Q1860_(eng)-Vealhurl-dislodge.wav#1.1
 dismal	a=*:u#5.1
 dismantle	a=*:b=LL-Q1860_(eng)-Vealhurl-dismantle.wav#1.1
-dismay	a=*:u#16.0
+dismay	a=*:u
 dismayed	a=*:u#9.2
 dismiss	a=*:u#2.0
 dismounts	a=*:u=LL-Q1860_(eng)-Wodencafe-dismounts.wav#3.2
@@ -3011,11 +3011,11 @@ dissipates	a=*:u
 dissociate	a=*:b=LL-Q1860_(eng)-Vealhurl-dissociate.wav#1.1
 dissolve	a=*:b=LL-Q1860_(eng)-Vealhurl-dissolve.wav#1.1
 dissolved	a=*:u#2.0
-dissolving	a=*:u#22.0
+dissolving	a=*:u#21.0
 dissonance	a=*:b=LL-Q1860_(eng)-Vealhurl-dissonance.wav#1.1
 dissuade	a=*:b=LL-Q1860_(eng)-Vealhurl-dissuade.wav#1.1
 distance	a=*:u
-distances	a=*:u#42.2
+distances	a=*:u#41.2
 distancing	a=*:u#7.1
 distillations	a=*:u=LL-Q1860_(eng)-Wodencafe-distillations.wav#3.2
 distinguish	a=*:u
@@ -3032,7 +3032,7 @@ districts	a=*:u#8.0
 disturb	a=*:u#8.0
 disturbance	a=*:u#2.0
 disturbed	a=*:u
-disunity	a=*:b#23.1
+disunity	a=*:b#22.1
 ditch	a=*:u#0.3
 dithering	a=*:u=LL-Q1860_(eng)-Wodencafe-dithering.wav#3.2
 dive	a=*:u
@@ -3044,7 +3044,7 @@ diversification	a=*:u=LL-Q1860_(eng)-Wodencafe-diversification.wav#3.2
 diversifications	a=*:u=LL-Q1860_(eng)-Wodencafe-diversifications.wav#3.2
 diversify	a=*:u=LL-Q1860_(eng)-Vininn126-diversify.wav#4.1
 diversion	a=*:u#2.0
-diversity	a=*:b#90.0
+diversity	a=*:b#88.0
 divert	a=*:u
 dives	a=*:u=LL-Q1860_(eng)-Wodencafe-dives.wav#3.2
 divide	a=*:u
@@ -3079,7 +3079,7 @@ dominion	a=*:u#2.0
 dominions	a=*:u#2.0
 dominoes	a=*:u=LL-Q1860_(eng)-Wodencafe-dominoes.wav#3.2
 donate	a=*:u
-donation	a=*:u#68.0
+donation	a=*:u#66.0
 donations	a=*:u
 donkey	a=*:u
 doom	a=*:u
@@ -3096,7 +3096,7 @@ doubt	a=*:u
 doubtful	a=*:u
 doubtless	a=*:u
 doubts	a=*:u
-douche	a=*:b#23.1
+douche	a=*:b#22.1
 down	a=*:u
 download	a=*:u#6.0
 drag	a=*:u
@@ -3125,9 +3125,9 @@ dreamed	a=*:u
 dreams	a=*:u
 dreamt	a=*:u
 dress	a=*:u
-dressage	a=*:b#40.0
+dressage	a=*:b#39.0
 dressed	a=*:u
-dresses	a=*:u#16.0
+dresses	a=*:u
 dressing	a=*:b=LL-Q1860_(eng)-Vealhurl-dressing.wav#1.1
 dried	a=*:u
 drifted	a=*:u#2.0
@@ -3138,7 +3138,7 @@ drip	a=*:b=LL-Q1860_(eng)-Vealhurl-drip.wav#1.1
 drive	a=*:u
 driven	a=*:u
 driver	a=*:u
-drivers	a=*:u#21.5
+drivers	a=*:u#20.5
 driving	a=*:u
 drogues	a=*:u=LL-Q1860_(eng)-Wodencafe-drogues.wav#3.2
 drone	a=*:b=LL-Q1860_(eng)-Vealhurl-drone.wav#1.1
@@ -3158,7 +3158,7 @@ drumming	a=*:u=LL-Q1860_(eng)-Wodencafe-drumming.wav#3.2
 drunk	a=*:u
 drunken	a=*:u#2.0
 dry	a=*:u
-dual	a=*:b#23.1
+dual	a=*:b#22.1
 dubious	a=*:u#6.0
 dubnium	a=*:b=LL-Q1860_(eng)-Vealhurl-dubnium.wav#1.1
 duchess	a=*:b=LL-Q1860_(eng)-Vealhurl-duchess.wav#1.1
@@ -3173,11 +3173,11 @@ dulcimer	a=*:b=LL-Q1860_(eng)-Vealhurl-dulcimer.wav#1.1
 dull	a=*:u
 dullard	a=*:b=LL-Q1860_(eng)-Vealhurl-dullard.wav#1.1
 duly	a=*:u#2.0
-dumbfound	a=*:u#27.0
-dune	a=*:b#23.1
+dumbfound	a=*:u#26.0
+dune	a=*:b#22.1
 dunes	a=*:u=LL-Q1860_(eng)-Wodencafe-dunes.wav#3.2
 dungeon	a=*:b=LL-Q1860_(eng)-Vealhurl-dungeon.wav#1.1
-duodenum	a=*:u#69.1
+duodenum	a=*:u#67.1
 duplicity	a=*:b=LL-Q1860_(eng)-Vealhurl-duplicity.wav#1.1
 duress	a=*:b=LL-Q1860_(eng)-Vealhurl-duress.wav#1.1
 during	a=*:u
@@ -3217,7 +3217,7 @@ earthworms	a=*:u=LL-Q1860_(eng)-Wodencafe-earthworms.wav#3.2
 easel	a=*:b=LL-Q1860_(eng)-Vealhurl-easel.wav#1.1
 east	a=*:u
 eastward	a=*:u#2.0
-easy come, easy go	a=*:u=En-us-easy_come,_easy_go.oga#154.2
+easy come, easy go	a=*:u=En-us-easy_come,_easy_go.oga#149.2
 eat	a=*:u
 eaten	a=*:u
 eating	a=*:u
@@ -3227,7 +3227,7 @@ echoed	a=*:u#2.0
 eclipses	a=*:u=LL-Q1860_(eng)-Wodencafe-eclipses.wav#3.2
 ecologist	a=*:b=LL-Q1860_(eng)-Vealhurl-ecologist.wav#1.1
 ecology	a=*:b=LL-Q1860_(eng)-Vealhurl-ecology.wav#1.1
-economic	a=*:u#17.1
+economic	a=*:u#16.1
 ecosophies	a=*:u=LL-Q1860_(eng)-Wodencafe-ecosophies.wav#3.2
 edelweiss	a=*:u#0.1
 edge	a=*:u
@@ -3249,10 +3249,10 @@ effervescent	a=*:u#6.0
 efficient	a=*:u#2.0
 effort	a=*:u
 efforts	a=*:u
-effulgent	a=*:b=En-uk-effulgent.oga#54.1
+effulgent	a=*:b=En-uk-effulgent.oga#52.1
 effusive	a=*:b=LL-Q1860_(eng)-Vealhurl-effusive.wav#1.1
 egg	a=*:u
-egging	a=*:u#17.1
+egging	a=*:u#16.1
 eggplant	a=*:u
 eggs	a=*:u
 egoism	a=*:u#9.2
@@ -3260,14 +3260,14 @@ egregiously	a=*:u#12.3
 eidetic	a=*:b=LL-Q1860_(eng)-Vealhurl-eidetic.wav#1.1
 eigenvalue	a=*:u
 eigenvector	a=*:u
-eight	a=*:u#149.0
+eight	a=*:u#143.0
 eighteen	a=*:u#15.0
 eighty	a=*:u#15.0
 einsteinium	a=*:b=LL-Q1860_(eng)-Vealhurl-einsteinium.wav#1.1
 either	a=*:u#0.3
 eject	a=*:u#5.1
 elastic	a=*:u
-elasticity	a=*:u#65.1
+elasticity	a=*:u#63.1
 elate	a=*:b=LL-Q1860_(eng)-Vealhurl-elate.wav#1.1
 elated	a=*:u
 elation	a=*:u=En-us-elation.oga#7.1
@@ -3291,7 +3291,7 @@ eligibilities	a=*:u=LL-Q1860_(eng)-Wodencafe-eligibilities.wav#3.2
 eligibility	a=*:u=LL-Q1860_(eng)-Wodencafe-eligibility.wav#3.2
 elk	a=*:u
 elm	a=*:b=LL-Q1860_(eng)-Vealhurl-elm.wav#1.1
-elongated	a=*:b=En-GB-elongated.ogg#59.1
+elongated	a=*:b=En-GB-elongated.ogg#57.1
 elude	a=*:b#14.3
 emaciated	a=*:u
 email	a=*:u
@@ -3346,7 +3346,7 @@ encourage	a=*:u#2.0
 encumber	a=*:u=LL-Q1860_(eng)-Vininn126-encumber.wav#4.1
 end	a=*:u
 endanger	a=*:b=LL-Q1860_(eng)-Vealhurl-endanger.wav#1.1
-endearing	a=*:u=En-us-endearing.flac#41.1
+endearing	a=*:u=En-us-endearing.flac#40.1
 endeavored	a=*:u#2.0
 endeavors	a=*:u=En-us-endeavors.oga#7.1
 endeavoured	a=*:u#8.0
@@ -3369,9 +3369,9 @@ engaged	a=*:u
 engagement	a=*:u
 engine	a=*:u
 engineer	a=*:u
-engineered	a=*:u#21.5
-engineering	a=*:u#21.5
-engineers	a=*:u#21.5
+engineered	a=*:u#20.5
+engineering	a=*:u#20.5
+engineers	a=*:u#20.5
 engraved	a=*:u#2.0
 engulf	a=*:b=LL-Q1860_(eng)-Vealhurl-engulf.wav#1.1
 enjoined	a=*:u#2.0
@@ -3385,7 +3385,7 @@ enlightened	a=*:u#2.0
 enmity	a=*:u
 enormous	a=*:u
 enough	a=*:u
-enquiry	a=*:b#40.0
+enquiry	a=*:b#39.0
 enrage	a=*:b=LL-Q1860_(eng)-Vealhurl-enrage.wav#1.1
 enriched	a=*:u#2.0
 ensemble	a=*:u#5.1
@@ -3397,10 +3397,10 @@ entering	a=*:u
 enterprise	a=*:u
 entertained	a=*:u
 entertaining	a=*:u#2.0
-entertainment	a=*:u#26.0
+entertainment	a=*:u#25.0
 enthusiasm	a=*:u
 enthusiast	a=*:b=LL-Q1860_(eng)-Vealhurl-enthusiast.wav#1.1
-enticing	a=*:u#66.0
+enticing	a=*:u#64.0
 entire	a=*:u
 entirely	a=*:u
 entities	a=*:u=LL-Q1860_(eng)-Wodencafe-entities.wav#3.2
@@ -3451,7 +3451,7 @@ erudition	a=*:u#9.2
 escalator	a=*:b=LL-Q1860_(eng)-Vealhurl-escalator.wav#1.1
 escape	a=*:u
 escaped	a=*:u
-eschatology	a=*:b#58.2
+eschatology	a=*:b#56.2
 escorts	a=*:u=LL-Q1860_(eng)-Wodencafe-escorts.wav#3.2
 escritoire	a=*:u#6.0
 escritoires	a=*:u=LL-Q1860_(eng)-Wodencafe-escritoires.wav#3.2
@@ -3487,7 +3487,7 @@ evident	a=*:u
 evil	a=*:u
 evildoer	a=*:b=LL-Q1860_(eng)-Vealhurl-evildoer.wav#1.1
 evitable	a=*:b=LL-Q1860_(eng)-Vealhurl-evitable.wav#1.1
-evolution	a=*:u#16.0
+evolution	a=*:u
 evolved	a=*:u#2.0
 ewe	a=*:b=LL-Q1860_(eng)-Vealhurl-ewe.wav#1.1
 exacting	a=*:b=LL-Q1860_(eng)-Vealhurl-exacting.wav#1.1
@@ -3528,7 +3528,7 @@ excused	a=*:u#2.0
 execrate	a=*:b=LL-Q1860_(eng)-Vealhurl-execrate.wav#1.1
 executing	a=*:u=LL-Q1860_(eng)-Wodencafe-executing.wav#3.2
 execution	a=*:u
-exerting	a=*:u#118.1
+exerting	a=*:u#113.1
 exhaling	a=*:u
 exhaust	a=*:u#5.1
 exhausted	a=*:u
@@ -3556,7 +3556,7 @@ expanse	a=*:u=LL-Q1860_(eng)-Wodencafe-expanse.wav#3.2
 expanses	a=*:u=LL-Q1860_(eng)-Wodencafe-expanses.wav#3.2
 expansion	a=*:u
 expect	a=*:u
-expected	a=*:u#20.0
+expected	a=*:u#19.0
 expecting	a=*:u=LL-Q1860_(eng)-Wodencafe-expecting.wav#3.2
 expectorant	a=*:u
 expects	a=*:u#2.0
@@ -3570,10 +3570,10 @@ experienced	a=*:u
 experiments	a=*:u#2.0
 expert	a=*:u
 expiate	a=*:u#6.0
-expire	a=*:u=En-us-expire.oga#86.3
+expire	a=*:u=En-us-expire.oga#84.3
 explained	a=*:u
 explanation	a=*:u
-explode	a=*:u#22.0
+explode	a=*:u#21.0
 exploit	a=*:u
 exploits	a=*:u#2.0
 explore	a=*:u
@@ -3586,8 +3586,8 @@ expulsion	a=*:b=LL-Q1860_(eng)-Vealhurl-expulsion.wav#1.1
 extended	a=*:u
 extending	a=*:u#8.0
 extension	a=*:u#5.1
-exterminate	a=*:u#30.2
-extermination	a=*:u#30.2
+exterminate	a=*:u#29.2
+extermination	a=*:u#29.2
 extinguish	a=*:u#5.1
 extirpate	a=*:u#6.0
 extortion	a=*:b=LL-Q1860_(eng)-Vealhurl-extortion.wav#1.1
@@ -3597,7 +3597,7 @@ extravaganza	a=*:u=LL-Q1860_(eng)-Wodencafe-extravaganza.wav#3.2
 extravaganzas	a=*:u=LL-Q1860_(eng)-Wodencafe-extravaganzas.wav#3.2
 extremities	a=*:u#2.0
 extricate	a=*:u#0.3
-exude	a=*:b#23.1
+exude	a=*:b#22.1
 eye	a=*:u#11.3
 eyeglasses	a=*:u=LL-Q1860_(eng)-Wodencafe-eyeglasses.wav#3.2
 eyelet	a=*:u
@@ -3629,7 +3629,7 @@ failed	a=*:u
 failing	a=*:u=LL-Q1860_(eng)-Wodencafe-failing.wav#3.2
 failures	a=*:u#2.0
 faint	a=*:u
-fainted	a=*:b#24.3
+fainted	a=*:b#23.3
 fainting	a=*:u#2.0
 fair	a=*:u
 fairness	a=*:u=LL-Q1860_(eng)-Vininn126-fairness.wav#4.1
@@ -3645,7 +3645,7 @@ false	a=*:u
 falsify	a=*:u
 falters	a=*:u=LL-Q1860_(eng)-Wodencafe-falters.wav#3.2
 familiarize	a=*:b=LL-Q1860_(eng)-Vealhurl-familiarize.wav#1.1
-families	a=*:u#17.1
+families	a=*:u#16.1
 family	a=*:u
 famished	a=*:u
 famous	a=*:u
@@ -3669,7 +3669,7 @@ fashioning	a=*:u=LL-Q1860_(eng)-Wodencafe-fashioning.wav#3.2
 fast	a=*:u
 fasten	a=*:u#2.0
 fastened	a=*:u
-fastener	a=*:u#36.0
+fastener	a=*:u#35.0
 fastness	a=*:b=LL-Q1860_(eng)-Vealhurl-fastness.wav#1.1
 fatalities	a=*:u=LL-Q1860_(eng)-Wodencafe-fatalities.wav#3.2
 fatality	a=*:u=LL-Q1860_(eng)-Wodencafe-fatality.wav#3.2
@@ -3718,7 +3718,7 @@ feign	a=*:u=LL-Q1860_(eng)-Vininn126-feign.wav#4.1
 felicity	a=*:u#9.2
 fell	a=*:u
 fella	a=*:b=LL-Q1860_(eng)-Vealhurl-fella.wav#1.1
-fellatio	a=*:u#29.2
+fellatio	a=*:u#28.2
 fellow	a=*:u
 fellows	a=*:u
 fellowship	a=*:u=LL-Q1860_(eng)-Vininn126-fellowship.wav#4.1
@@ -3752,7 +3752,7 @@ fetter	a=*:u#0.3
 fetters	a=*:u#2.0
 feud	a=*:b=LL-Q1860_(eng)-Vealhurl-feud.wav#1.1
 feudal	a=*:u=LL-Q1860_(eng)-Vininn126-feudal.wav#4.1
-feudalism	a=*:u=En-us-feudalism.oga#33.2
+feudalism	a=*:u=En-us-feudalism.oga#32.2
 fever	a=*:u
 fey	a=*:u#6.0
 fiancé	a=*:b#13.4
@@ -3769,7 +3769,7 @@ fifty	a=*:u#15.0
 fight	a=*:u
 fighter	a=*:b=LL-Q1860_(eng)-Vealhurl-fighter.wav#1.1
 fighting	a=*:u
-figurative	a=*:u=En-us-figurative.oga#33.2
+figurative	a=*:u=En-us-figurative.oga#32.2
 figure	a=*:u
 figures	a=*:u
 file	a=*:u
@@ -3810,7 +3810,7 @@ firing	a=*:u#8.0
 firs	a=*:u=LL-Q1860_(eng)-Wodencafe-firs.wav#3.2
 first	a=*:u
 fish	a=*:u#0.3
-fishes	a=*:b#24.3
+fishes	a=*:b#23.3
 fishing	a=*:u
 fishy	a=*:u
 fistula	a=*:u#6.0
@@ -3834,7 +3834,7 @@ flamethrower	a=*:u=LL-Q1860_(eng)-Wodencafe-flamethrower.wav#3.2
 flamethrowers	a=*:u=LL-Q1860_(eng)-Wodencafe-flamethrowers.wav#3.2
 flan	a=*:b=LL-Q1860_(eng)-Vealhurl-flan.wav#1.1
 flanks	a=*:u=LL-Q1860_(eng)-Wodencafe-flanks.wav#3.2
-flaps	a=*:b#23.1
+flaps	a=*:b#22.1
 flared	a=*:u
 flares	a=*:u=LL-Q1860_(eng)-Wodencafe-flares.wav#3.2
 flashed	a=*:u
@@ -3964,7 +3964,7 @@ forewent	a=*:u
 forgave	a=*:u
 forget	a=*:u
 forgetfulness	a=*:u=LL-Q1860_(eng)-Vininn126-forgetfulness.wav#4.1
-forgetting	a=*:u#16.0
+forgetting	a=*:u
 forgiven	a=*:u
 forgone	a=*:u=LL-Q1860_(eng)-Wodencafe-forgone.wav#3.2
 forgot	a=*:u
@@ -4004,7 +4004,7 @@ found	a=*:u
 foundation	a=*:u
 founded	a=*:u
 founder	a=*:u#2.0
-founders	a=*:u#144.1
+founders	a=*:u#138.1
 founding	a=*:u=LL-Q1860_(eng)-Wodencafe-founding.wav#3.2
 fountain	a=*:u
 fourteen	a=*:u#15.0
@@ -4030,11 +4030,11 @@ freak	a=*:b=LL-Q1860_(eng)-Vealhurl-freak.wav#1.1
 free	a=*:u#0.3
 freebie	a=*:b=LL-Q1860_(eng)-Vealhurl-freebie.wav#1.1
 freedom	a=*:u
-freedom of speech	a=*:u#53.0
+freedom of speech	a=*:u#51.0
 freelance	a=*:b=LL-Q1860_(eng)-Vealhurl-freelance.wav#1.1
 freelancer	a=*:b=LL-Q1860_(eng)-Vealhurl-freelancer.wav#1.1
 freeloader	a=*:b=LL-Q1860_(eng)-Vealhurl-freeloader.wav#1.1
-freewheeling	a=*:u=En-us-freewheeling.flac#41.1
+freewheeling	a=*:u=En-us-freewheeling.flac#40.1
 freezer	a=*:u=LL-Q1860_(eng)-Wodencafe-freezer.wav#3.2
 freezers	a=*:u=LL-Q1860_(eng)-Wodencafe-freezers.wav#3.2
 freights	a=*:u=LL-Q1860_(eng)-Wodencafe-freights.wav#3.2
@@ -4077,8 +4077,8 @@ fruition	a=*:b=LL-Q1860_(eng)-Vealhurl-fruition.wav#1.1
 fruits	a=*:u
 fry	a=*:u
 fryer	a=*:b=LL-Q1860_(eng)-Vealhurl-fryer.wav#1.1
-fuck	a=*:u#88.0
-fucker	a=*:b#109.5
+fuck	a=*:u#86.0
+fucker	a=*:b#105.5
 fucking	a=*:u
 fuddles	a=*:u=LL-Q1860_(eng)-Wodencafe-fuddles.wav#3.2
 fuels	a=*:u=LL-Q1860_(eng)-Wodencafe-fuels.wav#3.2
@@ -4115,7 +4115,7 @@ gaining	a=*:u#2.0
 gal	a=*:u=LL-Q1860_(eng)-Wodencafe-gal.wav#3.2
 galaxy	a=*:u#5.1
 gale	a=*:u
-galleon	a=*:u#29.2
+galleon	a=*:u#28.2
 galleries	a=*:u#2.0
 gallery	a=*:b=LL-Q1860_(eng)-Vealhurl-gallery.wav#1.1
 galley	a=*:u#2.0
@@ -4160,8 +4160,8 @@ gazed	a=*:u
 gazetteer	a=*:b=LL-Q1860_(eng)-Vealhurl-gazetteer.wav#1.1
 gazing	a=*:u
 gearbox	a=*:u
-geek	a=*:u#146.1
-geese	a=*:u#18.2
+geek	a=*:u#140.1
+geese	a=*:u#17.2
 geld	a=*:b=LL-Q1860_(eng)-Vealhurl-geld.wav#1.1
 gelotology	a=*:b=LL-Q1860_(eng)-Vealhurl-gelotology.wav#1.1
 gem	a=*:u
@@ -4175,7 +4175,7 @@ genre	a=*:u
 gentle	a=*:u
 gentleman	a=*:u
 gentlemen	a=*:u
-genuine	a=*:u#26.0
+genuine	a=*:u#25.0
 geologist	a=*:b=LL-Q1860_(eng)-Vealhurl-geologist.wav#1.1
 geometry	a=*:u
 german	a=*:u=LL-Q1860_(eng)-Wodencafe-german.wav#3.2
@@ -4196,7 +4196,7 @@ ghouls	a=*:u=LL-Q1860_(eng)-Wodencafe-ghouls.wav#3.2
 gift	a=*:u
 gifts	a=*:u
 giggle	a=*:u
-gilder	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-gilder.wav#19.1
+gilder	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-gilder.wav#18.1
 gilt	a=*:u#2.0
 gimmick	a=*:b=LL-Q1860_(eng)-Vealhurl-gimmick.wav#1.1
 gin	a=*:u#11.3
@@ -4232,14 +4232,14 @@ glitch	a=*:b=LL-Q1860_(eng)-Vealhurl-glitch.wav#1.1
 glittering	a=*:u#2.0
 global	a=*:b=LL-Q1860_(eng)-Vealhurl-global.wav#1.1
 global warming	a=*:u=LL-Q1860_(eng)-Wodencafe-global_warming.wav#3.2
-globes	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-globes.wav#19.1
+globes	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-globes.wav#18.1
 glorious	a=*:u
 glossary	a=*:u#5.1
 glove	a=*:u
 glow	a=*:u
 glue	a=*:u
 glues	a=*:u=LL-Q1860_(eng)-Wodencafe-glues.wav#3.2
-gluttony	a=*:u#29.2
+gluttony	a=*:u#28.2
 gnarls	a=*:u=LL-Q1860_(eng)-Wodencafe-gnarls.wav#3.2
 gnaw	a=*:u
 gnawer	a=*:b=LL-Q1860_(eng)-Vealhurl-gnawer.wav#1.1
@@ -4249,7 +4249,7 @@ goat	a=*:u
 goatee	a=*:b=LL-Q1860_(eng)-Vealhurl-goatee.wav#1.1
 goatskin	a=*:u
 god	a=*:u
-goddess	a=*:u#136.1
+goddess	a=*:u#130.1
 gods	a=*:u
 goes	a=*:u
 going	a=*:u
@@ -4268,7 +4268,7 @@ good morning	a=*:u
 goodbye	a=*:u
 goods	a=*:u
 goos	a=*:u=LL-Q1860_(eng)-Wodencafe-goos.wav#3.2
-goose	a=*:u#127.0
+goose	a=*:u#121.0
 gopher	a=*:b=LL-Q1860_(eng)-Vealhurl-gopher.wav#1.1
 gorged	a=*:u#6.0
 gormless	a=*:u
@@ -4322,7 +4322,7 @@ gravity	a=*:u
 gray	a=*:u
 grazing	a=*:u=LL-Q1860_(eng)-Wodencafe-grazing.wav#3.2
 great	a=*:u#0.3
-greed	a=*:b#153.3
+greed	a=*:b#148.3
 greedy	a=*:b=LL-Q1860_(eng)-Vealhurl-greedy.wav#1.1
 green	a=*:u
 greens	a=*:u
@@ -4385,8 +4385,8 @@ guilt	a=*:b=LL-Q1860_(eng)-Vealhurl-guilt.wav#1.1
 guilty	a=*:u
 guitar	a=*:u#15.0
 gull	a=*:u
-gullet	a=*:u#51.5
-gumption	a=*:u#20.0
+gullet	a=*:u#50.5
+gumption	a=*:u#19.0
 gun	a=*:u
 guns	a=*:u
 guru	a=*:u#9.2
@@ -4414,11 +4414,11 @@ halts	a=*:u#10.1
 hamburger	a=*:b=LL-Q1860_(eng)-Vealhurl-hamburger.wav#1.1
 hamlet	a=*:b=LL-Q1860_(eng)-Vealhurl-hamlet.wav#1.1
 hammer	a=*:u
-hammered	a=*:u#57.5
-hammering	a=*:u#57.5
-hammers	a=*:u#57.5
+hammered	a=*:u#55.5
+hammering	a=*:u#55.5
+hammers	a=*:u#55.5
 hammock	a=*:b=LL-Q1860_(eng)-Vealhurl-hammock.wav#1.1
-hamster	a=*:b#115.3
+hamster	a=*:b#14.3
 hand	a=*:u
 handbag	a=*:b#13.4
 handcuff	a=*:u
@@ -4434,7 +4434,7 @@ handwaving	a=*:b=LL-Q1860_(eng)-Vealhurl-handwaving.wav#1.1
 handwritten	a=*:b=LL-Q1860_(eng)-Vealhurl-handwritten.wav#1.1
 handy	a=*:u
 hang	a=*:u
-hanged	a=*:u#20.0
+hanged	a=*:u#19.0
 hanging	a=*:u
 hangman	a=*:b=LL-Q1860_(eng)-Vealhurl-hangman.wav#1.1
 hangmen	a=*:u=LL-Q1860_(eng)-Wodencafe-hangmen.wav#3.2
@@ -4459,13 +4459,13 @@ hare	a=*:u
 harem	a=*:u
 hares	a=*:u#10.1
 hark	a=*:b=LL-Q1860_(eng)-Vealhurl-hark.wav#1.1
-harlot	a=*:u#29.2
+harlot	a=*:u#28.2
 harm	a=*:u
 harmful	a=*:u
 harmless	a=*:u
 harmonium	a=*:b=LL-Q1860_(eng)-Vealhurl-harmonium.wav#1.1
 harmony	a=*:u
-harness	a=*:u#36.7
+harness	a=*:u#35.7
 harp	a=*:b=LL-Q1860_(eng)-Vealhurl-harp.wav#1.1
 harpoons	a=*:u=LL-Q1860_(eng)-Wodencafe-harpoons.wav#3.2
 harpsichord	a=*:u
@@ -4486,7 +4486,7 @@ hat	a=*:u
 hatchery	a=*:b=LL-Q1860_(eng)-Vealhurl-hatchery.wav#1.1
 hatching	a=*:u=LL-Q1860_(eng)-Wodencafe-hatching.wav#3.2
 hate	a=*:u
-hated	a=*:u#113.0
+hated	a=*:u#109.0
 hath	a=*:u
 hats	a=*:u#2.0
 haulage	a=*:b=LL-Q1860_(eng)-Vealhurl-haulage.wav#1.1
@@ -4496,7 +4496,7 @@ having	a=*:u
 havoc	a=*:u#12.3
 hawk	a=*:u
 hawkish	a=*:b=LL-Q1860_(eng)-Vealhurl-hawkish.wav#1.1
-hay	a=*:u#16.0
+hay	a=*:u
 haystack	a=*:u#0.3
 hazard	a=*:u
 hazardous	a=*:u=LL-Q1860_(eng)-Vininn126-hazardous.wav#4.1
@@ -4543,11 +4543,11 @@ heil	a=*:b=LL-Q1860_(eng)-Vealhurl-heil.wav#1.1
 heir	a=*:u#2.0
 heiress	a=*:b=LL-Q1860_(eng)-Vealhurl-heiress.wav#1.1
 heirs	a=*:u#2.0
-heist	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-heist.wav#28.2
+heist	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-heist.wav#27.2
 held	a=*:u
 helium	a=*:u
 hell	a=*:u
-hell-bent	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-hell-bent.wav#19.2
+hell-bent	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-hell-bent.wav#18.2
 hello	a=*:u#0.3
 help	a=*:u
 helped	a=*:u
@@ -4601,7 +4601,7 @@ hindsight	a=*:b=LL-Q1860_(eng)-Vealhurl-hindsight.wav#1.1
 hinny	a=*:b=LL-Q1860_(eng)-Vealhurl-hinny.wav#1.1
 hip	a=*:u
 hired	a=*:u#2.0
-his	a=*:u#20.0
+his	a=*:u#19.0
 historian	a=*:b=LL-Q1860_(eng)-Vealhurl-historian.wav#1.1
 historically	a=*:u=LL-Q1860_(eng)-Vininn126-historically.wav#4.1
 history	a=*:u
@@ -4612,7 +4612,7 @@ hitman	a=*:b=LL-Q1860_(eng)-Vealhurl-hitman.wav#1.1
 hive	a=*:b=LL-Q1860_(eng)-Vealhurl-hive.wav#1.1
 hoar frost	a=*:u=En-us-hoar_frost.oga#7.1
 hoard	a=*:u
-hoax	a=*:u#123.0
+hoax	a=*:u#15.0
 hoisted	a=*:u#2.0
 hokum	a=*:b=LL-Q1860_(eng)-Vealhurl-hokum.wav#1.1
 hold	a=*:u
@@ -4630,13 +4630,13 @@ home	a=*:u
 home office	a=*:u#9.2
 homes	a=*:u
 hometown	a=*:b=LL-Q1860_(eng)-Vealhurl-hometown.wav#1.1
-homework	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-homework.wav#46.2
+homework	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-homework.wav#45.2
 homicide	a=*:b=LL-Q1860_(eng)-Vealhurl-homicide.wav#1.1
 homo	a=*:b=LL-Q1860_(eng)-Vealhurl-homo.wav#1.1
-homosexual	a=*:u#142.3
+homosexual	a=*:u#136.3
 hone	a=*:u
 honest	a=*:u#0.3
-honesty	a=*:u#16.0
+honesty	a=*:u
 honey	a=*:u
 honeymoon	a=*:u
 honeymoons	a=*:u=LL-Q1860_(eng)-Wodencafe-honeymoons.wav#3.2
@@ -4650,7 +4650,7 @@ honours	a=*:u#2.0
 hook	a=*:u
 hooked	a=*:u#0.3
 hooking	a=*:u
-hooligan	a=*:b#114.0
+hooligan	a=*:b#110.0
 hoops	a=*:b=LL-Q1860_(eng)-Vealhurl-hoops.wav#1.1
 hope	a=*:u
 hoped	a=*:u
@@ -4680,7 +4680,7 @@ host	a=*:u
 hostile	a=*:u
 hosts	a=*:u#2.0
 hot	a=*:u
-hot pants	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-hot_pants.wav#46.2
+hot pants	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-hot_pants.wav#45.2
 hotel	a=*:u
 hour	a=*:u
 hours	a=*:u
@@ -4709,7 +4709,7 @@ humidity	a=*:b=LL-Q1860_(eng)-Vealhurl-humidity.wav#1.1
 humility	a=*:b=LL-Q1860_(eng)-Vealhurl-humility.wav#1.1
 hummingbird	a=*:u
 humour	a=*:u
-hundred	a=*:u#70.0
+hundred	a=*:u#15.0
 hundreds	a=*:u
 hung	a=*:u
 hunger	a=*:u
@@ -4720,11 +4720,11 @@ hunting	a=*:u
 hurdle	a=*:u#5.1
 hurled	a=*:u#2.0
 hurried	a=*:u
-hurrying	a=*:u#16.0
+hurrying	a=*:u
 hurt	a=*:u
 hurts	a=*:u=LL-Q1860_(eng)-Wodencafe-hurts.wav#3.2
 husband	a=*:u
-huzzah	a=*:u#39.0
+huzzah	a=*:u#38.0
 hybridizing	a=*:u=LL-Q1860_(eng)-Wodencafe-hybridizing.wav#3.2
 hydrogen	a=*:u#11.3
 hymen	a=*:b=LL-Q1860_(eng)-Vealhurl-hymen.wav#1.1
@@ -4743,7 +4743,7 @@ ibis	a=*:b=LL-Q1860_(eng)-Vealhurl-ibis.wav#1.1
 ice	a=*:u
 ices	a=*:u=LL-Q1860_(eng)-Wodencafe-ices.wav#3.2
 ichthyology	a=*:u=LL-Q1860_(eng)-Vininn126-ichthyology.wav#4.1
-idea	a=*:u#20.0
+idea	a=*:u#19.0
 idealism	a=*:u=LL-Q1860_(eng)-Vininn126-idealism.wav#4.1
 ideas	a=*:u
 idem	a=*:b=LL-Q1860_(eng)-Vealhurl-idem.wav#1.1
@@ -4801,7 +4801,7 @@ impostor	a=*:u=En-us-impostor.oga#7.2
 impressed	a=*:u
 imprimatur	a=*:u#6.0
 imprisoned	a=*:u#2.0
-improbable	a=*:b=En-GB-improbable.ogg#59.1
+improbable	a=*:b=En-GB-improbable.ogg#57.1
 improper	a=*:b=LL-Q1860_(eng)-Vealhurl-improper.wav#1.1
 improve	a=*:u
 improved	a=*:u
@@ -4897,7 +4897,7 @@ inquisitive	a=*:b=LL-Q1860_(eng)-Vealhurl-inquisitive.wav#1.1
 insatiable	a=*:b=LL-Q1860_(eng)-Vealhurl-insatiable.wav#1.1
 insect	a=*:u
 insecticide	a=*:u=LL-Q1860_(eng)-Vininn126-insecticide.wav#4.1
-insects	a=*:u#16.0
+insects	a=*:u
 insensitive	a=*:b=LL-Q1860_(eng)-Vealhurl-insensitive.wav#1.1
 insidious	a=*:u=LL-Q1860_(eng)-Wodencafe-insidious.wav#3.2
 insight	a=*:u#2.0
@@ -4939,7 +4939,7 @@ interesting	a=*:u
 interests	a=*:u
 interlock	a=*:b=LL-Q1860_(eng)-Vealhurl-interlock.wav#1.1
 interloping	a=*:u
-interment	a=*:u#18.2
+interment	a=*:u#17.2
 intermission	a=*:b=LL-Q1860_(eng)-Vealhurl-intermission.wav#1.1
 interning	a=*:b=LL-Q1860_(eng)-Vealhurl-interning.wav#1.1
 interpolate	a=*:u=LL-Q1860_(eng)-Vininn126-interpolate.wav#4.1
@@ -4976,7 +4976,7 @@ invalidate	a=*:u=LL-Q1860_(eng)-Vininn126-invalidate.wav#4.1
 invariable	a=*:u
 invasion	a=*:u=LL-Q1860_(eng)-Wodencafe-invasion.wav#3.2
 invasions	a=*:u=LL-Q1860_(eng)-Wodencafe-invasions.wav#3.2
-inveigh	a=*:u#27.0
+inveigh	a=*:u#26.0
 invent	a=*:u
 invented	a=*:u#2.0
 inventing	a=*:u=En-us-inventing.oga#7.2
@@ -5007,8 +5007,8 @@ irrigations	a=*:u=LL-Q1860_(eng)-Wodencafe-irrigations.wav#3.2
 irritant	a=*:u=LL-Q1860_(eng)-Wodencafe-irritant.wav#3.2
 irritate	a=*:u
 is	a=*:u
-island	a=*:u#150.0
-islands	a=*:u#17.1
+island	a=*:u#145.0
+islands	a=*:u#16.1
 isle	a=*:u#2.0
 isn't	a=*:u
 isolate	a=*:u
@@ -5057,12 +5057,12 @@ jigsaw	a=*:b=LL-Q1860_(eng)-Vealhurl-jigsaw.wav#1.1
 jigsaws	a=*:u=LL-Q1860_(eng)-Wodencafe-jigsaws.wav#3.2
 jinks	a=*:b=LL-Q1860_(eng)-Vealhurl-jinks.wav#1.1
 jitters	a=*:u=LL-Q1860_(eng)-Wodencafe-jitters.wav#3.2
-jizz	a=*:b#23.1
+jizz	a=*:b#22.1
 job	a=*:u
 jobs	a=*:u=LL-Q1860_(eng)-Wodencafe-jobs.wav#3.2
 jockstrap	a=*:b=LL-Q1860_(eng)-Vealhurl-jockstrap.wav#1.1
 jocular	a=*:u
-jog	a=*:u#18.2
+jog	a=*:u#17.2
 joggle	a=*:b=LL-Q1860_(eng)-Vealhurl-joggle.wav#1.1
 join	a=*:u
 joined	a=*:u
@@ -5087,7 +5087,7 @@ judges	a=*:u
 judicial	a=*:u#2.0
 judicious	a=*:b=LL-Q1860_(eng)-Vealhurl-judicious.wav#1.1
 juggling	a=*:b=LL-Q1860_(eng)-Vealhurl-juggling.wav#1.1
-juice	a=*:u#100.3
+juice	a=*:u#97.3
 jump	a=*:u#8.0
 jumped	a=*:u
 jumping	a=*:u=LL-Q1860_(eng)-Wodencafe-jumping.wav#3.2
@@ -5102,8 +5102,8 @@ juxtapose	a=*:u#0.3
 juxtaposed	a=*:u#0.3
 juxtaposition	a=*:u#5.1
 kaddish	a=*:b=LL-Q1860_(eng)-Vealhurl-kaddish.wav#1.1
-kangaroo	a=*:u#97.1
-kapok	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-kapok.wav#19.2
+kangaroo	a=*:u#95.1
+kapok	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-kapok.wav#18.2
 keech	a=*:b=LL-Q1860_(eng)-Vealhurl-keech.wav#1.1
 keek	a=*:b=LL-Q1860_(eng)-Vealhurl-keek.wav#1.1
 keep	a=*:u
@@ -5152,7 +5152,7 @@ kissed	a=*:u
 kisses	a=*:u#2.0
 kissing	a=*:u#2.0
 kitchen	a=*:u#6.0
-kite	a=*:u#18.2
+kite	a=*:u#17.2
 kitten	a=*:u
 knapsack	a=*:u=LL-Q1860_(eng)-Vininn126-knapsack.wav#4.1
 knave	a=*:u#6.0
@@ -5184,9 +5184,9 @@ krypton	a=*:b=LL-Q1860_(eng)-Vealhurl-krypton.wav#1.1
 kudos	a=*:u#6.0
 kvetch	a=*:u#0.3
 lab	a=*:u=LL-Q1860_(eng)-Wodencafe-lab.wav#3.2
-label	a=*:u#71.3
-labels	a=*:u#21.5
-laboratory	a=*:u#26.0
+label	a=*:u#68.3
+labels	a=*:u#20.5
+laboratory	a=*:u#25.0
 laboured	a=*:u#2.0
 labouring	a=*:u#2.0
 lace	a=*:u
@@ -5282,13 +5282,13 @@ leapt	a=*:u#2.0
 learn	a=*:u
 learning	a=*:u
 learns	a=*:u#2.0
-learnt	a=*:b#24.3
+learnt	a=*:b#23.3
 lease	a=*:u#2.0
 leases	a=*:u=LL-Q1860_(eng)-Wodencafe-leases.wav#3.2
 leashes	a=*:u=LL-Q1860_(eng)-Wodencafe-leashes.wav#3.2
 least	a=*:u
 leather	a=*:u
-leathered	a=*:b=En-gb-leathered.ogg#112.1
+leathered	a=*:b=En-gb-leathered.ogg#108.1
 leave	a=*:u
 leaven	a=*:u
 leaves	a=*:u
@@ -5325,11 +5325,11 @@ letting	a=*:u
 lettuce	a=*:u
 levee	a=*:b=LL-Q1860_(eng)-Vealhurl-levee.wav#1.1
 level	a=*:u
-lever	a=*:u=En-us-lever.oga#99.3
+lever	a=*:u=En-us-lever.oga#96.3
 levers	a=*:u=LL-Q1860_(eng)-Wodencafe-levers.wav#3.2
 levities	a=*:u=LL-Q1860_(eng)-Wodencafe-levities.wav#3.2
 levity	a=*:b=LL-Q1860_(eng)-Vealhurl-levity.wav#1.1
-lewd	a=*:b#23.1
+lewd	a=*:b#22.1
 liable	a=*:u#8.0
 liaise	a=*:b=LL-Q1860_(eng)-Vealhurl-liaise.wav#1.1
 liaising	a=*:b=LL-Q1860_(eng)-Vealhurl-liaising.wav#1.1
@@ -5391,7 +5391,7 @@ linens	a=*:u=LL-Q1860_(eng)-Wodencafe-linens.wav#3.2
 lines	a=*:u
 lingering	a=*:u#2.0
 link	a=*:u
-linked	a=*:u#16.0
+linked	a=*:u
 links	a=*:u
 lion	a=*:u
 lioness	a=*:b=LL-Q1860_(eng)-Vealhurl-lioness.wav#1.1
@@ -5404,7 +5404,7 @@ liqueurs	a=*:u=LL-Q1860_(eng)-Wodencafe-liqueurs.wav#3.2
 liquid	a=*:u
 liquor	a=*:b=LL-Q1860_(eng)-Vealhurl-liquor.wav#1.1
 lira	a=*:b=LL-Q1860_(eng)-Vealhurl-lira.wav#1.1
-lisps	a=*:u#45.1
+lisps	a=*:u#44.1
 list	a=*:u
 listen	a=*:u
 listened	a=*:u
@@ -5424,7 +5424,7 @@ living	a=*:u
 living room	a=*:u=LL-Q1860_(eng)-Vininn126-living_room.wav#4.1
 lizard	a=*:u
 lo	a=*:u#2.0
-loaf	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-loaf.wav#28.2
+loaf	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-loaf.wav#27.2
 loan	a=*:u
 loaning	a=*:u=LL-Q1860_(eng)-Wodencafe-loaning.wav#3.2
 lobster	a=*:u
@@ -5464,7 +5464,7 @@ looms	a=*:u=LL-Q1860_(eng)-Wodencafe-looms.wav#3.2
 loose	a=*:u
 loosened	a=*:u#2.0
 loosening	a=*:u=LL-Q1860_(eng)-Wodencafe-loosening.wav#3.2
-loots	a=*:u=En-us-loots.wav#132.1
+loots	a=*:u=En-us-loots.wav#126.1
 lopes	a=*:u#7.1
 lords	a=*:u
 lore	a=*:u
@@ -5496,7 +5496,7 @@ lubricant	a=*:b=LL-Q1860_(eng)-Vealhurl-lubricant.wav#1.1
 luck	a=*:u
 ludicrous	a=*:u#0.1
 luggage	a=*:b=LL-Q1860_(eng)-Vealhurl-luggage.wav#1.1
-lumbago	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-lumbago.wav#19.2
+lumbago	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-lumbago.wav#18.2
 lumber	a=*:u
 lumberjack	a=*:u=LL-Q1860_(eng)-Vininn126-lumberjack.wav#4.1
 lunacy	a=*:u#6.0
@@ -5506,7 +5506,7 @@ lung	a=*:u
 lunges	a=*:u=LL-Q1860_(eng)-Wodencafe-lunges.wav#3.2
 lungs	a=*:u#2.0
 lurid	a=*:u
-lute	a=*:b#23.1
+lute	a=*:b#22.1
 lutetium	a=*:u=LL-Q1860_(eng)-Vininn126-lutetium.wav#4.1
 lying	a=*:u
 lynch	a=*:b=LL-Q1860_(eng)-Vealhurl-lynch.wav#1.1
@@ -5571,7 +5571,7 @@ mandatory	a=*:u
 mandolin	a=*:u#5.1
 mandolins	a=*:u=LL-Q1860_(eng)-Wodencafe-mandolins.wav#3.2
 manganese	a=*:b=LL-Q1860_(eng)-Vealhurl-manganese.wav#1.1
-manger	a=*:b#24.3
+manger	a=*:b#23.3
 mango	a=*:u#5.1
 mangoes	a=*:u=LL-Q1860_(eng)-Wodencafe-mangoes.wav#3.2
 mangos	a=*:u=LL-Q1860_(eng)-Wodencafe-mangos.wav#3.2
@@ -5612,7 +5612,7 @@ marked	a=*:u
 market	a=*:u
 marks	a=*:u
 markup	a=*:u
-maroon	a=*:b#24.3
+maroon	a=*:b#23.3
 marriage	a=*:u
 married	a=*:u
 mars	a=*:u#2.0
@@ -5627,7 +5627,7 @@ mascot	a=*:b=LL-Q1860_(eng)-Vealhurl-mascot.wav#1.1
 masculine	a=*:u#6.0
 mask	a=*:u#5.1
 mass	a=*:u
-massacre	a=*:u#21.5
+massacre	a=*:u#20.5
 masses	a=*:u
 masseur	a=*:b=LL-Q1860_(eng)-Vealhurl-masseur.wav#1.1
 master	a=*:u
@@ -5635,20 +5635,20 @@ master's degree	a=*:u#9.2
 mastered	a=*:u#2.0
 masterpiece	a=*:u
 masters	a=*:u
-masturbate	a=*:u=En-us-masturbate.oga#89.1
-matches	a=*:u#17.1
+masturbate	a=*:u=En-us-masturbate.oga#87.1
+matches	a=*:u#16.1
 mate	a=*:u
 material	a=*:u
 materials	a=*:u
 mathematics	a=*:u
 mating	a=*:b=LL-Q1860_(eng)-Vealhurl-mating.wav#1.1
-matrices	a=*:u=LL-Q1860_(eng)-Persent101-matrices.wav#128.1
+matrices	a=*:u=LL-Q1860_(eng)-Persent101-matrices.wav#122.1
 matrimony	a=*:u=LL-Q1860_(eng)-Vininn126-matrimony.wav#4.1
 matrix	a=*:u
 matters	a=*:u
 mattress	a=*:u
 maturity	a=*:u#2.0
-maundering	a=*:u#31.3
+maundering	a=*:u#30.3
 mauve	a=*:u=En-us-mauve2.ogg
 maverick	a=*:u
 maw	a=*:u=LL-Q1860_(eng)-Wodencafe-maw.wav#3.2
@@ -5656,7 +5656,7 @@ maws	a=*:u=LL-Q1860_(eng)-Wodencafe-maws.wav#3.2
 maybe	a=*:u
 mayday	a=*:u#6.0
 mayhem	a=*:u#5.1
-mayonnaise	a=*:u#18.2
+mayonnaise	a=*:u#17.2
 mayor	a=*:u
 me	a=*:u
 meadow	a=*:u
@@ -5671,7 +5671,7 @@ meant	a=*:u
 measure	a=*:u#11.3
 measures	a=*:u
 meat	a=*:u
-medal	a=*:b#24.3
+medal	a=*:b#23.3
 meddle	a=*:u#2.0
 mediate	a=*:b=LL-Q1860_(eng)-Vealhurl-mediate.wav#1.1
 medic	a=*:b=LL-Q1860_(eng)-Vealhurl-medic.wav#1.1
@@ -5686,14 +5686,14 @@ meed	a=*:b=LL-Q1860_(eng)-Vealhurl-meed.wav#1.1
 meet	a=*:u
 meeting	a=*:u
 meets	a=*:u#2.0
-meitnerium	a=*:u#42.2
+meitnerium	a=*:u#41.2
 melancholy	a=*:u
 melon	a=*:u
 melt	a=*:u
 melting	a=*:u=LL-Q1860_(eng)-Wodencafe-melting.wav#3.2
 member	a=*:u
 members	a=*:u
-memento	a=*:u#66.0
+memento	a=*:u#64.0
 memorial	a=*:b=LL-Q1860_(eng)-Vealhurl-memorial.wav#1.1
 memories	a=*:u#2.0
 memorize	a=*:u
@@ -5708,7 +5708,7 @@ mentioned	a=*:u
 mentions	a=*:u#2.0
 menu	a=*:u
 meows	a=*:u=LL-Q1860_(eng)-Wodencafe-meows.wav#3.2
-mercenary	a=*:b#24.3
+mercenary	a=*:b#23.3
 merchandising	a=*:b=LL-Q1860_(eng)-Vealhurl-merchandising.wav#1.1
 merchant	a=*:u#5.1
 mercury	a=*:u
@@ -5737,7 +5737,7 @@ micro-	a=*:u
 microwave	a=*:b=LL-Q1860_(eng)-Vealhurl-microwave.wav#1.1
 middle	a=*:u
 midge	a=*:b=LL-Q1860_(eng)-Vealhurl-midge.wav#1.1
-midget	a=*:u#22.0
+midget	a=*:u#21.0
 midnight	a=*:u
 midwife	a=*:b=LL-Q1860_(eng)-Vealhurl-midwife.wav#1.1
 mien	a=*:b=LL-Q1860_(eng)-Vealhurl-mien.wav#1.1
@@ -5754,8 +5754,8 @@ milk	a=*:u
 milks	a=*:u=LL-Q1860_(eng)-Wodencafe-milks.wav#3.2
 mill	a=*:u#8.0
 miller	a=*:u
-milliard	a=*:b#126.3
-million	a=*:b#60.3
+milliard	a=*:b#14.3
+million	a=*:b#58.3
 mills	a=*:u#2.0
 mimeographs	a=*:u=LL-Q1860_(eng)-Wodencafe-mimeographs.wav#3.2
 minaret	a=*:u=LL-Q1860_(eng)-Vininn126-minaret.wav#4.1
@@ -5814,7 +5814,7 @@ mitigate	a=*:u
 mixed	a=*:u
 mixing	a=*:u#2.0
 moaned	a=*:u#2.0
-mobile	a=*:b#60.3
+mobile	a=*:b#58.3
 mobster	a=*:b=LL-Q1860_(eng)-Vealhurl-mobster.wav#1.1
 mock	a=*:u#11.3
 mocking	a=*:u#2.0
@@ -5877,7 +5877,7 @@ motherboard	a=*:u
 motherfucker	a=*:u
 motherhood	a=*:u=LL-Q1860_(eng)-Wodencafe-motherhood.wav#3.2
 motion	a=*:u
-motion sickness	a=*:u=LL-Q1860_(eng)-Neøn-motion_sickness.wav#75.2
+motion sickness	a=*:u=LL-Q1860_(eng)-Neøn-motion_sickness.wav#72.2
 motioned	a=*:u#2.0
 motions	a=*:u#2.0
 motleys	a=*:u=LL-Q1860_(eng)-Wodencafe-motleys.wav#3.2
@@ -5932,17 +5932,17 @@ mussel	a=*:u
 must	a=*:u
 mustard	a=*:u
 musters	a=*:u=LL-Q1860_(eng)-Wodencafe-musters.wav#3.2
-musty	a=*:u#45.3
+musty	a=*:u#44.3
 mutilate	a=*:b=LL-Q1860_(eng)-Vealhurl-mutilate.wav#1.1
 mutiny	a=*:b=LL-Q1860_(eng)-Vealhurl-mutiny.wav#1.1
 mutton	a=*:u
 my	a=*:u
 mycology	a=*:b=LL-Q1860_(eng)-Vealhurl-mycology.wav#1.1
-myrrh	a=*:u#29.2
+myrrh	a=*:u#28.2
 myself	a=*:u
 mysterious	a=*:u
 mystery	a=*:u
-mysticism	a=*:b#58.2
+mysticism	a=*:b#56.2
 myth	a=*:u#2.0
 mythology	a=*:u
 nag	a=*:b=LL-Q1860_(eng)-Vealhurl-nag.wav#1.1
@@ -5953,14 +5953,14 @@ name	a=*:u
 named	a=*:u
 names	a=*:u
 nanny	a=*:b=LL-Q1860_(eng)-Vealhurl-nanny.wav#1.1
-nanny goat	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-nanny_goat.wav#46.2
+nanny goat	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-nanny_goat.wav#45.2
 nano-	a=*:b=LL-Q1860_(eng)-Vealhurl-nano-.wav#1.1
 napalm	a=*:b=LL-Q1860_(eng)-Vealhurl-napalm.wav#1.1
 napes	a=*:b=LL-Q1860_(eng)-Vealhurl-napes.wav#1.1
 napkin	a=*:b=LL-Q1860_(eng)-Vealhurl-napkin.wav#1.1
 narrate	a=*:b=LL-Q1860_(eng)-Vealhurl-narrate.wav#1.1
 narrow	a=*:u
-nary	a=*:u#29.2
+nary	a=*:u#28.2
 nascent	a=*:u#6.0
 nasty	a=*:u#2.0
 nation	a=*:u
@@ -6044,7 +6044,7 @@ nihilism	a=*:u#12.3
 nineteen	a=*:u#15.0
 ninety	a=*:u#15.0
 niobium	a=*:b=LL-Q1860_(eng)-Vealhurl-niobium.wav#1.1
-nip in the bud	a=*:u#51.0
+nip in the bud	a=*:u#50.0
 nitpick	a=*:u#6.0
 nitrogen	a=*:u
 nix	a=*:u
@@ -6063,7 +6063,7 @@ noodles	a=*:u#0.3
 normal	a=*:u
 north	a=*:u
 nose	a=*:u
-nosegay	a=*:u=En-us-nosegay.flac#41.1
+nosegay	a=*:u=En-us-nosegay.flac#40.1
 noses	a=*:u#2.0
 not	a=*:u
 notable	a=*:u#2.0
@@ -6074,7 +6074,7 @@ nothingness	a=*:u=LL-Q1860_(eng)-Vininn126-nothingness.wav#4.1
 notice	a=*:u
 noticed	a=*:u
 noticing	a=*:u#2.0
-notification	a=*:u=En-us-notification.oga#17.1
+notification	a=*:u=En-us-notification.oga#16.1
 notify	a=*:b=LL-Q1860_(eng)-Vealhurl-notify.wav#1.1
 noting	a=*:u#2.0
 notion	a=*:u
@@ -6088,7 +6088,7 @@ nowhere	a=*:u
 nowt	a=*:b=LL-Q1860_(eng)-Vealhurl-nowt.wav#1.1
 nozzle	a=*:b=LL-Q1860_(eng)-Vealhurl-nozzle.wav#1.1
 nuisance	a=*:u
-number	a=*:u#20.0
+number	a=*:u#19.0
 numbered	a=*:u#2.0
 numbering	a=*:u=LL-Q1860_(eng)-Wodencafe-numbering.wav#3.2
 numbers	a=*:u
@@ -6117,10 +6117,10 @@ obeyed	a=*:u
 obfuscated	a=*:u#0.3
 obituary	a=*:b=LL-Q1860_(eng)-Vealhurl-obituary.wav#1.1
 objection	a=*:u
-objections	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-objections.wav#28.2
+objections	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-objections.wav#27.2
 objects	a=*:u=LL-Q1860_(eng)-Wodencafe-objects.wav#3.2
 objurgate	a=*:b=LL-Q1860_(eng)-Vealhurl-objurgate.wav#1.1
-obligatory	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-obligatory.wav#19.1
+obligatory	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-obligatory.wav#18.1
 obliged	a=*:u
 obnoxious	a=*:b=LL-Q1860_(eng)-Vealhurl-obnoxious.wav#1.1
 obscured	a=*:u#2.0
@@ -6159,7 +6159,7 @@ octane	a=*:b=LL-Q1860_(eng)-Vealhurl-octane.wav#1.1
 octopus	a=*:u
 odors	a=*:u#10.1
 of	a=*:u
-of one's own accord	a=*:u#17.1
+of one's own accord	a=*:u#16.1
 offend	a=*:b=LL-Q1860_(eng)-Vealhurl-offend.wav#1.1
 offensive	a=*:u#2.0
 offer	a=*:u
@@ -6172,7 +6172,7 @@ offices	a=*:u
 official	a=*:u
 officially	a=*:u#9.2
 officials	a=*:u#2.0
-offing	a=*:b#40.0
+offing	a=*:b#39.0
 offside	a=*:u
 offspring	a=*:b=LL-Q1860_(eng)-Vealhurl-offspring.wav#1.1
 often	a=*:u
@@ -6221,7 +6221,7 @@ optimism	a=*:u
 optional	a=*:b=LL-Q1860_(eng)-Vealhurl-optional.wav#1.1
 or	a=*:u
 orange	a=*:b#13.4
-orangutan	a=*:u#39.0
+orangutan	a=*:u#38.0
 orator	a=*:b=LL-Q1860_(eng)-Vealhurl-orator.wav#1.1
 orbital	a=*:u=LL-Q1860_(eng)-Wodencafe-orbital.wav#3.2
 order	a=*:u
@@ -6265,7 +6265,7 @@ outlaws	a=*:u=LL-Q1860_(eng)-Wodencafe-outlaws.wav#3.2
 outline	a=*:u#2.0
 outnumber	a=*:b=LL-Q1860_(eng)-Vealhurl-outnumber.wav#1.1
 outpost	a=*:u=LL-Q1860_(eng)-Vininn126-outpost.wav#4.1
-outrage	a=*:u#42.2
+outrage	a=*:u#41.2
 outran	a=*:u=LL-Q1860_(eng)-Wodencafe-outran.wav#3.2
 outsmart	a=*:b=LL-Q1860_(eng)-Vealhurl-outsmart.wav#1.1
 outspoken	a=*:u=LL-Q1860_(eng)-Vininn126-outspoken.wav#4.1
@@ -6273,7 +6273,7 @@ ouzel	a=*:b=LL-Q1860_(eng)-Vealhurl-ouzel.wav#1.1
 oval	a=*:b=LL-Q1860_(eng)-Vealhurl-oval.wav#1.1
 oven	a=*:u
 over	a=*:u
-overall	a=*:u#85.0
+overall	a=*:u#82.0
 overalls	a=*:u
 overawe	a=*:b=LL-Q1860_(eng)-Vealhurl-overawe.wav#1.1
 overcame	a=*:u=LL-Q1860_(eng)-Wodencafe-overcame.wav#3.2
@@ -6304,7 +6304,7 @@ overthrown	a=*:u#2.0
 overtook	a=*:u#2.0
 overview	a=*:b=LL-Q1860_(eng)-Vealhurl-overview.wav#1.1
 overwhelmed	a=*:u#2.0
-overzealous	a=*:u=LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-overzealous.wav#56.1
+overzealous	a=*:u=LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-overzealous.wav#54.1
 ow	a=*:u
 owed	a=*:u
 owing	a=*:u
@@ -6352,13 +6352,13 @@ panacea	a=*:u#6.0
 pancake	a=*:u
 pancakes	a=*:u=LL-Q1860_(eng)-Wodencafe-pancakes.wav#3.2
 pancreas	a=*:b=LL-Q1860_(eng)-Vealhurl-pancreas.wav#1.1
-panda car	a=*:u#17.1
-pandeism	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-pandeism.wav#19.1
+panda car	a=*:u#16.1
+pandeism	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-pandeism.wav#18.1
 pandemic	a=*:b=LL-Q1860_(eng)-Vealhurl-pandemic.wav#1.1
 pander	a=*:u#0.3
 pangs	a=*:u#2.0
 panpsychism	a=*:b=LL-Q1860_(eng)-Vealhurl-panpsychism.wav#1.1
-pansy	a=*:u=LL-Q1860_(eng)-StalJosA-pansy.wav#131.2
+pansy	a=*:u=LL-Q1860_(eng)-StalJosA-pansy.wav#125.2
 pantheism	a=*:u=LL-Q1860_(eng)-Vininn126-pantheism.wav#4.1
 panther	a=*:b=LL-Q1860_(eng)-Vealhurl-panther.wav#1.1
 panting	a=*:u#2.0
@@ -6415,7 +6415,7 @@ passenger	a=*:u
 passes	a=*:u
 passim	a=*:u
 passing	a=*:u
-passkey	a=*:b#48.3
+passkey	a=*:b#47.3
 passport	a=*:u
 password	a=*:b=LL-Q1860_(eng)-Vealhurl-password.wav#1.1
 past	a=*:u
@@ -6425,7 +6425,7 @@ patch	a=*:u
 patches	a=*:u
 paternity	a=*:b=LL-Q1860_(eng)-Vealhurl-paternity.wav#1.1
 path	a=*:u
-pathetic	a=*:u#16.0
+pathetic	a=*:u
 paths	a=*:u
 patient	a=*:u
 patients	a=*:u#2.0
@@ -6540,13 +6540,13 @@ petulant	a=*:b=LL-Q1860_(eng)-Vealhurl-petulant.wav#1.1
 pharaoh	a=*:b=LL-Q1860_(eng)-Vealhurl-pharaoh.wav#1.1
 pheasant	a=*:u
 phenomena	a=*:u#8.0
-phenomenon	a=*:b#87.3
+phenomenon	a=*:b#85.3
 philosophical	a=*:u=LL-Q1860_(eng)-Vininn126-philosophical.wav#4.1
 philosophies	a=*:u=LL-Q1860_(eng)-Wodencafe-philosophies.wav#3.2
 philosophy	a=*:u
-phoned	a=*:u#21.5
-phones	a=*:u#21.5
-phoning	a=*:u#21.5
+phoned	a=*:u#20.5
+phones	a=*:u#20.5
+phoning	a=*:u#20.5
 phosphorus	a=*:u
 photograph	a=*:u
 photographs	a=*:u#2.0
@@ -6571,7 +6571,7 @@ pie	a=*:u
 piece	a=*:u
 pieces	a=*:u
 pierce	a=*:u
-pierced	a=*:u#16.0
+pierced	a=*:u
 piercing	a=*:u#2.0
 pig	a=*:u
 pigeon	a=*:u
@@ -6602,7 +6602,7 @@ pithy	a=*:b=LL-Q1860_(eng)-Vealhurl-pithy.wav#1.1
 pitied	a=*:u#2.0
 pities	a=*:u=LL-Q1860_(eng)-Wodencafe-pities.wav#3.2
 pitiful	a=*:u
-pivotal	a=*:u#26.0
+pivotal	a=*:u#25.0
 pixel	a=*:b=LL-Q1860_(eng)-Vealhurl-pixel.wav#1.1
 pizzazz	a=*:u
 place	a=*:u
@@ -6662,7 +6662,7 @@ plunks	a=*:u=LL-Q1860_(eng)-Wodencafe-plunks.wav#3.2
 plural	a=*:u#2.0
 plutonium	a=*:u
 pneumonia	a=*:b=LL-Q1860_(eng)-Vealhurl-pneumonia.wav#1.1
-pneumonoultramicroscopicsilicovolcanoconiosis	a=*:u#122.0
+pneumonoultramicroscopicsilicovolcanoconiosis	a=*:u#117.0
 pocket	a=*:u
 pockets	a=*:u#2.0
 poem	a=*:b#14.3
@@ -6713,7 +6713,7 @@ porcupine	a=*:b=LL-Q1860_(eng)-Vealhurl-porcupine.wav#1.1
 pores	a=*:u#10.1
 pork	a=*:u
 port	a=*:u
-portal	a=*:u#26.0
+portal	a=*:u#25.0
 porter	a=*:b=LL-Q1860_(eng)-Vealhurl-porter.wav#1.1
 portly	a=*:b=LL-Q1860_(eng)-Vealhurl-portly.wav#1.1
 portrait	a=*:u
@@ -6728,15 +6728,15 @@ postage	a=*:b=LL-Q1860_(eng)-Vealhurl-postage.wav#1.1
 postcard	a=*:u
 posted	a=*:u
 posterity	a=*:u#2.0
-posterize	a=*:u=LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-posterize.wav#56.1
+posterize	a=*:u=LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-posterize.wav#54.1
 posting	a=*:b=LL-Q1860_(eng)-Vealhurl-posting.wav#1.1
 postpone	a=*:u#5.1
 postponed	a=*:u#2.0
 postprandial	a=*:u
-posts	a=*:u#16.0
+posts	a=*:u
 postscript	a=*:u#10.1
 pot	a=*:u
-potassium	a=*:u#16.3
+potassium	a=*:u#11.3
 potato	a=*:u
 potency	a=*:b=LL-Q1860_(eng)-Vealhurl-potency.wav#1.1
 potentate	a=*:b=LL-Q1860_(eng)-Vealhurl-potentate.wav#1.1
@@ -6747,7 +6747,7 @@ pound	a=*:u
 pounds	a=*:u
 pour	a=*:u
 poured	a=*:u
-pouring	a=*:u#16.0
+pouring	a=*:u
 pout	a=*:b=LL-Q1860_(eng)-Vealhurl-pout.wav#1.1
 poverties	a=*:u=LL-Q1860_(eng)-Wodencafe-poverties.wav#3.2
 poverty	a=*:u
@@ -6770,9 +6770,9 @@ prayed	a=*:u
 prayer	a=*:u
 prayers	a=*:u
 preach	a=*:b=LL-Q1860_(eng)-Vealhurl-preach.wav#1.1
-preaching	a=*:u#16.0
+preaching	a=*:u
 precede	a=*:b=LL-Q1860_(eng)-Vealhurl-precede.wav#1.1
-preceded	a=*:u#16.0
+preceded	a=*:u
 precedence	a=*:u
 preceding	a=*:u
 precision	a=*:b=LL-Q1860_(eng)-Vealhurl-precision.wav#1.1
@@ -6832,7 +6832,7 @@ pride	a=*:u
 priest	a=*:u
 priesthood	a=*:u#2.0
 priests	a=*:u
-primate	a=*:u#84.0
+primate	a=*:u#81.0
 prime	a=*:u=LL-Q1860_(eng)-Wodencafe-prime.wav#3.2
 primrose	a=*:b=LL-Q1860_(eng)-Vealhurl-primrose.wav#1.1
 prince	a=*:u
@@ -6876,7 +6876,7 @@ profile	a=*:b=LL-Q1860_(eng)-Vealhurl-profile.wav#1.1
 profit	a=*:u
 profits	a=*:u
 profound	a=*:u
-program	a=*:u#106.0
+program	a=*:u#118.0
 progress	a=*:b#13.4
 prohibited	a=*:u#2.0
 project	a=*:u
@@ -6915,7 +6915,7 @@ prospects	a=*:u#2.0
 prosthesis	a=*:u=En-us-prosthesis.oga#7.1
 prostitute	a=*:u
 protactinium	a=*:u=LL-Q1860_(eng)-Vininn126-protactinium.wav#4.1
-protagonist	a=*:u#26.0
+protagonist	a=*:u#25.0
 protect	a=*:u
 protected	a=*:u
 protection	a=*:u
@@ -6940,7 +6940,7 @@ prudent	a=*:u#2.0
 prudential	a=*:b=LL-Q1860_(eng)-Vealhurl-prudential.wav#1.1
 prudish	a=*:b=LL-Q1860_(eng)-Vealhurl-prudish.wav#1.1
 pseudoscience	a=*:b=LL-Q1860_(eng)-Vealhurl-pseudoscience.wav#1.1
-psychiatrist	a=*:u#22.0
+psychiatrist	a=*:u#21.0
 psychology	a=*:u
 puberties	a=*:u=LL-Q1860_(eng)-Wodencafe-puberties.wav#3.2
 puberty	a=*:b=LL-Q1860_(eng)-Vealhurl-puberty.wav#1.1
@@ -6967,7 +6967,7 @@ puncture	a=*:u
 pundit	a=*:u#6.0
 punish	a=*:u
 punishment	a=*:u
-punk	a=*:u=En-us-punk.oga#139.1
+punk	a=*:u=En-us-punk.oga#133.1
 punting	a=*:u=LL-Q1860_(eng)-Wodencafe-punting.wav#3.2
 pup	a=*:u
 pupil	a=*:u#2.0
@@ -7014,14 +7014,14 @@ quartz	a=*:u
 queen	a=*:u
 quest	a=*:u
 question	a=*:u
-question mark	a=*:u=En-us-question_mark.mp3#37.2
+question mark	a=*:u=En-us-question_mark.mp3#36.2
 questioned	a=*:u
 questioning	a=*:u#2.0
 questions	a=*:u
 quick	a=*:u
 quicksilver	a=*:b=LL-Q1860_(eng)-Vealhurl-quicksilver.wav#1.1
 quiet	a=*:u
-quip	a=*:b=LL-Q1860_(eng)-Mélange_a_trois-quip.wav#74.1
+quip	a=*:b=LL-Q1860_(eng)-Mélange_a_trois-quip.wav#71.1
 quit	a=*:u
 quite	a=*:u
 quitting	a=*:u
@@ -7032,7 +7032,7 @@ quota	a=*:b=LL-Q1860_(eng)-Vealhurl-quota.wav#1.1
 quotation	a=*:u
 quoted	a=*:u
 quoth	a=*:u#2.0
-qword	a=*:b#145.3
+qword	a=*:b#139.3
 rabbit	a=*:u
 rabble	a=*:u#0.3
 rabies	a=*:b=LL-Q1860_(eng)-Vealhurl-rabies.wav#1.1
@@ -7044,7 +7044,7 @@ racehorse	a=*:b=LL-Q1860_(eng)-Vealhurl-racehorse.wav#1.1
 races	a=*:u
 racewalking	a=*:u=LL-Q1860_(eng)-Wodencafe-racewalking.wav#3.2
 racing	a=*:u=En-us-racing.oga#7.2
-racism	a=*:u#29.2
+racism	a=*:u#28.2
 rack	a=*:u
 raconteur	a=*:u#6.0
 radar	a=*:u#5.1
@@ -7054,9 +7054,9 @@ radiator	a=*:u
 radicalism	a=*:b=LL-Q1860_(eng)-Vealhurl-radicalism.wav#1.1
 radii	a=*:u#5.1
 radio	a=*:u
-radiology	a=*:u=LL-Q1860_(eng)-Simplificationalizer-radiology.wav#130.2
+radiology	a=*:u=LL-Q1860_(eng)-Simplificationalizer-radiology.wav#124.2
 radiotherapy	a=*:u=LL-Q1860_(eng)-Wodencafe-radiotherapy.wav#3.2
-radish	a=*:u#155.3
+radish	a=*:u#150.3
 radius	a=*:u#5.1
 radon	a=*:b=LL-Q1860_(eng)-Vealhurl-radon.wav#1.1
 raffle	a=*:u
@@ -7090,7 +7090,7 @@ rambling	a=*:b=LL-Q1860_(eng)-Vealhurl-rambling.wav#1.1
 ramp	a=*:u
 rampart	a=*:u#5.1
 ran	a=*:u
-ranch	a=*:u#95.3
+ranch	a=*:u#93.3
 rancour	a=*:u=LL-Q1860_(eng)-Vininn126-rancour.wav#4.1
 randomly	a=*:b=LL-Q1860_(eng)-Vealhurl-randomly.wav#1.1
 rang	a=*:u
@@ -7100,7 +7100,7 @@ ranks	a=*:u
 ransack	a=*:b=LL-Q1860_(eng)-Vealhurl-ransack.wav#1.1
 ransom	a=*:b=LL-Q1860_(eng)-Vealhurl-ransom.wav#1.1
 rapid	a=*:u
-rapine	a=*:u#27.0
+rapine	a=*:u#26.0
 rapscallion	a=*:u#5.1
 raptor	a=*:b=LL-Q1860_(eng)-Vealhurl-raptor.wav#1.1
 rarely	a=*:u
@@ -7155,7 +7155,7 @@ reasons	a=*:u
 rebels	a=*:u#2.0
 rebounds	a=*:u=LL-Q1860_(eng)-Wodencafe-rebounds.wav#3.2
 rebuke	a=*:u
-rebus	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-rebus.wav#19.2
+rebus	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-rebus.wav#18.2
 recall	a=*:u
 recalled	a=*:u
 recede	a=*:b=LL-Q1860_(eng)-Vealhurl-recede.wav#1.1
@@ -7183,10 +7183,10 @@ recollect	a=*:u#2.0
 recommend	a=*:u
 recommendation	a=*:b=LL-Q1860_(eng)-Vealhurl-recommendation.wav#1.1
 recommended	a=*:u#8.0
-recondite	a=*:b=En-uk-recondite.oga#54.1
+recondite	a=*:b=En-uk-recondite.oga#52.1
 reconsider	a=*:u=LL-Q1860_(eng)-Vininn126-reconsider.wav#4.1
 recorded	a=*:u
-recording	a=*:u#17.1
+recording	a=*:u#16.1
 records	a=*:u
 recover	a=*:u
 recovered	a=*:u
@@ -7252,8 +7252,8 @@ relaxing	a=*:b=LL-Q1860_(eng)-Vealhurl-relaxing.wav#1.1
 relays	a=*:u=LL-Q1860_(eng)-Wodencafe-relays.wav#3.2
 release	a=*:u
 released	a=*:u#8.0
-relent	a=*:b=LL-Q1860_(eng)-Mélange_a_trois-relent.wav#74.1
-relentless	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-relentless.wav#28.2
+relent	a=*:b=LL-Q1860_(eng)-Mélange_a_trois-relent.wav#71.1
+relentless	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-relentless.wav#27.2
 relentlessness	a=*:b=LL-Q1860_(eng)-Vealhurl-relentlessness.wav#1.1
 relict	a=*:b=LL-Q1860_(eng)-Vealhurl-relict.wav#1.1
 relied	a=*:u#2.0
@@ -7334,11 +7334,11 @@ requirements	a=*:u
 requires	a=*:u
 requiring	a=*:u#2.0
 requisite	a=*:u#2.0
-requite	a=*:u#17.1
+requite	a=*:u#16.1
 reran	a=*:u=LL-Q1860_(eng)-Wodencafe-reran.wav#3.2
 rescued	a=*:u#2.0
 research	a=*:u
-researcher	a=*:u=En-US-researcher.ogg#91.1
+researcher	a=*:u=En-US-researcher.ogg#89.1
 researches	a=*:u#2.0
 resemblance	a=*:b=LL-Q1860_(eng)-Vealhurl-resemblance.wav#1.1
 resembled	a=*:u#2.0
@@ -7360,7 +7360,7 @@ resolve	a=*:u
 resolved	a=*:u
 resonates	a=*:u
 resorted	a=*:u#2.0
-resounding	a=*:b#40.0
+resounding	a=*:b#39.0
 resource	a=*:u
 respected	a=*:u#2.0
 respecting	a=*:u=LL-Q1860_(eng)-Wodencafe-respecting.wav#3.2
@@ -7406,8 +7406,8 @@ revelation	a=*:u
 revelations	a=*:u#2.0
 revenge	a=*:u
 reversed	a=*:u#2.0
-review	a=*:u#21.5
-reviews	a=*:u#21.5
+review	a=*:u#20.5
+reviews	a=*:u#20.5
 revise	a=*:u
 revising	a=*:b=LL-Q1860_(eng)-Vealhurl-revising.wav#1.1
 revitalize	a=*:b=LL-Q1860_(eng)-Vealhurl-revitalize.wav#1.1
@@ -7440,8 +7440,8 @@ rifle	a=*:u
 rigging	a=*:b=LL-Q1860_(eng)-Vealhurl-rigging.wav#1.1
 right	a=*:u
 righteousness	a=*:u#2.0
-rightful	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-rightful.wav#28.2
-rightfully	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-rightfully.wav#46.2
+rightful	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-rightful.wav#27.2
+rightfully	a=*:u=LL-Q1860_(eng)-Flame,_not_lame-rightfully.wav#45.2
 rights	a=*:u
 rile	a=*:b=LL-Q1860_(eng)-Vealhurl-rile.wav#1.1
 rim	a=*:u
@@ -7470,7 +7470,7 @@ roast	a=*:u
 roasted	a=*:u#2.0
 rob	a=*:u
 robbed	a=*:u#2.0
-robber	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-robber.wav#28.2
+robber	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-robber.wav#27.2
 robbery	a=*:u#2.0
 robin	a=*:u
 robot	a=*:u
@@ -7481,7 +7481,7 @@ rod	a=*:u
 rode	a=*:u
 rodent	a=*:u=LL-Q1860_(eng)-Wodencafe-rodent.wav#3.2
 rodents	a=*:u=LL-Q1860_(eng)-Wodencafe-rodents.wav#3.2
-roentgenium	a=*:u#27.1
+roentgenium	a=*:u#26.1
 rogue	a=*:u
 roguish	a=*:b=LL-Q1860_(eng)-Vealhurl-roguish.wav#1.1
 role	a=*:u#2.0
@@ -7523,7 +7523,7 @@ royalty	a=*:u
 rub	a=*:u
 rubbed	a=*:u#2.0
 rubber	a=*:u
-rubber band	a=*:u#36.7
+rubber band	a=*:u#35.7
 rubbernecking	a=*:u=En-us-rubbernecking.oga#7.2
 rubbing	a=*:u#2.0
 rubbish	a=*:u#10.1
@@ -7554,11 +7554,11 @@ rye	a=*:u
 saber	a=*:b=LL-Q1860_(eng)-Vealhurl-saber.wav#1.1
 sabre	a=*:b=LL-Q1860_(eng)-Vealhurl-sabre.wav#1.1
 sack	a=*:u
-sacred	a=*:u#78.3
+sacred	a=*:u#75.3
 sacrifice	a=*:u
 sacrificed	a=*:u#2.0
 sacrifices	a=*:u#2.0
-sacrilege	a=*:u#63.2
+sacrilege	a=*:u#61.2
 sacrum	a=*:b=LL-Q1860_(eng)-Vealhurl-sacrum.wav#1.1
 sad	a=*:u
 safari	a=*:u=LL-Q1860_(eng)-Wodencafe-safari.wav#3.2
@@ -7633,7 +7633,7 @@ scalpel	a=*:u=En-us-scalpel.oga#7.2
 scam	a=*:b=LL-Q1860_(eng)-Vealhurl-scam.wav#1.1
 scamp	a=*:b=LL-Q1860_(eng)-Vealhurl-scamp.wav#1.1
 scan	a=*:u
-scandium	a=*:u#35.0
+scandium	a=*:u#34.0
 scanning	a=*:u#2.0
 scanty	a=*:u
 scarcity	a=*:b=LL-Q1860_(eng)-Vealhurl-scarcity.wav#1.1
@@ -7642,7 +7642,7 @@ scared	a=*:u
 scarp	a=*:b=LL-Q1860_(eng)-Vealhurl-scarp.wav#1.1
 scary	a=*:u
 scattered	a=*:u
-scavenger	a=*:b#140.1
+scavenger	a=*:b#134.1
 scene	a=*:u
 scenes	a=*:u
 scent	a=*:u
@@ -7650,10 +7650,10 @@ sceptre	a=*:b=LL-Q1860_(eng)-Vealhurl-sceptre.wav#1.1
 schadenfreude	a=*:u#6.0
 scheme	a=*:u
 schism	a=*:u#6.0
-schlep	a=*:u#67.3
-schlepps	a=*:u#45.1
+schlep	a=*:u#65.3
+schlepps	a=*:u#44.1
 schmaltz	a=*:b=LL-Q1860_(eng)-Vealhurl-schmaltz.wav#1.1
-scholars	a=*:u#16.0
+scholars	a=*:u
 school	a=*:b#13.4
 schoolchild	a=*:b=LL-Q1860_(eng)-Vealhurl-schoolchild.wav#1.1
 science	a=*:u
@@ -7678,8 +7678,8 @@ scrap	a=*:u#2.0
 scratch	a=*:u#0.3
 scrawny	a=*:u
 screamed	a=*:u#2.0
-screeds	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-screeds.wav#19.1
-screen	a=*:u#36.0
+screeds	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-screeds.wav#18.1
+screen	a=*:u#35.0
 screw	a=*:u
 screwed	a=*:u
 scribble	a=*:b=LL-Q1860_(eng)-Vealhurl-scribble.wav#1.1
@@ -7689,7 +7689,7 @@ scum	a=*:u
 scythe	a=*:u
 sea	a=*:u
 seaboard	a=*:b=LL-Q1860_(eng)-Vealhurl-seaboard.wav#1.1
-seaborgium	a=*:b=En-uk-seaborgium.oga#101.0
+seaborgium	a=*:b=En-uk-seaborgium.oga#98.0
 seagull	a=*:u
 seal	a=*:u
 seals	a=*:u#2.0
@@ -7740,7 +7740,7 @@ selected	a=*:u
 selection	a=*:u
 selenium	a=*:b=LL-Q1860_(eng)-Vealhurl-selenium.wav#1.1
 self	a=*:u
-self-righteous	a=*:u=LL-Q1860_(eng)-Grendelkhan-self-righteous.wav#73.2
+self-righteous	a=*:u=LL-Q1860_(eng)-Grendelkhan-self-righteous.wav#70.2
 selfish	a=*:u
 selfishness	a=*:b=LL-Q1860_(eng)-Vealhurl-selfishness.wav#1.1
 selfless	a=*:u
@@ -7762,7 +7762,7 @@ separated	a=*:u
 separation	a=*:u#8.0
 seppuku	a=*:b=LL-Q1860_(eng)-Vealhurl-seppuku.wav#1.1
 septillion	a=*:u#12.3
-sequel	a=*:u#30.2
+sequel	a=*:u#29.2
 seraph	a=*:b=LL-Q1860_(eng)-Vealhurl-seraph.wav#1.1
 seraphim	a=*:b#14.3
 serendipity	a=*:u
@@ -7834,7 +7834,7 @@ shepherds	a=*:u#2.0
 shew	a=*:b=LL-Q1860_(eng)-Vealhurl-shew.wav#1.1
 shield	a=*:u
 shields	a=*:u#2.0
-shill	a=*:u#92.3
+shill	a=*:u#90.3
 shilling	a=*:u#12.3
 shin	a=*:u#11.3
 shine	a=*:u
@@ -7850,7 +7850,7 @@ shirk	a=*:u
 shirt	a=*:u
 shirts	a=*:u#2.0
 shit	a=*:u
-shite	a=*:b#23.1
+shite	a=*:b#22.1
 shiver	a=*:u
 shocked	a=*:u#2.0
 shocking	a=*:u#2.0
@@ -7863,12 +7863,12 @@ shooting	a=*:b#14.3
 shoots	a=*:u#2.0
 shopkeeper	a=*:b#13.8
 shoplift	a=*:b=LL-Q1860_(eng)-Vealhurl-shoplift.wav#1.1
-shoplifter	a=*:u=LL-Q1860_(eng)-Grendelkhan-shoplifter.wav#73.2
+shoplifter	a=*:u=LL-Q1860_(eng)-Grendelkhan-shoplifter.wav#70.2
 shore	a=*:u
 shores	a=*:u
 short	a=*:u
 shorten	a=*:b=LL-Q1860_(eng)-Vealhurl-shorten.wav#1.1
-shorts	a=*:u#17.1
+shorts	a=*:u#16.1
 shot	a=*:u
 shoulder	a=*:u
 shoulder blade	a=*:b=LL-Q1860_(eng)-Vealhurl-shoulder_blade.wav#1.1
@@ -7889,10 +7889,10 @@ shuck	a=*:u#5.1
 shucks	a=*:b=LL-Q1860_(eng)-Vealhurl-shucks.wav#1.1
 shuffle	a=*:u
 shunned	a=*:u
-shush	a=*:u#39.0
+shush	a=*:u#38.0
 shut	a=*:u
 shutterbug	a=*:u
-shuttle	a=*:u#26.0
+shuttle	a=*:u#25.0
 shuttles	a=*:u=LL-Q1860_(eng)-Wodencafe-shuttles.wav#3.2
 sic	a=*:u#2.0
 sickle	a=*:u
@@ -7905,7 +7905,7 @@ sides	a=*:u
 sidewalk	a=*:u
 siding	a=*:b=LL-Q1860_(eng)-Vealhurl-siding.wav#1.1
 siege	a=*:u
-sieged	a=*:u#69.0
+sieged	a=*:u#67.0
 sieve	a=*:u
 sighed	a=*:u
 sighs	a=*:u=LL-Q1860_(eng)-Wodencafe-sighs.wav#3.2
@@ -7919,7 +7919,7 @@ signpost	a=*:b=LL-Q1860_(eng)-Vealhurl-signpost.wav#1.1
 signs	a=*:u
 silenced	a=*:u#2.0
 silent	a=*:u
-silicon	a=*:u#35.0
+silicon	a=*:u#34.0
 silk	a=*:u
 silky	a=*:u=LL-Q1860_(eng)-Vininn126-silky.wav#4.1
 silly	a=*:u
@@ -8018,7 +8018,7 @@ smiled	a=*:u
 smiling	a=*:u
 smith	a=*:u
 smitten	a=*:u#2.0
-smocking	a=*:b=En-uk-smocking.oga#54.1
+smocking	a=*:b=En-uk-smocking.oga#52.1
 smoke	a=*:u
 smoked	a=*:u#2.0
 smoking	a=*:u
@@ -8043,7 +8043,7 @@ snowflake	a=*:u
 snowflakes	a=*:u=LL-Q1860_(eng)-Wodencafe-snowflakes.wav#3.2
 snows	a=*:u#2.0
 snowstorm	a=*:u
-soap	a=*:u#80.0
+soap	a=*:u#77.0
 sober	a=*:u
 sobriety	a=*:b=LL-Q1860_(eng)-Vealhurl-sobriety.wav#1.1
 soccer	a=*:b=LL-Q1860_(eng)-Vealhurl-soccer.wav#1.1
@@ -8102,10 +8102,10 @@ soybean	a=*:b=LL-Q1860_(eng)-Vealhurl-soybean.wav#1.1
 space	a=*:u
 spaces	a=*:u=LL-Q1860_(eng)-Wodencafe-spaces.wav#3.2
 spade	a=*:u
-spades	a=*:u#38.1
+spades	a=*:u#37.1
 spam	a=*:b=LL-Q1860_(eng)-Vealhurl-spam.wav#1.1
 span	a=*:u#5.1
-spanking	a=*:u#143.1
+spanking	a=*:u#137.1
 spans	a=*:u=LL-Q1860_(eng)-Wodencafe-spans.wav#3.2
 spare	a=*:u
 spared	a=*:u#2.0
@@ -8167,7 +8167,7 @@ spool	a=*:u
 spoon	a=*:u
 sport	a=*:u
 sporting	a=*:b=LL-Q1860_(eng)-Vealhurl-sporting.wav#1.1
-sports	a=*:u#17.1
+sports	a=*:u#16.1
 sportsman	a=*:b=LL-Q1860_(eng)-Vealhurl-sportsman.wav#1.1
 spot	a=*:u
 spotlight	a=*:u=LL-Q1860_(eng)-Vininn126-spotlight.wav#4.1
@@ -8298,7 +8298,7 @@ stories	a=*:u
 stork	a=*:u
 storm	a=*:u
 storms	a=*:u#2.0
-story	a=*:u#52.3
+story	a=*:u#14.3
 storyteller	a=*:u
 stout	a=*:u
 stove	a=*:u
@@ -8309,7 +8309,7 @@ straightened	a=*:u#2.0
 straightforward	a=*:u#9.2
 straining	a=*:u#2.0
 strand	a=*:u
-strands	a=*:u#20.0
+strands	a=*:u#19.0
 strange	a=*:u
 stranger	a=*:u
 strangers	a=*:u
@@ -8330,7 +8330,7 @@ stretch	a=*:u
 stretched	a=*:u
 stretches	a=*:u#2.0
 strew	a=*:b=LL-Q1860_(eng)-Vealhurl-strew.wav#1.1
-strewed	a=*:u#20.0
+strewed	a=*:u#19.0
 strewn	a=*:u
 stria	a=*:b=LL-Q1860_(eng)-Vealhurl-stria.wav#1.1
 stricken	a=*:u#2.0
@@ -8340,8 +8340,8 @@ strike	a=*:u
 strikes	a=*:u#2.0
 striking	a=*:u
 string	a=*:u
-strip	a=*:u#64.0
-stripe	a=*:u#64.0
+strip	a=*:u#62.0
+stripe	a=*:u#62.0
 stripes	a=*:u#2.0
 stripped	a=*:u#2.0
 strips	a=*:u#2.0
@@ -8357,7 +8357,7 @@ strolling	a=*:u
 strolls	a=*:u
 strong	a=*:u
 stronghold	a=*:u
-strontium	a=*:u#27.1
+strontium	a=*:u#26.1
 strove	a=*:b=LL-Q1860_(eng)-Vealhurl-strove.wav#1.1
 struck	a=*:u
 struggle	a=*:u
@@ -8381,12 +8381,12 @@ stupid	a=*:u
 stupidity	a=*:u#2.0
 styled	a=*:u#2.0
 suave	a=*:b=LL-Q1860_(eng)-Vealhurl-suave.wav#1.1
-subclass	a=*:b#48.3
+subclass	a=*:b#47.3
 subdued	a=*:u#2.0
-subjected	a=*:u#16.0
+subjected	a=*:u
 subjugate	a=*:u=LL-Q1860_(eng)-Vininn126-subjugate.wav#4.1
 submarine	a=*:b=LL-Q1860_(eng)-Vealhurl-submarine.wav#1.1
-submenu	a=*:b#48.3
+submenu	a=*:b#47.3
 suborn	a=*:b=LL-Q1860_(eng)-Vealhurl-suborn.wav#1.1
 subscription	a=*:b=LL-Q1860_(eng)-Vealhurl-subscription.wav#1.1
 subsequent	a=*:u#2.0
@@ -8441,21 +8441,21 @@ summary	a=*:u#2.0
 summer	a=*:u
 summit	a=*:u
 summits	a=*:u#2.0
-summon	a=*:u#18.2
+summon	a=*:u#17.2
 summoned	a=*:u
 sumps	a=*:u
 sun	a=*:u=En-us-Sun.ogg
 sundial	a=*:b=LL-Q1860_(eng)-Vealhurl-sundial.wav#1.1
 sundown	a=*:b=LL-Q1860_(eng)-Vealhurl-sundown.wav#1.1
 sunflower	a=*:b=LL-Q1860_(eng)-Vealhurl-sunflower.wav#1.1
-sung	a=*:u#18.2
+sung	a=*:u#17.2
 sunk	a=*:u#0.3
 sunset	a=*:u
 sunshine	a=*:u
 superb	a=*:u#2.0
 superficial	a=*:u#2.0
 superfluous	a=*:u#0.3
-supermarket	a=*:b#23.1
+supermarket	a=*:b#22.1
 supersede	a=*:u#7.1
 superstition	a=*:u
 superstitious	a=*:u#2.0
@@ -8469,9 +8469,9 @@ supplying	a=*:u
 support	a=*:u
 supported	a=*:u
 supporting	a=*:u#2.0
-suppose	a=*:u#20.0
+suppose	a=*:u#19.0
 supposing	a=*:u#2.0
-suppressed	a=*:u#16.0
+suppressed	a=*:u
 surface	a=*:u
 surfaces	a=*:u#2.0
 surfer	a=*:b=LL-Q1860_(eng)-Vealhurl-surfer.wav#1.1
@@ -8485,7 +8485,7 @@ surprised	a=*:u
 surprising	a=*:u#8.0
 surrender	a=*:u
 surrendered	a=*:u#2.0
-surreptitious	a=*:u#29.2
+surreptitious	a=*:u#28.2
 surreptitiously	a=*:u
 surround	a=*:u
 surrounded	a=*:u
@@ -8510,7 +8510,7 @@ swastika	a=*:u#9.2
 swatting	a=*:u
 swear	a=*:u
 sweat	a=*:u
-sweater	a=*:u#71.3
+sweater	a=*:u#68.3
 sweeping	a=*:b=LL-Q1860_(eng)-Vealhurl-sweeping.wav#1.1
 sweet	a=*:u
 sweetheart	a=*:u
@@ -8536,9 +8536,9 @@ sympathy	a=*:u
 symposium	a=*:u=LL-Q1860_(eng)-Vininn126-symposium.wav#4.1
 synonym	a=*:u
 syphilis	a=*:u=LL-Q1860_(eng)-Wodencafe-syphilis.wav#3.2
-syringe	a=*:u#108.3
+syringe	a=*:u#104.3
 system	a=*:u
-systems	a=*:u#17.1
+systems	a=*:u#16.1
 table	a=*:u
 tablecloth	a=*:u=LL-Q1860_(eng)-Vininn126-tablecloth.wav#4.1
 tables	a=*:u
@@ -8583,13 +8583,13 @@ teacher	a=*:u
 teachers	a=*:u=LL-Q1860_(eng)-Wodencafe-teachers.wav#3.2
 teaching	a=*:u
 team	a=*:u
-teams	a=*:u#17.1
+teams	a=*:u#16.1
 teapot	a=*:b#14.3
 tearing	a=*:u#2.0
 tears	a=*:u=LL-Q1860_(eng)-Wodencafe-tears.wav#3.2
 tease	a=*:u
 teaspoon	a=*:u
-technetium	a=*:u#148.1
+technetium	a=*:u#142.1
 technician	a=*:b=LL-Q1860_(eng)-Vealhurl-technician.wav#1.1
 technology	a=*:b=LL-Q1860_(eng)-Vealhurl-technology.wav#1.1
 teed	a=*:b=LL-Q1860_(eng)-Vealhurl-teed.wav#1.1
@@ -8597,7 +8597,7 @@ teenager	a=*:u
 teeth	a=*:u
 teething	a=*:b=LL-Q1860_(eng)-Vealhurl-teething.wav#1.1
 telephone	a=*:u
-tell	a=*:u#20.0
+tell	a=*:u#19.0
 teller	a=*:b=LL-Q1860_(eng)-Vealhurl-teller.wav#1.1
 telling	a=*:u
 tells	a=*:u
@@ -8639,8 +8639,8 @@ test	a=*:u
 tested	a=*:u
 testified	a=*:u#2.0
 testify	a=*:b=LL-Q1860_(eng)-Vealhurl-testify.wav#1.1
-testing	a=*:b=En-uk-testing.oga#43.0
-tethering	a=*:b#121.0
+testing	a=*:b=En-uk-testing.oga#42.0
+tethering	a=*:b#116.0
 tetracontagon	a=*:u=En-us-tetracontagon.oga#7.2
 text	a=*:u
 textbook	a=*:u
@@ -8648,7 +8648,7 @@ textual	a=*:b=LL-Q1860_(eng)-Vealhurl-textual.wav#1.1
 thallium	a=*:u=LL-Q1860_(eng)-Vininn126-thallium.wav#4.1
 than	a=*:u
 thank	a=*:u
-thank you	a=*:u=En-us-thank_you_1.ogg#18.2
+thank you	a=*:u=En-us-thank_you_1.ogg#17.2
 thanks	a=*:u
 that	a=*:u
 theater	a=*:u#2.0
@@ -8683,8 +8683,8 @@ thinkable	a=*:u#9.2
 thinking	a=*:u
 thinks	a=*:u
 thirst	a=*:u
-thirsty	a=*:u#44.0
-thirteen	a=*:u#52.0
+thirsty	a=*:u#43.0
+thirteen	a=*:u#15.0
 thirty	a=*:u#15.0
 this	a=*:u#11.3
 thon	a=*:b=LL-Q1860_(eng)-Vealhurl-thon.wav#1.1
@@ -8695,7 +8695,7 @@ thou	a=*:u
 though	a=*:u
 thought	a=*:u
 thoughts	a=*:u
-thousand	a=*:u#52.0
+thousand	a=*:u#15.0
 thousands	a=*:u
 thread	a=*:u#0.3
 threadbare	a=*:b=LL-Q1860_(eng)-Vealhurl-threadbare.wav#1.1
@@ -8729,7 +8729,7 @@ throws	a=*:u#2.0
 thrusting	a=*:u#2.0
 thrusts	a=*:u
 thug	a=*:b=LL-Q1860_(eng)-Vealhurl-thug.wav#1.1
-thulium	a=*:u=En-us-thulium.oga#27.1
+thulium	a=*:u=En-us-thulium.oga#26.1
 thumb	a=*:u#0.3
 thumbing	a=*:u
 thumps	a=*:u=LL-Q1860_(eng)-Wodencafe-thumps.wav#3.2
@@ -8738,7 +8738,7 @@ thunderbolt	a=*:u=LL-Q1860_(eng)-Vininn126-thunderbolt.wav#4.1
 thunders	a=*:u=LL-Q1860_(eng)-Wodencafe-thunders.wav#3.2
 thunk	a=*:u
 thus	a=*:u
-thwart	a=*:b=En-uk-thwart.oga#107.1
+thwart	a=*:b=En-uk-thwart.oga#103.1
 thy	a=*:u
 tide	a=*:u
 tides	a=*:u#2.0
@@ -8779,7 +8779,7 @@ toil	a=*:u
 toiled	a=*:u#2.0
 told	a=*:u
 tolerate	a=*:u
-toll	a=*:u#77.1
+toll	a=*:u#74.1
 tombs	a=*:u=LL-Q1860_(eng)-Wodencafe-tombs.wav#3.2
 tombstone	a=*:u
 tomorrow	a=*:u
@@ -8792,7 +8792,7 @@ tooth	a=*:u
 tooth fairy	a=*:u=En-us-tooth_fairy.oga#7.1
 toothache	a=*:u
 toothbrush	a=*:u
-toothpaste	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-toothpaste.wav#28.2
+toothpaste	a=*:u=LL-Q1860_(eng)-Arlo_Barnes-toothpaste.wav#27.2
 toothpick	a=*:b=LL-Q1860_(eng)-Vealhurl-toothpick.wav#1.1
 top	a=*:u
 topic	a=*:u
@@ -8807,7 +8807,7 @@ torrents	a=*:u#2.0
 tortoise	a=*:u
 torture	a=*:u#8.0
 tossed	a=*:u#2.0
-tosser	a=*:b=En-uk-tosser2.ogg#62.1
+tosser	a=*:b=En-uk-tosser2.ogg#60.1
 total	a=*:u
 totem	a=*:b=LL-Q1860_(eng)-Vealhurl-totem.wav#1.1
 totter	a=*:b=LL-Q1860_(eng)-Vealhurl-totter.wav#1.1
@@ -8833,7 +8833,7 @@ track	a=*:u
 trackless	a=*:b=LL-Q1860_(eng)-Vealhurl-trackless.wav#1.1
 trade	a=*:u
 trade union	a=*:b#13.4
-trading	a=*:u#42.2
+trading	a=*:u#41.2
 tradition	a=*:u
 traditions	a=*:u=LL-Q1860_(eng)-Wodencafe-traditions.wav#3.2
 tragedy	a=*:u
@@ -8866,20 +8866,20 @@ transpose	a=*:u=LL-Q1860_(eng)-Vininn126-transpose.wav#4.1
 transverse	a=*:b=LL-Q1860_(eng)-Vealhurl-transverse.wav#1.1
 trap	a=*:u
 trapdoor	a=*:b=LL-Q1860_(eng)-Vealhurl-trapdoor.wav#1.1
-traumatise	a=*:u#18.2
+traumatise	a=*:u#17.2
 travel	a=*:u
 travelers	a=*:u#2.0
 travelled	a=*:u
 traveller	a=*:u#8.0
 travellers	a=*:u#2.0
 travelling	a=*:u
-travelogue	a=*:u=LL-Q1860_(eng)-TurtleMedicine-travelogue.wav#133.2
+travelogue	a=*:u=LL-Q1860_(eng)-TurtleMedicine-travelogue.wav#127.2
 travels	a=*:u#2.0
 traverse	a=*:b=LL-Q1860_(eng)-Vealhurl-traverse.wav#1.1
 travesty	a=*:u=En-us-travesty.oga#7.1
 tray	a=*:u
 trays	a=*:u=LL-Q1860_(eng)-Wodencafe-trays.wav#3.2
-tread	a=*:u#18.2
+tread	a=*:u#17.2
 treasure	a=*:u
 treasurer	a=*:u
 treasures	a=*:u#8.0
@@ -8917,7 +8917,7 @@ troglodyte	a=*:u#6.0
 trombone	a=*:u#5.1
 troops	a=*:u
 trophy	a=*:b=LL-Q1860_(eng)-Vealhurl-trophy.wav#1.1
-trouble	a=*:u#20.0
+trouble	a=*:u#19.0
 troubled	a=*:u
 troubles	a=*:u
 trousers	a=*:u
@@ -8933,20 +8933,20 @@ trunks	a=*:u#2.0
 trust	a=*:u
 trusted	a=*:u
 trusting	a=*:u#2.0
-trusts	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-trusts.wav#19.1
+trusts	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-trusts.wav#18.1
 truth	a=*:u
 try	a=*:u
 trying	a=*:u
 tsunami	a=*:b=LL-Q1860_(eng)-Vealhurl-tsunami.wav#1.1
-tube	a=*:b#61.3
+tube	a=*:b#59.3
 tubes	a=*:u
-tumbleweed	a=*:u#17.1
+tumbleweed	a=*:u#16.1
 tumbling	a=*:u#2.0
 tummies	a=*:u=LL-Q1860_(eng)-Wodencafe-tummies.wav#3.2
 tumult	a=*:u#0.3
 tumults	a=*:u#0.3
 tune	a=*:u#2.0
-tungsten	a=*:u#27.1
+tungsten	a=*:u#26.1
 tunnel	a=*:u#5.1
 turducken	a=*:b=LL-Q1860_(eng)-Vealhurl-turducken.wav#1.1
 turkey	a=*:u
@@ -9020,7 +9020,7 @@ unfortunately	a=*:u
 unfriendly	a=*:u#9.2
 unfroze	a=*:u=LL-Q1860_(eng)-Wodencafe-unfroze.wav#3.2
 unfrozen	a=*:u=LL-Q1860_(eng)-Wodencafe-unfrozen.wav#3.2
-ungodly	a=*:u=En-us-ungodly.mp3#37.2
+ungodly	a=*:u=En-us-ungodly.mp3#36.2
 ungulate	a=*:u=LL-Q1860_(eng)-Wodencafe-ungulate.wav#3.2
 unify	a=*:b=LL-Q1860_(eng)-Vealhurl-unify.wav#1.1
 unimaginable	a=*:b=LL-Q1860_(eng)-Vealhurl-unimaginable.wav#1.1
@@ -9044,7 +9044,7 @@ unspoken	a=*:u
 untangle	a=*:u#0.3
 untie	a=*:b=LL-Q1860_(eng)-Vealhurl-untie.wav#1.1
 unto	a=*:u
-unwonted	a=*:u#39.0
+unwonted	a=*:u#38.0
 up	a=*:u
 up-to-date	a=*:u
 update	a=*:u
@@ -9054,7 +9054,7 @@ uproar	a=*:u
 ups	a=*:u
 uranium	a=*:u
 urban	a=*:b=LL-Q1860_(eng)-Vealhurl-urban.wav#1.1
-urge	a=*:u#29.2
+urge	a=*:u#28.2
 urged	a=*:u
 urging	a=*:u#2.0
 us	a=*:u
@@ -9088,11 +9088,11 @@ validate	a=*:b=LL-Q1860_(eng)-Vealhurl-validate.wav#1.1
 validation	a=*:b=LL-Q1860_(eng)-Vealhurl-validation.wav#1.1
 valley	a=*:u
 valuation	a=*:u=LL-Q1860_(eng)-Vininn126-valuation.wav#4.1
-value	a=*:u#20.0
+value	a=*:u#19.0
 valued	a=*:u#2.0
 valve	a=*:b=LL-Q1860_(eng)-Vealhurl-valve.wav#1.1
 van	a=*:u
-vanadium	a=*:u#27.1
+vanadium	a=*:u#26.1
 vane	a=*:b=LL-Q1860_(eng)-Vealhurl-vane.wav#1.1
 vanish	a=*:b=LL-Q1860_(eng)-Vealhurl-vanish.wav#1.1
 vanished	a=*:u
@@ -9110,7 +9110,7 @@ veal	a=*:u
 vector	a=*:u
 vegetable	a=*:u
 vegetables	a=*:u#2.0
-vehicle	a=*:u#26.0
+vehicle	a=*:u#25.0
 vein	a=*:u
 veins	a=*:u=LL-Q1860_(eng)-Wodencafe-veins.wav#3.2
 velocity	a=*:u
@@ -9127,7 +9127,7 @@ veracious	a=*:b=LL-Q1860_(eng)-Vealhurl-veracious.wav#1.1
 veracity	a=*:u=LL-Q1860_(eng)-Vininn126-veracity.wav#4.1
 verb	a=*:u
 verbatim	a=*:u#0.3
-verbose	a=*:u#110.10
+verbose	a=*:u#106.10
 verbosity	a=*:u#7.1
 verboten	a=*:b=LL-Q1860_(eng)-Vealhurl-verboten.wav#1.1
 verdict	a=*:u#2.0
@@ -9159,7 +9159,7 @@ via	a=*:u=LL-Q1860_(eng)-Wodencafe-via.wav#3.2
 viaduct	a=*:u=LL-Q1860_(eng)-Wodencafe-viaduct.wav#3.2
 viaducts	a=*:u=LL-Q1860_(eng)-Wodencafe-viaducts.wav#3.2
 vials	a=*:u=LL-Q1860_(eng)-Wodencafe-vials.wav#3.2
-vibe coding	a=*:u=LL-Q1860_(eng)-Neøn-vibe_coding.wav#75.2
+vibe coding	a=*:u=LL-Q1860_(eng)-Neøn-vibe_coding.wav#72.2
 vibration	a=*:u#5.1
 vibrations	a=*:u=LL-Q1860_(eng)-Wodencafe-vibrations.wav#3.2
 vicar	a=*:u=LL-Q1860_(eng)-Wodencafe-vicar.wav#3.2
@@ -9182,7 +9182,7 @@ vigour	a=*:u#2.0
 vilify	a=*:u
 village	a=*:u
 villager	a=*:b=LL-Q1860_(eng)-Vealhurl-villager.wav#1.1
-villain	a=*:u#26.0
+villain	a=*:u#25.0
 vim	a=*:u#11.3
 vinegar	a=*:u
 vinegars	a=*:u=LL-Q1860_(eng)-Wodencafe-vinegars.wav#3.2
@@ -9208,7 +9208,7 @@ visitor	a=*:u
 visitors	a=*:u
 visits	a=*:u#6.0
 visor	a=*:u#5.1
-vitamin	a=*:u#18.2
+vitamin	a=*:u#17.2
 viticulture	a=*:u=LL-Q1860_(eng)-Wodencafe-viticulture.wav#3.2
 vituperate	a=*:b=LL-Q1860_(eng)-Vealhurl-vituperate.wav#1.1
 vixen	a=*:u
@@ -9237,14 +9237,14 @@ vowel	a=*:u
 vows	a=*:u#2.0
 voyage	a=*:u
 vulture	a=*:u
-vulva	a=*:u#119.2
+vulva	a=*:u#114.2
 vying	a=*:b=LL-Q1860_(eng)-Vealhurl-vying.wav#1.1
 waffle	a=*:u
 wage	a=*:u
 wager	a=*:u#2.0
 wages	a=*:u
 wagon	a=*:u
-wagtail	a=*:u#105.1
+wagtail	a=*:u#102.1
 wailing	a=*:u#2.0
 waist	a=*:b=LL-Q1860_(eng)-Vealhurl-waist.wav#1.1
 waistcoat	a=*:u
@@ -9261,10 +9261,10 @@ walking	a=*:u
 walks	a=*:u
 wall	a=*:u
 walls	a=*:u
-wander	a=*:u#16.0
+wander	a=*:u
 wandered	a=*:u
 wandering	a=*:u
-wanker	a=*:b=En-uk-wanker2.ogg#62.1
+wanker	a=*:b=En-uk-wanker2.ogg#60.1
 wankers	a=*:u=LL-Q1860_(eng)-Wodencafe-wankers.wav#3.2
 wanna	a=*:u
 want	a=*:u
@@ -9294,7 +9294,7 @@ wary	a=*:b=LL-Q1860_(eng)-Vealhurl-wary.wav#1.1
 was	a=*:u
 wash	a=*:u
 washed	a=*:u
-washer	a=*:u#36.0
+washer	a=*:u#35.0
 wasp	a=*:u
 waste	a=*:u
 watch	a=*:u
@@ -9310,7 +9310,7 @@ watermelon	a=*:u
 waters	a=*:u
 watershed	a=*:u
 wave	a=*:u
-waved	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-waved.wav#19.1
+waved	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-waved.wav#18.1
 wavelength	a=*:u
 waves	a=*:u
 waving	a=*:u#8.0
@@ -9331,7 +9331,7 @@ weakenings	a=*:u=LL-Q1860_(eng)-Wodencafe-weakenings.wav#3.2
 weakness	a=*:u
 wealth	a=*:u
 weapon	a=*:u
-weaponry	a=*:b=LL-Q1860_(eng)-عُثمان_(Middle_river_exports)-weaponry.wav#135.2
+weaponry	a=*:b=LL-Q1860_(eng)-عُثمان_(Middle_river_exports)-weaponry.wav#129.2
 weapons	a=*:u
 wearing	a=*:u
 wears	a=*:u#2.0
@@ -9350,7 +9350,7 @@ weeds	a=*:u#6.0
 week	a=*:u
 weekend	a=*:u
 weekly	a=*:u
-weeks	a=*:u#20.0
+weeks	a=*:u#19.0
 weep	a=*:u
 weeping	a=*:u
 weigh	a=*:u
@@ -9388,7 +9388,7 @@ whereof	a=*:b=LL-Q1860_(eng)-Vealhurl-whereof.wav#1.1
 wherever	a=*:u
 which	a=*:u
 while	a=*:u
-whilst	a=*:b=LL-Q1860_(eng)-Back_ache-whilst.wav#72.1
+whilst	a=*:b=LL-Q1860_(eng)-Back_ache-whilst.wav#69.1
 whim	a=*:b=LL-Q1860_(eng)-Vealhurl-whim.wav#1.1
 whimper	a=*:u
 whimsical	a=*:u
@@ -9401,7 +9401,7 @@ whistle	a=*:u
 white	a=*:u
 who	a=*:u
 whooping	a=*:b=LL-Q1860_(eng)-Vealhurl-whooping.wav#1.1
-whoops	a=*:b=En-uk-whoops.oga#43.0
+whoops	a=*:b=En-uk-whoops.oga#42.0
 whopping	a=*:u
 whorehouse	a=*:b=LL-Q1860_(eng)-Vealhurl-whorehouse.wav#1.1
 whosoever	a=*:u
@@ -9461,7 +9461,7 @@ withal	a=*:u=LL-Q1860_(eng)-Wodencafe-withal.wav#3.2
 withdraw	a=*:u
 withdrawn	a=*:u
 withdrew	a=*:u#2.0
-wither	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-wither.wav#19.1
+wither	a=*:b=LL-Q1860_(eng)-I_learned_some_phrases-wither.wav#18.1
 withered	a=*:u#2.0
 withheld	a=*:u#2.0
 withhold	a=*:u#6.0
@@ -9501,7 +9501,7 @@ workers	a=*:u#2.0
 working	a=*:u
 works	a=*:u
 workshop	a=*:u#6.0
-world	a=*:u=En-us-world.oga#102.1
+world	a=*:u=En-us-world.oga#99.1
 worldly	a=*:u#2.0
 worm	a=*:u
 worms	a=*:u#2.0
@@ -9516,16 +9516,16 @@ worth	a=*:u
 would	a=*:u
 wounded	a=*:u
 wounds	a=*:u
-wrangling	a=*:u#124.0
+wrangling	a=*:u#119.0
 wrap	a=*:b=LL-Q1860_(eng)-Vealhurl-wrap.wav#1.1
 wrapped	a=*:u
-wrapper	a=*:u#79.3
+wrapper	a=*:u#76.3
 wrath	a=*:u
 wreath	a=*:u#2.0
 wreck	a=*:u
 wren	a=*:u#5.1
 wrench	a=*:u#5.1
-wrestle	a=*:u#79.3
+wrestle	a=*:u#76.3
 wrestling	a=*:b=LL-Q1860_(eng)-Vealhurl-wrestling.wav#1.1
 wring	a=*:u=LL-Q1860_(eng)-Wodencafe-wring.wav#3.2
 wrings	a=*:u=LL-Q1860_(eng)-Wodencafe-wrings.wav#3.2
@@ -9547,10 +9547,10 @@ wrung	a=*:u#2.0
 wunderkind	a=*:u#6.0
 xebec	a=*:b=LL-Q1860_(eng)-Vealhurl-xebec.wav#1.1
 xenon	a=*:u
-xoanon	a=*:u#30.2
+xoanon	a=*:u#29.2
 xylem	a=*:b=LL-Q1860_(eng)-Vealhurl-xylem.wav#1.1
 xylophone	a=*:u
-yacht	a=*:u#147.3
+yacht	a=*:u#141.3
 yakitori	a=*:b=LL-Q1860_(eng)-Vealhurl-yakitori.wav#1.1
 yang	a=*:b=LL-Q1860_(eng)-Vealhurl-yang.wav#1.1
 yard	a=*:u
@@ -9562,8 +9562,8 @@ ye	a=*:u#15.0
 year	a=*:u
 yearbook	a=*:u=LL-Q1860_(eng)-Vininn126-yearbook.wav#4.1
 yearly	a=*:u
-yearn	a=*:u#18.2
-yearning	a=*:u#18.2
+yearn	a=*:u#17.2
+yearning	a=*:u#17.2
 years	a=*:u
 yell	a=*:u
 yelling	a=*:u=LL-Q1860_(eng)-Wodencafe-yelling.wav#3.2
@@ -9603,7 +9603,7 @@ zirconium	a=*:b=LL-Q1860_(eng)-Vealhurl-zirconium.wav#1.1
 zodiac	a=*:b=LL-Q1860_(eng)-Vealhurl-zodiac.wav#1.1
 zone	a=*:u
 zoning	a=*:u=En-us-zoning.oga#7.2
-zoo	a=*:u#44.0
+zoo	a=*:u#43.0
 zoologist	a=*:b=LL-Q1860_(eng)-Vealhurl-zoologist.wav#1.1
 zoology	a=*:b=LL-Q1860_(eng)-Vealhurl-zoology.wav#1.1
 zooming	a=*:b=LL-Q1860_(eng)-Vealhurl-zooming.wav#1.1

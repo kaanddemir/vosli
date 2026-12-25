@@ -14,6 +14,7 @@
  * AUTHOR and LICENSE index pronunciation/de/credits.txt; both 0 is left out. A tag a! marks a word where one part
  * of speech has two pronunciations that cannot be told apart, so no other recording stands in for it.
  */
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export const FORM_TITLES = new Set(['Deklinierte Form', 'Konjugierte Form', 'Dekliniertes Gerundivum', 'Erweiterter Infinitiv', 'Partizip I', 'Partizip II', 'Komparativ', 'Superlativ']);
@@ -144,11 +145,13 @@ export function creditTables(found) {
   return { authors: authorList, licenses: licenseList, ids: (item) => [authorIndex.get(item.author), licenseIndex.get(item.license)] };
 }
 
-/** The deed for a Creative Commons license name as Commons writes it, such as "CC BY-SA 3.0 de". */
+/** The terms of a license by its name as Commons writes it, such as "CC BY-SA 3.0 de". GFDL and FAL lead where Commons' own files do. */
 export function licenseUrl(name) {
   const cc = /^CC (BY(?:-SA)?) (\d\.\d)(?: ([a-z]{2}))?$/iu.exec(name);
   if (cc) return `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/${cc[3] ? `${cc[3].toLowerCase()}/` : ''}`;
   if (/^CC0( 1\.0)?$/iu.test(name)) return 'https://creativecommons.org/publicdomain/zero/1.0/';
+  if (name === 'GFDL') return 'https://www.gnu.org/copyleft/fdl.html';
+  if (name === 'FAL') return 'https://artlibre.org/licence/lal/en/';
   return '';
 }
 
@@ -177,12 +180,27 @@ export function plainText(html) {
     .slice(0, 120);
 }
 
-/** The name to credit: the stated author, or the uploader when the file names no one. Empty if neither is known. */
+/** Commons' own wording where it takes the author from the file's copyright claims, which need not be the uploader. */
+const ASSUMED = /^No machine-readable author provided\.\s*(.+?)\s+assumed\b/iu;
+
+/** The name to credit: the stated or assumed author, or the uploader when the file names no one. Empty if neither is known. */
 export function authorFrom(artist, uploader) {
-  const named = plainText(artist);
+  const text = plainText(artist);
+  const named = ASSUMED.exec(text)?.[1] ?? text;
   if (named && !UNNAMED.test(named)) return named;
   return plainText(uploader);
 }
+
+/**
+ * Files whose page names the person who recorded them only in its text, where Commons' author field is empty or names
+ * someone else (often whoever moved the file). One line each: title, author, the page's own words.
+ */
+export const statedAuthors = new Map(
+  readFileSync(new URL('./data/commons-stated-authors.tsv', import.meta.url), 'utf8')
+    .split('\n')
+    .filter((line) => line && !line.startsWith('#'))
+    .map((line) => line.split('\t').slice(0, 2)),
+);
 
 export function parseCache(text) {
   const cache = new Map();

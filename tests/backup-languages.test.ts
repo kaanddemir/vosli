@@ -1,6 +1,8 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
+import { dismissalKey } from '../src/core/issues';
 import { createBackup, exportBackupText, parseBackup, restoreBackup, type BackupFile, type ParsedBackup } from '../src/data/backup';
+import { addDismissals, readDismissals } from '../src/data/dismissals';
 import { openDatabase, type AppDatabase } from '../src/data/db';
 import { readLearningLanguage, readOnboarding } from '../src/data/learningMeta';
 import { countLibrary } from '../src/data/repository';
@@ -59,11 +61,26 @@ const text = (backup: unknown) => JSON.stringify(backup);
 const meta = (backup: BackupFile, key: string) => backup.tables.meta.find((row) => row.key === key)?.value;
 const sortRows = (rows: Record<string, unknown>[]) => [...rows].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
 
+describe('accepted dictionary warnings', () => {
+  it('of both languages, and the schedules of warned words, come back exactly', async () => {
+    const accepted = [dismissalKey('spelling', 'Apfel', ''), dismissalKey('spelling', 'recieve', '', 'en')];
+    const db = await fresh();
+    await mixed(db);
+    await db.words.add(makeWord('en-recieve', 'recieve', null, 'almak', 'en'));
+    await db.cards.add(makeCard('en-recieve', 'de_tr'));
+    await addDismissals(db, accepted);
+    const target = await fresh();
+    await restoreBackup(target, expectOk(parseBackup(await exportBackupText(db, T0))).backup);
+    expect([...(await readDismissals(target))].sort()).toEqual([...accepted].sort());
+    expect(await target.cards.toArray()).toEqual(await db.cards.toArray());
+  });
+});
+
 describe('backups from before learning languages', () => {
   it('are checked by their own rules, converted to German and accepted', async () => {
     const legacy = await legacyBackup();
     const parsed = expectOk(parseBackup(text(legacy)));
-    expect(parsed.contents).toEqual({ words: { de: 5, en: 0 }, groups: 2, reviewLogs: 2, learningLanguage: 'de', legacy: true });
+    expect(parsed.contents).toEqual({ words: { de: 5, en: 0, other: 0 }, groups: 2, reviewLogs: 2, learningLanguage: 'de', legacy: true });
     expect(parsed.backup.schemaVersion).toBe(SCHEMA_VERSION);
     expect(meta(parsed.backup, 'learningLanguage')).toBe('de');
     expect(meta(parsed.backup, 'onboarding')).toEqual({ via: 'restore', at: legacy.exportedAt });
@@ -147,7 +164,7 @@ describe('backups with learning languages', () => {
   it('count each language’s words, leaving out words an older app only marked deleted', async () => {
     const backup = await currentBackup(mixed);
     backup.tables.words.push({ ...makeWord('gone', 'weg', null, 'gitti'), deletedAt: T0 });
-    expect(expectOk(parseBackup(text(backup))).contents).toMatchObject({ words: { de: 5, en: 2 }, groups: 3, learningLanguage: 'en', legacy: false });
+    expect(expectOk(parseBackup(text(backup))).contents).toMatchObject({ words: { de: 5, en: 2, other: 0 }, groups: 3, learningLanguage: 'en', legacy: false });
   });
 
   it('come from the whole database, whichever language is active, and do not depend on the interface language', async () => {
@@ -248,7 +265,7 @@ describe('restoring', () => {
     expect(await target.sources.count()).toBe(0);
     expect(await readLearningLanguage(target)).toBe('en');
     expect((await target.meta.get('lastBackupAt'))?.value).toBe(backup.exportedAt);
-    expect(await countLibrary(target)).toEqual({ words: { de: 0, en: 2 }, groups: 1, reviewLogs: 0 });
+    expect(await countLibrary(target)).toEqual({ words: { de: 0, en: 2, other: 0 }, groups: 1, reviewLogs: 0 });
   });
 
   it('rolls back every table and the learning metadata when it fails midway', async () => {

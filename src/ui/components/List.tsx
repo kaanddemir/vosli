@@ -1,4 +1,5 @@
 import type { ComponentChildren, Ref } from 'preact';
+import { textIn } from '../workspace';
 import { Icon, type IconName } from './Icon';
 
 /** A grouped list: the one surface used for rows of anything, on every screen. */
@@ -37,7 +38,7 @@ export function Row({ title, icon, detail, value, valueTestId, href, onClick, bu
     <>
       {icon && <Icon name={icon} />}
       <span class="row-text">
-        <span class="row-title" lang={lang}>{title}</span>
+        <span class="row-title" {...textIn(lang)}>{title}</span>
         {detail && <span class="row-detail">{detail}</span>}
       </span>
       {value !== undefined && <span class="row-value" data-testid={valueTestId}>{value}</span>}

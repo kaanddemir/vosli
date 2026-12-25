@@ -1,5 +1,6 @@
 import { normalizeText, stripClosingPunctuation, type Article } from './identity';
-import type { LearningLanguage } from './learningLanguage';
+import { hasArticles, type LearningLanguage } from './learningLanguage';
+import { withoutDirectionMarks } from './neutral';
 import { meaningKey, parseArticle, splitMeanings, validateFields, type DraftError } from './vocabulary';
 
 /** An entry something can be compared with: a stored word, or an earlier row of the same import. */
@@ -112,7 +113,7 @@ export const rowRef = (draftId: string): string => `row:${draftId}`;
 const isRowRef = (ref: string) => ref.startsWith('row:');
 
 /** Rows are judged in order, against stored words and against the rows before them. */
-export function reviewRows(drafts: readonly ImportDraft[], stored: readonly KnownEntry[]): ReviewedRow[] {
+export function reviewRows(drafts: readonly ImportDraft[], stored: readonly KnownEntry[], language?: LearningLanguage): ReviewedRow[] {
   const index = indexKnown(stored);
   const batch = new Map<string, KnownEntry>();
   // A stored word met twice in one import counts once as saved and then as a repeat.
@@ -137,13 +138,13 @@ export function reviewRows(drafts: readonly ImportDraft[], stored: readonly Know
 
   return drafts.map((draft) => {
     const lemma = normalizeText(draft.german);
-    const meanings = splitMeanings(draft.turkish);
+    const meanings = splitMeanings(draft.turkish, language);
     const article = parseArticle(draft.article) ?? null;
     const base = { draft, lemma, article, meanings };
     // An earlier import already answered this row, and the word may have been corrected since. It stays as it is now.
     const link = draft.linked && !draft.excluded ? stored.find((entry) => entry.ref === draft.linked) : undefined;
     if (link) return { draft, lemma: link.lemma, article: link.article, meanings: [], status: { kind: 'existing', entry: link, newMeanings: [], inBatch: !firstUse(link.ref) } };
-    const errors = validateFields(draft.german, draft.article, draft.turkish, draft.plural);
+    const errors = validateFields(draft.german, draft.article, draft.turkish, draft.plural, language);
     if (draft.excluded) return { ...base, status: { kind: 'excluded', invalid: errors.length > 0 } };
     if (errors.length) return { ...base, status: { kind: 'invalid', errors } };
 
@@ -225,6 +226,8 @@ export function rowWarnings(draft: ImportDraft): WarningFlag[] {
 
 export const rowCorrections = (draft: ImportDraft): CorrectionFlag[] => CORRECTION_FLAGS.filter((flag) => draft.flags.includes(flag));
 
+const withoutWarnings = (draft: ImportDraft) => draft.flags.filter((flag) => !(WARNING_FLAGS as readonly string[]).includes(flag));
+
 /**
  * Rows on their way into a learning language. The parsers know German layouts: they may take der, die or das off the
  * front of a word, and warn about articles and German capitals. Another language has none of that, so a row keeps its
@@ -233,11 +236,13 @@ export const rowCorrections = (draft: ImportDraft): CorrectionFlag[] => CORRECTI
  * said stays recorded, and the review shows every row before anything is saved.
  */
 export function draftsFor(language: LearningLanguage, drafts: readonly ImportDraft[]): ImportDraft[] {
-  if (language === 'de') return [...drafts];
+  if (hasArticles(language)) return [...drafts];
   return drafts.map((draft) => {
     const article = normalizeText(draft.article);
     const german = article ? normalizeText(`${article} ${draft.german}`) : draft.german;
-    return { ...draft, german, article: '', plural: '', flags: draft.flags.filter((flag) => !(WARNING_FLAGS as readonly string[]).includes(flag)) };
+    // Copied right-to-left text often carries invisible marks, which would make two words of one that looks the same.
+    if (language === 'other') return { ...draft, german: withoutDirectionMarks(german), turkish: withoutDirectionMarks(draft.turkish), article: '', plural: '', flags: withoutWarnings(draft) };
+    return { ...draft, german, article: '', plural: '', flags: withoutWarnings(draft) };
   });
 }
 

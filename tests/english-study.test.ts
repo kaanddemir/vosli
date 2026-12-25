@@ -4,14 +4,15 @@ import type { Article } from '../src/core/identity';
 import type { LearningLanguage } from '../src/core/learningLanguage';
 import { evaluateAnswer, isAccepted, type AnswerWord, type QuestionKind } from '../src/core/practice/answers';
 import { buildQuestion, createChoicePool, testKindsFor, type ChoiceWord } from '../src/core/practice/choices';
+import { createEnglishValidator } from '../src/core/englishValidation';
 import { tracksFor } from '../src/core/practice/selection';
 import { blankDraft, draftsFor } from '../src/core/review';
 import { affectedTracks } from '../src/core/scheduling/invalidation';
 import { openDatabase, type AppDatabase } from '../src/data/db';
-import { loadPracticeData } from '../src/data/practice';
+import { loadPracticeData, variantsOf } from '../src/data/practice';
 import { getActiveWord, getGroupWithWords } from '../src/data/repository';
-import { loadReviewData } from '../src/data/smartReview';
 import { parseStudyChoice, readSavedSession, readStudyChoice, saveSession, saveStudyChoice } from '../src/ui/practiceStorage';
+import { realEnglishDictionary } from './support/dictionary';
 import { makeWord, T0, uniqueDbName } from './support/fixtures';
 import { seedLibrary } from './support/seed';
 
@@ -39,6 +40,24 @@ describe('English answers', () => {
     expect(check(monday, 'tr_de', 'monday')).toMatchObject({ result: 'correct', note: 'case' });
     expect(check(colour, 'tr_de', 'color').correct).toBe(true);
     expect(check(colour, 'tr_de', 'colour').correct).toBe(true);
+  });
+
+  it('accept the American or British spelling with a note, whatever else is saved', () => {
+    const british = word('british', 'colour', ['renk']);
+    const other = word('other', 'color', ['boya']);
+    const ask = (typed: string, variants: readonly string[] = ['color']) => evaluateAnswer(british, 'tr_de', typed, { library: [british, other], variants });
+    expect(ask('color')).toMatchObject({ result: 'correct', correct: true, note: 'variant' });
+    expect(ask('Color')).toMatchObject({ result: 'correct', note: 'variant' });
+    expect(ask('colour')).toMatchObject({ result: 'correct', note: null });
+    expect(evaluateAnswer(british, 'listen', 'color', { library: [british], variants: ['color'] })).toMatchObject({ correct: true, note: 'variant' });
+    // Without the dictionary nothing is guessed: it is a close answer, as before.
+    expect(evaluateAnswer(british, 'tr_de', 'color', { library: [british] })).toMatchObject({ result: 'typo', correct: false });
+  });
+
+  it('accept what the dictionary offers for a doubted spelling, as German does', () => {
+    const wrong = word('wrong', 'recieve', ['almak']);
+    const doubt = { article: false, offers: [{ german: 'receive', article: null }] };
+    expect(evaluateAnswer(wrong, 'tr_de', 'receive', { library: [wrong], doubt })).toMatchObject({ result: 'unknown_accepted', correct: true, note: 'dictionary' });
   });
 
   it('never read the start of an English answer as a German article', () => {
@@ -146,13 +165,16 @@ describe('opening a record by its id', () => {
     expect(await getGroupWithWords(db, 'g-custom', 'en')).toBeNull();
   });
 
-  it('never asks the German dictionary about English words, even when it is at hand', async () => {
-    const validate = () => ({ status: 'mismatch' as const, issues: [{ code: 'spelling' as const, suggestions: [] }], note: null });
+  it('checks English words with the English dictionary, and accepts their other spelling', async () => {
+    const validate = createEnglishValidator(realEnglishDictionary());
+    await db.words.bulkAdd([makeWord('en-wrong', 'recieve', null, 'almak', 'en'), makeWord('en-colour', 'colour', null, 'renk', 'en')]);
     const practice = await loadPracticeData(db, validate, 'en');
-    expect(practice.flagged.size).toBe(0);
-    const review = await loadReviewData(db, validate, 'en');
-    expect(review.validate).toBeNull();
-    expect(review.flagged.size).toBe(0);
+    // Nothing German reached the check, and apple is a word.
+    expect([...practice.flagged.keys()]).toEqual(['en-wrong']);
+    expect(practice.flagged.get('en-wrong')).toMatchObject([{ code: 'spelling', suggestions: [{ german: 'receive', article: null }, { german: 'relieve', article: null }] }]);
+    const colour = practice.words.find((w) => w.id === 'en-colour')!;
+    expect(variantsOf(colour, practice.validate)).toEqual(['color']);
+    expect(variantsOf(colour, null)).toEqual([]);
   });
 });
 

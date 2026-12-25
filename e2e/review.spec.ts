@@ -174,6 +174,7 @@ test.describe('home', () => {
     await expectPlan(page, t.home.doneStatus);
     await page.getByRole('main').getByRole('link', { name: t.home.smartReview }).click();
     await expect(page.getByText(t.review.emptyTitle)).toBeVisible();
+    await expect(page.locator('.empty-fox')).toHaveAttribute('data-scene', 'rested');
   });
 
   test('deleted words and invalid cards are not counted', async ({ page }) => {
@@ -689,7 +690,7 @@ test.describe('editing a word', () => {
 
 test.describe('home without waiting', () => {
   test('a stored result for the same words shows the number with no dictionary at all', async ({ page }) => {
-    await seed(page, [FLAGGED, APFEL], [reviewCard('apfel', 'de_tr', OVERDUE()), reviewCard('automat', 'de_tr', OVERDUE())], '#/');
+    await seed(page, [FLAGGED, APFEL], [reviewCard('apfel', 'de_tr', OVERDUE())], '#/');
     await expectPlan(page, sessionLead(1));
     await page.route('**/dictionary/de/*.txt', (route) => route.abort());
     await page.reload();
@@ -703,7 +704,7 @@ test.describe('home without waiting', () => {
       await gate;
       await route.continue();
     });
-    await seed(page, [FLAGGED, APFEL], [reviewCard('apfel', 'de_tr', OVERDUE()), reviewCard('automat', 'de_tr', OVERDUE())], '#/');
+    await seed(page, [FLAGGED, APFEL], [reviewCard('apfel', 'de_tr', OVERDUE())], '#/');
     await expect(page.getByRole('main').locator('.btn-primary')).toHaveText(t.home.smartReview);
     await expect(page.getByRole('main')).toContainText(t.home.workspace(2));
     await expect(planButton(page)).toHaveCount(0);
@@ -713,12 +714,12 @@ test.describe('home without waiting', () => {
 
   test('if the dictionary cannot load, the number matches what a session would ask', async ({ page }) => {
     await page.route('**/dictionary/de/*.txt', (route) => route.abort());
-    await seed(page, [FLAGGED, APFEL], [reviewCard('apfel', 'de_tr', OVERDUE()), reviewCard('automat', 'de_tr', OVERDUE())], '#/');
+    await seed(page, [FLAGGED, APFEL], [reviewCard('apfel', 'de_tr', OVERDUE())], '#/');
     await expectPlan(page, sessionLead(2));
   });
 
   test('a stored result stops applying when a word changes', async ({ page }) => {
-    await seed(page, [FLAGGED], [reviewCard('automat', 'de_tr', OVERDUE())], '#/');
+    await seed(page, [FLAGGED], [], '#/');
     await expectPlan(page, t.home.flaggedStatus(1));
     await write(page, { words: [{ ...toRecord(FLAGGED), article: 'der', identityKey: 'Geldautomat|der' }] });
     await page.reload();
@@ -769,6 +770,15 @@ test.describe('dictionary warnings', () => {
     await page.getByRole('checkbox', { name: t.practice.includeFlagged }).uncheck();
     await page.getByRole('button', { name: t.practice.start }).click();
     await expect(prompt(page)).toHaveText('der Apfel');
+  });
+
+  test('a warned word already being studied is still reviewed, with nothing to decide first', async ({ page }) => {
+    await seed(page, [FLAGGED], [reviewCard('automat', 'de_tr', OVERDUE())]);
+    await expect(prompt(page)).toHaveText('Geldautomat');
+    await expect(page.getByTestId('practice-flagged')).toHaveCount(0);
+    await type(page, 'bankamatik');
+    // The answer is still honest about the doubt.
+    await expect(page.getByRole('button', { name: t.practice.cautionLabel })).toBeVisible();
   });
 
   test('when included, a disputed article is not presented as fact', async ({ page }) => {

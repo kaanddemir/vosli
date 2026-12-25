@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { de } from '../src/i18n/de';
 import { en } from '../src/i18n/en';
 import { tr } from '../src/i18n/tr';
-import { expect, test } from './fixtures';
+import { expect, showAll, test } from './fixtures';
 
 /** The first start: a new learner meets the welcome; anyone who used Vosli before never does. */
 
@@ -299,7 +299,7 @@ test.describe('the three steps', () => {
     await toStart(page);
     // It asks first, as everywhere else; Cancel leaves the welcome where it was, with nothing saved.
     await option(page, tr.welcome.starterTitle).click();
-    const confirm = page.getByRole('dialog', { name: tr.starter.name });
+    const confirm = page.getByRole('dialog', { name: tr.starter.names.a1 });
     await expect(confirm).toContainText(tr.starter.note);
     await confirm.getByRole('button', { name: tr.common.cancel }).click();
     await expect(confirm).toHaveCount(0);
@@ -308,7 +308,8 @@ test.describe('the three steps', () => {
     await option(page, tr.welcome.starterTitle).click();
     await confirm.getByTestId('starter-add').click();
     await expect(welcome(page)).toHaveCount(0);
-    await expect(page.locator('h1')).toHaveText(tr.starter.name);
+    await expect(page.locator('h1')).toHaveText(tr.starter.names.a1);
+    await showAll(page, tr.common.more);
     await expect(page.getByText('kadın, eş')).toBeVisible();
     expect(await meta(page)).toMatchObject({ learningLanguage: 'de', onboarding: { via: 'welcome' } });
     await page.goto('./#/');
@@ -318,8 +319,8 @@ test.describe('the three steps', () => {
     await expect(page.getByRole('button', { name: tr.starter.homeOffer })).toHaveCount(0);
     await page.goto('./#/collections');
     // The real list, once: the offer it stood in for is gone.
-    await expect(page.getByRole('link', { name: new RegExp(tr.starter.name) })).toHaveCount(1);
-    await expect(page.getByRole('button', { name: new RegExp(tr.starter.name) })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: new RegExp(tr.starter.names.a1) })).toHaveCount(1);
+    await expect(page.getByRole('button', { name: new RegExp(tr.starter.names.a1) })).toHaveCount(0);
   });
 
   test('Import my words opens the import', async ({ page }) => {
@@ -329,17 +330,35 @@ test.describe('the three steps', () => {
     await expect(page).toHaveURL(/#\/import$/);
   });
 
-  test('an English learner is not offered the German starter set, and scratch opens Home', async ({ page }) => {
+  test('an English learner starts with the English A1 Essentials, and chooses the meaning language', async ({ page }) => {
     await page.goto('./');
     await welcome(page).getByRole('group', { name: en.welcome.learning }).getByRole('radio', { name: en.lang.en.name }).check();
     await toStart(page);
-    await expect(option(page, en.welcome.starterTitle)).toHaveCount(0);
-    // Import leads instead.
-    await expect(option(page, en.welcome.importTitle)).toHaveClass(/btn-primary/);
+    // The same three ways, in the same order, as for German.
+    await expect(option(page, en.welcome.starterTitle)).toHaveClass(/btn-primary/);
+    await expect(option(page, en.welcome.importTitle)).not.toHaveClass(/btn-primary/);
+    await option(page, en.welcome.starterTitle).click();
+    const confirm = page.getByRole('dialog', { name: en.starter.names.a1 });
+    await expect(confirm.getByTestId('starter-add')).toBeDisabled();
+    expect(await meta(page)).not.toHaveProperty('onboarding');
+    await confirm.getByRole('radio', { name: 'Türkçe' }).check();
+    await confirm.getByTestId('starter-add').click();
+    await expect(welcome(page)).toHaveCount(0);
+    await expect(page.locator('h1')).toHaveText(en.starter.names.a1);
+    await showAll(page, en.common.more);
+    await expect(page.getByText('günaydın')).toBeVisible();
+    expect(await meta(page)).toMatchObject({ learningLanguage: 'en', onboarding: { via: 'welcome' } });
+  });
+
+  test('an English learner may start from scratch, with nothing added', async ({ page }) => {
+    await page.goto('./');
+    await welcome(page).getByRole('group', { name: en.welcome.learning }).getByRole('radio', { name: en.lang.en.name }).check();
+    await toStart(page);
     await option(page, en.welcome.scratchTitle).click();
     await expect(welcome(page)).toHaveCount(0);
     await expect(page).toHaveURL(/#\/$/);
     await expect(page.locator('h1.today-title')).toHaveText(en.home.title);
+    await expect(page.getByTestId('home-workspace')).toHaveText(en.home.workspace(0));
     expect(await meta(page)).toMatchObject({ learningLanguage: 'en' });
   });
 
@@ -348,14 +367,14 @@ test.describe('the three steps', () => {
     await option(page, en.welcome.scratchTitle).click();
     await expect(welcome(page)).toHaveCount(0);
     await page.goto('./#/collections');
-    await expect(page.getByRole('button', { name: new RegExp(en.starter.name) })).toBeVisible();
+    await expect(page.getByRole('button', { name: new RegExp(en.starter.names.a1) })).toBeVisible();
     await page.goto('./#/');
     await page.getByRole('button', { name: en.starter.homeOffer }).click();
-    const dialog = page.getByRole('dialog', { name: en.starter.name });
+    const dialog = page.getByRole('dialog', { name: en.starter.names.a1 });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('radio')).toHaveCount(0);
+    await expect(dialog.getByRole('radio', { name: 'English' })).toBeChecked();
     await dialog.getByTestId('starter-add').click();
-    await expect(page.locator('h1')).toHaveText(en.starter.name);
+    await expect(page.locator('h1')).toHaveText(en.starter.names.a1);
     await expect(page.getByText('apple', { exact: true })).toBeVisible();
   });
 });

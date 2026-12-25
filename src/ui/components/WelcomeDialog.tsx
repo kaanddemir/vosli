@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { LEARNING_LANGUAGES, type LearningLanguage } from '../../core/learningLanguage';
-import { STARTER_LANGUAGE } from '../../data/starter';
+import { hasResources, LEARNING_LANGUAGES, type LearningLanguage } from '../../core/learningLanguage';
+import type { StarterMeaningLanguage } from '../../data/starter';
 import { formatCount } from '../../i18n/format';
 import { applyLocale, currentLocale, DOCUMENT_LANG, LOCALE_NAMES, type Locale } from '../../i18n/locale';
 import { t } from '../../i18n/strings';
@@ -15,6 +15,8 @@ export interface WelcomeChoice {
   locale: Locale;
   language: LearningLanguage;
   start: WelcomeStart;
+  /** The language A1 Essentials gives its meanings in, when it was chosen. */
+  meanings?: StarterMeaningLanguage;
 }
 
 /** The interface languages in the order the welcome offers them: English, the default, first. */
@@ -86,6 +88,8 @@ export function WelcomeDialog({ onDone }: { onDone: (choice: WelcomeChoice) => P
     dialog.current?.scrollTo?.({ top: 0 });
   }, [step]);
 
+  const offersStarter = !language || hasResources(language);
+
   const tryLocale = (next: Locale) => {
     setLocale(next);
     setFailed(false);
@@ -111,14 +115,11 @@ export function WelcomeDialog({ onDone }: { onDone: (choice: WelcomeChoice) => P
   };
 
   /** A1 Essentials adds words, so it is confirmed first, in the same dialog as anywhere else in the app. */
-  const confirmStarter = async () => {
+  const confirmStarter = async (meanings: StarterMeaningLanguage) => {
     if (!language) return;
-    await onDone({ locale, language, start: 'starter' });
+    await onDone({ locale, language, start: 'starter', meanings });
     finished.current = true;
   };
-
-  // The starter set is German: an English learner is not offered it.
-  const starter = language === STARTER_LANGUAGE;
 
   return (
     <dialog
@@ -196,17 +197,17 @@ export function WelcomeDialog({ onDone }: { onDone: (choice: WelcomeChoice) => P
             </div>
           </WelcomeStep>
           <WelcomeStep active={step === 3} title={t.welcome.startTitle} support={t.welcome.startSupport}>
-            {/* One main way in, one alternative, and a quiet way out, in the place Continue held. */}
+            {/* One main way in, one alternative where there is a starter set, and a quiet way out, in the place Continue held. */}
             <div class="welcome-actions">
               {failed && <p class="status-error" role="alert">{t.welcome.failed}</p>}
-              {starter && (
+              {offersStarter && (
                 <button type="button" class="btn btn-primary btn-block" disabled={saving} onClick={(event) => {
                   if (event.detail <= 1) setConfirming(true);
                 }}>
                   {t.welcome.starterTitle}
                 </button>
               )}
-              <button type="button" class={starter ? 'btn btn-block' : 'btn btn-primary btn-block'} disabled={saving} onClick={(event) => void finish('import', event)}>
+              <button type="button" class={offersStarter ? 'btn btn-block' : 'btn btn-primary btn-block'} disabled={saving} onClick={(event) => void finish('import', event)}>
                 {t.welcome.importTitle}
               </button>
               {/* The quiet way in: no set and no file, just the app. */}
@@ -217,7 +218,7 @@ export function WelcomeDialog({ onDone }: { onDone: (choice: WelcomeChoice) => P
           </WelcomeStep>
         </div>
       </div>
-      {confirming && <StarterDialog onConfirm={confirmStarter} onClose={() => setConfirming(false)} />}
+      {confirming && language && hasResources(language) && <StarterDialog language={language} onConfirm={confirmStarter} onClose={() => setConfirming(false)} />}
     </dialog>
   );
 }

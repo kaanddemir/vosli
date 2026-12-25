@@ -1,46 +1,99 @@
 import type { LearningLanguage } from '../../core/learningLanguage';
 import { useLearningLanguage } from '../workspace';
+import { type Face, FoxHead, INK } from './FoxMascot';
 
-/** The two letters floating over the book: ones only the learning language has, or, for English, its first and last. */
-const BOOK_LETTERS: Record<LearningLanguage, [string, string]> = { de: ['ä', 'ß'], en: ['A', 'Z'] };
+/** The two letters printed in the open book: ones only the learning language has, or, for English, its first and last. Words of any language get plain lines. */
+const BOOK_LETTERS: Record<LearningLanguage, [string, string] | null> = { de: ['ä', 'ß'], en: ['A', 'Z'], other: null };
 
-/** Vosli beside what the screen will hold: words in a book, collections in a box, favorites in its paws. Decorative, and drawn only from tokens so it follows the theme. */
-const Fox = () => <image href="./icons/vosli-mark.svg" x="62" y="12" width="96" height="96" />;
+/** What the screen is about, and so what the fox holds: words, collections, favorites, a search without results, a study mode without words, a review with nothing due. */
+export type EmptyScene = 'words' | 'collections' | 'favorites' | 'search' | 'practice' | 'rested';
 
-export function EmptyFox({ scene }: { scene: 'book' | 'box' | 'heart' }) {
-  const [left, right] = BOOK_LETTERS[useLearningLanguage()];
+/** Vosli is glad of a favorite, looks closely for a word, and sleeps when the work is done. */
+const FACES: Record<EmptyScene, Face> = { words: 'wink', collections: 'wink', favorites: 'happy', search: 'open', practice: 'open', rested: 'asleep' };
+
+/** Half the distance between the paws, and the edge they rest on. */
+const PAWS: Record<EmptyScene, { reach: number; y: number }> = {
+  words: { reach: 44, y: 85 },
+  collections: { reach: 48, y: 90 },
+  favorites: { reach: 27, y: 106 },
+  search: { reach: 48, y: 90 },
+  practice: { reach: 46, y: 90 },
+  rested: { reach: 44, y: 98 },
+};
+
+function Words() {
+  const letters = BOOK_LETTERS[useLearningLanguage()];
   return (
-    <svg class="empty-fox" viewBox="0 0 220 136" aria-hidden="true">
-      {scene === 'book' && (
+    <>
+      <path class="empty-fox-cover" d="M30 92a4 4 0 0 1 4-4h152a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4h-68c-4 0-4 2-8 2s-4-2-8-2H34a4 4 0 0 1-4-4z" />
+      <path class="empty-fox-paper" d="M110 92C94 82 64 81 37 86v40c27-5 57-4 73 5 16-9 46-10 73-5V86c-27-5-57-4-73 6z" />
+      <path class="empty-fox-fold" d="M110 92v39" />
+      {letters ? (
         <>
-          <text class="empty-fox-letter" x="34" y="52" transform="rotate(-10 34 52)">{left}</text>
-          <text class="empty-fox-letter" x="172" y="44" transform="rotate(9 172 44)">{right}</text>
-          <Fox />
-          <path class="empty-fox-cover" d="M110 132c-22-11-56-11-86-3V88h172v41c-30-8-64-8-86 3z" />
-          <path class="empty-fox-paper" d="M110 92C90 80 58 79 32 85v39c26-6 58-5 78 7zM110 92c20-12 52-13 78-7v39c-26-6-58-5-78 7z" />
-          <path class="empty-fox-line" d="M46 97c15-2 31-1 48 5M46 109c15-2 31-1 48 5M174 97c-15-2-31-1-48 5M174 109c-15-2-31-1-48 5" />
+          <text class="empty-fox-letter" x="74" y="116">{letters[0]}</text>
+          <text class="empty-fox-letter" x="146" y="116">{letters[1]}</text>
+        </>
+      ) : (
+        <path class="empty-fox-line" d="M52 100c14-2 28-1 42 4M52 112c14-2 28-1 42 4M168 100c-14-2-28-1-42 4M168 112c-14-2-28-1-42 4" />
+      )}
+    </>
+  );
+}
+
+/** A box, or a sheet of results: the same shape, so the two screens match. */
+const FRONT = 'M40 90h140a6 6 0 0 1 6 6v30a7 7 0 0 1-7 7H41a7 7 0 0 1-7-7V96a6 6 0 0 1 6-6z';
+
+/**
+ * Vosli behind the thing the screen is about, paws on its edge. Every scene shares one head, one ground and one axis,
+ * so moving between screens the fox stays put. Decorative, and drawn only from tokens so it follows the theme.
+ */
+export function EmptyFox({ scene }: { scene: EmptyScene }) {
+  const paws = PAWS[scene];
+  return (
+    <svg class="empty-fox" viewBox="0 0 220 140" aria-hidden="true" data-scene={scene}>
+      <ellipse class="empty-fox-ground" cx="110" cy="133" rx={scene === 'favorites' ? 48 : 84} ry="4" />
+      {scene === 'collections' && (
+        <>
+          <rect class="empty-fox-gold" x="44" y="50" width="40" height="60" rx="5" transform="rotate(-10 64 110)" />
+          <rect class="empty-fox-cream" x="136" y="50" width="40" height="60" rx="5" transform="rotate(10 156 110)" />
         </>
       )}
-      {scene === 'box' && (
+      {scene === 'practice' && <rect class="empty-fox-gold" x="52" y="83" width="116" height="24" rx="6" />}
+      <svg x="60" y={scene === 'rested' ? 14 : 6} width="100" height="100" viewBox="0 0 512 512"><FoxHead face={FACES[scene]} /></svg>
+      {scene === 'words' && <Words />}
+      {scene === 'collections' && (
         <>
-          <rect class="flag-gold" x="42" y="42" width="36" height="56" rx="5" transform="rotate(-13 60 70)" />
-          <rect class="flag-cream" x="142" y="40" width="36" height="56" rx="5" transform="rotate(12 160 68)" />
-          <rect class="flag-red" x="160" y="54" width="32" height="50" rx="5" transform="rotate(24 176 79)" />
-          <Fox />
-          <path class="empty-fox-paper" d="M44 92h132a6 6 0 0 1 6 6v26a8 8 0 0 1-8 8H46a8 8 0 0 1-8-8V98a6 6 0 0 1 6-6z" />
-          <rect class="empty-fox-tag" x="92" y="104" width="36" height="14" rx="4" />
+          <path class="empty-fox-paper" d={FRONT} />
+          <rect class="empty-fox-tag" x="91" y="104" width="38" height="14" rx="4" />
         </>
       )}
-      {scene === 'heart' && (
+      {scene === 'favorites' && <path class="empty-fox-heart" d="M110 133C74 110 80 82 96 82c7 0 12 4 14 10 2-6 7-10 14-10 16 0 22 28-14 51z" />}
+      {scene === 'search' && (
         <>
-          <path class="empty-fox-spark" d="M40 38l3.4 7 7.6 1-5.5 5.300 1.300 7.700-6.800-3.600-6.800 3.600 1.300-7.700L29 46l7.600-1z" />
-          <path class="empty-fox-spark" d="M178 56c-7-5-11-9-11-14 0-6 8-8 11-2 3-6 11-4 11 2 0 5-4 9-11 14z" />
-          <Fox />
-          <ellipse class="empty-fox-paw" cx="86" cy="108" rx="9" ry="7" transform="rotate(24 86 108)" />
-          <ellipse class="empty-fox-paw" cx="134" cy="108" rx="9" ry="7" transform="rotate(-24 134 108)" />
-          <path class="empty-fox-heart" d="M110 132C78 110 84 86 98 86c6 0 10 4 12 9 2-5 6-9 12-9 14 0 20 24-12 46z" />
+          <path class="empty-fox-paper" d={FRONT} />
+          <path class="empty-fox-line" d="M50 105h52M50 118h34" />
+          {/* The glass is over the right eye, which it makes larger. */}
+          <path class="empty-fox-handle" d="M141 66l17 24" />
+          <circle class="empty-fox-glass" cx="126.4" cy="47.8" r="20" />
+          <circle cx="126.4" cy="47.8" r="9" fill={INK} />
+          <circle cx="129.8" cy="44.4" r="2.5" fill="#FFFFFF" />
         </>
       )}
+      {scene === 'practice' && (
+        <>
+          <rect class="empty-fox-paper" x="42" y="90" width="136" height="43" rx="6" />
+          <path class="empty-fox-plus" d="M110 104v17M101.5 112.500h17" />
+        </>
+      )}
+      {scene === 'rested' && (
+        <>
+          <rect class="empty-fox-gold" x="38" y="98" width="144" height="17" rx="4" />
+          <path class="empty-fox-pages" d="M44 102.500h138v8H44z" />
+          <rect class="empty-fox-cover" x="30" y="115" width="152" height="18" rx="4" />
+          <path class="empty-fox-pages" d="M30 119.500h146v9H30z" />
+        </>
+      )}
+      {[-paws.reach, paws.reach].map((x) => <rect key={x} class="empty-fox-paw" x={101 + x} y={paws.y - 6} width="18" height="13" rx="6.5" />)}
     </svg>
   );
 }

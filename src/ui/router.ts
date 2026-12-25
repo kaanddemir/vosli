@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 
-export type Route = 'home' | 'dictionary' | 'word' | 'wordNew' | 'wordEdit' | 'collections' | 'group' | 'practice' | 'review' | 'import' | 'settings';
+export type Route = 'home' | 'dictionary' | 'word' | 'wordNew' | 'wordEdit' | 'collections' | 'group' | 'practice' | 'review' | 'import' | 'settings' | 'sources';
 
 /** A word or group address carries its record id; a word opened from a collection also keeps that collection. */
 export interface Place {
@@ -19,6 +19,7 @@ const STATIC: Record<string, Route> = {
   '/review': 'review',
   '/import': 'import',
   '/settings': 'settings',
+  '/settings/sources': 'sources',
 };
 
 export function placeFromHash(hash: string): Place {
@@ -50,7 +51,8 @@ function decodeSegment(segment: string): string {
 }
 
 export function hrefFor(route: Exclude<Route, 'word' | 'wordEdit' | 'wordNew' | 'group'>): string {
-  return route === 'home' ? '#/' : `#/${route}`;
+  if (route === 'home') return '#/';
+  return route === 'sources' ? '#/settings/sources' : `#/${route}`;
 }
 
 /** A new word made from a list starts in that list and returns to it. */

@@ -17,7 +17,7 @@ const WINK_RETRY_MS = 4000;
 const WINK_MS = 180;
 const CLOCK_CHECK_MS = 60_000;
 
-type Face = 'wink' | 'open' | 'happy' | 'asleep';
+export type Face = 'wink' | 'open' | 'happy' | 'asleep';
 type Pose = 'rest' | 'raised' | 'asleep';
 
 const FACE_OF: Record<FoxMood, Face> = { mischievous: 'wink', curious: 'open', sleepy: 'asleep' };
@@ -139,7 +139,8 @@ const EAR_RIGHT = 'M434 200V96c0-16-18-24-30-14l-92 78v40z';
 const HEAD = 'M256 424 92 262c-10-10-14-20-14-34v-40l122-28h112l122 28v40c0 14-4 24-14 34z';
 const MASK = 'M256 400 106 252c56 0 114 26 150 84 36-58 94-84 150-84z';
 const NOSE = 'M226 366c-8-8-3-20 8-20h44c11 0 16 12 8 20l-22 21c-5 4-11 4-16 0z';
-const INK = '#272727';
+/** The logo's own ink. */
+export const INK = '#272727';
 
 const Dot = ({ x }: { x: number }) => <circle cx={x} cy="214" r="23" fill={INK} />;
 const Arc = ({ d }: { d: string }) => <path d={d} fill="none" stroke={INK} stroke-width="17" stroke-linecap="round" />;
@@ -159,18 +160,25 @@ const EYES: Record<Face, ComponentChildren> = {
  * The logo, in parts that can move. At rest it draws exactly vosli-mark.svg, and a test holds it to that.
  * The eyes change at once rather than fading: two faces overlapping reads as a glitch at this size.
  */
+export const FoxHead = ({ face }: { face: Face }) => (
+  <>
+    <path class="fox-ear fox-ear-left" d={EAR_LEFT} fill="#B7473A" />
+    <path class="fox-ear fox-ear-right" d={EAR_RIGHT} fill="#B7473A" />
+    <path d={HEAD} fill="#B7473A" />
+    <path d={MASK} fill="#FFFFFF" />
+    <g class="fox-face">
+      <path d={NOSE} fill={INK} />
+      {EYES[face]}
+    </g>
+  </>
+);
+
+/** Home's fox, which moves behind the rooftops. */
 export function FoxArt({ face, pose, tilt, noticed }: ReturnType<typeof useFox>['art']) {
   return (
     <svg class="fox" x="725" y="30" width="150" height="150" viewBox="0 0 512 512" overflow="visible" data-face={face} data-pose={pose} data-tilt={tilt} data-noticed={noticed}>
       <g class="fox-body">
-        <path class="fox-ear fox-ear-left" d={EAR_LEFT} fill="#B7473A" />
-        <path class="fox-ear fox-ear-right" d={EAR_RIGHT} fill="#B7473A" />
-        <path d={HEAD} fill="#B7473A" />
-        <path d={MASK} fill="#FFFFFF" />
-        <g class="fox-face">
-          <path d={NOSE} fill={INK} />
-          {EYES[face]}
-        </g>
+        <FoxHead face={face} />
       </g>
     </svg>
   );

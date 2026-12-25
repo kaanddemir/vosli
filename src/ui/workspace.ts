@@ -19,12 +19,21 @@ export const WorkspaceContext = createContext<Workspace>({ language: 'de', switc
 export const useWorkspace = (): Workspace => useContext(WorkspaceContext);
 export const useLearningLanguage = (): LearningLanguage => useContext(WorkspaceContext).language;
 
+/** Text of a language the app does not know: HTML's own way of saying so. */
+const UNKNOWN = '';
+
+/** The language of a workspace's words, for assistive technology. */
+export const wordLang = (language: LearningLanguage): string => (language === 'other' ? UNKNOWN : language);
+
 /**
- * The language a learner's meanings are written in, for assistive technology. German workspaces have always held
- * Turkish meanings, and keep saying so. Nothing says what another workspace's are, so they claim no language of their
- * own and are read as the page around them.
+ * The language a learner's meanings are written in. German workspaces have always held Turkish meanings, and keep
+ * saying so. Nothing says what an English one's are, so they are read as the page around them. In the Other
+ * workspace either side may be in any script.
  */
-export const meaningLang = (language: LearningLanguage): string | undefined => (language === 'de' ? 'tr' : undefined);
+export const meaningLang = (language: LearningLanguage): string | undefined => (language === 'de' ? 'tr' : language === 'other' ? UNKNOWN : undefined);
+
+/** The attributes for a learner's text. Where its language is unknown so is its direction, which then follows its letters. */
+export const textIn = (lang: string | undefined) => (lang === UNKNOWN ? ({ lang, dir: 'auto' } as const) : { lang });
 
 /* ---------- Work that a switch would lose ---------- */
 

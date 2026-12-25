@@ -98,7 +98,7 @@ export async function commitImport(db: AppDatabase, input: { source: ImportSourc
     const { language } = input.source;
     // Only words of the import's own language: the same spelling in another language is another word.
     const active = await activeWordsOf(db, language);
-    const reviewed = reviewRows(input.drafts, active.map(knownEntryOf));
+    const reviewed = reviewRows(input.drafts, active.map(knownEntryOf), language);
     if (reviewed.some((row) => needsAttention(row.status))) throw new ImportNotReadyError();
 
     // A file imported into another language before is a different source here, so its rows link nothing of this one.

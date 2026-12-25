@@ -10,6 +10,7 @@ const SCREENS = [
   { hash: '#/practice', heading: t.practice.title, nav: null },
   { hash: '#/import', heading: t.import.title, nav: null },
   { hash: '#/settings', heading: t.settings.title, nav: null },
+  { hash: '#/settings/sources', heading: t.settings.sources, nav: null },
 ];
 
 async function open(page: Page, hash = '#/') {
@@ -224,11 +225,11 @@ test.describe('layout', () => {
 
   test('the bottom menu does not cover the last content', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 560 });
-    await open(page, '#/settings');
+    await open(page, '#/settings/sources');
     // The last credit is the last content on the page.
-    await page.locator('.source-credit').last().scrollIntoViewIfNeeded();
+    await page.locator('.source').last().scrollIntoViewIfNeeded();
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
-    const text = (await page.locator('.source-credit').last().boundingBox())!;
+    const text = (await page.locator('.source').last().boundingBox())!;
     const nav = (await page.getByRole('navigation', { name: t.mainNav }).boundingBox())!;
     expect(text.y + text.height).toBeLessThanOrEqual(nav.y);
   });

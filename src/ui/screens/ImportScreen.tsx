@@ -246,7 +246,7 @@ export function ImportScreen() {
     if (size === 0) return t.import.nothingFound;
     if (size > MAX_IMPORT_ROWS) return t.import.tooManyRows(MAX_IMPORT_ROWS);
     if (parsed.kind === 'lines') setCurrent(reviewStep(source, toDrafts(parsed.rows, language)));
-    else if (parsed.confident) setCurrent(reviewStep(source, toDrafts(rowsFromTable(parsed.table, parsed.mapping), language), { table: parsed.table, mapping: parsed.mapping }));
+    else if (parsed.confident) setCurrent(reviewStep(source, toDrafts(rowsFromTable(parsed.table, parsed.mapping, language), language), { table: parsed.table, mapping: parsed.mapping }));
     else setCurrent({ step: 'map', source, table: parsed.table, mapping: parsed.mapping });
     return null;
   };
@@ -295,7 +295,7 @@ export function ImportScreen() {
             input={current}
             onChange={(mapping) => setCurrent({ ...current, mapping })}
             onBack={restart}
-            onNext={() => setCurrent(reviewStep(current.source, toDrafts(rowsFromTable(current.table, current.mapping), current.source.language), { table: current.table, mapping: current.mapping }))}
+            onNext={() => setCurrent(reviewStep(current.source, toDrafts(rowsFromTable(current.table, current.mapping, current.source.language), current.source.language), { table: current.table, mapping: current.mapping }))}
           />
         </Screen>
       );

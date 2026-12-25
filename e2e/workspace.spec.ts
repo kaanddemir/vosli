@@ -84,14 +84,14 @@ async function seeded(page: Page, hash = '#/dictionary') {
 const switcher = (page: Page) => page.getByTestId('workspace-switcher');
 const home = (page: Page) => page.getByTestId('home-workspace');
 const confirmSwitch = (page: Page) => page.getByRole('dialog').getByRole('button', { name: t.workspace.switch });
-const switchTo = async (page: Page, language: 'de' | 'en') => {
+const switchTo = async (page: Page, language: 'de' | 'en' | 'other') => {
   await page.goto('./#/settings');
   // A plain click: the radio stays on the open workspace until the question is answered.
   await switcher(page).getByRole('radio', { name: t.lang[language].name }).click();
   await confirmSwitch(page).click();
   await expect(page).toHaveURL(/#\/$/);
-  // Home names no language: its bunting is the workspace's own.
-  await expect(page.locator(`.today-garland:visible .${language === 'en' ? 'flag-navy' : 'flag-black'}`)).toHaveCount(1);
+  // Home names no language: its city is the workspace's own.
+  await expect(page.locator('.today-scene')).toHaveAttribute('data-city', language);
 };
 async function inEnglish(page: Page, hash: string) {
   await seeded(page, '#/');
@@ -207,7 +207,7 @@ test('switching asks first: Cancel keeps the workspace and what is selected, Swi
 
   await english.click();
   await expect(dialog.getByRole('heading')).toHaveText(t.lang.en.switchTitle);
-  await expect(dialog).toContainText(t.lang.en.switchKeeps);
+  await expect(dialog).toContainText(t.workspace.switchKeeps);
   // Behind the question the open workspace is still the one selected, and Cancel holds the focus.
   await expect(german).toBeChecked();
   await expect(english).not.toBeChecked();
@@ -241,32 +241,40 @@ test('switching asks first: Cancel keeps the workspace and what is selected, Swi
   // The way back asks in its own words.
   await german.click();
   await expect(dialog.getByRole('heading')).toHaveText(t.lang.de.switchTitle);
-  await expect(dialog).toContainText(t.lang.de.switchKeeps);
+  await expect(dialog).toContainText(t.workspace.switchKeeps);
 });
 
-test('Home is drawn for the open workspace: Berlin and its flags for German, London and the Union Jack colors for English', async ({ page }) => {
-  const flagClasses = () => page.locator('.today-garland:visible path:not(.flag-string)').evaluateAll((paths) => paths.map((path) => path.getAttribute('class')));
-  const far = () => page.locator('.today-scene-art .scene-far').getAttribute('d');
+test('Home is drawn for the open workspace: one street with its own city for German, English and Other', async ({ page }) => {
+  const scene = page.locator('.today-scene');
+  const draws = (part: string) => page.locator(`.today-scene-art .scene-${part}`).getAttribute('d');
   await seeded(page, '#/');
-  await expect(page.locator('.today-garland:visible')).toHaveCount(1);
-  expect(await flagClasses()).toEqual(['flag-black', 'flag-red', 'flag-gold', 'flag-cream']);
-  const berlin = await far();
-  // A real switch, so the city follows without a reload.
-  await switchTo(page, 'en');
-  await expect(page.locator('.today-garland:visible')).toHaveCount(1);
-  expect(await flagClasses()).toEqual(['flag-navy', 'flag-crimson', 'flag-white']);
-  const london = await far();
-  expect(london).not.toBe(berlin);
-  // Same frame and stage, and still only decoration.
-  await expect(page.locator('.today-scene-art')).toHaveAttribute('viewBox', '0 0 1600 240');
-  await expect(page.locator('.today-scene-art')).toHaveAttribute('aria-hidden', 'true');
-  await expect(page.locator('.today-bunting')).toHaveAttribute('aria-hidden', 'true');
-  for (const flag of ['flag-navy', 'flag-crimson', 'flag-white']) {
-    expect(await page.locator(`.today-garland:visible .${flag}`).evaluate((path) => getComputedStyle(path).fill)).not.toBe('none');
+  await expect(scene).toHaveAttribute('data-city', 'de');
+  const berlin = await draws('far');
+  const windows = await draws('window');
+  const skylines = [berlin];
+  // Real switches, so the city follows without a reload.
+  for (const language of ['en', 'other'] as const) {
+    await switchTo(page, language);
+    skylines.push(await draws('far'));
+    // Same frame, stage and windows, and still only decoration.
+    expect(await draws('window')).toBe(windows);
+    await expect(page.locator('.today-scene-art')).toHaveAttribute('viewBox', '0 0 1600 240');
+    await expect(page.locator('.today-scene-art')).toHaveAttribute('aria-hidden', 'true');
   }
+  expect(new Set(skylines).size).toBe(3);
   await switchTo(page, 'de');
-  expect(await flagClasses()).toEqual(['flag-black', 'flag-red', 'flag-gold', 'flag-cream']);
-  expect(await far()).toBe(berlin);
+  expect(await draws('far')).toBe(berlin);
+});
+
+test('nothing decorates the top of Home, in any workspace', async ({ page }) => {
+  await seeded(page, '#/');
+  for (const language of ['de', 'en', 'other'] as const) {
+    if (language !== 'de') await switchTo(page, language);
+    const title = (await page.locator('.today-title').boundingBox())!;
+    const art = await page.locator('.today svg:not(.icon):not(.fox)').evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top));
+    expect(art).toHaveLength(1);
+    expect(art[0]).toBeGreaterThan(title.y + title.height);
+  }
 });
 
 test('article colors are a German setting: hidden in English, kept as they were', async ({ page }) => {
@@ -286,43 +294,17 @@ test('article colors are a German setting: hidden in English, kept as they were'
 });
 
 for (const [locale, strings] of [['en', en], ['tr', tr], ['de', de]] as const) {
-  test(`the paste example and the sources belong to the open workspace, in ${locale}`, async ({ page }) => {
+  test(`the paste example belongs to the open workspace, in ${locale}`, async ({ page }) => {
     await page.goto('./#/');
     await page.evaluate((chosen) => localStorage.setItem('vosli.locale', chosen), locale);
     await seeded(page, '#/import');
     const paste = page.locator('#import-text');
-    // Sources: the same two rows in both workspaces, Wiktionary then Commons; only the first row's title differs.
-    const sources = async (title: string) => {
-      await page.goto('./#/settings');
-      const rows = page.locator('.source-credit');
-      await expect(rows).toHaveCount(2);
-      await expect(rows.nth(0).locator('.row-title')).toHaveText(title);
-      await expect(rows.nth(0).getByRole('link', { name: strings.settings.dictionarySource })).toHaveAttribute('href', 'https://de.wiktionary.org/');
-      await expect(rows.nth(0).getByRole('link', { name: strings.settings.dictionaryLicense })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0/');
-      await expect(rows.nth(1).locator('.row-title')).toHaveText(strings.settings.pronunciationData);
-      await expect(rows.nth(1).getByRole('link', { name: strings.settings.pronunciationSource })).toHaveAttribute('href', 'https://commons.wikimedia.org/');
-      await expect(rows.nth(1)).toContainText(strings.settings.pronunciationLicenses);
-      await expect(rows.nth(1).getByTestId('pronunciation-privacy')).toHaveText(strings.settings.pronunciationPrivacy);
-      return rows;
-    };
-
-    // German: German words; its dictionary and recording list.
     await expect(paste).toHaveAttribute('placeholder', strings.lang.de.pastePlaceholder);
-    const german = await sources(strings.settings.dictionaryData);
-    const germanBoxes = await german.evaluateAll((rows) => rows.map((row) => [row.getBoundingClientRect().height, getComputedStyle(row.querySelector('.row-title')!).fontSize]));
-
-    // English: English words; only a recording list, never a dictionary, laid out exactly as German's.
     await write(page, { meta: [{ key: 'learningLanguage', value: 'en' }] });
-    await page.goto('./#/import');
     await page.reload();
     await expect(paste).toHaveAttribute('placeholder', strings.lang.en.pastePlaceholder);
     // The words are English; their meanings may be in any language, here the interface's.
     expect(strings.lang.en.pastePlaceholder.split('\n').map((line) => line.split(' - ')[0])).toEqual(['apple', 'give up', 'bank']);
-    const english = await sources(strings.settings.recordingList);
-    await expect(page.getByText(strings.settings.dictionaryData, { exact: true })).toHaveCount(0);
-    const englishBoxes = await english.evaluateAll((rows) => rows.map((row) => [row.getBoundingClientRect().height, getComputedStyle(row.querySelector('.row-title')!).fontSize]));
-    expect(englishBoxes.map(([, size]) => size)).toEqual(germanBoxes.map(([, size]) => size));
-    expect(englishBoxes[1]).toEqual(germanBoxes[1]);
   });
 }
 
@@ -330,6 +312,7 @@ test.describe('importing into English', () => {
   const rows = (page: Page) => page.getByTestId('review-row');
   const reviewHeading = (page: Page) => expect(page.getByRole('heading', { level: 1 })).toHaveText(t.import.reviewTitle, { timeout: 30_000 });
   const filter = (page: Page) => page.getByRole('group', { name: t.import.filterLabel });
+  const showAll = (page: Page) => filter(page).locator('label').filter({ hasText: t.import.filterAll }).click();
   const csv = (name: string, text: string) => ({ name, mimeType: 'text/csv', buffer: Buffer.from(text) });
   async function commit(page: Page) {
     await page.locator('.review-commit .btn-primary').click();
@@ -338,13 +321,15 @@ test.describe('importing into English', () => {
   }
   const saved = async (page: Page, lemma: string) => (await read(page, 'words')).find((row) => row.lemma === lemma);
 
-  test('a CSV shows every row at once, with no German columns, and saves English words', async ({ page }) => {
+  test('a CSV opens on what needs a look, as in German, with no German columns, and saves English words', async ({ page }) => {
     await inEnglish(page, '#/import');
     await page.locator('input[type=file]').setInputFiles(csv('words.csv', 'English;Article;Türkçe;Plural\r\nmouse;the;fare;mice\r\napple;;elma;apples\r\ngive up;;;\r\n'));
     await reviewHeading(page);
-    // No filter: every row is there, the one missing its meaning too, saying so, and it can still be excluded at once.
-    await expect(filter(page)).toHaveCount(0);
-    await expect(page.getByRole('radio', { name: t.import.filterAll })).toHaveCount(0);
+    // The row missing its meaning comes first and says so; every other row is one tap away.
+    await expect(filter(page)).toBeVisible();
+    await expect(rows(page)).toHaveCount(1);
+    await expect(rows(page)).toContainText(t.lang.en.importMeaningMissing);
+    await showAll(page);
     await expect(rows(page)).toHaveCount(3);
     await expect(rows(page).nth(2)).toContainText(t.lang.en.importMeaningMissing);
     await expect(page.getByRole('button', { name: t.import.excludeProblems })).toBeVisible();
@@ -374,17 +359,17 @@ test.describe('importing into English', () => {
     await page.getByLabel(t.import.column(3)).selectOption('turkish');
     await page.getByRole('button', { name: t.import.next }).click();
     await reviewHeading(page);
-    await expect(filter(page)).toHaveCount(0);
     await expect(rows(page)).toHaveCount(2);
   });
 
-  test('a PDF shows every row at once and keeps its settings, editing, exclusion and saving', async ({ page }) => {
+  test('a PDF keeps its settings, editing, exclusion and saving', async ({ page }) => {
     await inEnglish(page, '#/import');
     const bytes = buildPdf([tablePage([['apple', '', 'elma'], ['pear', '', ''], ['cherry', '', 'kiraz'], ['peach', '', 'şeftali']], { heading: 'Unit 1' })]);
     await page.locator('input[type=file]').setInputFiles({ name: 'unit-1.pdf', mimeType: 'application/pdf', buffer: Buffer.from(bytes) });
     await reviewHeading(page);
     await expect(page.locator('.eyebrow')).toHaveText(`${t.lang.en.name} · unit-1.pdf`);
-    await expect(filter(page)).toHaveCount(0);
+    await expect(rows(page)).toHaveCount(1);
+    await showAll(page);
     await expect(rows(page)).toHaveCount(4);
     await expect(rows(page).nth(1)).toContainText(t.lang.en.importMeaningMissing);
     // The PDF's own settings are still there.

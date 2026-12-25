@@ -28,9 +28,9 @@ export function isBackupDue(wordCount: number, lastBackupAt: number | null, now:
   return lastBackupAt === null || now - lastBackupAt >= BACKUP_REMINDER_MS;
 }
 
-const COLLATORS: Readonly<Record<LearningLanguage, Intl.Collator>> = { de: new Intl.Collator('de'), en: new Intl.Collator('en') };
+const COLLATORS: Readonly<Record<LearningLanguage, Intl.Collator>> = { de: new Intl.Collator('de'), en: new Intl.Collator('en'), other: new Intl.Collator('en') };
 
-/** Alphabetical order of the word's own language. Equal spellings fall back to article and id, so the order never shifts between visits. */
+/** Alphabetical order of the word's own language, or the common order of all scripts, which English uses unchanged. Equal spellings fall back to article and id, so the order never shifts between visits. */
 function compareWords(a: Word, b: Word): number {
   const collator = COLLATORS[a.language] ?? COLLATORS.de;
   return collator.compare(a.lemma, b.lemma) || collator.compare(a.article ?? '', b.article ?? '') || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
@@ -94,8 +94,8 @@ export interface LanguageCounts {
 /** What the database holds now, for comparing with a backup before it replaces everything. */
 export async function countLibrary(db: AppDatabase): Promise<LanguageCounts> {
   return db.transaction('r', db.words, db.groups, db.reviewLogs, async () => {
-    const [de, en, groups, reviewLogs] = await Promise.all([activeWordsOf(db, 'de'), activeWordsOf(db, 'en'), db.groups.count(), db.reviewLogs.count()]);
-    return { words: { de: de.length, en: en.length }, groups, reviewLogs };
+    const [de, en, other, groups, reviewLogs] = await Promise.all([activeWordsOf(db, 'de'), activeWordsOf(db, 'en'), activeWordsOf(db, 'other'), db.groups.count(), db.reviewLogs.count()]);
+    return { words: { de: de.length, en: en.length, other: other.length }, groups, reviewLogs };
   });
 }
 

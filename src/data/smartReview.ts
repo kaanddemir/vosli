@@ -21,38 +21,48 @@ export interface ReviewData {
   checked: boolean;
 }
 
-/** One learning language's words and only their cards, so counts and sessions never reach into another. */
+/** One learning language's words, that language's dictionary, and only their cards, so counts and sessions never reach into another. */
 export async function loadReviewData(db: AppDatabase, validate: Validate | null, language: LearningLanguage): Promise<ReviewData> {
   const [words, allCards, dismissed] = await Promise.all([listActiveWords(db, language), db.cards.toArray(), readDismissals(db)]);
   const own = new Set(words.map((word) => word.id));
   const cards = allCards.filter((card) => own.has(card.wordId));
-  // The dictionary is German: another language's words are never checked against it.
-  const checker = language === 'de' ? validate : null;
-  return { words, cards, validate: checker, dismissed, ...flagsFor(words, checker, dismissed, language) };
+  return { words, cards, validate, dismissed, ...flagsFor(words, validate, dismissed, language) };
 }
 
 /** The open warnings on a word as it stands now. Without the dictionary at hand, what was last found. */
 export const issuesFor = (word: Word, data: ReviewData): Issue[] => (data.validate ? issuesOfWord(word, data.validate, data.dismissed) : [...(data.flagged.get(word.id) ?? [])]);
 
-export function planFrom(data: ReviewData, includeFlagged: boolean, now: number): ReviewPlan {
-  return planReview({ words: data.words, cards: data.cards, now, doubtOf: (id) => doubtFrom(data.flagged.get(id) ?? []), leftOut: (id) => !includeFlagged && data.flagged.has(id) });
+const isStarted = (card: Card) => phaseOf(card.fsrs) !== 'new';
+
+/** Whether any skill of the word has a schedule. A dictionary warning never interrupts a word already being learned. */
+export const isStudied = (wordId: string, data: ReviewData): boolean => data.cards.some((card) => card.wordId === wordId && isStarted(card));
+
+/** The words a warning holds back: the ones not studied yet, so a likely mistake is settled before it is learned. */
+function heldBack(data: ReviewData): Set<string> {
+  const studied = new Set(data.cards.filter(isStarted).map((card) => card.wordId));
+  return new Set([...data.flagged.keys()].filter((id) => !studied.has(id)));
 }
 
-/** Words with an open warning that a plan would ask about, if they were included. */
+export function planFrom(data: ReviewData, includeFlagged: boolean, now: number): ReviewPlan {
+  const held = includeFlagged ? new Set<string>() : heldBack(data);
+  return planReview({ words: data.words, cards: data.cards, now, doubtOf: (id) => doubtFrom(data.flagged.get(id) ?? []), leftOut: (id) => held.has(id) });
+}
+
+/** Words held back by a warning that a plan would ask about, if they were included. */
 export function flaggedWaiting(data: ReviewData, now: number): Word[] {
   const included = planFrom(data, true, now);
+  const held = heldBack(data);
   const ids = new Set([...included.due, ...included.fresh].map((candidate) => candidate.wordId));
-  return data.words.filter((word) => data.flagged.has(word.id) && ids.has(word.id));
+  return data.words.filter((word) => held.has(word.id) && ids.has(word.id));
 }
 
-/** How many cards the scheduler wants back soon but not yet. */
-export function waitingCards(data: ReviewData, includeFlagged: boolean, now: number): number {
+/** How many cards the scheduler wants back soon but not yet. They are all studied, so a warning holds none of them back. */
+export function waitingCards(data: ReviewData, now: number): number {
   const words = new Map(data.words.map((word) => [word.id, word]));
   let count = 0;
   for (const card of data.cards) {
     const word = words.get(card.wordId);
     if (!word || card.fsrs.dueAt <= now || phaseOf(card.fsrs) !== 'learning') continue;
-    if (!includeFlagged && data.flagged.has(word.id)) continue;
     if (!tracksFor(word, 'mixed', doubtFrom(data.flagged.get(word.id) ?? [])).includes(card.track)) continue;
     count++;
   }
@@ -97,7 +107,7 @@ function startOfDayAfter(ms: number, days: number): number {
   return day.getTime();
 }
 
-/** Holds back what a session holds back: words with an open warning, and skills a word can no longer be asked. */
+/** Holds back what a session holds back: unstudied words with an open warning, and skills a word can no longer be asked. */
 export function planPreviewOf(data: ReviewData, now: number): PlanPreview {
   const plan = planFrom(data, false, now);
   const words = new Map(data.words.map((word) => [word.id, word]));
@@ -107,7 +117,7 @@ export function planPreviewOf(data: ReviewData, now: number): PlanPreview {
   let tomorrow = 0;
   for (const card of data.cards) {
     const word = words.get(card.wordId);
-    if (!word || data.flagged.has(word.id) || phaseOf(card.fsrs) === 'new') continue;
+    if (!word || !isStarted(card)) continue;
     if (!tracksFor(word, 'mixed', doubtFrom(data.flagged.get(word.id) ?? [])).includes(card.track)) continue;
     startedWords.add(word.id);
     if (card.fsrs.dueAt >= from && card.fsrs.dueAt < to) tomorrow++;
@@ -127,7 +137,7 @@ export function planPreviewOf(data: ReviewData, now: number): PlanPreview {
   };
 }
 
-/** What Home says. Counts only what a session could really ask: active words, eligible skills, no open warnings. */
+/** What Home says. Counts only what a session could really ask: active words, eligible skills, nothing a warning holds back. */
 export function overviewOf(data: ReviewData, now: number): ReviewOverview {
   const plan = planFrom(data, false, now);
   const active = new Set(data.words.map((word) => word.id));
@@ -135,7 +145,7 @@ export function overviewOf(data: ReviewData, now: number): ReviewOverview {
     words: data.words.length,
     due: plan.due.length,
     fresh: plan.fresh.length,
-    studied: data.cards.some((card) => active.has(card.wordId) && phaseOf(card.fsrs) !== 'new'),
+    studied: data.cards.some((card) => active.has(card.wordId) && isStarted(card)),
     flagged: flaggedWaiting(data, now).length,
     plan: planPreviewOf(data, now),
   };

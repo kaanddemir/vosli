@@ -1,0 +1,22 @@
+PDF.js's own source files name the code below, which it carries under the Apache License 2.0 (full text above, in the
+pdfjs-dist section).
+
+Flate decoder:
+Copyright 1996-2003 Glyph & Cog, LLC
+The flate stream implementation contained in this file is a JavaScript port
+of XPDF's implementation, made available under the Apache 2.0 open source
+license.
+
+MurmurHash3:
+Copyright 2014 Opera Software ASA
+
+JPEG decoder, forked from https://github.com/notmasteryet/jpgjs:
+Copyright (C) 2011 notmasteryet
+
+Bézier bounding box, from Snap.svg (https://github.com/adobe-webplatform/Snap.svg):
+Copyright (c) 2013 Adobe Systems Incorporated. All rights reserved.
+
+Content-Disposition parser, brought into PDF.js by its author, Rob Wu, from
+https://github.com/Rob--W/open-in-browser, which is under the Mozilla Public License 2.0:
+https://mozilla.org/MPL/2.0/
+Source: https://github.com/mozilla/pdf.js/blob/v6.5.438/src/display/content_disposition.js

@@ -6,7 +6,7 @@ import { t } from '../../i18n/strings';
 import { Icon } from './Icon';
 import { SpeakerButton, usePreparedPronunciation } from './SpeakerButton';
 import { GermanWord, meaningsOf, wordLabel } from './WordList';
-import { meaningLang, useLearningLanguage } from '../workspace';
+import { meaningLang, textIn, useLearningLanguage, wordLang } from '../workspace';
 
 /** Long text gets a smaller size, so a phrase does not fill the screen one word per line. */
 const LONG_TEXT = 22;
@@ -100,8 +100,8 @@ export function CardStudy({ session, word, doubtfulArticle, notice, onMove, onDi
   const spoken = word ? (doubtfulArticle ? { ...word, article: null } : word) : null;
   const germanText = word ? (doubtfulArticle ? word.lemma : wordLabel(word)) : '';
   const meaning = word ? meaningsOf(word) : '';
-  const front = turkishFirst ? { node: meaning, text: meaning, lang: meaningTag } : { node: german, text: germanText, lang: language };
-  const back = turkishFirst ? { node: german, text: germanText, lang: language } : { node: meaning, text: meaning, lang: meaningTag };
+  const front = turkishFirst ? { node: meaning, text: meaning, lang: meaningTag } : { node: german, text: germanText, lang: wordLang(language) };
+  const back = turkishFirst ? { node: german, text: germanText, lang: wordLang(language) } : { node: meaning, text: meaning, lang: meaningTag };
   const revealLabel = turkishFirst ? t.lang[language].showWord : t.practice.cards.revealMeaning;
   // Read out only what can be seen: a covered side is never in the announcement either.
   const announcement = finished ? t.practice.cards.doneTitle : [`${t.practice.cards.position} ${position} / ${total}`, front.text, revealed ? back.text : ''].filter(Boolean).join('. ');
@@ -122,7 +122,7 @@ export function CardStudy({ session, word, doubtfulArticle, notice, onMove, onDi
                 player().stop();
                 onDirection();
               }}>
-              <Icon name="arrow-left-right" />
+              <Icon name="swap" />
             </button>
             <button type="button" class="btn btn-small btn-square btn-toggle" aria-pressed={session.hidden} aria-label={t.practice.cards.hide} title={t.practice.cards.hide} data-testid="card-hide" onClick={() => {
                 setRevealedKey(null);
@@ -145,7 +145,7 @@ export function CardStudy({ session, word, doubtfulArticle, notice, onMove, onDi
         </section>
       ) : (
         <section class="practice-card study-card" aria-label={`${t.practice.cards.position} ${position} / ${total}`} data-testid="card">
-          <p class={`study-front ${front.text.length > LONGER_TEXT ? 'study-front-long study-front-longer' : front.text.length > LONG_TEXT ? 'study-front-long' : ''}`} lang={front.lang} data-testid="card-front">{front.node}</p>
+          <p class={`study-front ${front.text.length > LONGER_TEXT ? 'study-front-long study-front-longer' : front.text.length > LONG_TEXT ? 'study-front-long' : ''}`} {...textIn(front.lang)} data-testid="card-front">{front.node}</p>
           {/* German in front is always in view, so its speaker is too. Under the word, so the word stays centered. */}
           {!turkishFirst && spoken && <SpeakerButton word={spoken} class="study-speaker" />}
           <span class="study-rule" aria-hidden="true" />
@@ -153,7 +153,7 @@ export function CardStudy({ session, word, doubtfulArticle, notice, onMove, onDi
           <div class="study-back-slot">
             {revealed ? (
               <div class="study-back-row">
-                <p ref={answerRef} class="study-back" lang={back.lang} tabIndex={-1} data-testid="card-back">{back.node}</p>
+                <p ref={answerRef} class="study-back" {...textIn(back.lang)} tabIndex={-1} data-testid="card-back">{back.node}</p>
                 {/* German on the back gets its speaker only once it is in view: covered, there is nothing to hear. */}
                 {turkishFirst && spoken && <SpeakerButton word={spoken} class="study-speaker" />}
               </div>

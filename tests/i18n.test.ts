@@ -33,7 +33,7 @@ const outputs = (value: Node): string[] => {
 };
 
 /** The same in every language on purpose: names, licenses and a score. */
-const NAMES = ['appName', 'starter.name', 'practice.firstTry', 'dictionary.pos.other', 'settings.dictionaryLicense', 'settings.pronunciationSource', 'pronunciation.source'];
+const NAMES = ['appName', 'starter.names.a1', 'starter.names.a2', 'starter.names.b1', 'practice.firstTry', 'dictionary.pos.other', 'pronunciation.source', 'sources.essentials'];
 /** Words two languages share. Each pair lists its own, so a key left untranslated by mistake still stands out. */
 const SAME: Record<'en_tr' | 'de_tr' | 'de_en', Set<string>> = {
   en_tr: new Set([...NAMES, 'collections.kind.pdf', 'practice.studies.test']),
@@ -156,7 +156,7 @@ describe('counts', () => {
     expect(de.reviewPlan.newWords(2)).toBe('Neue Wörter');
     expect(de.home.workspace(1)).toBe('1 Wort');
     expect(de.home.workspace(5000)).toBe('5.000 Wörter');
-    // Home's word count names no learning language: the city and the bunting show the workspace.
+    // Home's word count names no learning language: the city shows the workspace.
     expect([en, tr, de].map((strings) => [0, 1, 193].map((n) => strings.home.workspace(n)))).toEqual([
       ['No words yet', '1 word', '193 words'],
       ['Henüz kelime yok', '1 kelime', '193 kelime'],
@@ -314,6 +314,9 @@ describe('the paste example', () => {
       const english = draftsFor('en', rowsFromLines(strings.lang.en.pastePlaceholder).map((row) => blankDraft(String(row.rowIndex), row.rowIndex, row)));
       expect(english.map((row) => [row.article, row.german])).toEqual([['', 'apple'], ['', 'give up'], ['', 'bank']]);
       expect(english.every((row) => row.turkish !== '')).toBe(true);
+      const other = draftsFor('other', rowsFromLines(strings.lang.other.pastePlaceholder, 'other').map((row) => blankDraft(String(row.rowIndex), row.rowIndex, row)));
+      expect(other.map((row) => row.german)).toEqual(['hola', 'merci', '水']);
+      expect(other.every((row) => row.turkish !== '')).toBe(true);
     }
   });
 });

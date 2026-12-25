@@ -1,6 +1,7 @@
 import { normalizeText, type Article } from '../identity';
 import type { LearningLanguage } from '../learningLanguage';
 import type { Suggestion } from '../issues';
+import { neutralMarks, neutralReadings, sameEncoding, withoutAccents } from '../neutral';
 import { foldForSearch } from '../search';
 import { splitMeanings } from '../vocabulary';
 import { progressiveHints, type Hints } from './hints';
@@ -38,8 +39,8 @@ interface OtherWord {
 export interface Evaluation {
   result: AnswerResult;
   correct: boolean;
-  /** Accepted, but with something worth saying: capital at the start, or the dictionary's form. */
-  note: 'case' | 'dictionary' | null;
+  /** Accepted, but with something worth saying: capital at the start, the dictionary's form, or the other country's spelling. */
+  note: 'case' | 'dictionary' | 'variant' | null;
   other: OtherWord | null;
 }
 
@@ -121,7 +122,10 @@ const sameWithoutMarks = (typed: string, target: string) => lowerAll(typed) !== 
  * Every text that counts as the word. Punctuation and spacing do not change it; capitals do. An English word keeps
  * its apostrophes: its and it's are two words.
  */
-export const lemmasOf = (word: Pick<AnswerWord, 'lemma' | 'language'>) => forms(word.lemma).map(isEnglish(word) ? englishMarks : stripMarks);
+export const lemmasOf = (word: Pick<AnswerWord, 'lemma' | 'language'>) => (isOther(word) ? forms(sameEncoding(word.lemma)).map(neutralMarks) : forms(word.lemma).map(isEnglish(word) ? englishMarks : stripMarks));
+
+/** The same texts as an answer is held against them: only a German one minds capitals. */
+export const lemmaKeysOf = (word: Pick<AnswerWord, 'lemma' | 'language'>): string[] => (isOther(word) ? [...new Set(lemmasOf(word).flatMap(neutralReadings))] : isEnglish(word) ? lemmasOf(word).map(lowerEnglish) : lemmasOf(word));
 
 /**
  * Every text that counts as a meaning. Notes in parentheses, case and punctuation do not change it. Meanings are the
@@ -133,7 +137,7 @@ export const meaningKeysOf = (word: Pick<AnswerWord, 'meanings' | 'language'>) =
 
 function findSaved(typed: Typed, library: readonly AnswerWord[], self: AnswerWord): AnswerWord[] {
   const lemma = stripMarks(typed.lemma);
-  return library.filter((word) => word.id !== self.id && !isEnglish(word) && lemmasOf(word).includes(lemma));
+  return library.filter((word) => word.id !== self.id && !isEnglish(word) && !isOther(word) && lemmasOf(word).includes(lemma));
 }
 
 const samePair = (typed: Typed, word: AnswerWord) => typed.article === word.article;
@@ -201,14 +205,17 @@ const lowerEnglish = (text: string) => text.toLocaleLowerCase('en');
 /**
  * An English word has no article and no gender, so there is nothing to parse off the front: die out is a phrase,
  * not the article die. Capitals never decide a word here: monday is a capitalization slip of Monday, accepted and
- * noted. A synonym among the learner's own English words is right; any other saved English word is a mix-up.
+ * noted. The other country's spelling is right too, and noted: color for colour. A synonym among the learner's own English words is right; any other saved English word is a mix-up.
  */
-function evaluateEnglish(word: AnswerWord, text: string, library: readonly AnswerWord[]): Evaluation {
+function evaluateEnglish(word: AnswerWord, text: string, library: readonly AnswerWord[], doubt: DictionaryDoubt, variants: readonly string[]): Evaluation {
   const typed = englishMarks(text);
   if (!typed) return hit('wrong');
   const targets = lemmasOf(word);
   if (targets.includes(typed)) return hit('correct');
   if (targets.some((target) => lowerEnglish(target) === lowerEnglish(typed))) return hit('correct', null, 'case');
+  const among = (texts: readonly string[]) => texts.some((lemma) => lemmasOf({ lemma, language: 'en' }).some((form) => lowerEnglish(form) === lowerEnglish(typed)));
+  if (among(variants)) return hit('correct', null, 'variant');
+  if (among(doubt.offers.map((offer) => offer.german))) return hit('unknown_accepted', null, 'dictionary');
 
   const saved = library.filter((other) => other.id !== word.id && isEnglish(other) && lemmasOf(other).some((form) => lowerEnglish(form) === lowerEnglish(typed)));
   const first = saved[0];
@@ -217,6 +224,38 @@ function evaluateEnglish(word: AnswerWord, text: string, library: readonly Answe
     return [...meaningKeysOf(first)].some((key) => shared.has(key)) ? hit('also_valid', asOther(first)) : hit('other_word', asOther(first));
   }
   if (targets.some((target) => target.length >= MIN_TYPO_LENGTH && oneSlip(lowerEnglish(typed), lowerEnglish(target)))) return hit('typo');
+  return hit('wrong');
+}
+
+/* ---------- Other ---------- */
+
+const isOther = (word: Pick<AnswerWord, 'language'>) => word.language === 'other';
+const shares = (a: readonly string[], b: readonly string[]) => a.some((item) => b.includes(item));
+
+/**
+ * A word of any language, compared by the rules of none (neutral.ts). Capitals are noted, never wrong, unless the
+ * learner saved the text exactly as typed as another word: then it is that word.
+ */
+function evaluateOther(word: AnswerWord, text: string, library: readonly AnswerWord[]): Evaluation {
+  const typed = neutralMarks(text);
+  if (!typed) return hit('wrong');
+  if (lemmasOf(word).includes(typed)) return hit('correct');
+  const readings = neutralReadings(typed);
+  const matches = shares(lemmaKeysOf(word), readings);
+  const others = library.filter((other) => other.id !== word.id && isOther(other));
+  const saved = others.find((other) => lemmasOf(other).includes(typed)) ?? (matches ? undefined : others.find((other) => shares(lemmaKeysOf(other), readings)));
+  if (saved) {
+    const shared = meaningKeysOf(word);
+    return [...meaningKeysOf(saved)].some((key) => shared.has(key)) ? hit('also_valid', asOther(saved)) : hit('other_word', asOther(saved));
+  }
+  if (matches) return hit('correct', null, 'case');
+  return nearMiss(lemmaKeysOf(word), readings);
+}
+
+/** What to say about an answer that is not right: only accents differ, or one letter does. */
+function nearMiss(targets: readonly string[], readings: readonly string[]): Evaluation {
+  if (shares(targets.map(withoutAccents), readings.map(withoutAccents))) return hit('transliteration');
+  if (targets.some((target) => [...target].length >= MIN_TYPO_LENGTH && readings.some((reading) => oneSlip(reading, target)))) return hit('typo');
   return hit('wrong');
 }
 
@@ -231,18 +270,19 @@ const withoutTrailOff = (key: string) => key.replace(/\s+(vb|vs|vd)$/u, '');
 
 /** The keys one written meaning is known by: the Turkish reading for a German word, both readings for any other. */
 function keysOf(text: string, language: LearningLanguage | undefined): string[] {
+  if (language === 'other') return [...new Set(neutralReadings(text).map(withoutTrailOff))];
   const keys = [withoutTrailOff(turkishKey(text))];
   if (language === 'en') keys.push(withoutTrailOff(plainKey(text)));
   return [...new Set(keys.filter(Boolean))];
 }
 
 function meaningForms(text: string, language: LearningLanguage | undefined): string[] {
-  return forms(text).flatMap((form) => keysOf(form, language));
+  return forms(language === 'other' ? sameEncoding(text) : text).flatMap((form) => keysOf(form, language));
 }
 
 function evaluateTurkish(word: AnswerWord, text: string, library: readonly AnswerWord[]): Evaluation {
   // Only what stands outside parentheses is the answer, as with the saved meanings.
-  const parts = splitMeanings(text)
+  const parts = splitMeanings(isOther(word) ? sameEncoding(text) : text, word.language)
     .flatMap((part) => (withoutNotes(part)[0] ?? '').split('/'))
     .map((form) => keysOf(form, word.language))
     .filter((keys) => keys.length > 0);
@@ -258,6 +298,7 @@ function evaluateTurkish(word: AnswerWord, text: string, library: readonly Answe
   if (other) return hit('other_word', asOther(other));
 
   const list = [...targets];
+  if (isOther(word)) return nearMiss(list, wrongKeys);
   if (list.some((target) => foldForSearch(target) === foldForSearch(wrongPart))) return hit('transliteration');
   if (list.some((target) => [...target].length >= MIN_TYPO_LENGTH && oneSlip(wrongPart, target))) return hit('typo');
   return hit('wrong');
@@ -278,11 +319,14 @@ interface AnswerContext {
   /** All active words, for synonyms and mix-ups. */
   library: readonly AnswerWord[];
   doubt?: DictionaryDoubt;
+  /** The dictionary's American or British spellings of the word. */
+  variants?: readonly string[];
 }
 
-export function evaluateAnswer(word: AnswerWord, track: QuestionKind, typed: string, { library, doubt = NO_DOUBT }: AnswerContext): Evaluation {
+export function evaluateAnswer(word: AnswerWord, track: QuestionKind, typed: string, { library, doubt = NO_DOUBT, variants = [] }: AnswerContext): Evaluation {
   // An English word is never asked its article, and its text follows English rules.
-  if (isEnglish(word)) return track === 'de_tr' ? evaluateTurkish(word, typed, library) : track === 'article' ? hit('wrong') : evaluateEnglish(word, typed, library);
+  if (isEnglish(word)) return track === 'de_tr' ? evaluateTurkish(word, typed, library) : track === 'article' ? hit('wrong') : evaluateEnglish(word, typed, library, doubt, variants);
+  if (isOther(word)) return track === 'de_tr' ? evaluateTurkish(word, typed, library) : track === 'article' ? hit('wrong') : evaluateOther(word, typed, library);
   if (track === 'article') return evaluateArticle(word, typed);
   if (track === 'tr_de') return evaluateGerman(word, typed, !doubt.article, library, doubt);
   // A recording says the word, not its gender, so the article may be left out. One written down must still be right.
@@ -298,7 +342,8 @@ const coreOf = (text: string): string => forms(text)[0] ?? normalizeText(text);
  * keeps its capitals and its apostrophes; a Turkish meaning loses its notes and a trailing vb.
  * It never includes the article, which is itself part of what is being asked.
  */
-export function hintSource(word: AnswerWord, track: QuestionKind): string {
+export function hintSource({ language, ...saved }: AnswerWord, track: QuestionKind): string {
+  const word = language === 'other' ? { lemma: sameEncoding(saved.lemma), meanings: saved.meanings.map(({ text }) => ({ text: sameEncoding(text) })) } : saved;
   if (track === 'article') return '';
   if (track === 'tr_de' || track === 'listen') return forms(word.lemma)[0] ?? '';
   return coreOf(word.meanings[0]?.text ?? '').replace(/\s+(vb|vs|vd)\.?$/iu, '');

@@ -52,7 +52,7 @@ describe('routes', () => {
   });
 
   it('round trips every top-level route', () => {
-    for (const name of ['home', 'dictionary', 'collections', 'practice', 'import', 'settings'] as const) {
+    for (const name of ['home', 'dictionary', 'collections', 'practice', 'import', 'settings', 'sources'] as const) {
       expect(route(hrefFor(name))).toBe(name);
     }
   });

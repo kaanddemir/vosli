@@ -119,7 +119,7 @@ const switchTo = async (page: Page, language: 'de' | 'en') => {
   await page.getByTestId('workspace-switcher').getByRole('radio', { name: t.lang[language].name }).click();
   await page.getByRole('dialog').getByRole('button', { name: t.workspace.switch }).click();
   await expect(page).toHaveURL(/#\/$/);
-  await expect(page.locator(`.today-garland:visible .${language === 'en' ? 'flag-navy' : 'flag-black'}`)).toHaveCount(1);
+  await expect(page.locator('.today-scene')).toHaveAttribute('data-city', language);
 };
 const studyOption = (page: Page, label: string) => page.locator('.segmented label').filter({ hasText: new RegExp(`^${label}$`) });
 const start = (page: Page) => page.getByRole('button', { name: t.practice.start });

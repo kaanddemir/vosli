@@ -6,8 +6,8 @@ import { useIsBusy, useWorkspace } from '../workspace';
 import { ConfirmDialog } from './Modal';
 
 /**
- * The learning-language row of Settings, built like the interface-language row above it: two real radio buttons, so
- * arrow keys and screen readers work as everywhere else. The two settings never decide each other. Choosing the other
+ * The learning-language row of Settings, built like the interface-language row above it: real radio buttons, so
+ * arrow keys and screen readers work as everywhere else. The two settings never decide each other. Choosing another
  * language asks first, because the whole app changes under the learner; the radio keeps showing the open workspace
  * until they confirm, and Cancel leaves everything as it was. A confirmed choice is saved, and Home opens on it.
  * While something would be lost, such as a study session or an unsaved edit, it waits, and says why.
@@ -72,7 +72,7 @@ export function WorkspaceSwitcher() {
       {asked && (
         <ConfirmDialog
           title={t.lang[asked].switchTitle}
-          body={<p>{t.lang[asked].switchKeeps}</p>}
+          body={<p>{t.workspace.switchKeeps}</p>}
           confirmLabel={t.workspace.switch}
           error={failed ? t.common.saveFailed : null}
           busy={switching}

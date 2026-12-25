@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { AUDIO_FILES, type AudioCredits, type AudioIndex, type PronunciationSource } from '../../audio/audioIndex';
 import { player, type PlaybackStatus } from '../../audio/pronunciation';
-import type { LearningLanguage } from '../../core/learningLanguage';
+import type { LearningLanguage, ResourceLanguage } from '../../core/learningLanguage';
 import type { Word } from '../../data/types';
 import { appText } from '../../dictionary/loadDictionary';
 import { t } from '../../i18n/strings';
@@ -51,9 +51,12 @@ function useShared<T>(shared: Shared<T>): T | null {
   return shared.value();
 }
 
+/** The Other workspace has no recordings, so there is nothing to read and no speaker. */
+const NO_RECORDINGS: Shared<never> = { start: () => Promise.resolve(null), value: () => null, wait: () => () => undefined };
+
 // One index and one credits table per learning language, each from its own files: a word is only ever looked up
 // among recordings of its own language. Code and data arrive on first need, so neither weighs on starting the app.
-const byLanguage = <T,>(load: (language: LearningLanguage) => Promise<T>): Readonly<Record<LearningLanguage, Shared<T>>> => ({ de: sharedLoad(() => load('de')), en: sharedLoad(() => load('en')) });
+const byLanguage = <T,>(load: (language: ResourceLanguage) => Promise<T>): Readonly<Record<LearningLanguage, Shared<T>>> => ({ de: sharedLoad(() => load('de')), en: sharedLoad(() => load('en')), other: NO_RECORDINGS });
 const indexes = byLanguage<AudioIndex>(async (language) => {
   const [{ createAudioIndex }, text] = await Promise.all([import('../../audio/audioIndex'), appText(AUDIO_FILES[language].recordings)]);
   return createAudioIndex(text, language);

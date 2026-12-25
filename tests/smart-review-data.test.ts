@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { dismissalKey } from '../src/core/issues';
 import { batchFrom } from '../src/core/scheduling/queue';
+import { createEnglishValidator } from '../src/core/englishValidation';
 import { createValidator, type Validate } from '../src/core/validation';
 import { applyGrade, createFsrsState, phaseOf, SCHEDULER_VERSION, type FsrsState } from '../src/core/scheduling/fsrs';
 import { createBackup, exportBackupText, parseBackup, restoreBackup } from '../src/data/backup';
@@ -9,10 +10,10 @@ import { openDatabase, type AppDatabase } from '../src/data/db';
 import { addDismissals } from '../src/data/dismissals';
 import { addWordsToGroup, createCustomGroup, deleteGroups, removeWordFromGroup } from '../src/data/groups';
 import { recordPracticeAttempt } from '../src/data/repository';
-import { flaggedWaiting, loadReviewData, overviewOf, planPreviewOf, planFrom, readCardState, saveReview, type ReviewAnswer } from '../src/data/smartReview';
+import { flaggedWaiting, isStudied, loadReviewData, overviewOf, planPreviewOf, planFrom, readCardState, saveReview, type ReviewAnswer } from '../src/data/smartReview';
 import type { Track, Word } from '../src/data/types';
 import { addWord, deleteWord, updateWord } from '../src/data/words';
-import { realDictionary } from './support/dictionary';
+import { realDictionary, realEnglishDictionary } from './support/dictionary';
 import { makeWord, T0, uniqueDbName } from './support/fixtures';
 
 /** What can be asked now, which is what offers the way on after a session. */
@@ -405,11 +406,42 @@ describe('dictionary warnings', () => {
     expect(await readOverview(db, validate(), T0)).toMatchObject({ words: 1, fresh: 0, flagged: 1 });
   });
 
-  it('a due card of a flagged word is held back too', async () => {
+  it('a flagged word already being studied goes on: its due card is asked, counted and never called waiting', async () => {
     await graduate('de_tr', flaggedWord);
     const data = await loadReviewData(db, validate(), 'de');
-    expect(planFrom(data, false, T0 + 5 * DAY).due.filter((item) => item.wordId === 'w-automat')).toEqual([]);
-    expect(planFrom(data, true, T0 + 5 * DAY).due.filter((item) => item.wordId === 'w-automat')).toHaveLength(1);
+    const later = T0 + 5 * DAY;
+    expect(data.flagged.has('w-automat')).toBe(true);
+    expect(isStudied('w-automat', data)).toBe(true);
+    for (const include of [false, true]) expect(planFrom(data, include, later).due.filter((item) => item.wordId === 'w-automat')).toHaveLength(1);
+    expect(flaggedWaiting(data, later)).toEqual([]);
+    expect(overviewOf(data, later)).toMatchObject({ due: 1, flagged: 0, plan: { dueNow: 1 } });
+  });
+
+  it('its next question type follows as for any studied word', async () => {
+    // Its card is known well and not due, so the word is ready for its second question type.
+    const due = await graduate('de_tr', flaggedWord);
+    const end = due - DAY;
+    const data = await loadReviewData(db, validate(), 'de');
+    expect(planFrom(data, false, end + 1000).fresh.filter((item) => item.wordId === 'w-automat')).toMatchObject([{ track: 'tr_de' }]);
+    expect(planPreviewOf(data, end + 1000)).toMatchObject({ sessionNewSkills: 1 });
+  });
+
+  it('English words follow the same rule with their own dictionary', async () => {
+    const english = createEnglishValidator(realEnglishDictionary());
+    const wrong = makeWord('en-recieve', 'recieve', null, 'almak', 'en');
+    await db.words.bulkAdd([wrong, makeWord('en-colour', 'colour', null, 'renk', 'en')]);
+    const before = await loadReviewData(db, english, 'en');
+    expect([...before.flagged.keys()]).toEqual(['en-recieve']);
+    expect(planFrom(before, false, T0).fresh.map((item) => item.wordId)).toEqual(['en-colour']);
+    expect(planFrom(before, true, T0).fresh.map((item) => item.wordId).sort()).toEqual(['en-colour', 'en-recieve']);
+    expect(flaggedWaiting(before, T0).map((word) => word.id)).toEqual(['en-recieve']);
+    await graduate('de_tr', wrong);
+    const after = await loadReviewData(db, english, 'en');
+    expect(planFrom(after, false, T0 + 5 * DAY).due.map((item) => item.wordId)).toEqual(['en-recieve']);
+    expect(flaggedWaiting(after, T0 + 5 * DAY)).toEqual([]);
+    // Accepted in English only: the same text in German would still be its own question.
+    await addDismissals(db, [dismissalKey('spelling', 'recieve', '', 'en')]);
+    expect((await loadReviewData(db, english, 'en')).flagged.size).toBe(0);
   });
 
   it('even when included, a disputed article is never asked as a question', async () => {

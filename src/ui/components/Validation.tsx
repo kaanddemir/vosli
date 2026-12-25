@@ -1,11 +1,13 @@
 import type { ComponentChildren } from 'preact';
 import type { Issue, IssueCode, Suggestion, Validation } from '../../core/issues';
 import { t } from '../../i18n/strings';
+import { useLearningLanguage } from '../workspace';
 
 const suggestionName = (suggestion: Suggestion) => (suggestion.article ? `${suggestion.article} ${suggestion.german}` : suggestion.german);
 
 /** What the dictionary noticed, then the changes it can offer, side by side with the closing action. Nothing changes until one is pressed. */
 export function IssueList({ issues, silent = [], onApply, children }: { issues: readonly Issue[]; /** Already said by another warning: only the offer is shown. */ silent?: readonly IssueCode[]; onApply: (suggestion: Suggestion) => void; children: ComponentChildren }) {
+  const language = useLearningLanguage();
   const offers = [...new Map(issues.flatMap((item) => item.suggestions).map((offer) => [suggestionName(offer), offer])).values()];
   return (
     <>
@@ -14,7 +16,7 @@ export function IssueList({ issues, silent = [], onApply, children }: { issues: 
       ))}
       <span class="issue-choices">
         {offers.map((offer) => (
-          <button key={suggestionName(offer)} type="button" class="btn btn-small" lang="de" aria-label={t.validation.apply(suggestionName(offer))} onClick={() => onApply(offer)}>
+          <button key={suggestionName(offer)} type="button" class="btn btn-small" lang={language} aria-label={t.validation.apply(suggestionName(offer))} onClick={() => onApply(offer)}>
             {suggestionName(offer)}
           </button>
         ))}
@@ -30,6 +32,7 @@ export function validationText(validation: Validation): string {
   if (note?.kind === 'articles') return t.validation.articles(note.articles.join(', '));
   if (note?.kind === 'plural') return t.validation.plural;
   if (note?.kind === 'inflected') return t.validation.inflected(note.of);
+  if (note?.kind === 'variant') return t.validation.variant(note.of.join(', '));
   if (note?.kind === 'compound') return t.validation.compound(note.head);
   if (status === 'verified') return t.validation.verified;
   if (status === 'multiple') return t.validation.multiple;

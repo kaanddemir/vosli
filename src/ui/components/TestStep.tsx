@@ -5,7 +5,7 @@ import { t } from '../../i18n/strings';
 import { Icon } from './Icon';
 import { PracticeView } from './PracticeView';
 import { GermanWord } from './WordList';
-import { meaningLang, useLearningLanguage } from '../workspace';
+import { meaningLang, textIn, useLearningLanguage, wordLang } from '../workspace';
 
 const KEYS = ['A', 'B', 'C', 'D'] as const;
 
@@ -67,7 +67,7 @@ export function TestStep({ question, stepKey, at, total, answered, last, onPick,
   };
 
   const cue = question.kind === 'article' ? t.practice.cue.article : t.lang[language].cue[question.kind];
-  const optionLang = question.kind === 'de_tr' ? meaningLang(language) : language;
+  const optionLang = question.kind === 'de_tr' ? meaningLang(language) : wordLang(language);
   const right = question.options[question.correct]!;
   const verdict = answered === null ? null : answered === 'blank' ? { kind: 'revealed', title: t.practice.test.blanked } : answered === question.correct ? { kind: 'correct', title: t.practice.correct } : { kind: 'wrong', title: t.practice.wrong };
   const spoken = verdict
@@ -94,7 +94,7 @@ export function TestStep({ question, stepKey, at, total, answered, last, onPick,
             <label key={`${stepKey}:${index}`} class={`choice-row ${isRight ? 'choice-right' : isWrong ? 'choice-wrong' : ''}`} data-testid="test-option" data-result={isRight ? 'right' : isWrong ? 'wrong' : undefined}>
               <input ref={index === 0 ? first : null} type="radio" name="test-choice" value={index} checked={shown ? answered === index : selected === index} disabled={shown} onChange={() => setChoice({ key: stepKey, option: index })} />
               <span class="choice-key" aria-hidden="true">{isRight ? <Icon name="check" /> : isWrong ? <Icon name="close" /> : KEYS[index]}</span>
-              <span class="choice-text" lang={optionLang}>{option.german ? <GermanWord word={option.german} /> : option.text}</span>
+              <span class="choice-text" {...textIn(optionLang)}>{option.german ? <GermanWord word={option.german} /> : option.text}</span>
               {/* The marks above are drawn; a screen reader hears them said. */}
               {isRight && <span class="visually-hidden">, {t.practice.answerWas}</span>}
               {isWrong && <span class="visually-hidden">, {t.practice.test.chosen}</span>}
@@ -123,7 +123,7 @@ export function TestStep({ question, stepKey, at, total, answered, last, onPick,
       total={total}
       cue={cue}
       question={question.prompt}
-      questionLang={question.kind === 'tr_de' ? meaningLang(language) : language}
+      questionLang={question.kind === 'tr_de' ? meaningLang(language) : wordLang(language)}
       {...(question.detail ? { detail: question.detail } : {})}
       answerArea={options}
       announcement={spoken}
