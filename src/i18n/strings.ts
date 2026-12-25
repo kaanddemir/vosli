@@ -21,6 +21,7 @@ function applyToDocument(locale: Locale): void {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = DOCUMENT_LANG[locale];
   document.title = STRINGS[locale].documentTitle;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', STRINGS[locale].documentDescription);
 }
 
 onLocaleChange((locale) => {

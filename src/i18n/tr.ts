@@ -9,7 +9,8 @@ const list = (values: readonly number[]) => values.map(num).join(', ');
  */
 export const tr = {
   appName: 'Vosli',
-  documentTitle: 'Vosli — Kelime Öğren ve Pratik Yap',
+  documentTitle: 'Vosli: Kişisel Kelime Uygulaması',
+  documentDescription: 'Öğrenmek istediğin kelimeleri ekle, koleksiyonlarda düzenle ve kendi yönteminle pratik yap.',
   /**
    * What names the learning language or the learner's meanings, per workspace. Meanings are the learner's own: German
    * workspaces have always held Turkish ones, and say so; another workspace says only "meaning".

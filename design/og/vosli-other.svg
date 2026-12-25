@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<title>Vosli: Your words, any language. Build and practice your own vocabulary</title>
+<!--
+  Vosli sharing image, Other. Source for public/og/vosli-other.png. For campaigns and future public pages about learning any other language.
+  The name says which learning language it is about, never the interface language: the text is English in all four.
+  All four share one layout: keep the text, the fox (public/icons/vosli-mark.svg) and the glow in step.
+  The street is drawn for this image: ways of building from the Americas, Europe, Africa, the Middle East and Asia, none of them a particular building. Only the pagoda is from HomeScene.tsx.
+  Text is live Fira Sans (SIL OFL) from the installed @fontsource package, so open this file from the repository after npm ci.
+  Export: open in Chromium at 1200 × 630, screenshot, then map to a 256-color palette that keeps the brand colors exact.
+-->
+<defs><style>
+@font-face{font-family:'Fira Sans';font-weight:400;src:url('../../node_modules/@fontsource/fira-sans/files/fira-sans-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Fira Sans';font-weight:600;src:url('../../node_modules/@fontsource/fira-sans/files/fira-sans-latin-600-normal.woff2') format('woff2')}
+text{font-family:'Fira Sans',sans-serif}
+</style>
+<radialGradient id="glow" cx="890" cy="420" r="380" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B7473A" stop-opacity=".24"/><stop offset=".4" stop-color="#B7473A" stop-opacity=".11"/><stop offset="1" stop-color="#B7473A" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="630" fill="#F7F5F1"/><rect width="1200" height="630" fill="url(#glow)"/>
+<path fill="#E5DED2" d="M0 630V528H300V512H420V524H560V516H700V506H1040V520H1200V630z"/>
+<path fill="#E5DED2" d="M-10 630V548H14V526H38V504H62V482H86V462H106V440H158V462H178V482H202V504H226V526H250V548H274V630z"/>
+<path fill="#E5DED2" d="M339 630L347 458Q351.48 440 361 440Q370.52 440 375 458L383 630zM338 474h46v4h-46zM338 496h46v4h-46zM338 518h46v4h-46zM338 540h46v4h-46zM383 630L391 434Q397.24 416 409 416Q420.76 416 427 434L435 630zM382 450h54v4h-54zM382 472h54v4h-54zM382 494h54v4h-54zM382 516h54v4h-54zM382 538h54v4h-54zM435 630L443 458Q447.48 440 457 440Q466.52 440 471 458L479 630zM434 474h46v4h-46zM434 496h46v4h-46zM434 518h46v4h-46zM434 540h46v4h-46zM340 630V492H480V630z"/>
+<path fill="#E5DED2" d="M548 630V498H560V484C552 452 584 446 597 426V412H600V426C613 446 645 452 637 484V498H650V630zM664 630V452H660V446H664V424L670 408L676 424V446H680V452H676V630z"/>
+<path fill="#F7F5F1" d="M122 462V450Q122 446 126 446H138Q142 446 142 450V462z"/>
+<path fill="#E5DED2" transform="translate(-23.099999999999888 376) scale(1.15)" d="M996 240V92H1000V72H1004V54H1028V72H1032V92H1036V240ZM977 109Q990 109 997 99H1035Q1042 109 1055 109L1049 115H983ZM982 89Q995 89 1002 79H1030Q1037 89 1050 89L1044 95H988ZM987 69Q1000 69 1007 59H1025Q1032 69 1045 69L1039 75H993ZM992 51Q1005 51 1012 41H1020Q1027 51 1040 51L1034 57H998Z"/>
+<g transform="translate(618.64 127.82999999999998) scale(1.06)">
+<path d="M277.3 405.8C265.4 417.7 246.6 417.7 234.7 405.8L110.6 282.4C91 263 78 231.6 78 204L78 103C78 76 98 67.2 117.9 85.4L178.8 140.8C193 153.7 211.8 161 231 161L281 161C300.2 161 319 153.7 333.2 140.8L394.1 85.4C414 67.2 434 76 434 103L434 204C434 231.6 421 263 401.4 282.4Z" fill="#B7473A"/>
+<path d="M118.3 257.1C112.5 251.5 114.2 247.9 122.2 248.5C166.4 251.9 210.7 272.4 242.9 313.1C249.4 321.4 249.4 325.1 256 325.1C262.6 325.1 262.6 321.4 269.1 313.1C301.3 272.4 345.6 251.9 389.8 248.5C397.8 247.9 399.5 251.5 393.7 257.1L264.5 384.6C259.2 389.8 252.8 389.8 247.5 384.6Z" fill="#FFFFFF"/>
+<path d="M226.9 354.4C219.1 346.6 224 335 234.7 335L277.3 335C288 335 292.9 346.6 285.1 354.4L263.8 374.8C258.9 378.6 253.1 378.6 248.2 374.8Z" fill="#272727"/><circle cx="174" cy="214" r="24" fill="#272727"/>
+<path d="M311 221c13-18 41-18 54 0" fill="none" stroke="#272727" stroke-width="20" stroke-linecap="round"/></g>
+<path fill="#D6CDBE" d="M-5 630V566H20V538H86V566H112V630z"/>
+<path fill="#EEE9E1" d="M28 546h4v4h-4zM42 546h4v4h-4zM56 546h4v4h-4zM70 546h4v4h-4z"/>
+<path fill="#EEE9E1" d="M34 556h10v16h-10z"/>
+<path fill="#DD9886" d="M62 556h10v16h-10z"/>
+<path fill="#EEE9E1" d="M10 590h10v16h-10z"/>
+<path fill="#EEE9E1" d="M48 590h10v16h-10z"/>
+<path fill="#EEE9E1" d="M86 590h10v16h-10z"/>
+<path fill="#D6CDBE" d="M112 630V544H123V532H134V520H145V508H171V520H182V532H193V544H204V630z"/>
+<path fill="#EEE9E1" d="M130 554h10v16h-10z"/>
+<path fill="#EEE9E1" d="M153 554h10v16h-10z"/>
+<path fill="#EEE9E1" d="M176 554h10v16h-10z"/>
+<path fill="#EEE9E1" d="M130 584h10v16h-10z"/>
+<path fill="#EEE9E1" d="M153 584h10v16h-10z"/>
+<path fill="#EEE9E1" d="M176 584h10v16h-10z"/>
+<path fill="#D6CDBE" d="M204 630V552L244 514L284 552V630z"/>
+<path fill="#D6CDBE" d="M262 516h10v24h-10z"/>
+<path fill="#EEE9E1" d="M222 562h10v16h-10z"/>
+<path fill="#DD9886" d="M256 562h10v16h-10z"/>
+<path fill="#EEE9E1" d="M222 592h10v16h-10z"/>
+<path fill="#EEE9E1" d="M256 592h10v16h-10z"/>
+<path fill="#D6CDBE" d="M285 630L293 536Q295.28 518 302 518Q308.72 518 311 536L319 630zM284 552h36v4h-36zM284 574h36v4h-36zM329 630L337 526Q339.28 508 346 508Q352.72 508 355 526L363 630zM328 542h36v4h-36zM328 564h36v4h-36zM373 630L381 536Q383.28 518 390 518Q396.72 518 399 536L407 630zM372 552h36v4h-36zM372 574h36v4h-36zM290 630V550H402V630z"/>
+<path fill="#EEE9E1" d="M316 572h10v16h-10z"/>
+<path fill="#EEE9E1" d="M366 572h10v16h-10z"/>
+<path fill="#EEE9E1" d="M340 630V597Q340 592 347 586Q354 592 354 597V630z"/>
+<path fill="#D6CDBE" d="M408 630V528H414V520H424V528H434V520H444V528H454V520H464V528H474V520H484V528H494V520H504V528H510V630z"/>
+<path fill="#EEE9E1" d="M424 568V552Q424 548 430 542Q436 548 436 552V568z"/>
+<path fill="#DD9886" d="M453 568V552Q453 548 459 542Q465 548 465 552V568z"/>
+<path fill="#EEE9E1" d="M482 568V552Q482 548 488 542Q494 548 494 552V568z"/>
+<path fill="#EEE9E1" d="M424 608V592Q424 588 430 582Q436 588 436 592V608z"/>
+<path fill="#EEE9E1" d="M453 608V592Q453 588 459 582Q465 588 465 592V608z"/>
+<path fill="#EEE9E1" d="M482 608V592Q482 588 488 582Q494 588 494 592V608z"/>
+<path fill="#D6CDBE" d="M530 630V590H518Q532 584 538 570H542V552H528Q546 546 554 524H606Q614 546 632 552H618V570H622Q628 584 642 590H630V630z"/>
+<path fill="#EEE9E1" d="M556 555h10v16h-10z"/>
+<path fill="#EEE9E1" d="M575 555h10v16h-10z"/>
+<path fill="#EEE9E1" d="M594 555h10v16h-10z"/>
+<path fill="#EEE9E1" d="M546 600h10v16h-10z"/>
+<path fill="#EEE9E1" d="M575 600h10v16h-10z"/>
+<path fill="#EEE9E1" d="M604 600h10v16h-10z"/>
+<path fill="#D6CDBE" d="M650 630V520H646V512H752V520H748V630z"/>
+<path fill="#D6CDBE" d="M700 512V500H704V484L716 474L728 484V500H732V512H728V502H704V512z"/>
+<path fill="#EEE9E1" d="M664 532h10v16h-10z"/>
+<path fill="#EEE9E1" d="M694 532h10v16h-10z"/>
+<path fill="#EEE9E1" d="M724 532h10v16h-10z"/>
+<path fill="#DD9886" d="M664 562h10v16h-10z"/>
+<path fill="#EEE9E1" d="M694 562h10v16h-10z"/>
+<path fill="#EEE9E1" d="M724 562h10v16h-10z"/>
+<path fill="#EEE9E1" d="M664 592h10v16h-10z"/>
+<path fill="#EEE9E1" d="M694 592h10v16h-10z"/>
+<path fill="#EEE9E1" d="M724 592h10v16h-10z"/>
+<path fill="#D6CDBE" d="M748 630V566H798V630z"/>
+<path fill="#EEE9E1" d="M768 584h10v16h-10z"/>
+<path fill="#D6CDBE" d="M796 630V543H984V630z"/>
+<path fill="#EEE9E1" d="M812 558h10v16h-10z"/>
+<path fill="#EEE9E1" d="M838 558h10v16h-10z"/>
+<path fill="#EEE9E1" d="M864 558h10v16h-10z"/>
+<path fill="#EEE9E1" d="M890 558h10v16h-10z"/>
+<path fill="#EEE9E1" d="M916 558h10v16h-10z"/>
+<path fill="#EEE9E1" d="M942 558h10v16h-10z"/>
+<path fill="#EEE9E1" d="M812 589h10v16h-10z"/>
+<path fill="#EEE9E1" d="M838 589h10v16h-10z"/>
+<path fill="#EEE9E1" d="M864 589h10v16h-10z"/>
+<path fill="#DD9886" d="M890 589h10v16h-10z"/>
+<path fill="#EEE9E1" d="M916 589h10v16h-10z"/>
+<path fill="#EEE9E1" d="M942 589h10v16h-10z"/>
+<path fill="#D6CDBE" d="M984 630V556H1000C994 534 1018 528 1027 514V504H1029V514C1038 528 1062 534 1056 556H1072V630z"/>
+<path fill="#EEE9E1" d="M1002 594V578Q1002 574 1008 568Q1014 574 1014 578V594z"/>
+<path fill="#EEE9E1" d="M1022 594V578Q1022 574 1028 568Q1034 574 1034 578V594z"/>
+<path fill="#EEE9E1" d="M1042 594V578Q1042 574 1048 568Q1054 574 1054 578V594z"/>
+<path fill="#EEE9E1" d="M1002 628V612Q1002 608 1008 602Q1014 608 1014 612V628z"/>
+<path fill="#EEE9E1" d="M1042 628V612Q1042 608 1048 602Q1054 608 1054 612V628z"/>
+<path fill="#D6CDBE" d="M1080 630V584H1070Q1096 566 1112 536H1116Q1132 566 1158 584H1148V630z"/>
+<path fill="#EEE9E1" d="M1096 596h10v16h-10z"/>
+<path fill="#EEE9E1" d="M1122 596h10v16h-10z"/>
+<path fill="#D6CDBE" d="M1158 630V528H1210V630z"/>
+<path fill="#EEE9E1" d="M1170 542h10v16h-10z"/>
+<path fill="#EEE9E1" d="M1190 542h10v16h-10z"/>
+<path fill="#EEE9E1" d="M1170 570h10v16h-10z"/>
+<path fill="#EEE9E1" d="M1190 570h10v16h-10z"/>
+<path fill="#DD9886" d="M1170 598h10v16h-10z"/>
+<path fill="#EEE9E1" d="M1190 598h10v16h-10z"/>
+<text x="72" y="122" font-size="56" font-weight="600" letter-spacing="-1.1" fill="#B7473A">Vosli</text>
+<text font-size="92" font-weight="600" letter-spacing="-2.4" fill="#272727"><tspan x="70" y="232">Your words,</tspan><tspan x="70" y="328">any language.</tspan></text>
+<text class="s" x="72" y="384" font-size="30" fill="#65615B">Build and practice your own vocabulary</text>
+</svg>

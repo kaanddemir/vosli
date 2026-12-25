@@ -13,7 +13,8 @@ const pages = (values: readonly number[], one: string, other: string) => `${valu
 /** The English interface. Meanings are the learner's own words, so labels say "meaning", never a language. */
 export const en: Strings = {
   appName: 'Vosli',
-  documentTitle: 'Vosli — Learn and Practice Vocabulary',
+  documentTitle: 'Vosli: Personal Vocabulary App',
+  documentDescription: 'Add the words you want to learn, organize them into collections and practice them your way.',
   lang: {
     de: {
       name: 'German',

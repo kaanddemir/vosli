@@ -134,24 +134,25 @@ export function useFox() {
   };
 }
 
-const EAR_LEFT = 'M78 200V96c0-16 18-24 30-14l92 78v40z';
-const EAR_RIGHT = 'M434 200V96c0-16-18-24-30-14l-92 78v40z';
-const HEAD = 'M256 424 92 262c-10-10-14-20-14-34v-40l122-28h112l122 28v40c0 14-4 24-14 34z';
-const MASK = 'M256 400 106 252c56 0 114 26 150 84 36-58 94-84 150-84z';
-const NOSE = 'M226 366c-8-8-3-20 8-20h44c11 0 16 12 8 20l-22 21c-5 4-11 4-16 0z';
+/** The curves from the ears to the crown belong to the head, and the ears run on beneath them, so a moving ear opens no gap. */
+const EAR_LEFT = 'M78 204V103C78 76 98 67.2 117.9 85.4L206 165.5V204z';
+const EAR_RIGHT = 'M434 204V103C434 76 414 67.2 394.1 85.4L306 165.5V204z';
+const HEAD = 'M277.3 405.8C265.4 417.7 246.6 417.7 234.7 405.8L110.6 282.4C91 263 78 231.6 78 204V188L178.8 140.8C193 153.7 211.8 161 231 161H281C300.2 161 319 153.7 333.2 140.8L434 188V204C434 231.6 421 263 401.4 282.4z';
+const MASK = 'M118.3 257.1C112.5 251.5 114.2 247.9 122.2 248.5C166.4 251.9 210.7 272.4 242.9 313.1C249.4 321.4 249.4 325.1 256 325.1C262.6 325.1 262.6 321.4 269.1 313.1C301.3 272.4 345.6 251.9 389.8 248.5C397.8 247.9 399.5 251.5 393.7 257.1L264.5 384.6C259.2 389.8 252.8 389.8 247.5 384.6Z';
+const NOSE = 'M226.9 354.4C219.1 346.6 224 335 234.7 335L277.3 335C288 335 292.9 346.6 285.1 354.4L263.8 374.8C258.9 378.6 253.1 378.6 248.2 374.8Z';
 /** The logo's own ink. */
 export const INK = '#272727';
 
-const Dot = ({ x }: { x: number }) => <circle cx={x} cy="214" r="23" fill={INK} />;
-const Arc = ({ d }: { d: string }) => <path d={d} fill="none" stroke={INK} stroke-width="17" stroke-linecap="round" />;
-const WINK_RIGHT = 'M314 220c12-16 40-16 52 0';
-const HAPPY_LEFT = 'M148 220c12-16 40-16 52 0';
-const ASLEEP_LEFT = 'M148 208c12 16 40 16 52 0';
-const ASLEEP_RIGHT = 'M314 208c12 16 40 16 52 0';
+const Dot = ({ x }: { x: number }) => <circle cx={x} cy="214" r="24" fill={INK} />;
+const Arc = ({ d }: { d: string }) => <path d={d} fill="none" stroke={INK} stroke-width="20" stroke-linecap="round" />;
+const WINK_RIGHT = 'M311 221c13-18 41-18 54 0';
+const HAPPY_LEFT = 'M147 221c13-18 41-18 54 0';
+const ASLEEP_LEFT = 'M147 207c13 18 41 18 54 0';
+const ASLEEP_RIGHT = 'M311 207c13 18 41 18 54 0';
 
 const EYES: Record<Face, ComponentChildren> = {
   wink: <><Dot x={174} /><Arc d={WINK_RIGHT} /></>,
-  open: <><Dot x={174} /><Dot x={340} /></>,
+  open: <><Dot x={174} /><Dot x={338} /></>,
   happy: <><Arc d={HAPPY_LEFT} /><Arc d={WINK_RIGHT} /></>,
   asleep: <><Arc d={ASLEEP_LEFT} /><Arc d={ASLEEP_RIGHT} /></>,
 };

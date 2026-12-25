@@ -17,7 +17,8 @@ const pages = (values: readonly number[], one: string, other: string) => `${valu
  */
 export const de: Strings = {
   appName: 'Vosli',
-  documentTitle: 'Vosli — Vokabeln lernen und üben',
+  documentTitle: 'Vosli: Persönliche Vokabel-App',
+  documentDescription: 'Füge die Wörter hinzu, die du lernen möchtest, ordne sie in Sammlungen und übe sie auf deine Art.',
   lang: {
     de: {
       name: 'Deutsch',

@@ -73,10 +73,10 @@ export function EmptyFox({ scene }: { scene: EmptyScene }) {
           <path class="empty-fox-paper" d={FRONT} />
           <path class="empty-fox-line" d="M50 105h52M50 118h34" />
           {/* The glass is over the right eye, which it makes larger. */}
-          <path class="empty-fox-handle" d="M141 66l17 24" />
-          <circle class="empty-fox-glass" cx="126.4" cy="47.8" r="20" />
-          <circle cx="126.4" cy="47.8" r="9" fill={INK} />
-          <circle cx="129.8" cy="44.4" r="2.5" fill="#FFFFFF" />
+          <path class="empty-fox-handle" d="M140.6 66l17 24" />
+          <circle class="empty-fox-glass" cx="126" cy="47.8" r="20" />
+          <circle cx="126" cy="47.8" r="9" fill={INK} />
+          <circle cx="129.4" cy="44.4" r="2.5" fill="#FFFFFF" />
         </>
       )}
       {scene === 'practice' && (

@@ -7,29 +7,38 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Vosli" />
-    <meta name="description" content="Learn German vocabulary with your own words: add them, practice them and review them at the right time." />
-    <title>Vosli — Learn and Practice Vocabulary</title>
+    <meta name="application-name" content="Vosli" />
+    <meta name="description" content="Add the words you want to learn, organize them into collections and practice them your way." />
+    <title>Vosli: Personal Vocabulary App</title>
     <!--
       Static metadata is in English, the default interface language: link previews, search and installs read it
-      before any choice exists, and cannot see one made on a device. The app sets lang and the title from the saved
-      choice (src/i18n/strings.ts). public/og/vosli-tr.png and vosli-de.png are the same artwork with the Turkish
-      and German line, for pages and posts in those languages.
+      before any choice exists, and cannot see one made on a device. The app sets lang, the title and the
+      description from the saved choice (src/i18n/strings.ts). The sharing image is the general one for the
+      same reason. public/og also has one each for German, English and other languages: they are about what is being
+      learned, not the interface language, and wait for campaigns or public pages of their own.
     -->
-    <!-- Link previews and search read only this static HTML, so every URL here is absolute. -->
+    <!--
+      Link previews and search read only this static HTML, so every URL here is absolute. When the address changes,
+      change all four together: canonical, og:url, og:image and twitter:image.
+    -->
     <link rel="canonical" href="https://kaanddemir.github.io/vosli/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Vosli" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://kaanddemir.github.io/vosli/" />
-    <meta property="og:title" content="Vosli — Learn German, word by word" />
-    <meta property="og:description" content="Learn German vocabulary with your own words: add them, practice them and review them at the right time." />
-    <meta property="og:image" content="https://kaanddemir.github.io/vosli/og/vosli-en.png" />
+    <meta property="og:title" content="Vosli: Personal Vocabulary App" />
+    <meta property="og:description" content="Add the words you want to learn, organize them into collections and practice them your way." />
+    <meta property="og:image" content="https://kaanddemir.github.io/vosli/og/vosli-general.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Vosli fox winks from behind Berlin rooftops, next to “Vosli” and “Learn German, word by word”." />
+    <meta property="og:image:alt" content="The Vosli fox winks among pale words in many languages, next to “Your words. Your way.” and “A personal vocabulary app”." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <meta name="twitter:title" content="Vosli: Personal Vocabulary App" />
+    <meta name="twitter:description" content="Add the words you want to learn, organize them into collections and practice them your way." />
+    <meta name="twitter:image" content="https://kaanddemir.github.io/vosli/og/vosli-general.png" />
+    <meta name="twitter:image:alt" content="The Vosli fox winks among pale words in many languages, next to “Your words. Your way.” and “A personal vocabulary app”." />
+    <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <!-- Applies the saved theme before first paint so the page never flashes the wrong colors. -->
     <script src="./theme-boot.js"></script>

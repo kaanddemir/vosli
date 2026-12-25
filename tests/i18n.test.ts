@@ -324,15 +324,15 @@ describe('the paste example', () => {
   });
 });
 
-describe('the browser title', () => {
+describe('the browser title and description', () => {
   test('names Vosli and no learning language, since either may be open, in every interface language', () => {
     for (const strings of [en, tr, de]) {
-      expect(strings.documentTitle).toMatch(/^Vosli — /u);
-      expect(strings.documentTitle).not.toMatch(/German|English|Almanca|İngilizce|Deutsch|Englisch/u);
+      expect(strings.documentTitle).toMatch(/^Vosli: /u);
+      for (const text of [strings.documentTitle, strings.documentDescription]) expect(text).not.toMatch(/German|English|Almanca|İngilizce|Deutsch|Englisch/u);
     }
-    expect(en.documentTitle).toBe('Vosli — Learn and Practice Vocabulary');
-    expect(tr.documentTitle).toBe('Vosli — Kelime Öğren ve Pratik Yap');
-    expect(de.documentTitle).toBe('Vosli — Vokabeln lernen und üben');
+    expect(en.documentTitle).toBe('Vosli: Personal Vocabulary App');
+    expect(tr.documentTitle).toBe('Vosli: Kişisel Kelime Uygulaması');
+    expect(de.documentTitle).toBe('Vosli: Persönliche Vokabel-App');
   });
 });
 
@@ -346,11 +346,23 @@ describe('static metadata and social previews', () => {
     expect(/<html lang="([^"]+)">/u.exec(html)?.[1]).toBe('en');
     expect(/<title>([^<]+)<\/title>/u.exec(html)?.[1]).toBe(en.documentTitle);
     expect(meta(html, 'property', 'og:locale')).toBe('en_US');
-    expect(meta(html, 'property', 'og:image')).toBe('https://kaanddemir.github.io/vosli/og/vosli-en.png');
-    for (const [attr, name] of [['name', 'description'], ['property', 'og:title'], ['property', 'og:description'], ['property', 'og:image:alt']] as const) {
-      expect(meta(html, attr, name), name).toMatch(/German/u);
-      expect(meta(html, attr, name), name).not.toMatch(/[çğıİşÇĞŞ]/u);
+    expect(meta(html, 'property', 'og:image')).toBe('https://kaanddemir.github.io/vosli/og/vosli-general.png');
+    // One address throughout, so a move cannot leave part of the page behind.
+    const address = /<link rel="canonical" href="([^"]+)"/u.exec(html)![1]!;
+    for (const [attr, name] of [['property', 'og:url'], ['property', 'og:image'], ['name', 'twitter:image']] as const) expect(meta(html, attr, name)!.startsWith(address), name).toBe(true);
+    expect([meta(html, 'property', 'og:image:type'), meta(html, 'property', 'og:image:width'), meta(html, 'property', 'og:image:height')]).toEqual(['image/png', '1200', '630']);
+    expect(meta(html, 'name', 'description')).toBe(en.documentDescription);
+    for (const [attr, prefix] of [['property', 'og'], ['name', 'twitter']] as const) {
+      expect(meta(html, attr, `${prefix}:title`), prefix).toBe(en.documentTitle);
+      expect(meta(html, attr, `${prefix}:description`), prefix).toBe(en.documentDescription);
     }
+    // Both cards show the same picture, and its alternative text says what is on it.
+    expect(meta(html, 'name', 'twitter:card')).toBe('summary_large_image');
+    expect(meta(html, 'name', 'twitter:image')).toBe(meta(html, 'property', 'og:image'));
+    expect(meta(html, 'name', 'twitter:image:alt')).toBe(meta(html, 'property', 'og:image:alt'));
+    expect(meta(html, 'property', 'og:image:alt')).toContain('“Your words. Your way.” and “A personal vocabulary app”');
+    // The page is not about one learning language, so nothing in its head names one.
+    for (const name of ['og:title', 'og:description', 'og:image', 'og:image:alt']) expect(meta(html, 'property', name), name).not.toMatch(/german|english/iu);
     const config = read('vite.config.ts');
     expect(config).toMatch(/lang: 'en',/u);
     expect(config).toMatch(new RegExp(`description: '${meta(html, 'name', 'description')!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'`, 'u'));
@@ -361,23 +373,30 @@ describe('static metadata and social previews', () => {
     const bytes = readFileSync(join(repo, path));
     return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
   };
-  const LINES = { tr: 'Almancayı kelime kelime öğren', en: 'Learn German, word by word', de: 'Deutsch lernen, Wort für Wort' };
+  /** The sharing images are about what is being learned, not the interface language. Only the general one is on the site. */
+  const LINES = {
+    general: ['Your words.', 'Your way.', 'A personal vocabulary app'],
+    german: ['Your German', 'vocabulary.', 'Practice articles, spelling and pronunciation'],
+    english: ['Your English', 'vocabulary.', 'Practice spelling and pronunciation'],
+    other: ['Your words,', 'any language.', 'Build and practice your own vocabulary'],
+  };
 
-  test('each language has its artwork and its source, named after the language', () => {
-    for (const [locale, line] of Object.entries(LINES)) {
-      expect(size(`public/og/vosli-${locale}.png`), locale).toEqual([1200, 630]);
-      const svg = read(`design/og/vosli-${locale}.svg`);
-      expect(svg, locale).toContain(`>${line}</text>`);
-      expect(svg, locale).toContain(`Source for public/og/vosli-${locale}.png.`);
+  test('each sharing image has its artwork and its source, with the approved text', () => {
+    const mark = /<path d="[^"]+"/u.exec(read('public/icons/vosli-mark.svg'))![0];
+    for (const [name, lines] of Object.entries(LINES)) {
+      expect(size(`public/og/vosli-${name}.png`), name).toEqual([1200, 630]);
+      const svg = read(`design/og/vosli-${name}.svg`);
+      for (const line of lines) expect(svg, name).toContain(`>${line}</t`);
+      expect(svg, name).toContain(`Source for public/og/vosli-${name}.png.`);
+      expect(svg, name).toContain(mark);
     }
-    expect(readdirSync(join(repo, 'public', 'og')).sort()).toEqual(['vosli-de.png', 'vosli-en.png', 'vosli-tr.png']);
-    expect(readdirSync(join(repo, 'design', 'og')).sort()).toEqual(['vosli-de.svg', 'vosli-en.svg', 'vosli-tr.svg']);
+    expect(readdirSync(join(repo, 'public', 'og')).sort()).toEqual(['vosli-english.png', 'vosli-general.png', 'vosli-german.png', 'vosli-other.png']);
+    expect(readdirSync(join(repo, 'design', 'og')).sort()).toEqual(['vosli-english.svg', 'vosli-general.svg', 'vosli-german.svg', 'vosli-other.svg']);
   });
 
   test('nothing points at a preview by an old name', () => {
-    for (const path of ['index.html', 'README.md', 'README.tr.md', 'AGENTS.md', 'vite.config.ts', 'design/og/vosli-tr.svg', 'design/og/vosli-en.svg', 'design/og/vosli-de.svg']) {
-      expect(read(path), path).not.toMatch(/vosli-de-ui/u);
+    for (const path of ['index.html', 'README.md', 'README.tr.md', 'AGENTS.md', 'vite.config.ts', ...Object.keys(LINES).map((name) => `design/og/vosli-${name}.svg`)]) {
+      expect(read(path), path).not.toMatch(/vosli-(?:de-ui|de|en|tr)\.(?:png|svg)/u);
     }
-    expect(read('design/og/vosli-tr.svg')).not.toContain('public/og/vosli-de.png');
   });
 });

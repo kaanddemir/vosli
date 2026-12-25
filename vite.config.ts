@@ -19,8 +19,10 @@ export default defineConfig({
       manifest: {
         name: 'Vosli',
         short_name: 'Vosli',
-        description: 'Learn German vocabulary with your own words: add them, practice them and review them at the right time.',
+        description: 'Add the words you want to learn, organize them into collections and practice them your way.',
         lang: 'en',
+        dir: 'ltr',
+        categories: ['education'],
         id: './',
         start_url: '.',
         scope: '.',

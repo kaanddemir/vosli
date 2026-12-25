@@ -223,6 +223,7 @@ test.describe('choosing the interface language', () => {
       await expect(page.getByRole('navigation', { name: strings.mainNav }).getByRole('link', { name: strings.nav.home })).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('lang', HTML_LANG[locale]);
       await expect(page).toHaveTitle(strings.documentTitle);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', strings.documentDescription);
       await expect(languageRadio(page, LOCALE_NAMES[locale])).toBeChecked();
       expect(await page.evaluate((key) => localStorage.getItem(key), LOCALE_KEY)).toBe(locale);
 
