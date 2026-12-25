@@ -1,14 +1,20 @@
+import Dexie from 'dexie';
+import { goalLeft, goalTarget, type DailyGoal } from '../core/dailyGoal';
+import { goalOn } from '../core/goalHistory';
 import type { Issue } from '../core/issues';
-import { applyGrade, createFsrsState, phaseOf, SCHEDULER_VERSION, type FsrsState } from '../core/scheduling/fsrs';
-import { batchFrom, planReview, type ReviewPlan } from '../core/scheduling/queue';
-import { gradeFor } from '../core/scheduling/rating';
+import { answeredToday, applyGrade, createFsrsState, phaseOf, SCHEDULER_VERSION, type FsrsState } from '../core/scheduling/fsrs';
+import { batchFrom, planReview, type Candidate, type ReviewPlan } from '../core/scheduling/queue';
+import { gradeFor, isSlip, recalled, type FirstTry } from '../core/scheduling/rating';
+import { isAccepted } from '../core/practice/answers';
 import { doubtFrom, tracksFor } from '../core/practice/selection';
+import { studyDayStart } from '../core/studyDay';
 import type { Validate } from '../core/validation';
 import { readDismissals } from './dismissals';
 import type { AppDatabase } from './db';
+import { noteGoal, readDailyGoal, readGoalHistory } from './learningMeta';
 import { flagsFor, issuesOfWord } from './practice';
 import { listActiveWords } from './repository';
-import type { AnswerResult, Card, LearningLanguage, ScheduledLog, Track, Word } from './types';
+import type { AnswerResult, Card, LearningLanguage, ReviewLog, ScheduledLog, Track, Word } from './types';
 
 /** Everything Smart Review chooses from, read at one moment. */
 export interface ReviewData {
@@ -19,14 +25,54 @@ export interface ReviewData {
   flagged: ReadonlyMap<string, Issue[]>;
   /** The warnings above are known, rather than simply not looked for yet. */
   checked: boolean;
+  goal: DailyGoal;
+  /** When each word first asked since this study day began was asked. */
+  introducedAt: readonly number[];
+}
+
+/**
+ * When each of these words first asked from one moment up to another was first asked. Read from history rather than
+ * counted as it happens, so it is right after a restore, in a second tab and for a word whose card started over: one
+ * asked on an earlier day is not new again. Only the entries of that time are read, then only the earlier ones of the
+ * few words they name.
+ */
+async function introductions(db: AppDatabase, own: ReadonlySet<string>, from: number, to = Infinity): Promise<number[]> {
+  const logs = await db.reviewLogs.where('at').between(from, to).toArray();
+  const first = new Map<string, number>();
+  for (const log of logs) {
+    if (log.mode !== 'scheduled' || phaseOf(log.prevFsrs) !== 'new' || !own.has(log.wordId)) continue;
+    first.set(log.wordId, Math.min(log.at, first.get(log.wordId) ?? Infinity));
+  }
+  if (first.size === 0) return [];
+  const earlier = await db.reviewLogs.where('wordId').anyOf([...first.keys()]).filter((log) => log.mode === 'scheduled' && log.at < from).toArray();
+  for (const log of earlier) first.delete(log.wordId);
+  return [...first.values()];
+}
+
+/** The new words one learning language met on a study day, and what the goal of that day asked for. */
+export interface LearnedDay {
+  words: number;
+  /** Null when the goal had no target, or when the day is from before goals were noted and nobody can say. */
+  goal: number | null;
+}
+
+/** The days from one moment up to another on which new words were met, by the moment each day began. Counted as today's are. */
+export async function loadLearnedDays(db: AppDatabase, language: LearningLanguage, from: number, to: number): Promise<Map<number, LearnedDay>> {
+  const [words, history] = await Promise.all([listActiveWords(db, language), readGoalHistory(db)]);
+  const days = new Map<number, LearnedDay>();
+  for (const at of await introductions(db, new Set(words.map((word) => word.id)), from, to)) {
+    const day = studyDayStart(at);
+    days.set(day, { words: (days.get(day)?.words ?? 0) + 1, goal: goalOn(history, day) ?? null });
+  }
+  return days;
 }
 
 /** One learning language's words, that language's dictionary, and only their cards, so counts and sessions never reach into another. */
-export async function loadReviewData(db: AppDatabase, validate: Validate | null, language: LearningLanguage): Promise<ReviewData> {
-  const [words, allCards, dismissed] = await Promise.all([listActiveWords(db, language), db.cards.toArray(), readDismissals(db)]);
+export async function loadReviewData(db: AppDatabase, validate: Validate | null, language: LearningLanguage, now = Date.now()): Promise<ReviewData> {
+  const [words, allCards, dismissed, goal] = await Promise.all([listActiveWords(db, language), db.cards.toArray(), readDismissals(db), readDailyGoal(db)]);
   const own = new Set(words.map((word) => word.id));
   const cards = allCards.filter((card) => own.has(card.wordId));
-  return { words, cards, validate, dismissed, ...flagsFor(words, validate, dismissed, language) };
+  return { words, cards, validate, dismissed, goal, introducedAt: await introductions(db, own, studyDayStart(now)), ...flagsFor(words, validate, dismissed, language) };
 }
 
 /** The open warnings on a word as it stands now. Without the dictionary at hand, what was last found. */
@@ -48,6 +94,36 @@ export function planFrom(data: ReviewData, includeFlagged: boolean, now: number)
   return planReview({ words: data.words, cards: data.cards, now, doubtOf: (id) => doubtFrom(data.flagged.get(id) ?? []), leftOut: (id) => held.has(id) });
 }
 
+/** New words met today in this workspace. Data read yesterday and still on screen counts none of yesterday's. */
+export const introducedToday = (data: ReviewData, now: number): number => data.introducedAt.filter((at) => at >= studyDayStart(now)).length;
+
+/**
+ * The cards the next session starts with, and so every number that speaks of it. New words are offered up to the
+ * daily goal; `more` is the learner choosing to go on past it.
+ */
+export function nextSession(data: ReviewData, now: number, { includeFlagged = false, more = false, random = () => 0 }: { includeFlagged?: boolean; more?: boolean; random?: () => number } = {}): Candidate[] {
+  return batchFrom(planFrom(data, includeFlagged, now), random, { newWords: more ? Infinity : goalLeft(data.goal, introducedToday(data, now)) });
+}
+
+/** Nothing is left but new words beyond the goal: the day's goal is met, and going on is the learner's choice. */
+export const onlyMoreLeft = (data: ReviewData, now: number, includeFlagged = false): boolean => nextSession(data, now, { includeFlagged }).length === 0 && nextSession(data, now, { includeFlagged, more: true }).length > 0;
+
+/**
+ * The new words of a session to show before asking. A word last answered right in Free Practice, with no hint and
+ * since its text last changed, is already familiar and is asked straight away.
+ */
+export async function unfamiliarWords(db: AppDatabase, batch: readonly Candidate[], words: readonly Word[]): Promise<Set<string>> {
+  const unfamiliar = new Set(batch.filter((candidate) => candidate.newWord).map((candidate) => candidate.wordId));
+  if (unfamiliar.size === 0) return unfamiliar;
+  const changedAt = new Map(words.map((word) => [word.id, word.updatedAt]));
+  const last = new Map<string, ReviewLog>();
+  for (const log of await db.reviewLogs.where('wordId').anyOf([...unfamiliar]).toArray()) {
+    if (log.mode === 'practice' && log.track !== 'article' && !log.retry && log.at >= (last.get(log.wordId)?.at ?? changedAt.get(log.wordId) ?? 0)) last.set(log.wordId, log);
+  }
+  for (const [wordId, log] of last) if (isAccepted(log.result) && log.hintsUsed === 0) unfamiliar.delete(wordId);
+  return unfamiliar;
+}
+
 /** Words held back by a warning that a plan would ask about, if they were included. */
 export function flaggedWaiting(data: ReviewData, now: number): Word[] {
   const included = planFrom(data, true, now);
@@ -56,17 +132,17 @@ export function flaggedWaiting(data: ReviewData, now: number): Word[] {
   return data.words.filter((word) => held.has(word.id) && ids.has(word.id));
 }
 
-/** How many cards the scheduler wants back soon but not yet. They are all studied, so a warning holds none of them back. */
-export function waitingCards(data: ReviewData, now: number): number {
+/** Whether a stored card is one its word can still be asked. */
+function askable(card: Card, words: ReadonlyMap<string, Word>, data: ReviewData): boolean {
+  const word = words.get(card.wordId);
+  return word !== undefined && isStarted(card) && tracksFor(word, 'mixed', doubtFrom(data.flagged.get(word.id) ?? [])).includes(card.track);
+}
+
+/** Learning steps still running: cards that come back later today, and when the first one does. A warning holds none of them back. */
+export function waitingCards(data: ReviewData, now: number): { count: number; nextAt: number | null } {
   const words = new Map(data.words.map((word) => [word.id, word]));
-  let count = 0;
-  for (const card of data.cards) {
-    const word = words.get(card.wordId);
-    if (!word || card.fsrs.dueAt <= now || phaseOf(card.fsrs) !== 'learning') continue;
-    if (!tracksFor(word, 'mixed', doubtFrom(data.flagged.get(word.id) ?? [])).includes(card.track)) continue;
-    count++;
-  }
-  return count;
+  const times = data.cards.filter((card) => card.fsrs.dueAt > now && phaseOf(card.fsrs) === 'learning' && askable(card, words, data)).map((card) => card.fsrs.dueAt);
+  return { count: times.length, nextAt: times.length ? Math.min(...times) : null };
 }
 
 export interface ReviewOverview {
@@ -94,46 +170,50 @@ export interface PlanPreview {
   sessionNewSkills: number;
   /** Words with nothing studied yet. */
   notStarted: number;
-  /** Cards due now, several per word possible. */
+  /** Words with a review due now. */
   dueNow: number;
-  /** Cards whose current schedule falls on tomorrow, in the device's time zone. Answers can move them. */
+  /** Cards in learning that come back later today, and when the first one does. */
+  later: number;
+  laterAt: number | null;
+  /** Words with a review the next study day, as schedules stand now. Answers can move them. */
   tomorrow: number;
-}
-
-function startOfDayAfter(ms: number, days: number): number {
-  const day = new Date(ms);
-  day.setHours(0, 0, 0, 0);
-  day.setDate(day.getDate() + days);
-  return day.getTime();
+  /** New words met today, and how many the goal asks for: null for no target. */
+  introduced: number;
+  goal: number | null;
+  /** The goal is met and nothing else is due, while more new words wait. */
+  goalMet: boolean;
 }
 
 /** Holds back what a session holds back: unstudied words with an open warning, and skills a word can no longer be asked. */
 export function planPreviewOf(data: ReviewData, now: number): PlanPreview {
   const plan = planFrom(data, false, now);
   const words = new Map(data.words.map((word) => [word.id, word]));
-  const startedWords = new Set<string>();
-  const from = startOfDayAfter(now, 1);
-  const to = startOfDayAfter(now, 2);
-  let tomorrow = 0;
-  for (const card of data.cards) {
-    const word = words.get(card.wordId);
-    if (!word || !isStarted(card)) continue;
-    if (!tracksFor(word, 'mixed', doubtFrom(data.flagged.get(word.id) ?? [])).includes(card.track)) continue;
-    startedWords.add(word.id);
-    if (card.fsrs.dueAt >= from && card.fsrs.dueAt < to) tomorrow++;
-  }
+  const offered = new Set(plan.due.map((candidate) => `${candidate.wordId}|${candidate.track}`));
+  // A word is asked once a day, so what is due today beyond that is tomorrow's, with what falls due then.
+  const until = studyDayStart(now, 2);
+  const tomorrow = new Set(
+    data.cards
+      .filter((card) => askable(card, words, data) && phaseOf(card.fsrs) === 'review' && card.fsrs.dueAt < until && !offered.has(`${card.wordId}|${card.track}`))
+      .map((card) => card.wordId),
+  );
   // Which cards make the batch can depend on chance; how many of each kind cannot.
-  const batch = batchFrom(plan, () => 0);
-  const fresh = batch.filter((candidate) => candidate.kind === 'new');
-  const sessionNewWords = fresh.filter((candidate) => !startedWords.has(candidate.wordId)).length;
+  const batch = nextSession(data, now);
+  const reviews = batch.filter((candidate) => candidate.kind !== 'new').length;
+  const newWords = batch.filter((candidate) => candidate.newWord).length;
+  const waiting = waitingCards(data, now);
   return {
     session: batch.length,
-    sessionReviews: batch.length - fresh.length,
-    sessionNewWords,
-    sessionNewSkills: fresh.length - sessionNewWords,
-    notStarted: plan.fresh.filter((candidate) => !startedWords.has(candidate.wordId)).length,
+    sessionReviews: reviews,
+    sessionNewWords: newWords,
+    sessionNewSkills: batch.length - reviews - newWords,
+    notStarted: plan.fresh.filter((candidate) => candidate.newWord).length,
     dueNow: plan.due.length,
-    tomorrow,
+    later: waiting.count,
+    laterAt: waiting.nextAt,
+    tomorrow: tomorrow.size,
+    introduced: introducedToday(data, now),
+    goal: goalTarget(data.goal),
+    goalMet: onlyMoreLeft(data, now),
   };
 }
 
@@ -154,11 +234,17 @@ export function overviewOf(data: ReviewData, now: number): ReviewOverview {
 interface CardState {
   word: Word | null;
   card: Card | null;
+  /** Another skill of the word was answered today. */
+  siblingToday: boolean;
 }
 
-export async function readCardState(db: AppDatabase, wordId: string, track: Track): Promise<CardState> {
-  const [word, card] = await Promise.all([db.words.get(wordId), db.cards.get([wordId, track])]);
-  return { word: word && word.deletedAt === null ? word : null, card: card ?? null };
+export async function readCardState(db: AppDatabase, wordId: string, track: Track, now = Date.now()): Promise<CardState> {
+  const [word, own] = await Promise.all([db.words.get(wordId), db.cards.where('[wordId+track]').between([wordId, Dexie.minKey], [wordId, Dexie.maxKey]).toArray()]);
+  return {
+    word: word && word.deletedAt === null ? word : null,
+    card: own.find((card) => card.track === track) ?? null,
+    siblingToday: own.some((card) => card.track !== track && isStarted(card) && answeredToday(card.fsrs, now)),
+  };
 }
 
 export interface ReviewAnswer {
@@ -170,6 +256,10 @@ export interface ReviewAnswer {
   result: AnswerResult;
   correct: boolean;
   hinted: boolean;
+  /** The answer before this one, if it earned one more try. */
+  firstTry?: FirstTry | null;
+  /** The article was wrong, so the word gets a card for it unless it has one. */
+  articleMissed?: boolean;
   at: number;
   sessionId: string;
   retry: boolean;
@@ -188,16 +278,24 @@ const sameMeanings = (a: Word, b: Word) => JSON.stringify(a.meanings.map((meanin
  */
 export async function saveReview(db: AppDatabase, answer: ReviewAnswer): Promise<ReviewSaveResult> {
   const { word, track, expected, at } = answer;
-  const grade = gradeFor(answer.correct, answer.hinted);
+  const firstTry = answer.firstTry ?? null;
+  const grade = gradeFor(recalled(answer), answer.hinted || (firstTry !== null && isSlip(firstTry.result)));
   const prevFsrs = expected ?? (await createFsrsState(at));
   const next = await applyGrade(prevFsrs, grade, at);
-  return db.transaction('rw', db.words, db.cards, db.reviewLogs, async (): Promise<ReviewSaveResult> => {
+  const wanted = await createFsrsState(at);
+  return db.transaction('rw', db.words, db.cards, db.reviewLogs, db.meta, async (): Promise<ReviewSaveResult> => {
     const [stored, card] = await Promise.all([db.words.get(word.id), db.cards.get([word.id, track])]);
     const unchanged = stored && stored.deletedAt === null && stored.lemma === word.lemma && stored.article === word.article && sameMeanings(stored, word);
     if (!unchanged || !sameState(card?.fsrs ?? null, expected)) return { status: 'conflict' };
-    const log: ScheduledLog = { mode: 'scheduled', wordId: word.id, track, at, typed: answer.typed, result: answer.result, hintsUsed: answer.hinted ? 1 : 0, grade, prevFsrs, schedulerVersion: SCHEDULER_VERSION, sessionId: answer.sessionId, ...(answer.retry ? { retry: true } : {}) };
+    const log: ScheduledLog = { mode: 'scheduled', wordId: word.id, track, at, typed: answer.typed, result: answer.result, hintsUsed: answer.hinted ? 1 : 0, grade, prevFsrs, schedulerVersion: SCHEDULER_VERSION, sessionId: answer.sessionId, ...(answer.retry ? { retry: true } : {}), ...(firstTry ? { firstTry: { typed: firstTry.typed, result: firstTry.result } } : {}) };
     await db.reviewLogs.add(log);
     await db.cards.put({ wordId: word.id, track, fsrs: next, due: next.dueAt, schedulerVersion: SCHEDULER_VERSION });
+    // A new word is what the goal counts, so the day is sure to have its goal noted, whoever set it and when.
+    if (phaseOf(prevFsrs) === 'new') await noteGoal(db, await readDailyGoal(db), at);
+    if (answer.articleMissed && track !== 'article' && !(await db.cards.get([word.id, 'article']))) {
+      // Not studied yet, only wanted: the next plan introduces it like any other new skill.
+      await db.cards.add({ wordId: word.id, track: 'article', fsrs: wanted, due: wanted.dueAt, schedulerVersion: SCHEDULER_VERSION });
+    }
     return { status: 'saved', next };
   });
 }

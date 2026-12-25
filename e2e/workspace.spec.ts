@@ -4,7 +4,7 @@ import { en } from '../src/i18n/en';
 import { t } from '../src/i18n/strings';
 import { tr } from '../src/i18n/tr';
 import { buildPdf, tablePage } from '../tests/support/pdfBuilder';
-import { expect, test } from './fixtures';
+import { expect, meetNewWords, test } from './fixtures';
 
 /** Two learning workspaces, German and English: separate words, collections and progress, and one switch between them. */
 
@@ -457,6 +457,7 @@ test.describe('studying English', () => {
     await page.reload();
     const question = page.getByTestId('practice-question');
     await expect(question).toBeVisible();
+    await meetNewWords(page);
     const cue = await page.getByTestId('practice-cue').innerText();
     await page.getByLabel(t.practice.answerLabel).fill(answerFor(await question.innerText(), cue));
     await page.keyboard.press('Enter');

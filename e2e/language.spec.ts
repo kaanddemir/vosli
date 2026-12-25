@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { type Page } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { expect, meetNewWords, test } from './fixtures';
 import { de } from '../src/i18n/de';
 import { en } from '../src/i18n/en';
 import { LOCALE_NAMES, type Locale } from '../src/i18n/locale';
@@ -185,8 +185,8 @@ test.describe('choosing the interface language', () => {
     await expect(page.getByRole('navigation', { name: en.mainNav }).getByRole('link', { name: en.nav.home })).toBeVisible();
     expect(await page.evaluate((key) => localStorage.getItem(key), LOCALE_KEY)).toBeNull();
     await open(page, '#/settings');
-    // Interface language, learning language, theme.
-    await expect(page.getByRole('main').getByRole('radio')).toHaveCount(3 + 3 + 3);
+    // Interface language, learning language, daily goal, theme.
+    await expect(page.getByRole('main').getByRole('radio')).toHaveCount(3 + 3 + 4 + 3);
     await expect(languageRadio(page, 'English')).toBeChecked();
     await expect(languageRadio(page, 'Türkçe')).not.toBeChecked();
     await expect(languageRadio(page, 'Deutsch')).not.toBeChecked();
@@ -514,6 +514,8 @@ for (const locale of LOCALES) {
       await open(page, '#/review');
       await expect(page.getByTestId('practice-question')).toBeVisible();
       expect(await left(page)).toEqual([]);
+      await meetNewWords(page);
+      expect(await left(page)).toEqual([]);
       await page.getByLabel(strings.practice.answerLabel).fill('xyz');
       await page.keyboard.press('Enter');
       await expect(page.getByTestId('practice-feedback')).toBeVisible();
@@ -571,6 +573,7 @@ test.describe('the answer help row in every language', () => {
       }, [LOCALE_KEY, locale]);
       await seeded(page, { words: [WORDS[0]!] });
       await open(page, '#/review');
+      await meetNewWords(page);
       const hint = page.locator('.practice-hint');
       await expect(hint).toHaveText(strings.practice.hint);
       const fit = () =>

@@ -80,6 +80,9 @@
   --stage-actions-width: 22rem;
   --focus-width: 36rem;
   --dialog-width: 28rem;
+  --dialog-wide: 48rem;
+  --calendar-width: 20rem;
+  --calendar-day: 2.25rem;
   --icon: 1.5rem;
   --progress: 0.375rem;
   /* In px: a decoration should not take the room enlarged text needs. */
@@ -97,6 +100,7 @@
 
   --press-duration: 100ms;
   --enter-duration: 160ms;
+  --slide-duration: 220ms;
   --press-scale: 0.97;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --sidebar-duration: 240ms;

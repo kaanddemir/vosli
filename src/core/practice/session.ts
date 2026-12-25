@@ -5,7 +5,8 @@ import type { PracticeMode, PracticeScope, RoundItem } from './selection';
  * One round of practice as plain data, with every change a pure function, so a round can be tested
  * without a screen and can survive a page reload.
  */
-export type Outcome = 'clean' | 'hinted' | 'wrong';
+/** `corrected` is Smart Review's alone: right once a small slip was put right. */
+export type Outcome = 'clean' | 'hinted' | 'corrected' | 'wrong';
 
 export interface PracticeSettings {
   mode: PracticeMode;
@@ -28,6 +29,8 @@ export interface Answered {
   typed: string;
   hinted: boolean;
   evaluation: Evaluation;
+  /** Right only once a small slip was put right. Free Practice, which marks a slip at once, never sets it. */
+  corrected?: true;
   /** The attempt was a repeat, so it did not move the round's progress. */
   retry: boolean;
 }

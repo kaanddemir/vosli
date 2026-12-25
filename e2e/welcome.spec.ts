@@ -27,14 +27,16 @@ async function meta(page: Page): Promise<Record<string, unknown>> {
 const welcome = (page: Page) => page.locator('dialog.welcome-dialog');
 const savedLocale = (page: Page) => page.evaluate(() => localStorage.getItem('vosli.locale'));
 
-/** Steps 1 and 2: the choices already made on step 1, then on to "how to start". */
+/** Steps 1 to 3: the choices already made on step 1, the goal as it stands, then on to "how to start". */
 async function toStart(page: Page) {
   await page.getByTestId('welcome-continue').click();
   await expect(welcome(page)).toHaveAttribute('data-step', '2');
   await page.getByTestId('welcome-continue').click();
+  await expect(welcome(page)).toHaveAttribute('data-step', '3');
+  await page.getByTestId('welcome-continue').click();
 }
 
-/** One of the ways to begin on step 3, by its title. */
+/** One of the ways to begin on the last step, by its title. */
 const option = (page: Page, title: string) => welcome(page).getByRole('button', { name: new RegExp(`^${title}`) });
 
 async function chooseGerman(page: Page) {
@@ -105,7 +107,7 @@ test.describe('a new learner', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: tr.lang.en.switchTitle })).toHaveCount(0);
     expect(await savedLocale(page)).toBe('tr');
-    expect(await meta(page)).toMatchObject({ learningLanguage: 'en', onboarding: { via: 'welcome' } });
+    expect(await meta(page)).toMatchObject({ learningLanguage: 'en', dailyGoal: 'light', onboarding: { via: 'welcome' } });
     // Starting from scratch opens Home; opened again, it stays without the welcome.
     await expect(page).toHaveURL(/#\/$/);
     await page.goto('./#/');
@@ -168,7 +170,7 @@ test.describe('a new learner', () => {
       const axe = async () => (await new AxeBuilder({ page }).include('dialog').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations;
       expect(await axe()).toEqual([]);
       // Every step fits and passes, the longest one too.
-      for (const step of [2, 3]) {
+      for (const step of [2, 3, 4]) {
         await page.getByTestId('welcome-continue').click();
         await expect(welcome(page)).toHaveAttribute('data-step', String(step));
         expect(await welcome(page).evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
@@ -187,24 +189,24 @@ test.describe('a new learner', () => {
   });
 });
 
-test.describe('the three steps', () => {
+test.describe('the four steps', () => {
   test.use({ existingLearner: false });
 
   test('show where the learner is, and going back keeps what was chosen', async ({ page }) => {
     await page.goto('./');
-    await expect(welcome(page).locator('.welcome-progress')).toContainText('1/3');
+    await expect(welcome(page).locator('.welcome-progress')).toContainText('1/4');
     await expect(welcome(page).getByRole('button', { name: en.welcome.back })).toHaveCount(0);
     await welcome(page).getByRole('radio', { name: 'Türkçe' }).check();
     await welcome(page).getByRole('group', { name: tr.welcome.learning }).getByRole('radio', { name: tr.lang.de.name }).check();
     await page.getByTestId('welcome-continue').click();
-    await expect(welcome(page).locator('.welcome-progress')).toContainText('2/3');
+    await expect(welcome(page).locator('.welcome-progress')).toContainText('2/4');
     await expect(welcome(page).getByRole('heading', { level: 2 })).toHaveText(tr.welcome.introTitle);
     await expect(welcome(page).getByRole('heading', { level: 2 })).toBeFocused();
     await welcome(page).getByRole('button', { name: tr.welcome.back }).click();
     await expect(welcome(page).getByRole('radio', { name: 'Türkçe' })).toBeChecked();
     await expect(welcome(page).getByRole('group', { name: tr.welcome.learning }).getByRole('radio', { name: tr.lang.de.name })).toBeChecked();
     await toStart(page);
-    await expect(welcome(page).locator('.welcome-progress')).toContainText('3/3');
+    await expect(welcome(page).locator('.welcome-progress')).toContainText('4/4');
     await expect(welcome(page).getByRole('heading', { level: 2 })).toHaveText(tr.welcome.startTitle);
     // Three ways to begin and nothing else to decide: no language is asked again. A1 Essentials leads, Import follows,
     // and scratch is a quiet link.
@@ -216,6 +218,8 @@ test.describe('the three steps', () => {
 
   test('keep the dialog the same size from step to step', async ({ page }) => {
     await chooseGerman(page);
+    const fourth = (await welcome(page).boundingBox())!;
+    await welcome(page).getByRole('button', { name: en.welcome.back }).click();
     const third = (await welcome(page).boundingBox())!;
     await welcome(page).getByRole('button', { name: en.welcome.back }).click();
     const second = (await welcome(page).boundingBox())!;
@@ -223,6 +227,8 @@ test.describe('the three steps', () => {
     const first = (await welcome(page).boundingBox())!;
     expect(second.width).toBe(first.width);
     expect(third.width).toBe(first.width);
+    expect(fourth.width).toBe(first.width);
+    expect(Math.abs(fourth.height - first.height)).toBeLessThanOrEqual(1);
     expect(Math.abs(second.height - first.height)).toBeLessThanOrEqual(1);
     expect(Math.abs(third.height - first.height)).toBeLessThanOrEqual(1);
   });
@@ -252,9 +258,16 @@ test.describe('the three steps', () => {
     await expect(heading()).toBeFocused();
     await tabStaysInStep();
     await page.getByTestId('welcome-continue').click();
+    await expect(heading()).toHaveText(en.goal.title);
+    await expect(heading()).toBeFocused();
+    await tabStaysInStep();
+    await page.getByTestId('welcome-continue').click();
     await expect(heading()).toHaveText(en.welcome.startTitle);
     await expect(heading()).toBeFocused();
     await tabStaysInStep();
+    await welcome(page).getByRole('button', { name: en.welcome.back }).click();
+    await expect(heading()).toHaveText(en.goal.title);
+    await expect(heading()).toBeFocused();
     await welcome(page).getByRole('button', { name: en.welcome.back }).click();
     await expect(heading()).toHaveText(en.welcome.introTitle);
     await expect(heading()).toBeFocused();
@@ -267,6 +280,9 @@ test.describe('the three steps', () => {
     await expect(heading()).toHaveText(en.welcome.introTitle);
     await page.getByTestId('welcome-continue').focus();
     await page.keyboard.press('Space');
+    await expect(heading()).toHaveText(en.goal.title);
+    await page.getByTestId('welcome-continue').focus();
+    await page.keyboard.press('Enter');
     await expect(heading()).toHaveText(en.welcome.startTitle);
     await option(page, en.welcome.importTitle).focus();
     await page.keyboard.press('Enter');
@@ -280,9 +296,29 @@ test.describe('the three steps', () => {
     await page.goto('./');
     await welcome(page).getByRole('group', { name: en.welcome.learning }).getByRole('radio', { name: en.lang.de.name }).check();
     await page.getByTestId('welcome-continue').click();
+    await page.getByTestId('welcome-continue').click();
     await page.getByTestId('welcome-continue').dblclick();
-    await expect(welcome(page)).toHaveAttribute('data-step', '3');
+    await expect(welcome(page)).toHaveAttribute('data-step', '4');
     expect(await meta(page)).not.toHaveProperty('onboarding');
+  });
+
+  test('the goal opens on 5, keeps another choice when going back, and is saved at the end', async ({ page }) => {
+    await page.goto('./');
+    await welcome(page).getByRole('group', { name: en.welcome.learning }).getByRole('radio', { name: en.lang.de.name }).check();
+    await page.getByTestId('welcome-continue').click();
+    await page.getByTestId('welcome-continue').click();
+    const goal = welcome(page).getByRole('group', { name: en.goal.label });
+    await expect(goal.getByRole('radio')).toHaveCount(3);
+    await expect(goal.getByRole('radio', { name: en.goal.perDay(5) })).toBeChecked();
+    await goal.getByRole('radio', { name: en.goal.perDay(10) }).check();
+    await page.getByTestId('welcome-continue').click();
+    await welcome(page).getByRole('button', { name: en.welcome.back }).click();
+    await expect(goal.getByRole('radio', { name: en.goal.perDay(10) })).toBeChecked();
+    expect(await meta(page)).not.toHaveProperty('dailyGoal');
+    await page.getByTestId('welcome-continue').click();
+    await option(page, en.welcome.scratchTitle).click();
+    await expect(welcome(page)).toHaveCount(0);
+    expect(await meta(page)).toMatchObject({ dailyGoal: 'steady' });
   });
 
   test('a reload before the last step starts over, with nothing saved', async ({ page }) => {

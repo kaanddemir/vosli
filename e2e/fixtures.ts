@@ -62,3 +62,16 @@ export async function showAll(page: Page, more: string): Promise<void> {
   await expect(page.locator('h1')).toBeVisible();
   while (await button.count()) await button.click();
 }
+
+/** Reads through the new words Smart Review shows before asking them, up to the first question or whatever else is there. */
+export async function meetNewWords(page: Page): Promise<void> {
+  const shown = page.getByTestId('intro-meaning');
+  await page.locator('[data-testid="practice-question"], [data-testid="practice-summary"], [data-testid="review-ready"], .empty').first().waitFor();
+  while (await shown.count()) {
+    const word = await page.getByTestId('practice-question').innerText();
+    await expect(async () => {
+      if ((await shown.count()) && (await page.getByTestId('practice-question').innerText()) === word) await page.getByTestId('practice-action').click({ timeout: 1000 });
+      expect((await shown.count()) === 0 || (await page.getByTestId('practice-question').innerText()) !== word).toBe(true);
+    }).toPass({ intervals: [120], timeout: 5000 });
+  }
+}

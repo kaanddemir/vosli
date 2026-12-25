@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useCallback, useEffect, useState } from 'preact/hooks';
 import { loadValidator, peekValidator } from '../../dictionary/loadDictionary';
 import { countLibrary, getLastBackupAt, isBackupDue } from '../../data/repository';
 import { takeResetNotice } from '../../data/reset';
@@ -13,7 +13,9 @@ import { Screen } from '../components/Screen';
 import { useDb } from '../dbContext';
 import { hrefFor, hrefForGroup } from '../router';
 import { hasResources } from '../../core/learningLanguage';
+import { useReturn } from '../useReturn';
 import { useLearningLanguage } from '../workspace';
+import { studyDayStart } from '../../core/studyDay';
 
 interface Summary extends ReviewOverview {
   backupDue: boolean;
@@ -35,7 +37,9 @@ export function HomeScreen() {
   const db = useDb();
   const language = useLearningLanguage();
   const [summary, setSummary] = useState<Summary | null>(null);
-  const [now] = useState(() => Date.now());
+  // Everything below is read for this moment. It moves on when the learner comes back, so an app left open overnight
+  // shows today, not yesterday.
+  const [now, setNow] = useState(() => Date.now());
   const [resetNotice] = useState(takeResetNotice);
   const [offering, setOffering] = useState(false);
   const [planOpen, setPlanOpen] = useState(false);
@@ -50,7 +54,7 @@ export function HomeScreen() {
       const show = (overview: ReviewOverview, checking: boolean) => {
         if (active) setSummary({ ...overview, checking, backupDue: isBackupDue(allWords, lastBackupAt, now) });
       };
-      const stored = await loadReviewData(db, null, language);
+      const stored = await loadReviewData(db, null, language, now);
       // An empty library has nothing to check, and a stored result for exactly these words is as good as a new one.
       if (stored.words.length === 0 || stored.checked) {
         const overview = overviewOf(stored, now);
@@ -63,13 +67,16 @@ export function HomeScreen() {
       if (quick === undefined) show(overviewOf(stored, now), true);
       // Null means the dictionary could not load. A session then holds nothing back either, so the numbers still match it.
       const validate = quick === undefined ? await loadValidator(language) : quick;
-      if (active) show(overviewOf(await loadReviewData(db, validate, language), now), false);
+      if (active) show(overviewOf(await loadReviewData(db, validate, language, now), now), false);
     })();
     return () => {
       active = false;
       clearTimeout(preload);
     };
   }, [db, now, language]);
+
+  const midnight = new Date(now).setHours(24, 0, 0, 0);
+  useReturn(useCallback(() => setNow(Date.now()), []), Math.min(midnight, studyDayStart(now, 1), summary?.plan.laterAt ?? Infinity));
 
   const settings = (
     <a class="icon-btn only-compact" href={hrefFor('settings')} aria-label={t.nav.settings} title={t.nav.settings}>
@@ -135,7 +142,7 @@ export function HomeScreen() {
           <HomeScene />
         </div>
       )}
-      {planOpen && summary && <ReviewPlanDialog plan={summary.plan} flagged={summary.flagged} studied={summary.studied} onClose={() => setPlanOpen(false)} />}
+      {planOpen && summary && <ReviewPlanDialog now={now} plan={summary.plan} flagged={summary.flagged} studied={summary.studied} onClose={() => setPlanOpen(false)} />}
       {offering && hasResources(language) && <StarterDialog language={language} onClose={() => setOffering(false)} onAdded={({ group }) => (location.hash = hrefForGroup(group.id))} />}
     </Screen>
   );

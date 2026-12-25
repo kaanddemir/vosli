@@ -66,6 +66,7 @@ async function finishWelcome(page: Page) {
   await welcome.getByRole('radio', { name: t.lang.de.name }).check();
   await welcome.getByTestId('welcome-continue').click();
   await welcome.getByTestId('welcome-continue').click();
+  await welcome.getByTestId('welcome-continue').click();
   await welcome.getByRole('button', { name: new RegExp(`^${t.welcome.scratchTitle}`) }).click();
   await expect(welcome).toHaveCount(0);
 }
@@ -77,7 +78,7 @@ const openDialog = async (page: Page) => {
 
 test('the section sits between backup and sources', async ({ page }) => {
   await page.goto('./#/settings');
-  await expect(page.locator('.list-label')).toHaveText([t.settings.language, t.settings.appearance, t.settings.backup, t.settings.dataManagement, t.settings.about]);
+  await expect(page.locator('.list-label')).toHaveText([t.settings.language, t.settings.learning, t.settings.appearance, t.settings.backup, t.settings.dataManagement, t.settings.about]);
 });
 
 test('cancelling changes nothing and returns focus', async ({ page }) => {

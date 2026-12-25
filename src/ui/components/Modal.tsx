@@ -8,7 +8,7 @@ import { t } from '../../i18n/strings';
  * between, with no cancel event first): that is Escape too, so the screen hears of it and never holds a dialog it
  * thinks is open. Its own closing, as it leaves the page, says nothing.
  */
-export function Modal({ titleId, onClose, busy = false, children }: { titleId: string; onClose: () => void; busy?: boolean; children: ComponentChildren }) {
+export function Modal({ titleId, onClose, busy = false, wide = false, children }: { titleId: string; onClose: () => void; busy?: boolean; /** Room for two columns, where the screen has it. */ wide?: boolean; children: ComponentChildren }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const leaving = useRef(false);
 
@@ -28,6 +28,7 @@ export function Modal({ titleId, onClose, busy = false, children }: { titleId: s
   return (
     <dialog
       ref={dialog}
+      class={wide ? 'dialog-wide' : undefined}
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();

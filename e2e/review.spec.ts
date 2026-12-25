@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Page } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { expect, meetNewWords, test } from './fixtures';
 import { formatCount } from '../src/i18n/format';
 import { t } from '../src/i18n/strings';
 
@@ -44,12 +44,14 @@ async function write(page: Page, tables: Record<string, unknown[]>) {
   );
 }
 
-async function seed(page: Page, words: readonly Seed[], cards: unknown[] = [], hash = '#/review') {
+async function seed(page: Page, words: readonly Seed[], cards: unknown[] = [], hash = '#/review', meet = true) {
   await page.goto('./#/');
   await expect(page.locator('h1')).toBeVisible();
   await write(page, { words: words.map(toRecord), cards });
   await page.goto(`./${hash}`);
   await page.reload();
+  // Most of these are about answering: words nobody has met are shown first, which has its own tests.
+  if (hash === '#/review' && meet) await meetNewWords(page);
 }
 
 const readTable = <T = Record<string, unknown>>(page: Page, table: string) =>
@@ -99,6 +101,9 @@ async function planCount(page: Page, label: string) {
 const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 const score = (page: Page) => page.getByTestId('practice-score');
 
+/** A moment as the page's own clock and time zone show it. */
+const timeOf = (page: Page, ms: number) => page.evaluate((at) => new Intl.DateTimeFormat('en-US', { timeStyle: 'short' }).format(at), ms);
+
 const type = async (page: Page, text: string) => {
   await field(page).fill(text);
   await page.keyboard.press('Enter');
@@ -126,7 +131,7 @@ test.describe('home', () => {
 
   test('due reviews are counted and open real Smart Review, with Free Practice still beside it', { tag: '@smoke' }, async ({ page }) => {
     await seed(page, [APFEL], [reviewCard('apfel', 'de_tr', OVERDUE()), reviewCard('apfel', 'tr_de', OVERDUE())], '#/');
-    // Two cards are due, but a session asks one card per word: Home says what the session will ask.
+    // Two cards are due, but a word is asked once a day: Home says what the session will ask.
     await expectPlan(page, sessionLead(1));
     await expect(page.getByRole('main').getByRole('link', { name: t.home.freePractice })).toBeVisible();
     await page.getByRole('main').locator('.btn-primary').click();
@@ -151,7 +156,7 @@ test.describe('home', () => {
     await expect(close).toBeFocused();
     await expect(dialog.getByTestId('plan-hero')).toHaveText(sessionLead(2));
     await expect(dialog.getByTestId('plan-session')).toHaveText([t.reviewPlan.newWords(1), '1', t.reviewPlan.reviews(1), '1'].join(''));
-    await expect(dialog.getByTestId('plan-beyond')).toHaveText([t.reviewPlan.notStarted, '1', t.reviewPlan.dueNow, '2', t.reviewPlan.tomorrow, '0'].join(''));
+    await expect(dialog.getByTestId('plan-beyond')).toHaveText([t.reviewPlan.today, '0 / 5', t.reviewPlan.dueNow, '1', t.reviewPlan.tomorrow, '1', t.reviewPlan.notStarted, '1'].join(''));
     await page.keyboard.press('Escape');
     await expect(dialog).toHaveCount(0);
     await expect(opener).toBeFocused();
@@ -161,6 +166,104 @@ test.describe('home', () => {
     await expect(dialog).toHaveCount(0);
     await expect(opener).toBeFocused();
     expect(await cards(page)).toHaveLength(2);
+  });
+
+  test.describe('the learning calendar', () => {
+    /** Midday on Friday, December 25, wherever this runs. */
+    const NOW = new Date(2026, 11, 25, 12).getTime();
+    const daysAgo = (days: number) => new Date(2026, 11, 25 - days, 12).getTime();
+    const firstAnswer = (wordId: string, at: number, extra: object = {}) => ({ mode: 'scheduled', wordId, track: 'de_tr', at, typed: 'x', result: 'correct', hintsUsed: 0, grade: 'good', prevFsrs: { stability: 0, difficulty: 0, dueAt: at, lastReviewAt: null, state: 0, scheduleStatus: 'new', reps: 0, lapses: 0, scheduledDays: 0, learningStep: 0 }, schedulerVersion: 'ts-fsrs@6.0.0/FSRS-6/v2', sessionId: 's', ...extra });
+    const calendar = (page: Page) => planDialog(page).getByTestId('plan-calendar');
+    const day = (page: Page, label: string) => calendar(page).getByRole('cell', { name: label, exact: true });
+    /** How much of a day's ring is drawn, in percent, or null where there is no ring. */
+    const ring = async (page: Page, label: string) => {
+      const cell = day(page, label);
+      await expect(cell).toHaveCount(1);
+      if ((await cell.locator('.calendar-ring').count()) === 0) return null;
+      const fill = cell.locator('.calendar-fill');
+      return (await fill.count()) === 0 ? 0 : parseFloat((await fill.getAttribute('stroke-dasharray'))!);
+    };
+
+    /** Yesterday 5 of 5, two days ago 7 of 5, three days ago 5 of 10, four days ago 2 with no goal known, in November 1. */
+    async function openCalendar(page: Page) {
+      await page.clock.setFixedTime(NOW);
+      await page.goto('./#/');
+      await expect(page.locator('h1')).toBeVisible();
+      const met = [[0, 2], [1, 5], [2, 7], [3, 5], [4, 2], [30, 1]].flatMap(([ago, count]) => Array.from({ length: count! }, (_, i) => ({ id: `d${ago}-${i}`, at: daysAgo(ago!) })));
+      const english = { id: 'en-1', at: daysAgo(6) };
+      await write(page, {
+        words: [...met.map(({ id }) => toRecord({ id, lemma: id, article: null, meanings: ['x'] })), { ...toRecord({ id: 'en-1', lemma: 'word', article: null, meanings: ['x'] }), language: 'en' }],
+        cards: [],
+        reviewLogs: [...[...met, english].map(({ id, at }) => firstAnswer(id, at)), firstAnswer('d1-0', daysAgo(5), { mode: 'practice' })],
+        meta: [{ key: 'dailyGoal', value: 'light' }, { key: 'goalHistory', value: [{ at: daysAgo(3), target: 10 }, { at: daysAgo(2), target: 5 }] }],
+      });
+      await page.reload();
+      await planButton(page).click();
+      await expect(calendar(page).locator('.calendar-fill').first()).toBeVisible();
+    }
+
+    test('fills each day by the goal of that day, and only with new words of this language', async ({ page }) => {
+      await openCalendar(page);
+      await expect(calendar(page).getByRole('heading')).toHaveText('December 2026');
+      expect(await ring(page, 'December 25: 2 / 5 new words')).toBe(40);
+      expect(await ring(page, 'December 24: 5 / 5 new words')).toBe(100);
+      // Beyond the goal the ring stays full, and the words are still said.
+      expect(await ring(page, 'December 23: 7 / 5 new words')).toBe(100);
+      expect(await ring(page, 'December 22: 5 / 10 new words')).toBe(50);
+      // No goal is known for this one, so none is made up.
+      expect(await ring(page, 'December 21: 2 new words')).toBeNull();
+      // Free Practice, another language, an empty day and a day to come.
+      for (const plain of ['20', '19', '18', '26']) expect(await ring(page, plain)).toBeNull();
+      await expect(calendar(page).locator('[aria-current=date]')).toHaveText(/^25/);
+      await expect(planDialog(page).getByTestId('plan-beyond')).toContainText('2 / 5');
+    });
+
+    test('goes to earlier months and back, by keyboard too, and never past this one', async ({ page }) => {
+      await openCalendar(page);
+      const previous = calendar(page).getByRole('button', { name: t.reviewPlan.previousMonth });
+      const following = calendar(page).getByRole('button', { name: t.reviewPlan.nextMonth });
+      const title = calendar(page).getByRole('heading');
+      await expect(following).toHaveAttribute('aria-disabled', 'true');
+      const before = await previous.boundingBox();
+      await previous.press('Enter');
+      await expect(title).toHaveText('November 2026');
+      await expect(day(page, 'November 25: 1 new word')).toHaveCount(1);
+      await expect(calendar(page).locator('[aria-current=date], .calendar-ring')).toHaveCount(0);
+      await previous.click();
+      await expect(title).toHaveText('October 2026');
+      // The arrow is back where it was once the press has eased out.
+      await expect.poll(() => previous.boundingBox()).toEqual(before);
+      await following.press('Enter');
+      await following.press('Enter');
+      await expect(title).toHaveText('December 2026');
+      await following.press('Enter');
+      await expect(title).toHaveText('December 2026');
+      await expect(following).toBeFocused();
+      expect(await ring(page, 'December 24: 5 / 5 new words')).toBe(100);
+    });
+
+    for (const theme of ['light', 'dark'] as const) {
+      test(`stands beside the numbers on a wide screen and under them on a narrow one, ${theme}`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme: theme });
+        await openCalendar(page);
+        const stats = planDialog(page).locator('.plan-stats');
+        const boxes = async () => [(await stats.boundingBox())!, (await calendar(page).boundingBox())!] as const;
+        for (const [width, height, size] of [[1280, 800, 16], [768, 1024, 16], [430, 932, 16], [375, 667, 16], [320, 568, 16], [320, 568, 32]] as const) {
+          await page.setViewportSize({ width, height });
+          await page.evaluate((px) => (document.documentElement.style.fontSize = `${px}px`), size);
+          const [left, right] = await boxes();
+          if (width >= 768) expect(right.x).toBeGreaterThanOrEqual(left.x + left.width);
+          else expect(right.y).toBeGreaterThanOrEqual(left.y + left.height);
+          expect(await planDialog(page).evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
+          // No number is wider than its own circle, and none reaches into the next.
+          expect(await calendar(page).locator('.calendar-day').evaluateAll((nodes) => nodes.every((node) => node.scrollWidth <= node.clientWidth && node.getBoundingClientRect().width <= node.parentElement!.getBoundingClientRect().width + 0.5))).toBe(true);
+          // The month is never broken inside a word: at most its name and its year on two lines.
+          expect(await calendar(page).getByRole('heading').evaluate((node) => node.getBoundingClientRect().height / parseFloat(getComputedStyle(node).lineHeight))).toBeLessThan(2.1);
+          for (const button of await calendar(page).getByRole('button').all()) expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+          expect((await new AxeBuilder({ page }).include('dialog').analyze()).violations).toEqual([]);
+        }
+      });
+    }
   });
 
   test('a studied library with only new skills left says so', async ({ page }) => {
@@ -180,7 +283,7 @@ test.describe('home', () => {
   test('deleted words and invalid cards are not counted', async ({ page }) => {
     await seed(page, [DANKE, APFEL], [reviewCard('danke', 'article', OVERDUE()), reviewCard('gone', 'de_tr', OVERDUE()), reviewCard('danke', 'de_tr', LATER()), reviewCard('danke', 'tr_de', LATER()), ...['de_tr', 'tr_de', 'article'].map((track) => reviewCard('apfel', track, OVERDUE()))], '#/');
     await expectPlan(page, sessionLead(1));
-    await expect(await planCount(page, t.reviewPlan.dueNow)).toHaveText('3');
+    await expect(await planCount(page, t.reviewPlan.dueNow)).toHaveText('1');
     await page.keyboard.press('Escape');
     await expect(planDialog(page)).toHaveCount(0);
     await page.evaluate(() => new Promise<void>((resolve) => {
@@ -218,6 +321,7 @@ test.describe('a session', () => {
     await next(page);
     await expect(heading(page)).toHaveText(t.review.summaryWaitingTitle);
     await expect(page.getByTestId('review-continue')).toHaveCount(0);
+    await expect(page.getByTestId('review-returning')).toHaveText(t.review.returning(1, await timeOf(page, first!.due)));
     await expect(prompt(page)).toHaveCount(0);
     expect(await logs(page)).toHaveLength(1);
 
@@ -236,10 +340,12 @@ test.describe('a session', () => {
 
     await expect(action(page)).toHaveText(t.practice.seeSummary);
     await action(page).click();
-    await expect(score(page)).toHaveText(t.practice.firstTry(1, 1));
-    // The word's next skill is ready, so this is a summary with a way on, not the end.
-    await expect(heading(page)).toHaveText(t.review.summaryWaitingTitle);
-    await expect(page.getByTestId('review-continue')).toBeVisible();
+    await expect(score(page)).toHaveText('1');
+    // The answers just seen would give the word's next skill away, so it waits for tomorrow and today is done.
+    await expect(heading(page)).toHaveText(t.review.summaryTitle);
+    await expect(page.getByTestId('review-continue')).toHaveCount(0);
+    await page.clock.fastForward('24:00:00');
+    await expect(page.getByTestId('review-continue')).toHaveText(t.review.continueWith(1));
   });
 
   test('with nothing due, new or waiting, it says it is complete, and practice and leaving remain', async ({ page }) => {
@@ -316,11 +422,15 @@ test.describe('a session', () => {
     expect((await logs(page))[0]).toMatchObject({ grade: 'hard', hintsUsed: 1 });
   });
 
-  test('close answers are not made easier: a missing umlaut is Again', async ({ page }) => {
+  test('a missing umlaut that is not put right is Again', async ({ page }) => {
     const later = LATER();
     await seed(page, [TUER], [reviewCard('tuer', 'de_tr', later), reviewCard('tuer', 'article', later), { ...reviewCard('tuer', 'tr_de', OVERDUE()) }]);
     await expect(prompt(page)).toHaveText('kapı');
-    await type(page, 'die Tur');
+    await field(page).fill('die Tur');
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('practice-nudge')).toHaveText(t.review.fixIt(t.practice.reasons.transliteration));
+    expect(await logs(page)).toEqual([]);
+    await type(page, 'die Tuer');
     await expect(feedback(page)).toContainText(t.practice.reasons.transliteration);
     expect((await logs(page))[0]).toMatchObject({ grade: 'again' });
     expect((await cards(page)).find((card) => card.track === 'tr_de')).toMatchObject({ fsrs: { state: 3, lapses: 1 } });
@@ -347,11 +457,15 @@ test.describe('a session', () => {
     await expect(field(page)).toBeFocused();
   });
 
-  test('siblings wait for the next session, and it can follow at once with no quota', async ({ page }) => {
+  test('a word asked today keeps its other skill for tomorrow, when it is asked', async ({ page }) => {
+    await page.clock.install();
     await seed(page, [APFEL], [reviewCard('apfel', 'de_tr', OVERDUE()), reviewCard('apfel', 'tr_de', OVERDUE())]);
     await expect(page.getByTestId('practice-count')).toContainText('0 / 1');
     await type(page, (await cue(page).innerText()).includes(t.practice.cue.de_tr) ? 'elma' : 'der Apfel');
     await action(page).click();
+    await expect(heading(page)).toHaveText(t.review.summaryTitle);
+    await expect(page.getByTestId('review-continue')).toHaveCount(0);
+    await page.clock.fastForward('24:00:00');
     await page.getByTestId('review-continue').click();
     await expect(prompt(page)).toBeVisible();
     await type(page, (await cue(page).innerText()).includes(t.practice.cue.de_tr) ? 'elma' : 'der Apfel');
@@ -367,6 +481,7 @@ test.describe('a session', () => {
     await expect(page.getByTestId('review-continue')).toHaveText(t.review.continueWith(1));
     await page.getByTestId('review-continue').click();
     await expect(prompt(page)).toBeVisible();
+    await meetNewWords(page);
     await answerShown();
     await next(page);
     await expect(heading(page)).toHaveText(t.review.summaryWaitingTitle);
@@ -377,10 +492,286 @@ test.describe('a session', () => {
   test('a large library gets a finite session with a way to continue', async ({ page }) => {
     const many = Array.from({ length: 25 }, (_, i) => ({ id: `w${i}`, lemma: `Xqzw${i}`, article: null, meanings: [`anlam${i}`] }));
     await seed(page, many);
-    await expect(page.getByTestId('practice-count')).toContainText('0 / 20');
+    await expect(page.getByTestId('practice-count')).toContainText('0 / 5');
     await page.getByRole('button', { name: t.common.close }).click();
     await expect(page).toHaveURL(/#\/$/);
     expect(await cards(page)).toEqual([]);
+  });
+});
+
+test.describe('the daily goal', () => {
+  const words = (count: number): Seed[] => Array.from({ length: count }, (_, i) => ({ id: `w${i}`, lemma: `Xqzw${i}`, article: null, meanings: ['anlam'] }));
+  /** Answers every question of the session on screen. */
+  async function answerAll(page: Page, count: number) {
+    for (let i = 0; i < count; i++) {
+      await meetNewWords(page);
+      await type(page, 'anlam');
+      await action(page).click();
+      await expect(feedback(page)).toHaveCount(0);
+    }
+  }
+
+  test('shapes the session, says when it is reached, and more is one press away', { tag: '@smoke' }, async ({ page }) => {
+    await page.clock.install();
+    await page.goto('./#/');
+    await expect(heading(page)).toBeVisible();
+    await write(page, { meta: [{ key: 'dailyGoal', value: 'light' }] });
+    await seed(page, words(8), [], '#/');
+    await expectPlan(page, sessionLead(5));
+    await page.goto('./#/review');
+    await expect(page.getByTestId('practice-count')).toContainText('0 / 5');
+    await answerAll(page, 5);
+    // Steps still run, so nothing claims the day is over; going on is offered beside them.
+    await expect(heading(page)).toHaveText(t.review.summaryWaitingTitle);
+    await expect(page.getByTestId('review-continue')).toHaveCount(0);
+    await expect(page.getByTestId('review-returning')).toBeVisible();
+    await expect(page.getByTestId('review-more')).toHaveText(t.goal.more);
+
+    await page.getByRole('button', { name: t.common.close }).click();
+    await expect(await planCount(page, t.reviewPlan.today)).toHaveText('5 / 5');
+    await expect(planDialog(page).getByTestId('plan-hero')).toContainText(':');
+    await expect(planDialog(page).getByTestId('plan-beyond')).toContainText(t.reviewPlan.later);
+    await page.keyboard.press('Escape');
+
+    await page.goto('./#/review');
+    await page.getByTestId('review-more').click();
+    await expect(page.getByTestId('practice-count')).toContainText('0 / 3');
+  });
+
+  test('is changed in Settings, by name, and kept', async ({ page }) => {
+    await seed(page, words(40), [], '#/settings');
+    const goal = page.getByRole('group', { name: t.goal.label });
+    await expect(goal.getByRole('radio')).toHaveCount(3);
+    await expect(goal.getByRole('radio', { name: t.goal.perDay(5) })).toBeChecked();
+    await expect(page.getByTestId('goal-kept')).toHaveCount(0);
+    await goal.getByRole('radio', { name: t.goal.perDay(20) }).check();
+    await expect.poll(async () => (await readTable<{ key: string; value: unknown }>(page, 'meta')).find((row) => row.key === 'dailyGoal')?.value).toBe('strong');
+    await page.reload();
+    await expect(goal.getByRole('radio', { name: t.goal.perDay(20) })).toBeChecked();
+    await page.goto('./#/');
+    await expectPlan(page, sessionLead(20));
+    await expect(await planCount(page, t.reviewPlan.today)).toHaveText('0 / 20');
+  });
+
+  test('one no longer offered still holds, and Settings says so until another is chosen', async ({ page }) => {
+    await page.goto('./#/');
+    await expect(heading(page)).toBeVisible();
+    await write(page, { meta: [{ key: 'dailyGoal', value: 'balanced' }] });
+    await seed(page, words(40), [], '#/');
+    await expectPlan(page, sessionLead(15));
+    await page.goto('./#/settings');
+    const goal = page.getByRole('group', { name: t.goal.label });
+    await expect(page.getByTestId('goal-kept')).toHaveText(t.goal.kept(15));
+    await expect(goal.locator('input:checked')).toHaveCount(0);
+    await goal.locator('label').filter({ hasText: /^10$/ }).click();
+    await expect(page.getByTestId('goal-kept')).toHaveCount(0);
+    await expect(goal.getByRole('radio', { name: t.goal.perDay(10) })).toBeChecked();
+  });
+
+  test('is one row with the chosen surface behind the choice, by pointer and arrow keys, at every width', async ({ page }) => {
+    await seed(page, [APFEL], [], '#/settings');
+    const goal = page.getByRole('group', { name: t.goal.label });
+    /** How many whole pixels the surface is from the chosen label, and how many rows the four choices take. */
+    const layout = () => goal.evaluate((group) => {
+      const thumb = group.querySelector('.goal-thumb')!.getBoundingClientRect();
+      const chosen = group.querySelector('label:has(input:checked)')!.getBoundingClientRect();
+      const labels = [...group.querySelectorAll('label')].map((label) => label.getBoundingClientRect());
+      return {
+        off: Math.floor(Math.max(Math.abs(thumb.x - chosen.x), Math.abs(thumb.y - chosen.y), Math.abs(thumb.width - chosen.width), Math.abs(thumb.height - chosen.height))),
+        rows: new Set(labels.map((box) => Math.round(box.y))).size,
+        clipped: [...group.querySelectorAll('label > span')].some((name) => name.scrollWidth > name.clientWidth),
+        small: labels.some((box) => box.height < 44),
+        sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      };
+    });
+    const oneRow = { off: 0, rows: 1, clipped: false, small: false, sideways: false };
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect.poll(layout).toEqual(oneRow);
+    }
+    await goal.locator('label').filter({ hasText: /^5$/ }).click();
+    await expect.poll(layout).toEqual(oneRow);
+    // Safari does not focus a radio on click.
+    await goal.getByRole('radio', { name: t.goal.perDay(5) }).focus();
+    for (const name of [t.goal.perDay(10), t.goal.perDay(20)]) {
+      await page.keyboard.press('ArrowRight');
+      await expect(goal.getByRole('radio', { name })).toBeChecked();
+      await expect.poll(layout).toEqual(oneRow);
+    }
+    // Text at 200% on the narrowest phone: numbers still fit in their row.
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.evaluate(() => (document.documentElement.style.fontSize = '32px'));
+    await expect.poll(layout).toEqual(oneRow);
+  });
+
+  test('Home left open overnight shows the new day when it is looked at again', async ({ page }) => {
+    await page.clock.install();
+    const tomorrow = Date.now() + DAY;
+    await seed(page, [APFEL], ['de_tr', 'tr_de', 'article'].map((track) => reviewCard('apfel', track, tomorrow)), '#/');
+    await expectPlan(page, t.home.doneStatus);
+    await page.clock.fastForward('24:00:00');
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await expect(planButton(page)).toBeVisible();
+    await expectPlan(page, sessionLead(1));
+  });
+});
+
+test.describe('meeting new words', () => {
+  const intro = (page: Page) => page.getByTestId('intro-meaning');
+
+  test('a new word is shown with its meaning first, ungraded, and asked after the others', { tag: '@smoke' }, async ({ page }) => {
+    await seed(page, [APFEL, TUER], [], '#/review', false);
+    await expect(cue(page)).toHaveText(t.review.introCue);
+    const first = await prompt(page).innerText();
+    await expect(intro(page)).toHaveText(first.includes('Apfel') ? 'elma' : 'kapı');
+    await expect(field(page)).toHaveCount(0);
+    await expect(action(page)).toBeFocused();
+    expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
+    // Read by keyboard; a reload keeps the place.
+    await page.waitForTimeout(300);
+    await page.keyboard.press('Enter');
+    await expect(prompt(page)).not.toHaveText(first);
+    await page.reload();
+    await expect(intro(page)).toBeVisible();
+    await expect(prompt(page)).not.toHaveText(first);
+    await meetNewWords(page);
+    // Now asked, the first one first, and only now does anything count.
+    await expect(prompt(page)).toHaveText(first);
+    await expect(field(page)).toBeFocused();
+    await expect(page.getByTestId('practice-count')).toContainText('0 / 2');
+    expect(await logs(page)).toEqual([]);
+    expect(await cards(page)).toEqual([]);
+  });
+
+  test('a held Enter does not run through words unread', async ({ page }) => {
+    await seed(page, [APFEL, TUER, DANKE], [], '#/review', false);
+    const first = await prompt(page).innerText();
+    await page.waitForTimeout(300);
+    await page.keyboard.down('Enter');
+    await expect(prompt(page)).not.toHaveText(first);
+    const second = await prompt(page).innerText();
+    await page.waitForTimeout(300);
+    await page.keyboard.down('Enter');
+    await page.keyboard.down('Enter');
+    await page.keyboard.up('Enter');
+    await expect(prompt(page)).toHaveText(second);
+  });
+
+  test('a due word, its next skill and a word known from Free Practice are asked straight away', async ({ page }) => {
+    await page.goto('./#/');
+    await expect(heading(page)).toBeVisible();
+    await write(page, { reviewLogs: [{ mode: 'practice', wordId: 'danke', track: 'de_tr', at: 2, typed: 'teşekkürler', result: 'correct', hintsUsed: 0, sessionId: 'p' }] });
+    await seed(page, [APFEL, DANKE], [reviewCard('apfel', 'de_tr', OVERDUE())], '#/review', false);
+    await expect(field(page)).toBeVisible();
+    await expect(intro(page)).toHaveCount(0);
+    await type(page, 'elma');
+    await next(page);
+    await expect(prompt(page)).toHaveText('danke');
+    await expect(field(page)).toBeVisible();
+  });
+
+  test('the summary keeps new words apart from reviewed ones', async ({ page }) => {
+    await seed(page, [APFEL, DANKE], [reviewCard('apfel', 'de_tr', OVERDUE())]);
+    await type(page, 'elma');
+    await next(page);
+    await meetNewWords(page);
+    await type(page, 'teşekkürler');
+    await action(page).click();
+    await expect(score(page)).toHaveText(t.practice.firstTry(1, 1));
+    const summary = page.getByTestId('practice-summary');
+    await expect(summary).toContainText(t.review.remembered);
+    await expect(summary.getByText(t.review.newWords)).toHaveCount(2);
+    await expect(summary).toContainText('danke');
+  });
+});
+
+test.describe('article questions', () => {
+  const settled = () => [reviewCard('tuer', 'de_tr', LATER()), reviewCard('tuer', 'tr_de', OVERDUE())];
+
+  test('a right article asks for no more, a wrong one makes a card for later', async ({ page }) => {
+    await seed(page, [TUER, APFEL], [...settled(), reviewCard('apfel', 'de_tr', LATER()), reviewCard('apfel', 'tr_de', OVERDUE())]);
+    for (let i = 0; i < 2; i++) {
+      await type(page, (await prompt(page).innerText()) === 'elma' ? 'der Apfel' : 'der Tür');
+      // Waits for the answered question to leave, so the next pass reads the new one.
+      await next(page);
+    }
+    const articles = (await cards(page)).filter((card) => card.track === 'article');
+    expect(articles).toMatchObject([{ wordId: 'tuer', fsrs: { state: 0 } }]);
+  });
+
+  test('the correction message is on screen at 320px with 200% text', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.addInitScript(() => addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = '32px')));
+    await seed(page, [TUER], settled());
+    await field(page).fill('die Tur');
+    await page.keyboard.press('Enter');
+    const message = page.getByTestId('practice-nudge');
+    await expect(message).toBeVisible();
+    await expect.poll(async () => {
+      const [text, button] = await Promise.all([message.boundingBox(), action(page).boundingBox()]);
+      return text!.y >= 0 && text!.y + text!.height <= button!.y;
+    }).toBe(true);
+    await expect(field(page)).toBeFocused();
+  });
+});
+
+test.describe('one more try', () => {
+  const due = () => [reviewCard('tuer', 'de_tr', LATER()), reviewCard('tuer', 'article', LATER()), reviewCard('tuer', 'tr_de', OVERDUE())];
+  const nudge = (page: Page) => page.getByTestId('practice-nudge');
+  const attempt = async (page: Page, text: string) => {
+    await field(page).fill(text);
+    await page.keyboard.press('Enter');
+    await expect(nudge(page)).toBeVisible();
+  };
+
+  test('a slip can be put right once, without the answer being shown, and counts as Hard', { tag: '@smoke' }, async ({ page }) => {
+    await seed(page, [TUER], due());
+    await attempt(page, 'die Tur');
+    await expect(nudge(page)).toHaveText(t.review.fixIt(t.practice.reasons.transliteration));
+    await expect(field(page)).toHaveValue('die Tur');
+    await expect(field(page)).toBeFocused();
+    // Nothing gives the answer away, and pressing Enter again changes nothing.
+    await expect(page.getByRole('main')).not.toContainText('Tür');
+    await expect(action(page)).toBeDisabled();
+    await page.keyboard.press('Enter');
+    await expect(feedback(page)).toHaveCount(0);
+    expect(await logs(page)).toEqual([]);
+    // A reload keeps the text and does not give a third try.
+    await page.reload();
+    await expect(field(page)).toHaveValue('die Tur');
+    await type(page, 'die Tür');
+    await expect(feedback(page)).toContainText(t.review.corrected);
+    expect(await logs(page)).toMatchObject([{ grade: 'hard', typed: 'die Tür', firstTry: { typed: 'die Tur', result: 'transliteration' } }]);
+    await action(page).click();
+    await expect(page.getByTestId('practice-summary')).toContainText(t.review.afterFix);
+  });
+
+  test('a real other word one letter away is a mix-up, marked at once', async ({ page }) => {
+    const haus: Seed = { id: 'haus', lemma: 'Haus', article: 'das', meanings: ['ev'] };
+    await seed(page, [haus], [reviewCard('haus', 'de_tr', LATER()), reviewCard('haus', 'article', LATER()), reviewCard('haus', 'tr_de', OVERDUE())]);
+    await type(page, 'die Maus');
+    expect(await logs(page)).toMatchObject([{ grade: 'again' }]);
+  });
+
+  test('a synonym is right but asks for the word meant, which then counts in full', async ({ page }) => {
+    const pforte: Seed = { id: 'pforte', lemma: 'Pforte', article: 'die', meanings: ['kapı'] };
+    const settled = ['de_tr', 'tr_de', 'article'].map((track) => reviewCard('pforte', track, LATER()));
+    await seed(page, [TUER, pforte], [...due(), ...settled]);
+    await attempt(page, 'die Pforte');
+    await expect(nudge(page)).toContainText(t.review.synonym);
+    await expect(field(page)).toHaveValue('');
+    await type(page, 'die Tür');
+    await expect(feedback(page)).toContainText(t.practice.correct);
+    expect(await logs(page)).toMatchObject([{ grade: 'good', firstTry: { typed: 'die Pforte', result: 'also_valid' } }]);
+  });
+
+  test('Free Practice still marks a slip at once', async ({ page }) => {
+    await seed(page, [TUER], [], '#/practice');
+    await page.locator('.segmented label').filter({ hasText: new RegExp(`^${t.practice.modes.tr_de}$`) }).click();
+    await page.getByRole('button', { name: t.practice.start }).click();
+    await type(page, 'die Tur');
+    await expect(feedback(page)).toContainText(t.practice.reasons.transliteration);
+    await expect(nudge(page)).toHaveCount(0);
   });
 });
 
@@ -438,7 +829,8 @@ test.describe('safety', () => {
     await type(page, 'bilmem');
     await next(page);
     await page.getByRole('button', { name: t.common.close }).click();
-    await expect(score(page)).toHaveText(t.practice.firstTry(0, 1));
+    await expect(score(page)).toHaveText('1');
+    await expect(page.getByTestId('practice-summary')).toContainText(t.review.newWordsMet(1));
     await expect(heading(page)).toHaveText(t.review.summaryWaitingTitle);
     await expect(waiting(page)).toBeVisible();
     expect(await cards(page)).toHaveLength(1);
@@ -455,15 +847,18 @@ test.describe('safety', () => {
     await expect(score(page)).toBeVisible();
     await page.getByRole('main').getByRole('link', { name: t.home.freePractice }).click();
     await expect(heading(page)).toHaveText(t.practice.title);
+    // Something to ask today: the words above are done until tomorrow.
+    await write(page, { words: [toRecord(DANKE)] });
     await page.goto('./#/review');
-    await expect(prompt(page)).toBeVisible();
+    await expect(prompt(page)).toHaveText('danke');
     await expect(score(page)).toHaveCount(0);
   });
 
   test('continuing keeps the new session through a reload', async ({ page }) => {
-    await seed(page, [APFEL], [reviewCard('apfel', 'de_tr', OVERDUE()), reviewCard('apfel', 'tr_de', OVERDUE())]);
-    await type(page, (await cue(page).innerText()).includes(t.practice.cue.de_tr) ? 'elma' : 'der Apfel');
-    await action(page).click();
+    await seed(page, [APFEL, TUER], [reviewCard('apfel', 'de_tr', OVERDUE()), reviewCard('tuer', 'de_tr', OVERDUE())]);
+    await type(page, (await prompt(page).innerText()).includes('Apfel') ? 'elma' : 'kapı');
+    await next(page);
+    await page.getByRole('button', { name: t.common.close }).click();
     await page.getByTestId('review-continue').click();
     await expect(prompt(page)).toBeVisible();
     const asked = await prompt(page).innerText();
@@ -684,7 +1079,7 @@ test.describe('editing a word', () => {
     await page.clock.fastForward('10:01');
     await page.reload();
     await expect(prompt(page)).toHaveCount(0);
-    await expect(score(page)).toHaveText(t.practice.firstTry(1, 1));
+    await expect(score(page)).toHaveText('1');
   });
 });
 
@@ -786,6 +1181,7 @@ test.describe('dictionary warnings', () => {
     await page.getByRole('checkbox', { name: t.practice.includeFlagged }).check();
     await page.getByRole('button', { name: t.practice.start }).click();
     await expect(prompt(page)).toHaveText('Geldautomat');
+    await meetNewWords(page);
     await type(page, 'bankamatik');
     await expect(page.getByRole('button', { name: t.practice.cautionLabel })).toBeVisible();
   });
@@ -825,6 +1221,7 @@ test('works offline once the app has been opened', async ({ page, context, isMob
   await context.setOffline(true);
   await page.goto('./#/review');
   await page.reload();
+  await meetNewWords(page);
   await type(page, 'elma');
   expect(await logs(page)).toHaveLength(1);
   // Free Practice, and a backup, need no connection either.
@@ -873,7 +1270,9 @@ test.describe('fit and access', () => {
       await expect(page.getByTestId('practice-flagged')).toBeVisible();
       await check('warnings');
       await page.getByRole('button', { name: t.practice.start }).click();
-      await expect(prompt(page)).toBeVisible();
+      await expect(page.getByTestId('intro-meaning')).toBeVisible();
+      await check('introduction');
+      await meetNewWords(page);
       await check('question');
       await type(page, 'elma');
       await check('feedback');

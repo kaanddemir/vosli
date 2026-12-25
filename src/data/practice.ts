@@ -26,6 +26,19 @@ const validationOf = (word: Word, validate: Validate) => validate(word.lemma, wo
 /** The American or British spellings that also count as this word. None without the dictionary, or in German. */
 export const variantsOf = (word: Word, validate: Validate | null): readonly string[] => (validate ? variantsIn(validationOf(word, validate)) : []);
 
+/**
+ * Whether typed text one letter away from the word is itself a word of the language: Maus for Haus is a mix-up, Hsus
+ * a slip. Another form of the same word is no other word, and a compound the dictionary only guesses at proves nothing.
+ */
+export function isAnotherWord(word: Pick<Word, 'lemma'>, typed: string, validate: Validate | null): boolean {
+  if (!validate) return false;
+  const text = typed.trim().replace(/^(der|die|das)\s+/iu, '');
+  const { status, issues, note } = validate(text, '', '');
+  if (note?.kind === 'compound' || (note?.kind === 'inflected' && note.of === word.lemma)) return false;
+  if (status === 'verified' || status === 'multiple') return true;
+  return issues.some((issue) => issue.code.startsWith('article_') || (issue.code === 'capitalization' && issue.suggestions.every((offer) => offer.german !== word.lemma)));
+}
+
 /** The open warnings that doubt the word's own text. No dictionary means no doubts. */
 export function issuesOfWord(word: Word, validate: Validate | null, dismissed: ReadonlySet<string>): Issue[] {
   if (!validate) return [];

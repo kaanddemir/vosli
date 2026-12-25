@@ -22,7 +22,8 @@ Two separate choices, both in Settings:
 - Adds, edits, searches and favorites words, and organizes them into collections.
 - Imports pasted text, CSV and text-based PDF files, with a preview first.
 - Offers Free Practice by typing, listening, cards, or a multiple-choice test built from your own words. It never changes the review schedule.
-- Schedules reviews in Smart Review with FSRS-6.
+- Schedules reviews in Smart Review with FSRS-6. New words are shown before they are asked, and a small slip can be put right once.
+- Sets a daily goal for new words (5, 10 or 20). It is never a limit. A monthly calendar in the review plan shows how much of each day’s goal was met.
 - Checks spelling against an offline dictionary for German and English. The checks only advise. For German, also checks articles and practices them (der, die, das); for English, accepts American and British spellings as the same answer.
 - Plays real human pronunciation recordings: German, and American or British English.
 - Backs up every workspace to one JSON file (older German-only backups still restore) and works offline as an installable PWA.
@@ -32,7 +33,7 @@ Two separate choices, both in Settings:
 1. You enter words or import them from a file.
 2. Imported rows are reviewed before saving; for German, the dictionary only warns and suggests.
 3. Words are studied in Free Practice or Smart Review.
-4. Smart Review schedules word-to-meaning and meaning-to-word separately for each word, and German articles as a skill of their own.
+4. Smart Review schedules word-to-meaning and meaning-to-word separately for each word, and adds a German article as a skill of its own once it is answered wrong.
 5. Data stays on the device, in IndexedDB.
 
 ## Technologies

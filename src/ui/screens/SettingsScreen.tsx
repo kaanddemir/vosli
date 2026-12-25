@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { loadArticleColors, saveArticleColors } from '../../articleColors';
 import { hasArticles, LEARNING_LANGUAGES, type LearningLanguage } from '../../core/learningLanguage';
+import { DEFAULT_DAILY_GOAL, goalTarget, isOffered, type DailyGoal } from '../../core/dailyGoal';
 import { exportBackupText, parseBackup, restoreBackup, type BackupContents, type BackupError, type BackupFile } from '../../data/backup';
+import { readDailyGoal, saveDailyGoal } from '../../data/learningMeta';
 import { countLibrary, getLastBackupAt, type LanguageCounts } from '../../data/repository';
 import { afterDataReplaced, resetAllData, saveResetNotice } from '../../data/reset';
 import { formatCount, formatDateTime, formatFileStamp } from '../../i18n/format';
 import { currentLocale, LOCALE_NAMES, LOCALE_STORAGE_KEY, LOCALES, DOCUMENT_LANG, saveLocale, savedLocale } from '../../i18n/locale';
 import { t } from '../../i18n/strings';
 import { loadThemePreference, saveThemePreference, type ThemePreference } from '../../theme';
+import { GoalChoice } from '../components/GoalChoice';
 import { List, Row } from '../components/List';
 import { ConfirmDialog } from '../components/Modal';
 import { WorkspaceSwitcher } from '../components/WorkspaceSwitcher';
@@ -55,6 +58,8 @@ export function SettingsScreen() {
   const locale = currentLocale();
   const [lastBackup, setLastBackup] = useState<number | null>(null);
   const [status, setStatus] = useState<{ text: string; error: boolean } | null>(null);
+  const [goal, setGoal] = useState<DailyGoal | null>(null);
+  const [goalFailed, setGoalFailed] = useState(false);
   const [pending, setPending] = useState<Pending | null>(null);
   const [restoring, setRestoring] = useState(false);
   const restoreInProgress = useRef(false);
@@ -69,7 +74,19 @@ export function SettingsScreen() {
 
   useEffect(() => {
     void getLastBackupAt(db).then(setLastBackup);
+    void readDailyGoal(db).then(setGoal, () => setGoal(DEFAULT_DAILY_GOAL));
   }, [db]);
+
+  const changeGoal = (next: DailyGoal) => {
+    const before = goal;
+    setGoal(next);
+    setGoalFailed(false);
+    saveDailyGoal(db, next).catch((error: unknown) => {
+      console.warn('Could not save the daily goal', error);
+      setGoal(before);
+      setGoalFailed(true);
+    });
+  };
 
   useEffect(() => {
     if (pending) {
@@ -165,7 +182,7 @@ export function SettingsScreen() {
     <Screen title={t.settings.title} back={{ href: hrefFor('home'), label: t.nav.home, compactOnly: true }}>
       <List label={t.settings.language}>
         <li class="list-item">
-          <div class="row row-wrap">
+          <div class="row row-wrap row-setting">
             <span class="row-title" id="language-label">{t.settings.appLanguage}</span>
             <fieldset class="segmented" aria-labelledby="language-label">
               {LOCALES.map((option) => (
@@ -191,9 +208,22 @@ export function SettingsScreen() {
         <WorkspaceSwitcher />
       </List>
 
+      <List label={t.settings.learning} footer={goalFailed ? <p class="list-footer status-error" role="alert">{t.common.saveFailed}</p> : undefined}>
+        <li class="list-item" data-testid="daily-goal">
+          <div class="row row-wrap row-setting">
+            <span class="row-text">
+              <span class="row-title" id="goal-label">{t.goal.label}</span>
+              {/* A goal from before that is no longer offered still holds, so the row says which it is. */}
+              {goal !== null && !isOffered(goal) && <span class="row-detail" data-testid="goal-kept">{t.goal.kept(goalTarget(goal))}</span>}
+            </span>
+            <GoalChoice value={goal} name="daily-goal" labelledBy="goal-label" onChange={changeGoal} />
+          </div>
+        </li>
+      </List>
+
       <List label={t.settings.appearance}>
         <li class="list-item">
-          <div class="row row-wrap">
+          <div class="row row-wrap row-setting">
             <span class="row-title" id="theme-label">{t.settings.theme}</span>
             <fieldset class="segmented" aria-labelledby="theme-label">
               {THEMES.map((option) => (

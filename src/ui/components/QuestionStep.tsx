@@ -28,9 +28,9 @@ const meaningList = (word: Word) => word.meanings.map((meaning) => meaning.text)
 /** The saved word the answer turned out to be, in its language, then what it means. */
 const otherWord = (label: string, meanings: readonly string[], language: LearningLanguage): FeedbackLine => ({ label: { text: label, lang: wordLang(language) }, text: meanings.join(', '), lang: meaningLang(language) });
 
-function feedbackFor(answered: Answered, track: QuestionKind, word: Word, issues: readonly Issue[]): FeedbackView {
+function feedbackFor(answered: Answered, track: QuestionKind, word: Word, issues: readonly Issue[], synonymOnly: boolean): FeedbackView {
   const doubt = doubtFrom(issues);
-  const { evaluation, typed, hinted } = answered;
+  const { evaluation, typed, hinted, corrected } = answered;
   const lines: FeedbackLine[] = [];
   const stored = wordLabel(word);
   const shown = bareOrFull(word, doubt.article);
@@ -63,6 +63,9 @@ function feedbackFor(answered: Answered, track: QuestionKind, word: Word, issues
     return { kind: 'wrong', title: reason, answer: answerWord(false), lines: [meaning, ...lines], ...caution };
   }
 
+  // Smart Review schedules the word it asked for. Another right word is no mistake, but not that one either.
+  if (synonymOnly) return { kind: 'revealed', title: t.review.synonym, answer: answerWord(false), lines: evaluation.other ? [otherWord(otherLabel, evaluation.other.meanings, word.language)] : [], ...caution, speak };
+
   if (evaluation.correct) {
     if (evaluation.result === 'also_valid') lines.push(german(t.practice.alsoAsked, stored));
     if (evaluation.note === 'case') lines.push(german(t.practice.caseNote, shown));
@@ -72,7 +75,7 @@ function feedbackFor(answered: Answered, track: QuestionKind, word: Word, issues
       const rest = word.meanings.map((meaning) => meaning.text).filter((text) => meaningKey(text) !== meaningKey(typed));
       if (rest.length > 0 && rest.length < word.meanings.length) lines.push(meanings(t.practice.alsoMeans, rest.join(', ')));
     }
-    return { kind: 'correct', title: hinted ? t.practice.correctHinted : t.practice.correct, ...(track === 'article' ? { answer: answerWord(true) } : {}), lines, ...caution, speak };
+    return { kind: 'correct', title: hinted ? t.practice.correctHinted : corrected ? t.review.corrected : t.practice.correct, ...(track === 'article' ? { answer: answerWord(true) } : {}), lines, ...caution, speak };
   }
 
   // Nothing typed means the learner asked to see it. That counts as not recalled, but it is not a mistake.
@@ -136,6 +139,10 @@ interface QuestionStepProps {
   /** Nothing follows this feedback. */
   lastStep: boolean;
   saveMessage?: string | null;
+  /** Smart Review only: the answer so far earned one more try. `text` stays in the field to be put right. */
+  secondTry?: { text: string; message: string } | null;
+  /** The question asks for one word in particular, so a synonym of it does not answer it. */
+  exactWord?: boolean;
   onSubmit: (text: string) => void;
   onNext: () => void;
   onHint: () => void;
@@ -147,12 +154,15 @@ interface QuestionStepProps {
  * an answer does; this decides how it is asked. It stays mounted between questions, so the field keeps
  * focus and a phone keeps its keyboard.
  */
-export function QuestionStep({ word, track, listen, issues, stepKey, answered, hints, done, total, retries, tag = null, lastStep, saveMessage = null, onSubmit, onNext, onHint, onClose }: QuestionStepProps) {
+export function QuestionStep({ word, track, listen, issues, stepKey, answered, hints, done, total, retries, tag = null, lastStep, saveMessage = null, secondTry = null, exactWord = false, onSubmit, onNext, onHint, onClose }: QuestionStepProps) {
   const language = useLearningLanguage();
-  const [draft, setDraft] = useState({ key: stepKey, text: '' });
+  // Empty until something is typed, so a reload during a second try finds the first answer again.
+  const [draft, setDraft] = useState<{ key: string | null; text: string }>({ key: null, text: '' });
   const input = useRef<HTMLInputElement>(null);
   const answeredAt = useRef(0);
-  const typed = draft.key === stepKey ? draft.text : '';
+  const typed = draft.key === stepKey ? draft.text : (secondTry?.text ?? '');
+  // The same text again would only be marked wrong, which a quick second press of Enter must not do.
+  const unchanged = secondTry !== null && typed.trim() === secondTry.text.trim();
   const setTyped = (text: string) => setDraft({ key: stepKey, text });
 
   useVisibleHeight();
@@ -174,6 +184,17 @@ export function QuestionStep({ word, track, listen, issues, stepKey, answered, h
     }
     return undefined;
   }, [stepKey]);
+
+  // Why there is one more try must be readable at once. On a small screen with large text it would start below the next step.
+  const nudged = secondTry !== null;
+  useEffect(() => {
+    if (!nudged) return;
+    // After the field above has taken focus, which scrolls too.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => document.getElementById('practice-nudge')?.scrollIntoView({ block: 'nearest' }));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [nudged, stepKey]);
 
   /* ---------- Listening ---------- */
   const listening = track === 'listen';
@@ -232,7 +253,7 @@ export function QuestionStep({ word, track, listen, issues, stepKey, answered, h
   const onEnter = () => {
     if (answered) {
       if (performance.now() - answeredAt.current >= ENTER_SETTLE_MS) onNext();
-    } else if (input.current?.value.trim()) {
+    } else if (input.current?.value.trim() && !unchanged) {
       submit(input.current.value);
     } else if (listening) {
       // Nothing typed yet: Enter hears it again.
@@ -253,7 +274,7 @@ export function QuestionStep({ word, track, listen, issues, stepKey, answered, h
   };
 
   const doubt = doubtFrom(issues);
-  const feedback = answered ? feedbackFor(answered, track, word, issues) : null;
+  const feedback = answered ? feedbackFor(answered, track, word, issues, exactWord && answered.evaluation.result === 'also_valid') : null;
   const { letters, stages } = hintsFor(word, track);
   // A hinted question always shows at least the first stage, whatever count it was saved with.
   const level = hints > 0 ? Math.min(hints, stages.length) : 0;
@@ -273,7 +294,7 @@ export function QuestionStep({ word, track, listen, issues, stepKey, answered, h
   const named = t.lang[language].cue;
   const cue = listening ? (word.article || word.pos === 'noun' ? t.practice.listenCue.noun : t.practice.listenCue.word) : track === 'tr_de' ? (word.article && !doubt.article ? named.tr_de_noun : named.tr_de) : track === 'de_tr' ? named.de_tr : t.practice.cue[track];
   const empty = typed.trim() === '';
-  const say = feedback ? [feedback.title, feedback.answer ? `${t.practice.answerWas}: ${feedback.answer.text}` : '', ...(feedback.lines ?? []).map((line) => (line.label ? `${line.label.text}: ${line.text}` : line.text)), feedback.caution ?? '', saveMessage ?? ''].filter(Boolean).join('. ') : hintSpoken ?? (listening ? cue : `${cue}: ${question}`);
+  const say = feedback ? [feedback.title, feedback.answer ? `${t.practice.answerWas}: ${feedback.answer.text}` : '', ...(feedback.lines ?? []).map((line) => (line.label ? `${line.label.text}: ${line.text}` : line.text)), feedback.caution ?? '', saveMessage ?? ''].filter(Boolean).join('. ') : hintSpoken ?? secondTry?.message ?? (listening ? cue : `${cue}: ${question}`);
 
   return (
     <PracticeView
@@ -293,11 +314,12 @@ export function QuestionStep({ word, track, listen, issues, stepKey, answered, h
       hintSpoken={hintSpoken}
       hintMore={hintMore}
       hintAvailable={stages.length > 0}
+      nudge={secondTry?.message ?? null}
       showLetters={hasArticles(language) && (track === 'tr_de' || listening)}
       {...(track === 'article' ? { choices: ARTICLE_CHOICES } : {})}
       announcement={say}
       actionLabel={answered ? (lastStep ? t.practice.seeSummary : t.practice.next) : t.practice.check}
-      actionDisabled={!answered && empty}
+      actionDisabled={!answered && (empty || unchanged)}
       saveMessage={saveMessage}
       inputRef={input}
       onInput={setTyped}

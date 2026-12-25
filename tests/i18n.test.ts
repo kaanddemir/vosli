@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm';
 import { afterEach, describe, expect, test } from 'vitest';
 import { de } from '../src/i18n/de';
 import { en } from '../src/i18n/en';
-import { formatCount, formatDate, formatDateTime, formatDay, formatPercent } from '../src/i18n/format';
+import { formatCount, formatDate, formatDateTime, formatDay, formatMonth, formatMonthDay, formatPercent, weekdayNames } from '../src/i18n/format';
 import { applyLocale, currentLocale, DEFAULT_LOCALE, interfaceLang, LOCALE_NAMES, loadLocale, LOCALES, savedLocale } from '../src/i18n/locale';
 import { t, type Strings } from '../src/i18n/strings';
 import { tr } from '../src/i18n/tr';
@@ -33,7 +33,7 @@ const outputs = (value: Node): string[] => {
 };
 
 /** The same in every language on purpose: names, licenses and a score. */
-const NAMES = ['appName', 'starter.names.a1', 'starter.names.a2', 'starter.names.b1', 'practice.firstTry', 'dictionary.pos.other', 'pronunciation.source', 'sources.essentials'];
+const NAMES = ['appName', 'starter.names.a1', 'starter.names.a2', 'starter.names.b1', 'practice.firstTry', 'goal.progress', 'dictionary.pos.other', 'pronunciation.source', 'sources.essentials'];
 /** Words two languages share. Each pair lists its own, so a key left untranslated by mistake still stands out. */
 const SAME: Record<'en_tr' | 'de_tr' | 'de_en', Set<string>> = {
   en_tr: new Set([...NAMES, 'collections.kind.pdf', 'practice.studies.test']),
@@ -189,6 +189,7 @@ describe('formatting follows the interface language', () => {
     expect(formatCount(1284)).toBe('1.284');
     expect(formatPercent(0.75)).toBe('%75');
     expect(formatDay(NOV_4)).toBe('4 Kasım Çarşamba');
+    expect([formatMonth(NOV_4), formatMonthDay(NOV_4), weekdayNames()[0]!.short]).toEqual(['Kasım 2026', '4 Kasım', 'Pzt']);
     expect(formatDate(NOV_4)).toBe('4 Kas 2026');
   });
 
@@ -197,6 +198,7 @@ describe('formatting follows the interface language', () => {
     expect(formatCount(1284)).toBe('1,284');
     expect(formatPercent(0.75)).toBe('75%');
     expect(formatDay(NOV_4)).toBe('Wednesday, November 4');
+    expect([formatMonth(NOV_4), formatMonthDay(NOV_4), weekdayNames()[0]!.short]).toEqual(['November 2026', 'November 4', 'Sun']);
     expect(formatDate(NOV_4)).toBe('Nov 4, 2026');
   });
 
@@ -206,6 +208,7 @@ describe('formatting follows the interface language', () => {
     // A no-break space keeps the sign with its number.
     expect(formatPercent(0.75)).toBe('75\u00a0%');
     expect(formatDay(NOV_4)).toBe('Mittwoch, 4. November');
+    expect([formatMonth(NOV_4), formatMonthDay(NOV_4), weekdayNames()[0]!.short]).toEqual(['November 2026', '4. November', 'Mo']);
     expect(formatDate(NOV_4)).toBe('4. Nov. 2026');
     expect(formatDateTime(NOV_4)).toMatch(/^04\.11\.2026, \d{2}:00$/u);
   });

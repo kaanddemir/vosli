@@ -123,7 +123,7 @@ test.describe('keyboard', () => {
     await open(page, '#/settings');
     await page.getByRole('radio', { name: t.settings.themes.system }).focus();
     await page.keyboard.press('ArrowRight');
-    if (browserName !== 'webkit') await expect(page.getByRole('radio', { name: t.settings.themes.light })).toBeChecked();
+    if (browserName !== 'webkit') await expect(page.getByRole('radio', { name: t.settings.themes.light, exact: true })).toBeChecked();
     await page.getByRole('radio', { name: t.settings.themes.dark }).focus();
     await page.keyboard.press('Space');
     await expect(page.getByRole('radio', { name: t.settings.themes.dark })).toBeChecked();
@@ -165,7 +165,7 @@ test.describe('themes', () => {
     await page.reload();
     await expect(page.locator('h1')).toBeVisible();
     expect(await theme(page)).toBe('dark');
-    await page.getByRole('radio', { name: t.settings.themes.light }).check();
+    await page.getByRole('radio', { name: t.settings.themes.light, exact: true }).check();
     await page.emulateMedia({ colorScheme: 'dark' });
     expect(await theme(page)).toBe('light');
     expect(await background(page)).toBe('rgb(247, 245, 241)');
@@ -453,4 +453,30 @@ test.describe('offline', () => {
     expect(fontOk).toBe(true);
     await context.setOffline(false);
   });
+});
+
+test('on a phone every setting has its label on top and a full-width control below, in every language', async ({ page }) => {
+  await page.goto('./#/settings');
+  const rows = page.locator('.row-setting');
+  await expect(rows).toHaveCount(4);
+  const layout = () => rows.evaluateAll((all) => all.map((row) => {
+    const style = getComputedStyle(row);
+    const inner = row.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const title = row.querySelector('.row-title')!.getBoundingClientRect();
+    const control = row.querySelector('.segmented')!.getBoundingClientRect();
+    const options = [...row.querySelectorAll('.segmented label')].map((label) => Math.round(label.getBoundingClientRect().y));
+    return { below: control.y >= title.bottom, aligned: Math.abs(control.x - title.x) < 1, full: Math.abs(control.width - inner) < 1, stacked: new Set(options).size === options.length, oneRow: new Set(options).size === 1 };
+  }));
+  const each = (stacked: boolean) => Array.from({ length: 4 }, () => ({ below: true, aligned: true, full: true, stacked, oneRow: !stacked }));
+  for (const name of ['Türkçe', 'Deutsch', 'English']) {
+    await page.locator('.row-setting').first().locator('label').filter({ hasText: name }).click();
+    for (const width of [320, 375, 390, 430]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect.poll(layout).toEqual(each(false));
+    }
+  }
+  // Enlarged text turns every control of names at once, never only some. The goal is numbers, which fit.
+  await page.evaluate(() => (document.documentElement.style.fontSize = '32px'));
+  await expect.poll(layout).toEqual(each(true).map((row, index) => (index === 2 ? each(false)[0] : row)));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });

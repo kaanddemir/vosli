@@ -4,7 +4,7 @@ import { de } from '../src/i18n/de';
 import { en } from '../src/i18n/en';
 import { t } from '../src/i18n/strings';
 import { tr } from '../src/i18n/tr';
-import { expect, test } from './fixtures';
+import { expect, meetNewWords, test } from './fixtures';
 
 /** The Other workspace: words of any language, the same screens, and nothing that belongs to one language. */
 
@@ -76,6 +76,7 @@ test.describe('first start', () => {
     const choices = dialog.getByRole('group', { name: t.welcome.learning }).getByRole('radio');
     await expect(choices).toHaveCount(3);
     await dialog.getByRole('radio', { name: t.lang.other.name, exact: true }).check({ force: true });
+    await page.getByTestId('welcome-continue').click();
     await page.getByTestId('welcome-continue').click();
     await page.getByTestId('welcome-continue').click();
     const buttons = dialog.locator('.welcome-step-active .welcome-actions button');
@@ -169,6 +170,7 @@ test('typing sets punctuation aside and offers no letters', async ({ page }) => 
 
 test('Smart Review asks, grades and schedules a word like any other', async ({ page }) => {
   await inOther(page, '#/review', [word('fr', 'été', 'yaz')]);
+  await meetNewWords(page);
   await field(page).waitFor();
   const asksWord = (await page.getByTestId('practice-question').textContent()) === 'yaz';
   await field(page).fill(asksWord ? 'ÉTÉ' : 'YAZ');

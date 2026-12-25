@@ -59,6 +59,8 @@ export interface ScheduledLog extends LogBase {
   /** Older records have neither. A repeat inside a session is a learning step, not a fresh recall. */
   sessionId?: string;
   retry?: boolean;
+  /** An answer before this one that earned one more try: a small slip, or a synonym. Only the answer above was graded. */
+  firstTry?: { typed: string; result: AnswerResult };
 }
 
 /** A Free Practice attempt: history only, with no scheduling fields. Older records have no session or retry. */

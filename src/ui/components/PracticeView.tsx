@@ -82,6 +82,8 @@ export interface PracticeViewProps {
   /** Pressing the hint again would show more. */
   hintMore?: boolean;
   hintAvailable?: boolean;
+  /** Why the answer in the field deserves one more try. */
+  nudge?: string | null;
   showLetters?: boolean;
   choices?: readonly string[];
   /** Read out by screen readers whenever it changes. */
@@ -112,7 +114,7 @@ const LONG_QUESTION = 22;
  * then one primary action in thumb reach. The field stays in place through the feedback, so the phone
  * keyboard never closes between questions and Enter always does the next thing.
  */
-export function PracticeView({ done, total, retries = 0, cue, tag = null, question, questionLang, detail, listen, answerArea, answer = '', answerLang = 'de', feedback = null, hint = null, hintSpoken = null, hintMore = false, hintAvailable = false, showLetters = false, choices, announcement = '', actionLabel, actionQuiet = false, actionDisabled = false, saveMessage = null, inputRef, actionRef, onInput = noop, onEnter = noop, onAction = noop, onHint = noop, onReveal = noop, onLetter = noop, onChoice = noop, onClose = noop }: PracticeViewProps) {
+export function PracticeView({ done, total, retries = 0, cue, tag = null, question, questionLang, detail, listen, answerArea, answer = '', answerLang = 'de', feedback = null, hint = null, hintSpoken = null, hintMore = false, hintAvailable = false, nudge = null, showLetters = false, choices, announcement = '', actionLabel, actionQuiet = false, actionDisabled = false, saveMessage = null, inputRef, actionRef, onInput = noop, onEnter = noop, onAction = noop, onHint = noop, onReveal = noop, onLetter = noop, onChoice = noop, onClose = noop }: PracticeViewProps) {
   return (
     <form
       class="practice practice-session"
@@ -205,7 +207,7 @@ export function PracticeView({ done, total, retries = 0, cue, tag = null, questi
             value={answer}
             readOnly={feedback !== null}
             placeholder={feedback ? '' : t.practice.answerPlaceholder}
-            aria-describedby="practice-prompt"
+            aria-describedby={nudge ? 'practice-prompt practice-nudge' : 'practice-prompt'}
             enterkeyhint={feedback ? 'next' : 'done'}
             autocomplete="off"
             autocapitalize="off"
@@ -236,46 +238,49 @@ export function PracticeView({ done, total, retries = 0, cue, tag = null, questi
               {saveMessage && <p class="feedback-note" role="alert" data-testid="practice-save-message">{saveMessage}</p>}
             </div>
           ) : (
-            <div class="practice-tools">
-              {choices ? (
-                <div class="letters article-choices" role="group" aria-label={t.practice.articles}>
-                  {choices.map((choice) => (
-                    <button key={choice} type="button" class="letter article-choice" lang="de" onMouseDown={keepFocus} onClick={() => onChoice(choice)}>{choice}</button>
-                  ))}
-                </div>
-              ) : showLetters ? (
-                <div class="letters" role="group" aria-label={t.practice.letters}>
-                  {LETTERS.map((letter) => (
-                    <button key={letter} type="button" class="letter" lang="de" aria-label={t.practice.insert(letter)} onMouseDown={keepFocus} onClick={(event) => onLetter(letter, event.shiftKey)}>{letter}</button>
-                  ))}
-                </div>
-              ) : null}
-              <div class="practice-help">
-                <button type="button" class="btn btn-quiet btn-small" data-testid="practice-reveal" onMouseDown={keepFocus} onClick={onReveal}>{t.practice.reveal}</button>
-                {/*
-                  One button while there is more to show, so pressing it again keeps its place and its focus. It
-                  shows the hint so far; once nothing more would help, the hint stays as plain text.
-                */}
-                {hintAvailable && (!hint || hintMore) ? (
-                  <button type="button" class="btn btn-quiet btn-small practice-hint" onMouseDown={keepFocus} onClick={onHint}>
-                    <Icon name="hint" />
-                    {hint ? (
-                      <span class="hint-text">
-                        <span aria-hidden="true" data-testid="practice-hint">{t.practice.hintShown(hint)}</span>
-                        <span class="visually-hidden">{`${hintSpoken ?? t.practice.hintShown(hint)}. ${t.practice.hintMore}`}</span>
-                      </span>
-                    ) : (
-                      <span>{t.practice.hint}</span>
-                    )}
-                  </button>
-                ) : hint ? (
-                  <span class="hint-shown hint-text">
-                    <span aria-hidden="true" data-testid="practice-hint">{t.practice.hintShown(hint)}</span>
-                    <span class="visually-hidden">{hintSpoken ?? t.practice.hintShown(hint)}</span>
-                  </span>
+            <>
+              {nudge && <p id="practice-nudge" class="answer-nudge" data-testid="practice-nudge">{nudge}</p>}
+              <div class="practice-tools">
+                {choices ? (
+                  <div class="letters article-choices" role="group" aria-label={t.practice.articles}>
+                    {choices.map((choice) => (
+                      <button key={choice} type="button" class="letter article-choice" lang="de" onMouseDown={keepFocus} onClick={() => onChoice(choice)}>{choice}</button>
+                    ))}
+                  </div>
+                ) : showLetters ? (
+                  <div class="letters" role="group" aria-label={t.practice.letters}>
+                    {LETTERS.map((letter) => (
+                      <button key={letter} type="button" class="letter" lang="de" aria-label={t.practice.insert(letter)} onMouseDown={keepFocus} onClick={(event) => onLetter(letter, event.shiftKey)}>{letter}</button>
+                    ))}
+                  </div>
                 ) : null}
+                <div class="practice-help">
+                  <button type="button" class="btn btn-quiet btn-small" data-testid="practice-reveal" onMouseDown={keepFocus} onClick={onReveal}>{t.practice.reveal}</button>
+                  {/*
+                    One button while there is more to show, so pressing it again keeps its place and its focus. It
+                    shows the hint so far; once nothing more would help, the hint stays as plain text.
+                  */}
+                  {hintAvailable && (!hint || hintMore) ? (
+                    <button type="button" class="btn btn-quiet btn-small practice-hint" onMouseDown={keepFocus} onClick={onHint}>
+                      <Icon name="hint" />
+                      {hint ? (
+                        <span class="hint-text">
+                          <span aria-hidden="true" data-testid="practice-hint">{t.practice.hintShown(hint)}</span>
+                          <span class="visually-hidden">{`${hintSpoken ?? t.practice.hintShown(hint)}. ${t.practice.hintMore}`}</span>
+                        </span>
+                      ) : (
+                        <span>{t.practice.hint}</span>
+                      )}
+                    </button>
+                  ) : hint ? (
+                    <span class="hint-shown hint-text">
+                      <span aria-hidden="true" data-testid="practice-hint">{t.practice.hintShown(hint)}</span>
+                      <span class="visually-hidden">{hintSpoken ?? t.practice.hintShown(hint)}</span>
+                    </span>
+                  ) : null}
+                </div>
               </div>
-            </div>
+            </>
           )}
         </section>
       )}

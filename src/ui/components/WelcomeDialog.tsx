@@ -1,10 +1,12 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { DEFAULT_DAILY_GOAL, type DailyGoal } from '../../core/dailyGoal';
 import { hasResources, LEARNING_LANGUAGES, type LearningLanguage } from '../../core/learningLanguage';
 import type { StarterMeaningLanguage } from '../../data/starter';
 import { formatCount } from '../../i18n/format';
 import { applyLocale, currentLocale, DOCUMENT_LANG, LOCALE_NAMES, type Locale } from '../../i18n/locale';
 import { t } from '../../i18n/strings';
+import { GoalChoice } from './GoalChoice';
 import { Icon } from './Icon';
 import { StarterDialog } from './StarterDialog';
 
@@ -14,6 +16,7 @@ export type WelcomeStart = 'starter' | 'import' | 'scratch';
 export interface WelcomeChoice {
   locale: Locale;
   language: LearningLanguage;
+  goal: DailyGoal;
   start: WelcomeStart;
   /** The language A1 Essentials gives its meanings in, when it was chosen. */
   meanings?: StarterMeaningLanguage;
@@ -21,11 +24,11 @@ export interface WelcomeChoice {
 
 /** The interface languages in the order the welcome offers them: English, the default, first. */
 const WELCOME_LOCALES: readonly Locale[] = ['en', 'tr', 'de'];
-const STEPS = 3;
-type Step = 1 | 2 | 3;
+const STEPS = 4;
+type Step = 1 | 2 | 3 | 4;
 
 /**
- * One step. All three are always in the page, stacked in the same place, so the dialog is as tall as the tallest
+ * One step. All of them are always in the page, stacked in the same place, so the dialog is as tall as the tallest
  * and never changes size between them. Only the current one is shown, read and reachable: the others are inert,
  * which takes them out of the accessibility tree and the focus order and lets go of any focus held inside them.
  * aria-hidden would add nothing, and on a step whose button was just pressed it would hide focused content.
@@ -44,8 +47,8 @@ function WelcomeStep({ active, title, support, children }: { active: boolean; ti
 }
 
 /**
- * The first start, over the real Home screen, in three short steps with one purpose each: the two languages, what
- * Vosli is, and how to begin. Trying an interface language translates the dialog at once, but nothing is saved
+ * The first start, over the real Home screen, in four short steps with one purpose each: the two languages, what
+ * Vosli is, the daily goal, and how to begin. Trying an interface language translates the dialog at once, but nothing is saved
  * until a way to begin is chosen. Nothing else closes the dialog: not Escape, not the backdrop, not a browser's
  * repeated Escape.
  */
@@ -56,6 +59,7 @@ export function WelcomeDialog({ onDone }: { onDone: (choice: WelcomeChoice) => P
   const [step, setStep] = useState<Step>(1);
   const [locale, setLocale] = useState<Locale>(currentLocale);
   const [language, setLanguage] = useState<LearningLanguage | null>(null);
+  const [goal, setGoal] = useState<DailyGoal>(DEFAULT_DAILY_GOAL);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -97,7 +101,7 @@ export function WelcomeDialog({ onDone }: { onDone: (choice: WelcomeChoice) => P
   };
 
   /**
-   * Step 3's buttons sit where Continue was, so the second click of a double-click on Continue lands on one of them.
+   * The last step's buttons sit where Continue was, so the second click of a double-click on Continue lands on one of them.
    * That click is not a choice.
    */
   const finish = async (start: WelcomeStart, event: MouseEvent) => {
@@ -105,7 +109,7 @@ export function WelcomeDialog({ onDone }: { onDone: (choice: WelcomeChoice) => P
     setSaving(true);
     setFailed(false);
     try {
-      await onDone({ locale, language, start });
+      await onDone({ locale, language, goal, start });
       finished.current = true;
     } catch (error) {
       console.warn('Could not save the first-start choice', error);
@@ -117,7 +121,7 @@ export function WelcomeDialog({ onDone }: { onDone: (choice: WelcomeChoice) => P
   /** A1 Essentials adds words, so it is confirmed first, in the same dialog as anywhere else in the app. */
   const confirmStarter = async (meanings: StarterMeaningLanguage) => {
     if (!language) return;
-    await onDone({ locale, language, start: 'starter', meanings });
+    await onDone({ locale, language, goal, start: 'starter', meanings });
     finished.current = true;
   };
 
@@ -196,7 +200,18 @@ export function WelcomeDialog({ onDone }: { onDone: (choice: WelcomeChoice) => P
               </button>
             </div>
           </WelcomeStep>
-          <WelcomeStep active={step === 3} title={t.welcome.startTitle} support={t.welcome.startSupport}>
+          <WelcomeStep active={step === 3} title={t.goal.title} support={t.goal.support}>
+            <div class="welcome-group">
+              <span class="visually-hidden" id="welcome-goal">{t.goal.label}</span>
+              <GoalChoice value={goal} name="welcome-goal" labelledBy="welcome-goal" full onChange={setGoal} />
+            </div>
+            <div class="welcome-actions">
+              <button type="button" class="btn btn-primary btn-block" onClick={() => setStep(4)} data-testid={step === 3 ? 'welcome-continue' : undefined}>
+                {t.welcome.continue}
+              </button>
+            </div>
+          </WelcomeStep>
+          <WelcomeStep active={step === 4} title={t.welcome.startTitle} support={t.welcome.startSupport}>
             {/* One main way in, one alternative where there is a starter set, and a quiet way out, in the place Continue held. */}
             <div class="welcome-actions">
               {failed && <p class="status-error" role="alert">{t.welcome.failed}</p>}

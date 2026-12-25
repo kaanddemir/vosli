@@ -98,6 +98,9 @@ function keyOf(table: TableName, row: Row): string[] {
   }
 }
 
+/** Added after version 1's rules were frozen, and absent from most entries. */
+const isFirstTry = (value: unknown): boolean => value === undefined || (isObject(value) && typeof value.typed === 'string' && typeof value.result === 'string');
+
 /**
  * The current checks. Each record has the shape its table needs, as in version 1, and a learning language where it
  * owns one. Then every link is checked: it must point at a record that exists, of the same language. Nothing here
@@ -114,7 +117,7 @@ function validateCurrent(tables: Row, lessons: 'allowed' | 'refused' = 'refused'
     }
     const seen = new Set<string>();
     rows.forEach((row, index) => {
-      if (!isObject(row) || !V1_VALIDATORS[name](row) || (name === 'groups' && lessons === 'refused' && row.kind === LEGACY_LESSON_KIND)) {
+      if (!isObject(row) || !V1_VALIDATORS[name](row) || (name === 'groups' && lessons === 'refused' && row.kind === LEGACY_LESSON_KIND) || (name === 'reviewLogs' && !isFirstTry(row.firstTry))) {
         errors.push({ code: 'invalid_record', detail: `${name}[${index}]` });
         return;
       }

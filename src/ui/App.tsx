@@ -162,7 +162,7 @@ export function App() {
     if (!db) return;
     // The interface language was applied while it was tried, so the new list is named in it.
     const starter = choice.start === 'starter' && choice.meanings ? { name: t.starter.names.a1, meanings: choice.meanings } : null;
-    const added = await completeOnboardingWith(db, choice.language, starter, Date.now());
+    const added = await completeOnboardingWith(db, choice.language, starter, Date.now(), choice.goal);
     // The interface language is saved only once the welcome is: until then it was tried, not chosen.
     saveLocale(choice.locale);
     announceWorkspaceChange();

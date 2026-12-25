@@ -22,7 +22,8 @@ Ayarlar’da birbirinden bağımsız iki seçim vardır:
 - Kelime ekler, düzenler, arar, favorilere alır ve koleksiyonlarda düzenler.
 - Yapıştırılan metin, CSV ve metin katmanlı PDF dosyalarını önizlemeyle içe aktarır.
 - Serbest Pratik sunar: yazarak, dinleyerek, kartlarla veya kendi kelimelerinden oluşan çoktan seçmeli testle. Tekrar takvimini hiç değiştirmez.
-- Akıllı Tekrar'da FSRS-6 ile tekrar planlar.
+- Akıllı Tekrar'da FSRS-6 ile tekrar planlar. Yeni kelimeler sorulmadan önce gösterilir, küçük bir yazım hatası bir kez düzeltilebilir.
+- Yeni kelimeler için günlük hedef belirler (5, 10 veya 20). Hedef hiçbir zaman sınır değildir. Tekrar planındaki aylık takvim, her günün hedefinin ne kadarına ulaşıldığını gösterir.
 - Almanca ve İngilizcede yazımı çevrimdışı sözlükle denetler; denetim yalnızca öneride bulunur. Almancada artikelleri de denetler ve çalıştırır (der, die, das); İngilizcede Amerikan ve İngiliz yazımlarını aynı cevap olarak kabul eder.
 - Telaffuzu gerçek insan kayıtlarıyla dinletir: Almanca ile Amerikan veya İngiliz İngilizcesi.
 - Bütün çalışma alanlarını tek bir JSON dosyasına yedekler (eski, yalnızca Almanca yedekler de geri yüklenir) ve kurulabilir bir PWA olarak çevrimdışı çalışır.
@@ -32,7 +33,7 @@ Ayarlar’da birbirinden bağımsız iki seçim vardır:
 1. Kelimeleri elle girer veya bir dosyadan içe aktarırsın.
 2. İçe aktarılan satırlar kaydedilmeden önce gözden geçirilir; Almancada sözlük yalnızca uyarır ve öneri sunar.
 3. Kelimeler Serbest Pratik veya Akıllı Tekrar ile çalışılır.
-4. Akıllı Tekrar her kelimenin kelime-anlam ve anlam-kelime becerilerini, Almancada artikeli de ayrı planlar.
+4. Akıllı Tekrar her kelimenin kelime-anlam ve anlam-kelime becerilerini ayrı planlar. Almancada artikel yanlış yanıtlanınca ayrı bir beceri olarak eklenir.
 5. Veriler cihazda, IndexedDB'de kalır.
 
 ## Kullanılan Teknolojiler

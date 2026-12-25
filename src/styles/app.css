@@ -1858,6 +1858,156 @@ main:focus {
   text-align: end;
 }
 
+.plan-columns,
+.plan-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* ---------- Learning calendar, in the review plan ---------- */
+.calendar {
+  /* Seven columns share whatever width there is, so enlarged text grows only as far as they let it. */
+  container-type: inline-size;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.calendar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Much enlarged on a narrow screen, the month takes a line of its own rather than breaking apart. */
+.calendar-head h3 {
+  flex: 1;
+  min-width: min(100%, 8rem);
+  overflow-wrap: break-word;
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+}
+
+/* The arrow, not its tap area, lines up with the last column. */
+.calendar-head .icon-btn:last-child {
+  margin-inline-end: calc(-1 * var(--space-2));
+}
+
+.icon-btn[aria-disabled='true'] {
+  opacity: var(--disabled-opacity);
+  cursor: default;
+}
+
+.icon-btn[aria-disabled='true']:active {
+  transform: none;
+  background: none;
+}
+
+/* As tall as the longest month, so the arrows stay under the finger from one month to the next. */
+.calendar-body {
+  --row: calc(min(var(--calendar-day), 100cqi / 7) + var(--space-1));
+  min-height: calc(6 * var(--row) + var(--space-5));
+}
+
+.calendar table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.calendar th {
+  height: var(--space-5);
+  padding: 0;
+  color: var(--text-muted);
+  font-size: min(var(--text-xs), 5cqi);
+  font-weight: var(--weight-regular);
+  text-align: center;
+}
+
+.calendar td {
+  position: relative;
+  height: var(--row);
+  padding: 0;
+}
+
+.calendar-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(var(--calendar-day), 100%);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: var(--radius-pill);
+  font-size: min(var(--text-sm), 7cqi);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.calendar-future {
+  color: var(--text-muted);
+}
+
+.calendar-today {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: var(--weight-semibold);
+}
+
+.calendar-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* From the top, clockwise. */
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.calendar-track {
+  stroke: var(--border);
+}
+
+.calendar-fill {
+  stroke: var(--accent);
+  stroke-linecap: round;
+}
+
+/* New words on a day whose goal is not known: said, but not measured. */
+.calendar-dot {
+  position: absolute;
+  bottom: 12%;
+  width: var(--space-1);
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--text-muted);
+}
+
+@media (min-width: 48em) {
+  .dialog-wide {
+    width: min(var(--dialog-wide), calc(100vw - var(--space-6)));
+  }
+
+  .plan-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--calendar-width);
+    gap: var(--space-5);
+  }
+
+  .calendar {
+    padding: 0 0 0 var(--space-5);
+    border-top: 0;
+    border-inline-start: 1px solid var(--border);
+    box-sizing: content-box;
+  }
+
+  .calendar-body {
+    --row: calc(var(--calendar-day) + var(--space-2));
+  }
+}
 
 .today-notice {
   margin-top: var(--space-3);
@@ -2973,6 +3123,14 @@ select.field {
   transition: transform var(--press-duration) var(--ease-out);
 }
 
+/* As faint as any disabled button, but solid: text scrolls behind it. */
+.practice-action.btn-primary:disabled {
+  opacity: 1;
+  background: color-mix(in srgb, var(--accent) calc(var(--disabled-opacity) * 100%), var(--bg));
+  border-color: transparent;
+  color: color-mix(in srgb, var(--on-accent) calc(var(--disabled-opacity) * 100%), var(--bg));
+}
+
 .feedback {
   display: flex;
   flex-direction: column;
@@ -3253,6 +3411,21 @@ html:has(.practice-start) {
   text-align: center;
 }
 
+/* One more try at an answer that was nearly there. Neutral: nothing has been marked yet. Scrolled to, it stops above the next step. */
+.answer-nudge {
+  scroll-margin-bottom: calc(var(--tap) + var(--space-6));
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-align: center;
+}
+
+/* A new word's meaning, shown before anything is asked. */
+.intro-meaning {
+  font-size: var(--text-lg);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Practice summary ---------- */
 .practice-summary {
   display: flex;
@@ -3277,6 +3450,12 @@ html:has(.practice-start) {
 
 .summary-score span {
   color: var(--text-muted);
+}
+
+.summary-returning {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
 }
 
 .summary-actions {
@@ -3339,6 +3518,46 @@ html:has(.practice-start) {
 .segmented input:focus-visible + span {
   outline: var(--focus-ring) solid var(--accent);
   outline-offset: 1px;
+}
+
+/* The daily goal: the same control in three equal parts, whose chosen surface slides. */
+.segmented.goal-choice {
+  position: relative;
+  flex-wrap: nowrap;
+}
+
+.goal-choice label {
+  flex: 1 1 0;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Centered numbers need no side space, and without it they fit at twice the text size. */
+.goal-choice span {
+  padding-inline: 0;
+}
+
+.goal-choice input:checked + span {
+  background: none;
+  box-shadow: none;
+}
+
+/* One part wide: the control without its padding and its two gaps, over three. */
+.segmented .goal-thumb {
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: calc((100% - 4px - 2 * 2px) / 3);
+  min-height: 0;
+  padding: 0;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+  transform: translateX(calc(var(--goal-at) * (100% + 2px)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goal-thumb {
+    transition: transform var(--slide-duration) var(--ease-out);
+  }
 }
 
 /* ---------- Switch: a real checkbox, so Space, labels and screen readers work. The whole row is the target. ---------- */
@@ -3537,7 +3756,7 @@ dialog::backdrop {
 }
 
 /*
- * The three steps share one place: the dialog is as tall as the tallest of them, so it keeps one size throughout,
+ * The steps share one place: the dialog is as tall as the tallest of them, so it keeps one size throughout,
  * at any width and text size. Each step fills that height, its actions at the bottom.
  */
 .welcome-steps {
@@ -3761,6 +3980,36 @@ button.today-reminder {
   .segmented {
     flex-grow: 0;
     flex-basis: 18rem;
+  }
+}
+
+/*
+ * A setting on a phone: its label on top, its control over the full width below. Always, never by whether a
+ * translation happens to fit, so every row lines up in every language.
+ */
+@media not all and (min-width: 48em) {
+  .row-setting {
+    container: setting / inline-size;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .row-setting > .segmented {
+    flex: 1 0 100%;
+  }
+
+  /* Enlarged text: every control of names turns to one under another, never two and then one. The goal's numbers fit. */
+  @container setting (max-width: 15rem) {
+    .row-setting .segmented:not(.goal-choice) {
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+
+    .row-setting .segmented:not(.goal-choice) label {
+      flex: none;
+    }
   }
 }
 

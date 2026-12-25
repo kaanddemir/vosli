@@ -10,7 +10,7 @@ import { openDatabase, type AppDatabase } from '../src/data/db';
 import { addDismissals } from '../src/data/dismissals';
 import { addWordsToGroup, createCustomGroup, deleteGroups, removeWordFromGroup } from '../src/data/groups';
 import { recordPracticeAttempt } from '../src/data/repository';
-import { flaggedWaiting, isStudied, loadReviewData, overviewOf, planPreviewOf, planFrom, readCardState, saveReview, type ReviewAnswer } from '../src/data/smartReview';
+import { flaggedWaiting, introducedToday, isStudied, loadReviewData, nextSession, overviewOf, planPreviewOf, planFrom, readCardState, saveReview, waitingCards, type ReviewAnswer } from '../src/data/smartReview';
 import type { Track, Word } from '../src/data/types';
 import { addWord, deleteWord, updateWord } from '../src/data/words';
 import { realDictionary, realEnglishDictionary } from './support/dictionary';
@@ -196,6 +196,67 @@ describe('free practice stays out of schedules', () => {
   });
 });
 
+describe('article questions', () => {
+  const tomorrow = T0 + DAY;
+  const articleOffered = async (now: number) => planFrom(await loadReviewData(db, null, 'de'), false, now).fresh.some((item) => item.track === 'article');
+
+  it('a word whose article is always right never gets one', async () => {
+    await graduate('de_tr');
+    const end = await graduate('tr_de');
+    expect(await stateOf('article')).toBeNull();
+    expect(await articleOffered(end + DAY)).toBe(false);
+  });
+
+  it('a wrong article makes a card, once, which is introduced later and then scheduled like any other', async () => {
+    await graduate('de_tr');
+    await saveReview(db, answer({ track: 'tr_de', typed: 'die Apfel', result: 'article_wrong', correct: false, articleMissed: true }));
+    const wanted = await db.cards.get(['w-apfel', 'article']);
+    expect(wanted).toMatchObject({ fsrs: { state: 0, reps: 0 }, schedulerVersion: SCHEDULER_VERSION });
+    // Wanted is not studied: nothing is due or waiting for it, and it is not asked on the day its answer was shown.
+    expect(waitingCards(await loadReviewData(db, null, 'de'), T0).count).toBe(1);
+    expect(await articleOffered(T0 + 5 * MIN)).toBe(false);
+    // What is due comes first, day by day, and the article follows on the first day the word has nothing else.
+    let end = T0;
+    for (let day = 0; day < 10 && !(await articleOffered(end + DAY)); day++) {
+      end = T0 + day * DAY;
+      for (let due; (due = planFrom(await loadReviewData(db, null, 'de'), false, end).due[0]); end += 11 * MIN) {
+        expect(due.track).not.toBe('article');
+        expect((await saveReview(db, answer({ track: due.track, expected: await stateOf(due.track), at: end }))).status).toBe('saved');
+      }
+    }
+    expect(await articleOffered(end + DAY)).toBe(true);
+    expect(introducedToday(await loadReviewData(db, null, 'de'), end + DAY)).toBe(0);
+    expect((await saveReview(db, answer({ track: 'article', typed: 'der', expected: wanted!.fsrs, at: end + DAY }))).status).toBe('saved');
+    expect(await stateOf('article')).toMatchObject({ state: 1, reps: 1 });
+    expect((await db.reviewLogs.toArray()).filter((log) => log.track === 'article')).toHaveLength(1);
+  });
+
+  it('another mistake leaves an article already being learned as it is', async () => {
+    await graduate('article');
+    const before = await db.cards.get(['w-apfel', 'article']);
+    await saveReview(db, answer({ track: 'tr_de', result: 'article_wrong', correct: false, articleMissed: true, at: tomorrow }));
+    expect(await db.cards.get(['w-apfel', 'article'])).toEqual(before);
+  });
+
+  it('a card from before this goes on, and one only wanted survives a backup', async () => {
+    const end = await graduate('article');
+    expect(planFrom(await loadReviewData(db, null, 'de'), false, end + 60 * DAY).due.map((item) => item.track)).toContain('article');
+    await db.cards.clear();
+    await saveReview(db, answer({ track: 'tr_de', result: 'article_wrong', correct: false, articleMissed: true }));
+    const parsed = parseBackup(await exportBackupText(db, T0));
+    if (!parsed.ok) throw new Error(JSON.stringify(parsed.errors));
+    const target = await openDatabase({ name: uniqueDbName() });
+    await restoreBackup(target, parsed.backup);
+    expect(await target.cards.toArray()).toEqual(await db.cards.toArray());
+    target.close();
+  });
+
+  it('Free Practice makes none, whatever is missed there', async () => {
+    await recordPracticeAttempt(db, { wordId: 'w-apfel', track: 'article', at: T0, typed: 'die', result: 'article_wrong', hintsUsed: 0 });
+    expect(await db.cards.count()).toBe(0);
+  });
+});
+
 describe('article changes', () => {
   it('a changed article resets the skills whose answer it is part of, and keeps meaning recognition', async () => {
     await graduate('article');
@@ -207,8 +268,8 @@ describe('article changes', () => {
     expect(await stateOf('tr_de')).toBeNull();
     expect(await stateOf('de_tr')).toEqual(de);
     expect(await db.reviewLogs.count()).toBe(logs);
-    // Once the kept skill is not due, the reset ones come back as new, one at a time.
-    const plan = planFrom(await loadReviewData(db, null, 'de'), false, T0 + 11 * MIN);
+    // The next day, while the kept skill is not due, the reset ones come back as new, one at a time.
+    const plan = planFrom(await loadReviewData(db, null, 'de'), false, T0 + DAY);
     expect(plan.due).toEqual([]);
     expect(plan.fresh.map((item) => item.track)).toEqual(['tr_de']);
   });
@@ -235,7 +296,7 @@ describe('article changes', () => {
     // Writing Lampe alone is no longer a right answer, so that skill starts over too, before the article.
     expect(await stateOf('tr_de', 'w-lampe')).toBeNull();
     expect(await stateOf('de_tr', 'w-lampe')).toEqual(de);
-    const later = planFrom(await loadReviewData(db, null, 'de'), false, T0 + 11 * MIN).fresh.filter((item) => item.wordId === 'w-lampe');
+    const later = planFrom(await loadReviewData(db, null, 'de'), false, T0 + DAY).fresh.filter((item) => item.wordId === 'w-lampe');
     expect(later.map((item) => item.track)).toEqual(['tr_de']);
   });
 
@@ -312,14 +373,17 @@ describe('collections', () => {
   });
 });
 
+/** Nothing studied today, with the goal everyone starts with. */
+const NOTHING_YET = { later: 0, laterAt: null, introduced: 0, goal: 5, goalMet: false };
+
 describe('home counts', () => {
   it('an empty library', async () => {
     await deleteWord(db, 'w-apfel');
-    expect(await readOverview(db, null, T0)).toEqual({ words: 0, due: 0, fresh: 0, studied: false, flagged: 0, plan: { session: 0, sessionReviews: 0, sessionNewWords: 0, sessionNewSkills: 0, notStarted: 0, dueNow: 0, tomorrow: 0 } });
+    expect(await readOverview(db, null, T0)).toEqual({ words: 0, due: 0, fresh: 0, studied: false, flagged: 0, plan: { session: 0, sessionReviews: 0, sessionNewWords: 0, sessionNewSkills: 0, notStarted: 0, dueNow: 0, tomorrow: 0, ...NOTHING_YET } });
   });
 
   it('words nobody has studied are new, not due', async () => {
-    expect(await readOverview(db, null, T0)).toEqual({ words: 1, due: 0, fresh: 1, studied: false, flagged: 0, plan: { session: 1, sessionReviews: 0, sessionNewWords: 1, sessionNewSkills: 0, notStarted: 1, dueNow: 0, tomorrow: 0 } });
+    expect(await readOverview(db, null, T0)).toEqual({ words: 1, due: 0, fresh: 1, studied: false, flagged: 0, plan: { session: 1, sessionReviews: 0, sessionNewWords: 1, sessionNewSkills: 0, notStarted: 1, dueNow: 0, tomorrow: 0, ...NOTHING_YET } });
   });
 
   it('a card waiting on a learning step is not due until its time, and blocks the next skill', async () => {
@@ -328,12 +392,12 @@ describe('home counts', () => {
     expect(await readOverview(db, null, T0 + 10 * MIN)).toMatchObject({ due: 1, fresh: 0, studied: true });
   });
 
-  it('counts each due skill, and only real cards of active words', async () => {
+  it('counts a word with two skills due once, as it is asked once a day, and only real cards of active words', async () => {
     const end = await graduate('de_tr');
     await graduate('tr_de');
     const fsrs: FsrsState = (await stateOf())!;
     await db.cards.add({ wordId: 'ghost', track: 'de_tr', due: fsrs.dueAt, fsrs, schedulerVersion: 'x' });
-    expect((await readOverview(db, null, end + 5 * DAY)).due).toBe(2);
+    expect((await readOverview(db, null, end + 5 * DAY)).due).toBe(1);
   });
 
   it('after everything is scheduled ahead there is nothing to do', async () => {
@@ -350,23 +414,23 @@ describe('the review plan', () => {
   it('a large new list is one session of new words, not a workload of every word', async () => {
     for (let index = 0; index < 194; index++) await db.words.add(makeWord(`w-${index}`, `Wort${index}`, null, `anlam${index}`));
     const plan = await previewAt(T0);
-    expect(plan).toEqual({ session: 20, sessionReviews: 0, sessionNewWords: 20, sessionNewSkills: 0, notStarted: 195, dueNow: 0, tomorrow: 0 });
+    expect(plan).toEqual({ session: 5, sessionReviews: 0, sessionNewWords: 5, sessionNewSkills: 0, notStarted: 195, dueNow: 0, tomorrow: 0, ...NOTHING_YET });
     // The same number Smart Review starts with.
-    expect(plan.session).toBe(batchFrom(planFrom(await loadReviewData(db, null, 'de'), false, T0), () => 0).length);
+    expect(plan.session).toBe(nextSession(await loadReviewData(db, null, 'de'), T0, { random: Math.random }).length);
     expect(await db.cards.count()).toBe(0);
   });
 
-  it('due cards of one word are counted as cards, but the session asks the word once', async () => {
+  it('two due cards of one word are one question today and one tomorrow', async () => {
     await graduate('de_tr');
     const last = await graduate('tr_de');
     const plan = await previewAt(last + 60 * DAY);
-    expect(plan).toMatchObject({ session: 1, sessionReviews: 1, sessionNewWords: 0, sessionNewSkills: 0, notStarted: 0, dueNow: 2 });
+    expect(plan).toMatchObject({ session: 1, sessionReviews: 1, sessionNewWords: 0, sessionNewSkills: 0, notStarted: 0, dueNow: 1, tomorrow: 1 });
   });
 
   it('the next question type of a started word is told apart from a new word', async () => {
     const due = await graduate('de_tr');
     await db.words.add(makeWord('w-tuer', 'Tür', 'die', 'kapı'));
-    const plan = await previewAt(due - MIN);
+    const plan = await previewAt(due - DAY);
     expect(plan).toMatchObject({ session: 2, sessionReviews: 0, sessionNewWords: 1, sessionNewSkills: 1, notStarted: 1, dueNow: 0 });
   });
 
@@ -379,7 +443,7 @@ describe('the review plan', () => {
 
   it('an empty library plans nothing', async () => {
     await db.words.clear();
-    expect(await previewAt(T0)).toEqual({ session: 0, sessionReviews: 0, sessionNewWords: 0, sessionNewSkills: 0, notStarted: 0, dueNow: 0, tomorrow: 0 });
+    expect(await previewAt(T0)).toEqual({ session: 0, sessionReviews: 0, sessionNewWords: 0, sessionNewSkills: 0, notStarted: 0, dueNow: 0, tomorrow: 0, ...NOTHING_YET });
   });
 });
 
@@ -534,7 +598,9 @@ describe('another session can always follow', () => {
     await graduate();
     await saveReview(db, answer({ expected: await stateOf(), at: (await stateOf())!.dueAt }));
     const due = (await stateOf())!.dueAt;
-    expect((await available(db, due - 1)).plan.fresh.map((item) => item.track)).toEqual(['tr_de']);
+    expect((await available(db, due - DAY)).plan.fresh.map((item) => item.track)).toEqual(['tr_de']);
+    // Its whole day, not only from the hour it was last answered.
+    expect((await available(db, due - 60 * MIN)).plan.due.map((item) => item.track)).toEqual(['de_tr']);
     expect((await available(db, due)).plan.due.map((item) => item.track)).toEqual(['de_tr']);
   });
 });

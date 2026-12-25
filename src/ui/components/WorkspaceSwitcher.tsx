@@ -44,7 +44,7 @@ export function WorkspaceSwitcher() {
 
   return (
     <li class="list-item" data-testid="workspace-switcher">
-      <div class="row row-wrap">
+      <div class="row row-wrap row-setting">
         <span class="row-text workspace-text">
           <span class="row-title" id={`${id}-label`}>{t.workspace.label}</span>
           {/* Said only when it matters: while switching waits for work elsewhere. */}

@@ -1,3 +1,4 @@
+import type { DailyGoal } from '../core/dailyGoal';
 import { normalizeText } from '../core/identity';
 import { hasResources, type ResourceLanguage } from '../core/learningLanguage';
 import { fieldsFor, type WordDraft } from '../core/vocabulary';
@@ -95,10 +96,10 @@ export function isStarterCollection(group: Pick<Group, 'kind' | 'name'>, names: 
  * Finishes the first start and, when asked, adds the starter set, all or none: a learner who chose it never lands
  * in an empty app with the welcome gone.
  */
-export async function completeOnboardingWith(db: AppDatabase, language: LearningLanguage, starter: { name: string; meanings: StarterMeaningLanguage } | null, now: number): Promise<StarterResult | null> {
+export async function completeOnboardingWith(db: AppDatabase, language: LearningLanguage, starter: { name: string; meanings: StarterMeaningLanguage } | null, now: number, goal?: DailyGoal): Promise<StarterResult | null> {
   const entries = starter && hasResources(language) ? await loadStarter(language, 'a1') : null;
   return db.transaction('rw', [db.meta, db.groups, ...wordTables(db)], async () => {
-    await completeOnboarding(db, language, now);
+    await completeOnboarding(db, language, now, goal);
     return starter && entries && hasResources(language) ? writeStarter(db, language, entries, starter.name, starter.meanings, now) : null;
   });
 }

@@ -26,6 +26,8 @@ async function stateAfter(grades: Grade[]): Promise<FsrsState> {
 }
 const REVIEW: Grade[] = ['good', 'good'];
 const card = (wordId: string, track: Track, fsrs: FsrsState): PlanCard => ({ wordId, track, fsrs });
+/** A review card last answered on an earlier day, as a due one is. */
+const reviewed = async (): Promise<FsrsState> => ({ ...(await stateAfter(REVIEW)), lastReviewAt: T0 - 3 * DAY });
 const at = (state: FsrsState, dueAt: number): FsrsState => ({ ...state, dueAt });
 
 describe('rating rules', () => {
@@ -93,36 +95,40 @@ describe('what can be asked', () => {
   it('a word nobody has studied has no schedule and is simply new, once', () => {
     const plan = planReview({ words: [word('Apfel')], cards: [], now: T0 });
     expect(plan.due).toEqual([]);
-    expect(plan.fresh).toEqual([{ wordId: 'Apfel', track: 'de_tr', kind: 'new', since: T0 }]);
+    expect(plan.fresh).toEqual([{ wordId: 'Apfel', track: 'de_tr', kind: 'new', since: T0, newWord: true }]);
   });
 
   it('introduces skills one at a time, in order, and only when the last has left learning', async () => {
     const w = word('Apfel');
-    const review = at(await stateAfter(REVIEW), T0 + 5 * DAY);
+    const review = at(await reviewed(), T0 + 5 * DAY);
     const learning = at(await stateAfter(['good']), T0 + 5 * MIN);
     expect(planReview({ words: [w], cards: [card('Apfel', 'de_tr', learning)], now: T0 }).fresh).toEqual([]);
     expect(planReview({ words: [w], cards: [card('Apfel', 'de_tr', review)], now: T0 }).fresh[0]?.track).toBe('tr_de');
-    expect(planReview({ words: [w], cards: [card('Apfel', 'de_tr', review), card('Apfel', 'tr_de', review)], now: T0 }).fresh[0]?.track).toBe('article');
+    expect(planReview({ words: [w], cards: [card('Apfel', 'de_tr', review), card('Apfel', 'tr_de', review)], now: T0 }).fresh).toEqual([]);
+    // A mistake has made a card for the article, not studied yet.
+    const wanted = card('Apfel', 'article', await createFsrsState(T0));
+    expect(planReview({ words: [w], cards: [card('Apfel', 'de_tr', review), wanted], now: T0 }).fresh[0]?.track).toBe('tr_de');
+    expect(planReview({ words: [w], cards: [card('Apfel', 'de_tr', review), card('Apfel', 'tr_de', review), wanted], now: T0 }).fresh[0]?.track).toBe('article');
     expect(planReview({ words: [w], cards: [card('Apfel', 'de_tr', review), card('Apfel', 'tr_de', review), card('Apfel', 'article', review)], now: T0 }).fresh).toEqual([]);
   });
 
   it('does not introduce a skill while another of the same word is due', async () => {
-    const due = at(await stateAfter(REVIEW), T0 - DAY);
+    const due = at(await reviewed(), T0 - DAY);
     const plan = planReview({ words: [word('Apfel')], cards: [card('Apfel', 'de_tr', due)], now: T0 });
     expect(plan.due).toHaveLength(1);
     expect(plan.fresh).toEqual([]);
   });
 
   it('treats each skill separately: a due article does not make the other skills due', async () => {
-    const later = at(await stateAfter(REVIEW), T0 + 5 * DAY);
-    const due = at(await stateAfter(REVIEW), T0 - DAY);
+    const later = at(await reviewed(), T0 + 5 * DAY);
+    const due = at(await reviewed(), T0 - DAY);
     const plan = planReview({ words: [word('Apfel')], cards: [card('Apfel', 'article', due), card('Apfel', 'de_tr', later), card('Apfel', 'tr_de', later)], now: T0 });
     expect(plan.due.map((item) => item.track)).toEqual(['article']);
   });
 
   it('never makes an article card for a word without an article, and ignores one left behind', async () => {
-    const due = at(await stateAfter(REVIEW), T0 - DAY);
-    const later = at(await stateAfter(REVIEW), T0 + 5 * DAY);
+    const due = at(await reviewed(), T0 - DAY);
+    const later = at(await reviewed(), T0 + 5 * DAY);
     const bare = word('danke', null);
     const plan = planReview({ words: [bare], cards: [card('danke', 'article', due), card('danke', 'de_tr', later), card('danke', 'tr_de', later)], now: T0 });
     expect(plan.due).toEqual([]);
@@ -130,22 +136,41 @@ describe('what can be asked', () => {
   });
 
   it('does not pull a future card in to fill space', async () => {
-    const future = at(await stateAfter(REVIEW), T0 + MIN);
+    const future = at(await reviewed(), T0 + DAY);
     expect(planReview({ words: [word('Apfel')], cards: [card('Apfel', 'de_tr', future), card('Apfel', 'tr_de', future), card('Apfel', 'article', future)], now: T0 })).toEqual({ due: [], fresh: [] });
   });
 
+  it('offers a review for the whole of its day, and a learning step only at its time', async () => {
+    const thisEvening = at(await reviewed(), T0 + 8 * 60 * MIN);
+    const inAMinute = at(await stateAfter(['good']), T0 + MIN);
+    expect(planReview({ words: [word('Apfel')], cards: [card('Apfel', 'de_tr', thisEvening)], now: T0 }).due).toHaveLength(1);
+    expect(planReview({ words: [word('Apfel')], cards: [card('Apfel', 'de_tr', inAMinute)], now: T0 })).toEqual({ due: [], fresh: [] });
+    expect(planReview({ words: [word('Apfel')], cards: [card('Apfel', 'de_tr', inAMinute)], now: T0 + MIN }).due).toHaveLength(1);
+  });
+
+  it('a word answered today keeps its other skills for another day, due or new, but goes on with its own steps', async () => {
+    const today = at(await stateAfter(REVIEW), T0 + 5 * DAY);
+    const due = at(await reviewed(), T0 - DAY);
+    const step = at(await stateAfter(['good']), T0 - MIN);
+    const plan = (...cards: PlanCard[]) => planReview({ words: [word('Apfel')], cards, now: T0 });
+    expect(plan(card('Apfel', 'de_tr', today), card('Apfel', 'tr_de', due))).toEqual({ due: [], fresh: [] });
+    expect(plan(card('Apfel', 'de_tr', today))).toEqual({ due: [], fresh: [] });
+    expect(plan(card('Apfel', 'de_tr', step), card('Apfel', 'tr_de', due)).due.map((item) => item.track)).toEqual(['de_tr']);
+    expect(planReview({ words: [word('Apfel')], cards: [card('Apfel', 'de_tr', today), card('Apfel', 'tr_de', due)], now: T0 + DAY }).due.map((item) => item.track)).toEqual(['tr_de']);
+  });
+
   it('counts a card due at this exact moment', async () => {
-    const due = at(await stateAfter(REVIEW), T0);
+    const due = at(await reviewed(), T0);
     expect(planReview({ words: [word('Apfel')], cards: [card('Apfel', 'de_tr', due)], now: T0 }).due).toHaveLength(1);
   });
 
   it('skips a word with no entry at all: a deleted word is not among the words given', async () => {
-    const due = at(await stateAfter(REVIEW), T0 - DAY);
+    const due = at(await reviewed(), T0 - DAY);
     expect(planReview({ words: [], cards: [card('gone', 'de_tr', due)], now: T0 })).toEqual({ due: [], fresh: [] });
   });
 
   it('a word with a doubtful article loses its article card and keeps the rest', async () => {
-    const due = at(await stateAfter(REVIEW), T0 - DAY);
+    const due = at(await reviewed(), T0 - DAY);
     const cards = [card('Apfel', 'article', due), card('Apfel', 'de_tr', due)];
     const plan = planReview({ words: [word('Apfel')], cards, doubtOf: () => ({ article: true, offers: [] }), now: T0 });
     expect(plan.due.map((item) => item.track)).toEqual(['de_tr']);
@@ -162,7 +187,7 @@ describe('building a session', () => {
   const none = () => 0.5;
 
   it('asks learning first, then the most overdue reviews, then new words', async () => {
-    const review = await stateAfter(REVIEW);
+    const review = await reviewed();
     const learning = await stateAfter(['good']);
     const cards = [card('Old', 'de_tr', at(review, T0 - 9 * DAY)), card('Recent', 'de_tr', at(review, T0 - DAY)), card('Step', 'de_tr', at(learning, T0 - 1))];
     const batch = batchFrom(planReview({ words: [word('Old'), word('Recent'), word('Step'), word('Fresh')], cards, now: T0 }), none);
@@ -171,7 +196,7 @@ describe('building a session', () => {
   });
 
   it('asks one card per word, so the answer to one skill cannot give away another', async () => {
-    const due = at(await stateAfter(REVIEW), T0 - DAY);
+    const due = at(await reviewed(), T0 - DAY);
     const batch = batchFrom(planReview({ words: [word('Apfel')], cards: [card('Apfel', 'de_tr', due), card('Apfel', 'tr_de', due), card('Apfel', 'article', due)], now: T0 }), none);
     expect(batch).toHaveLength(1);
   });
@@ -180,12 +205,21 @@ describe('building a session', () => {
     const words = Array.from({ length: SESSION_SIZE * 2 + 5 }, (_, index) => word(`w${index}`));
     const batch = batchFrom(planReview({ words, cards: [], now: T0 }), none);
     expect(batch).toHaveLength(SESSION_SIZE);
-    const learned = await stateAfter(REVIEW);
+    const learned = await reviewed();
     const cards = batch.map((item) => card(item.wordId, item.track, at(learned, T0 + 5 * DAY)));
     const remaining = words.filter((entry) => !batch.some((item) => item.wordId === entry.id));
     const next = batchFrom(planReview({ words: remaining, cards, now: T0 }), none);
     expect(next).toHaveLength(SESSION_SIZE);
     expect(next.every((item) => !batch.some((earlier) => earlier.wordId === item.wordId))).toBe(true);
+  });
+
+  it('holds new words to what is asked for, and never the next skills of started words or anything due', async () => {
+    const review = await reviewed();
+    const cards = [card('Due', 'de_tr', at(review, T0 - DAY)), card('Started', 'de_tr', at(review, T0 + 5 * DAY))];
+    const plan = planReview({ words: [word('Due'), word('Started'), word('One'), word('Two')], cards, now: T0 });
+    expect(batchFrom(plan, none, { newWords: 0 }).map((item) => item.wordId)).toEqual(['Due', 'Started']);
+    expect(batchFrom(plan, none, { newWords: 1 })).toHaveLength(3);
+    expect(batchFrom(plan, none)).toHaveLength(4);
   });
 
   it('introduces older words first', () => {
@@ -355,6 +389,11 @@ describe('checking a card before asking', () => {
     expect(verdictFor({ track: 'de_tr', attempts: 0 }, base, T0).kind).toBe('ask');
   });
 
+  it('asks for an article only where a mistake has made a card for it', async () => {
+    expect(verdictFor({ track: 'article', attempts: 0 }, base, T0).kind).toBe('drop');
+    expect(verdictFor({ track: 'article', attempts: 0 }, { ...base, card: { fsrs: await createFsrsState(T0) } }, T0).kind).toBe('ask');
+  });
+
   it('drops a deleted word, a word now left out, and a skill no longer possible', () => {
     expect(verdictFor({ track: 'de_tr', attempts: 0 }, { ...base, word: null }, T0).kind).toBe('drop');
     expect(verdictFor({ track: 'de_tr', attempts: 0 }, { ...base, leftOut: true }, T0).kind).toBe('drop');
@@ -366,6 +405,11 @@ describe('checking a card before asking', () => {
     const review = await stateAfter(REVIEW);
     expect(verdictFor({ track: 'de_tr', attempts: 0 }, { ...base, card: { fsrs: at(review, T0) } }, T0).kind).toBe('ask');
     expect(verdictFor({ track: 'de_tr', attempts: 0 }, { ...base, card: { fsrs: at(review, T0 + 5 * DAY) } }, T0).kind).toBe('drop');
+  });
+
+  it('drops an unasked card of a word answered elsewhere today, but not one already under way', () => {
+    expect(verdictFor({ track: 'tr_de', attempts: 0 }, { ...base, siblingToday: true }, T0).kind).toBe('drop');
+    expect(verdictFor({ track: 'de_tr', attempts: 0 }, { ...base, siblingToday: false }, T0).kind).toBe('ask');
   });
 
   it('a new card someone else has just started is not asked again', async () => {
