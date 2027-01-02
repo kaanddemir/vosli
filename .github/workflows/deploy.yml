@@ -1,0 +1,80 @@
+name: Deploy
+run-name: Deploy ${{ inputs.mode }}
+
+# Only by hand, from the Actions tab, and only from main. No push, merge or tag publishes anything.
+# Production publishes the website and the app, Maintenance the website alone. Maintenance needs its name typed as well, or
+# nothing runs. It closes the website's ways into the app and nothing else: installed apps go on working and synchronizing.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What to publish
+        type: choice
+        options: [production, maintenance]
+        default: production
+        required: true
+      confirm:
+        description: Only for maintenance, type "maintenance". Installed apps and synchronization go on
+        type: string
+        default: ''
+
+# Only the deploy job may publish. The build job runs the packages' code, so it can do no more than read.
+permissions:
+  contents: read
+
+# One deployment at a time. A deployment under way finishes; a newer queued one replaces an older queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # A failing test stops here, so nothing is deployed: a broken migration must never reach anyone's data.
+  checks:
+    name: Checks
+    if: github.ref == 'refs/heads/main' && (inputs.mode != 'maintenance' || inputs.confirm == 'maintenance')
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: Build
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The only builds search engines may list. Every other one carries noindex.
+      VOSLI_INDEX: 'true'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix site
+      # Builds from the committed dictionary and Commons metadata; never runs audio:sync or downloads a dump.
+      # The build for maintenance fails if anything of the app is in it.
+      - run: npm run build:maintenance
+        if: inputs.mode == 'maintenance'
+      - run: npm run build
+        if: inputs.mode == 'production'
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ inputs.mode == 'production' && 'dist' || 'dist-maintenance' }}
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - id: deployment
+        uses: actions/deploy-pages@v5

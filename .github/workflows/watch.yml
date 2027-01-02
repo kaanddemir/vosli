@@ -1,0 +1,27 @@
+name: Watch the service
+
+# Asks the project twice a day whether anything needs a look: how full it is, its traffic, accounts turned away, transfers left
+# behind. GitHub writes an email when a run fails. The answer is one bit and the key is the public one of the app, so nothing
+# secret is needed. It only reads: the answer is what the project found at the last request of a learner, and may be old. What
+# is true now says `select * from vosli.alerts()`. Runs only from the default branch.
+on:
+  schedule:
+    - cron: '17 6,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    name: Needs a look?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            scripts/check-service.mjs
+            src/account/project.ts
+          sparse-checkout-cone-mode: false
+      - run: node scripts/check-service.mjs

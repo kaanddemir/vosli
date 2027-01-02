@@ -1,0 +1,27 @@
+---
+import { type Lang, STRINGS } from '../i18n';
+import Site from '../layouts/Site.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { privacy: t } = STRINGS[lang];
+---
+
+<Site {lang} page="privacy" title={`${t.title} | Vosli`} description={t.description}>
+  <article class="page wrap">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.intro}</p>
+    {
+      t.sections.map(({ title, paragraphs, links }) => (
+        <section>
+          <h2>{title}</h2>
+          {paragraphs.map((text) => <p>{text}</p>)}
+          {links?.map(({ text, href }) => <div><a class="more" href={href}>{text}</a></div>)}
+        </section>
+      ))
+    }
+    <p class="updated">{t.updated}</p>
+  </article>
+</Site>

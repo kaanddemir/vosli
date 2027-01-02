@@ -1,0 +1,69 @@
+---
+import '../styles/tokens.css';
+import '../styles/site.css';
+import { INDEXABLE, ORIGIN } from '../../address';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { type Lang, LANGS, STRINGS } from '../i18n';
+import { asset, type Page, pageUrl } from '../paths';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  title: string;
+  description: string;
+}
+const { lang, page, title, description } = Astro.props;
+const t = STRINGS[lang];
+const url = pageUrl(lang, page);
+// The general image, in the page's language. The others are about a language someone learns.
+const image = ORIGIN + asset(`og/vosli-general${lang === 'en' ? '' : `-${lang}`}.png`);
+const LOCALES = { en: 'en_US', tr: 'tr_TR', de: 'de_DE' };
+/** Tells search engines the site's name. They read it on the home page at the root only. */
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Vosli', url };
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {!INDEXABLE && <meta name="robots" content="noindex" />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5F1" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191919" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {LANGS.map((other) => <link rel="alternate" hreflang={other} href={pageUrl(other, page)} />)}
+    <link rel="alternate" hreflang="x-default" href={pageUrl('en', page)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vosli" />
+    <meta property="og:locale" content={LOCALES[lang]} />
+    {LANGS.filter((other) => other !== lang).map((other) => <meta property="og:locale:alternate" content={LOCALES[other]} />)}
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={t.imageAlt} />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" sizes="any" />
+    {/* Google shows no SVG icons in its results. build-site.mjs copies these two from the app's. */}
+    <link rel="icon" href={asset('icons/icon-192.png')} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={asset('icons/apple-touch-icon.png')} />
+    {lang === 'en' && page === 'home' && <script type="application/ld+json" is:inline set:html={JSON.stringify(website)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header {lang} {page} />
+    <main id="main"><slot /></main>
+    <Footer {lang} {page} />
+  </body>
+</html>

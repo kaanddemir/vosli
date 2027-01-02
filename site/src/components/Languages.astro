@@ -1,0 +1,13 @@
+---
+import { type Lang, LANGS, NAMES } from '../i18n';
+import { type Page, pagePath } from '../paths';
+
+/** The same page in each language. */
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+---
+
+{LANGS.map((other) => <a href={pagePath(other, page)} lang={other} hreflang={other} aria-current={other === lang ? 'page' : undefined}>{NAMES[other]}</a>)}

@@ -1,0 +1,42 @@
+/*
+ * The website's colors, in one place. The ones the app also has must equal src/styles/tokens.css there;
+ * tests/site.test.ts compares them. The website follows the device's light or dark setting.
+ */
+:root {
+  color-scheme: light dark;
+  --bg: #f7f5f1;
+  --surface: #fff;
+  --text: #272727;
+  --text-muted: #65615b;
+  --accent: #b7473a;
+  --accent-strong: #a03d31;
+  --on-accent: #fff;
+  --border: #e9e5de;
+  --line: #d9d3c8;
+  --scene-far: #e9e3d8;
+  --scene-near: #ded6c8;
+  --scene-window: #eee9e0;
+  --scene-lit: #e3a999;
+  --scene-glow: rgb(183 71 58/0.18);
+  --shadow: 0 1px 2px rgb(60 45 30/0.05), 0 24px 48px -20px rgb(60 45 30/0.22);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #191919;
+    --surface: #252525;
+    --text: #f2eee8;
+    --text-muted: #aaa59d;
+    --accent: #d56e61;
+    --accent-strong: #e08a7f;
+    --on-accent: #191919;
+    --border: #41403e;
+    --line: #41403e;
+    --scene-far: #2a2927;
+    --scene-near: #35332f;
+    --scene-window: #232221;
+    --scene-lit: #8f5448;
+    --scene-glow: rgb(213 110 97/0.2);
+    --shadow: 0 24px 48px -20px rgb(0 0 0/0.6);
+  }
+}

@@ -1,0 +1,68 @@
+# Dependencies (app and website)
+node_modules/
+
+# Builds and generated types
+dist/
+dist-maintenance/
+.astro/
+*.tsbuildinfo
+
+# Test output: reports, coverage, and Playwright's traces, videos and screenshots
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Screenshots, recordings and measurements saved in the project root
+/.lighthouseci/
+/lighthouse-*
+/*.png
+/*.webm
+/trace*.zip
+
+# Temporary files and logs
+/tmp/
+*.tmp
+*.log
+*.har
+
+# Dumps of a database
+*.dump
+*.sql.gz
+/*.sql
+/supabase/*.sql
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+signing_keys.json
+*.p12
+client_secret*.json
+credentials*.json
+service-account*.json
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+.claude/settings.local.json
+
+# Learner backups, also by the names earlier versions gave them in German and Turkish
+vosli-backup-*.json
+vosli-sicherung-*.json
+vosli-yedek-*.json
+
+# Course PDFs and what was read from them, for local tests only
+*.pdf
+/tests/fixtures/local/
+
+# Dictionary dumps, and the lock of a running or interrupted Commons check.
+# The finished checks in scripts/data/ stay tracked.
+*.jsonl.gz
+/scripts/data/*.lock

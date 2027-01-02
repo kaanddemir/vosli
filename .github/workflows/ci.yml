@@ -1,0 +1,104 @@
+name: CI
+
+# Every branch on push, and pull requests from forks. Theirs run with a token that can only read and without secrets, of
+# which there are none; never use pull_request_target here. The deployment calls this too and waits for all three jobs.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A newer push replaces the run it makes out of date. Every commit on main keeps its own result.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  fast:
+    name: Fast checks
+    # A branch in this repository already ran these for the same commit on push. Forks do not trigger push here.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix site
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  smoke:
+    name: Chromium smoke tests
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix site
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: smoke-traces
+          path: test-results/
+          retention-days: 7
+
+  backend:
+    name: Database and devices
+    # The functions of supabase/migrations in a PostgreSQL made for this run and gone with it. Nothing here knows the real project's keys.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PG_BIN: /usr/lib/postgresql/17/bin
+      POSTGREST_VERSION: 16.8
+      POSTGREST_SHA256: b71a3d14938c9539d04080d14ecfb21bf2ee010feb8f20261abd38eabcaf2fac
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+      - run: npm ci
+      - name: PostgreSQL 17 and PostgREST
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-17
+          curl -fsSL -o /tmp/postgrest.tar.xz "https://github.com/PostgREST/postgrest/releases/download/v$POSTGREST_VERSION/postgrest-v$POSTGREST_VERSION-linux-static-x86-64.tar.xz"
+          echo "$POSTGREST_SHA256  /tmp/postgrest.tar.xz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/bin" && tar -xJf /tmp/postgrest.tar.xz -C "$RUNNER_TEMP/bin"
+          echo "POSTGREST_BIN=$RUNNER_TEMP/bin/postgrest" >> "$GITHUB_ENV"
+      - run: npx playwright install --with-deps chromium
+      - run: npx vitest run --config vitest.backend.config.ts
+      - run: npm run test:devices -- --project=chromium
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: device-traces
+          path: test-results/
+          retention-days: 7

@@ -1,0 +1,80 @@
+---
+import '../styles/landing.css';
+import { MAINTENANCE } from '../../address';
+import { type Lang, STRINGS } from '../i18n';
+import Site from '../layouts/Site.astro';
+import { openApp, signIn } from '../paths';
+import Skyline from './art/Skyline.astro';
+import StreetEnglish from './art/StreetEnglish.astro';
+import StreetGerman from './art/StreetGerman.astro';
+import StreetOther from './art/StreetOther.astro';
+import Demo from './Demo.astro';
+import Shot from './Shot.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = STRINGS[lang];
+const screens = ['import', 'collections', 'correct', 'flash'] as const;
+const { german, english, other } = t.languages.items;
+---
+
+<Site {lang} page="home" title={t.title} description={t.description}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{t.slogan}</h1>
+      <p class="kind">{t.hero.kind}</p>
+      {MAINTENANCE ? <a class="btn" href="#try">{t.demo.title}</a> : <a class="btn" href={openApp(lang)}>{t.start}</a>}
+      <p class="small-print">{MAINTENANCE ? t.maintenance.note : <>{t.hero.note} <a href={signIn(lang)}>{t.signIn}</a></>}</p>
+    </div>
+    <div class="scene"><Skyline /></div>
+  </section>
+  <Demo {lang} />
+
+  <section class="say wrap" id="how">
+    <h2 id="how-title">{t.how.title}</h2>
+    <p class="lead">{t.how.text}</p>
+  </section>
+  {/* Safari takes a list without markers for no list at all, unless told. */}
+  <ul class="row" role="list" aria-labelledby="how-title">
+    {screens.map((name) => <li><Shot {lang} {name} alt={t.how.screens[name].alt} /><p>{t.how.screens[name].text}</p></li>)}
+  </ul>
+
+  <section class="when">
+    <div class="wrap">
+      <Shot {lang} name="plan-wide" phone="plan" alt={t.review.alt} />
+      <div>
+        <h2>{t.review.title}</h2>
+        <p class="lead">{t.review.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="places" id="languages">
+    <div class="wrap">
+      <h2>{t.languages.title}</h2>
+      <ul class="three">
+        <li><h3>{german.title}</h3><p>{german.text}</p><StreetGerman /></li>
+        <li><h3>{english.title}</h3><p>{english.text}</p><StreetEnglish /></li>
+        <li><h3>{other.title}</h3><p>{other.text}</p><StreetOther /></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq wrap" id="questions">
+    <h2>{t.questions.title}</h2>
+    <div>
+      {t.questions.items.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+    </div>
+  </section>
+
+  <script>
+    // Safari never focuses what only scrolls, so arrow keys could not reach the screens past the edge. A stop only while there are some.
+    const row = document.querySelector<HTMLElement>('.row')!;
+    new ResizeObserver(() => {
+      if (row.scrollWidth > row.clientWidth) row.tabIndex = 0;
+      else row.removeAttribute('tabindex');
+    }).observe(row);
+  </script>
+</Site>

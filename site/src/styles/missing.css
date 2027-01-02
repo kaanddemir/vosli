@@ -1,0 +1,69 @@
+/* The page for an address that does not exist. Only the language of the address shows. */
+.missing .page-in {
+  display: none;
+}
+html[lang='en'] .page-in[lang='en'],
+html[lang='tr'] .page-in[lang='tr'],
+html[lang='de'] .page-in[lang='de'] {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.missing header {
+  display: flex;
+  align-items: center;
+  min-height: 4.25rem;
+  padding-top: env(safe-area-inset-top);
+}
+.missing main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 1rem calc(4.25rem + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.lost {
+  width: min(100%, 24rem);
+  height: auto;
+  margin-bottom: 1.5rem;
+  background: radial-gradient(closest-side, var(--scene-glow), transparent) 0 40% / 88% 100% no-repeat;
+}
+.lost .ground {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.missing h1 {
+  font-size: clamp(2rem, 1.45rem + 2.3vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+}
+.missing .lead {
+  margin-top: 0.875rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.btn.plain {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+@media (max-width: 30rem) {
+  .actions {
+    align-self: stretch;
+    flex-direction: column;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn.plain:hover {
+    background: var(--border);
+  }
+}

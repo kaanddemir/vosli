@@ -1,0 +1,47 @@
+{
+  "name": "vosli",
+  "version": "1.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "A personal vocabulary app: add your own words, organize them and practice them your way.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:site": "npm --prefix site run dev",
+    "build": "tsc --noEmit && npm run build:site && npm run build:app",
+    "build:app": "vite build",
+    "build:site": "node scripts/build-site.mjs",
+    "build:maintenance": "VOSLI_MAINTENANCE=true node scripts/build-site.mjs && node scripts/check-maintenance.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:backend": "vitest run --config vitest.backend.config.ts && npm run test:devices",
+    "test:devices": "playwright test --config playwright.backend.config.ts",
+    "test:e2e": "playwright test",
+    "test:smoke": "playwright test --project=chromium --grep @smoke",
+    "verify": "npm run typecheck && npm test && npm run build && npm run test:e2e",
+    "audio:sync": "node scripts/sync-commons-audio.mjs"
+  },
+  "dependencies": {
+    "@fontsource/fira-sans": "5.3.0",
+    "dexie": "4.4.7",
+    "pdfjs-dist": "6.5.438",
+    "preact": "11.1.1",
+    "ts-fsrs": "6.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.64.1",
+    "@preact/preset-vite": "2.10.6",
+    "@types/node": "24.19.2",
+    "fake-indexeddb": "6.2.7",
+    "typescript": "7.0.2",
+    "vite": "8.3.7",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.0"
+  }
+}

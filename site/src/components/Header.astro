@@ -1,0 +1,43 @@
+---
+import { MAINTENANCE } from '../../address';
+import { type Lang, NAMES, STRINGS } from '../i18n';
+import { openApp, type Page, pagePath, signIn } from '../paths';
+import Mark from './art/Mark.astro';
+import Languages from './Languages.astro';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const t = STRINGS[lang];
+const home = pagePath(lang, 'home');
+const section = (id: string) => (page === 'home' ? `#${id}` : `${home}#${id}`);
+---
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href={home}><Mark /><span>Vosli</span></a>
+    <nav aria-label={t.nav.label}>
+      <a href={section('how')}>{t.nav.how}</a><a href={section('languages')}>{t.nav.languages}</a><a href={section('questions')}>{t.nav.questions}</a>
+    </nav>
+    <details class="lang">
+      <summary><span class="sr">{t.language}: </span>{NAMES[lang]}</summary>
+      <div><Languages {lang} {page} /></div>
+    </details>
+    {MAINTENANCE ? <span class="soon">{t.maintenance.status}</span> : <><a class="sign-in" href={signIn(lang)}>{t.signIn}</a><a class="btn small" href={openApp(lang)}>{t.open}</a></>}
+  </div>
+</header>
+
+<script>
+  // The language list closes like any menu: Escape returns to its button, and a press elsewhere puts it away.
+  const menu = document.querySelector<HTMLDetailsElement>('.lang')!;
+  menu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!menu.contains(event.target as Node)) menu.open = false;
+  });
+</script>

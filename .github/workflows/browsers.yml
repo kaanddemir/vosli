@@ -1,0 +1,44 @@
+name: Full browser validation
+
+# For release validation: every Playwright test in every browser. Start it from the Actions tab, on the branch to release.
+# The other checks are in CI, which every push runs.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browsers:
+    name: ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      # One browser that fails does not hide what the others find.
+      fail-fast: false
+      matrix:
+        include:
+          - { project: chromium, browser: chromium }
+          - { project: webkit, browser: webkit }
+          - { project: mobile-chromium, browser: chromium }
+          - { project: mobile-webkit, browser: webkit }
+          - { project: firefox, browser: firefox }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix site
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run test:e2e -- --project=${{ matrix.project }}
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: traces-${{ matrix.project }}
+          path: test-results/
+          retention-days: 7

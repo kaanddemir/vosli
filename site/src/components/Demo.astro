@@ -1,0 +1,123 @@
+---
+import { MAINTENANCE } from '../../address';
+import { type Lang, STRINGS } from '../i18n';
+import { openApp } from '../paths';
+import Front from './art/Front.astro';
+import Pencil from './art/Pencil.astro';
+import WordsLeft from './art/WordsLeft.astro';
+import WordsRight from './art/WordsRight.astro';
+
+/** One word, tried on the page. It is not connected to the app, and nothing typed here is stored or sent. */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { demo: t, start } = STRINGS[lang];
+const word = { maxlength: 32, autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', autocomplete: 'off', dir: 'auto' } as const;
+---
+
+<Front />
+<section class="stage" aria-labelledby="try">
+  <h2 id="try" class="sr">{t.title}</h2>
+  <WordsLeft /><WordsRight />
+  <div class="wrap demo" data-correct={t.correct} data-correct-answer={t.correctAnswer}>
+    <form class="add enter">
+      <label class="word">
+        <span class="lab">{t.word}</span>
+        <span class="box"><input name="w" value={t.wordValue} placeholder={t.wordHint} enterkeyhint="next" {...word} /><Pencil /></span>
+      </label>
+      <label class="mean">
+        <span class="lab">{t.meaning}</span>
+        <span class="box"><textarea name="m" rows="1" maxlength="90" autocomplete="off" enterkeyhint="go" dir="auto" placeholder={t.meaningHint} set:text={t.meaningValue} /><Pencil /></span>
+      </label>
+      <div class="go"><button class="btn">{t.ask}</button><p>{t.or}</p></div>
+    </form>
+    <form class="q enter" hidden>
+      <p class="lab">{t.question}</p>
+      <p class="ask"></p>
+      <div class="line"><input name="a" aria-label={t.answer} placeholder={t.answer} enterkeyhint="go" {...word} /><button class="btn">{t.check}</button></div>
+      <p class="res" role="status"></p>
+      <div class="do"><button type="button" class="link show">{t.show}</button></div>
+      <div class="after" hidden>{!MAINTENANCE && <a class="btn" href={openApp(lang)}>{start}</a>}<button type="button" class={MAINTENANCE ? 'btn again' : 'link again'}>{t.again}</button></div>
+    </form>
+  </div>
+</section>
+<noscript><style is:inline>.stage .go,.stage .q{display:none}</style></noscript>
+
+<script>
+  const demo = document.querySelector<HTMLElement>('.demo')!;
+  const find = <T extends HTMLElement>(selector: string) => demo.querySelector<T>(selector)!;
+  const [add, ask] = [find<HTMLFormElement>('.add'), find<HTMLFormElement>('.q')];
+  const word = find<HTMLInputElement>('[name=w]');
+  const meaning = find<HTMLTextAreaElement>('[name=m]');
+  const answer = find<HTMLInputElement>('[name=a]');
+  const result = find('.res');
+  const grows = CSS.supports('field-sizing', 'content');
+
+  const tidy = (text: string) => text.normalize('NFC').trim().replace(/\s+/g, ' ');
+  const same = (a: string, b: string) => tidy(a).toLowerCase() === tidy(b).toLowerCase();
+
+  /** The word gets smaller as it gets longer, and the meaning gets taller where CSS cannot do that itself. */
+  function fit() {
+    word.parentElement!.style.setProperty('--n', String(Math.max(9, [...word.value].length)));
+    if (!grows) {
+      meaning.style.height = 'auto';
+      meaning.style.height = `${meaning.scrollHeight}px`;
+    }
+    find('.ask').textContent = tidy(meaning.value) || '…';
+  }
+  function reset() {
+    delete demo.dataset.s;
+    answer.value = '';
+    answer.readOnly = false;
+    result.textContent = '';
+    find('.do').hidden = false;
+    find('.after').hidden = true;
+  }
+  function finish(correct: boolean) {
+    demo.dataset.s = correct ? 'right' : 'wrong';
+    result.textContent = correct ? `✓ ${demo.dataset.correct}` : `${demo.dataset.correctAnswer} ${tidy(word.value)}`;
+    answer.readOnly = true;
+    find('.do').hidden = true;
+    find('.after').hidden = false;
+    // The windows of the street light up.
+    if (correct) document.body.classList.add('lit');
+  }
+
+  for (const field of [word, meaning]) {
+    field.addEventListener('focus', () => {
+      field.select();
+      // Safari places the cursor after this event, which undoes the selection. Nothing typed meanwhile is selected.
+      const before = field.value;
+      setTimeout(() => document.activeElement === field && field.value === before && field.select());
+    });
+    field.addEventListener('input', fit);
+  }
+  meaning.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    add.requestSubmit();
+  });
+  add.addEventListener('submit', (event) => {
+    event.preventDefault();
+    for (const field of [word, meaning]) if (!tidy(field.value)) return field.focus();
+    fit();
+    reset();
+    add.hidden = true;
+    ask.hidden = false;
+    answer.focus();
+  });
+  ask.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (demo.dataset.s || !tidy(answer.value)) return answer.focus();
+    finish(same(answer.value, word.value));
+  });
+  find('.show').addEventListener('click', () => finish(false));
+  find('.again').addEventListener('click', () => {
+    reset();
+    ask.hidden = true;
+    add.hidden = false;
+    word.focus();
+  });
+  fit();
+</script>

@@ -1,0 +1,79 @@
+{
+  // What the project is meant to have. It is not pushed: someone sets it in the dashboard, step by step, as
+  // docs/synchronization.md says under "Settings of the project". What is not named here has the default of the CLI. Every
+  // way of signing in is named, also those that are off by default, so that no default can open one.
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "Vosli",
+
+  "api": {
+    "schemas": ["public", "graphql_public"]
+  },
+
+  "db": {
+    "major_version": 17
+  },
+
+  "storage": {
+    "file_size_limit": "50MiB"
+  },
+
+  "auth": {
+    "site_url": "https://vosli.app/app/",
+    "additional_redirect_urls": ["https://vosli.app/app/**"],
+    "jwt_expiry": 3600,
+    "enable_refresh_token_rotation": true,
+    "refresh_token_reuse_interval": 10,
+    // Anyone with a Google account may open one.
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "enable_manual_linking": false,
+
+    "rate_limit": {
+      "token_refresh": 150,
+      "sign_in_sign_ups": 30,
+      "token_verifications": 30
+    },
+
+    "external": {
+      // The only way in. Asked for the email address alone: src/account/service.ts names the scopes. The client ID and
+      // the secret are entered in the dashboard and nowhere else.
+      "google": {
+        "enabled": true,
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
+        "skip_nonce_check": false,
+        "email_optional": false
+      },
+      "apple": { "enabled": false }
+    },
+
+    // Off. The last two values differ from the defaults and hold if the provider is ever turned on.
+    "email": {
+      "enabled": false,
+      "enable_confirmations": true,
+      "max_frequency": "60s"
+    },
+    "sms": {
+      "enabled": false,
+      "twilio": { "enabled": false }
+    },
+    "web3": {
+      "solana": { "enabled": false },
+      "ethereum": { "enabled": false }
+    },
+    "third_party": {
+      "firebase": { "enabled": false },
+      "auth0": { "enabled": false },
+      "aws_cognito": { "enabled": false },
+      "clerk": { "enabled": false }
+    },
+    "mfa": {
+      "totp": { "enroll_enabled": false, "verify_enabled": false },
+      "phone": { "enroll_enabled": false, "verify_enabled": false }
+    },
+    "oauth_server": {
+      "enabled": false,
+      "allow_dynamic_registration": false
+    }
+  }
+}

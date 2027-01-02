@@ -1,0 +1,27 @@
+---
+import { MAINTENANCE } from '../../address';
+import { type Lang, STRINGS } from '../i18n';
+import { LINKS } from '../i18n/en';
+import { openApp, type Page, pagePath } from '../paths';
+import Mark from './art/Mark.astro';
+import Languages from './Languages.astro';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const t = STRINGS[lang];
+const privacy = pagePath(lang, 'privacy');
+---
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="brand"><Mark /><span>Vosli</span></p>
+    <p class="tag">{t.slogan}<br />{t.tagline}</p>
+    <nav class="pages" aria-label={t.footer.label}>
+      {!MAINTENANCE && <a href={openApp(lang)}>{t.open}</a>}<a href={privacy} aria-current={page === 'privacy' ? 'page' : undefined}>{t.footer.privacy}</a><a href={LINKS.github}>{t.footer.github}</a>
+    </nav>
+    <nav class="langs" aria-label={t.language}><Languages {lang} {page} /></nav>
+  </div>
+</footer>
